@@ -1,6 +1,5 @@
 (function() {
   'use strict';
-  var h = React.createElement;
 
   var ACTION_TYPES = {
     INIT: 'INIT',

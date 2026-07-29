@@ -10,6 +10,7 @@ var FILES = [
   'js/utils.js',
   'js/design-vocab.js',
   'js/schema.js',
+  'js/context.js',
   'js/export-utils.js',
   'js/components/SequenceNavCore.js',
   'js/commissioner/CockpitData.js',
