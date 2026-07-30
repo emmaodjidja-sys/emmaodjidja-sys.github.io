@@ -662,6 +662,19 @@
     return ctx;
   }
 
+  // Component-wise numeric version compare. '1.10.0' is newer than '1.9.0',
+  // which a string compare gets wrong. Missing components count as 0.
+  function cmpSemver(a, b) {
+    var pa = String(a).split('.'), pb = String(b).split('.');
+    var n = Math.max(pa.length, pb.length);
+    for (var i = 0; i < n; i++) {
+      var x = parseInt(pa[i], 10) || 0;
+      var y = parseInt(pb[i], 10) || 0;
+      if (x !== y) return x < y ? -1 : 1;
+    }
+    return 0;
+  }
+
   // Bring a validated context up to PRAXIS_VERSION. Contexts without a
   // usable version string are treated as 1.0. Unknown (newer) versions are
   // returned unchanged rather than guessed at (but still scrubbed).
@@ -669,10 +682,14 @@
     if (!context || typeof context !== 'object') return context;
     var ctx = context;
     if (typeof ctx.version !== 'string' || (!MIGRATIONS[ctx.version] && ctx.version !== PRAXIS_VERSION)) {
-      // Lexicographic compare, correct for the current 1.0 / 1.1 / 1.1.0 line.
-      // Switch to a numeric (component-wise) compare before any 1.10-style bump,
-      // where "1.9" would sort after "1.10" as strings.
-      var isKnownNewer = typeof ctx.version === 'string' && ctx.version > PRAXIS_VERSION;
+      // Numeric (component-wise) compare, so "1.10.0" reads as newer than
+      // "1.9.0" (a string compare would put "1.10.0" first). The regex
+      // guards the comparison: cmpSemver treats a missing or non-numeric
+      // component as 0, so a garbage version string would otherwise be
+      // misread as older and sent down the replay-from-1.0 path below.
+      var isKnownNewer = typeof ctx.version === 'string' &&
+        /^\d+(\.\d+){0,2}$/.test(ctx.version) &&
+        cmpSemver(ctx.version, PRAXIS_VERSION) > 0;
       // A newer file's SHAPE is not guessed at, but its evidence snippets are
       // still scrubbed: the privacy invariant does not wait for a version we know.
       if (isKnownNewer) return scrubScreens(ctx);

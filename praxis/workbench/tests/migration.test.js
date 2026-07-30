@@ -282,4 +282,24 @@ H.eq(ported.due_date, '2026-01-15', 'ported deliverable keeps the due date');
 H.eq(ported.status, 'submitted', 'in_review timeline status maps to submitted');
 H.assert(typeof ported.id === 'string' && ported.id.indexOf('del_') === 0, 'ported deliverable gets a fresh del_ uid');
 
+// ---- numeric (not lexicographic) version compare in migrate ----------------
+// A 1.10.0 file opened by this build must be recognised as newer and returned
+// scrubbed, never reset to 1.0 and replayed. '1.10.0' > '1.9.0' is FALSE
+// lexicographically ('1' < '9' at the first differing character), which was
+// the bug this covers.
+var future = {
+  schema: 'praxis-workbench',
+  version: '1.10.0',
+  future_field: { keep: 'me' },
+  report_screens: [{ items: [{ machine_evidence: 'CONFIDENTIAL SNIPPET' }] }]
+};
+var outFuture = S.migrate(JSON.parse(JSON.stringify(future)));
+H.eq(outFuture.version, '1.10.0', 'newer file keeps its version, no replay');
+H.eq(outFuture.future_field.keep, 'me', 'newer file shape is not guessed at');
+H.eq(outFuture.report_screens[0].items[0].machine_evidence, '', 'privacy scrub still runs on newer files');
+
+var future2 = { schema: 'praxis-workbench', version: '2.0', report_screens: [] };
+var outFuture2 = S.migrate(future2);
+H.eq(outFuture2.version, '2.0', 'major-version bump also recognised as newer');
+
 H.summary('migration.test');
