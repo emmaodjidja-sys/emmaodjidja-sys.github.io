@@ -363,11 +363,15 @@
   // Single rotating backup slot. Copies the current saved blob (whatever its
   // state, including unparseable data) so one destructive replacement is
   // always recoverable. Returns true when a backup was written.
+  // The copy is scrubbed and migrated through PraxisSchema.scrubRawForExport
+  // first, so a legacy blob cannot carry machine_evidence into the backup
+  // slot; unparseable data still falls through verbatim, since it is still
+  // worth recovering.
   function writeBackup(reason) {
     try {
       var current = localStorage.getItem('praxis-workbench');
       if (!current) return false;
-      localStorage.setItem('praxis-workbench-backup', current);
+      localStorage.setItem('praxis-workbench-backup', PraxisSchema.scrubRawForExport(current));
       localStorage.setItem('praxis-workbench-backup-meta', JSON.stringify({
         backedUpAt: new Date().toISOString(),
         reason: reason || ''

@@ -486,7 +486,8 @@
           desc: 'Saved workbench data exists in this browser but could not be read as a project. Download a copy before it is overwritten by new work.',
           onClick: function() {
             try {
-              var blob = new Blob([unreadable], { type: 'application/json' });
+              var out = PraxisSchema.scrubRawForExport(unreadable);
+              var blob = new Blob([out], { type: 'application/json' });
               PraxisUtils.downloadBlob(blob, 'praxis-recovery-' + new Date().toISOString().slice(0, 10) + '.json');
               showToast('Recovery file downloaded.', 'success');
             } catch (e) {

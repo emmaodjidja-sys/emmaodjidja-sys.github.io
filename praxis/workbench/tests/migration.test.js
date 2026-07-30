@@ -332,4 +332,23 @@ assertNotReplayed('2.0.0-rc1', '2.0.0-rc1');
 // a version already at the current schema owes no migration.
 assertNotReplayed('1.9', '1.9');
 
+// ---- scrubRawForExport: recovery downloads and the backup slot share ONE ----
+// helper (ErrorBoundary's Download Data button, EntryLanding's unreadable-data
+// download, and context.js's writeBackup). A parseable blob is migrated (which
+// scrubs machine_evidence on every path) and re-serialised; an unparseable one
+// is handed back verbatim, because corrupted data is still worth recovering
+// and cannot be carrying structured evidence.
+var leakyRaw = JSON.stringify({
+  schema: 'praxis-workbench',
+  version: '1.7.0',
+  report_screens: [{ items: [{ machine_evidence: 'CONFIDENTIAL REPORT TEXT' }] }]
+});
+var cleaned = S.scrubRawForExport(leakyRaw);
+var cleanedParsed = JSON.parse(cleaned);
+H.eq(cleanedParsed.report_screens[0].items[0].machine_evidence, '', 'recovery export is scrubbed');
+H.eq(cleanedParsed.version, '1.9.0', 'recovery export is migrated to current');
+
+var garbage = '{not json';
+H.eq(S.scrubRawForExport(garbage), garbage, 'unparseable data passes through for recovery');
+
 H.summary('migration.test');

@@ -280,7 +280,8 @@
                     self.setState({ exportMessage: 'No saved data was found to download.' });
                     return;
                   }
-                  var blob = new Blob([data], { type: 'application/json' });
+                  var out = PraxisSchema.scrubRawForExport(data);
+                  var blob = new Blob([out], { type: 'application/json' });
                   var url = URL.createObjectURL(blob);
                   var a = document.createElement('a');
                   a.href = url; a.download = 'praxis-recovery-' + new Date().toISOString().slice(0, 10) + '.json';

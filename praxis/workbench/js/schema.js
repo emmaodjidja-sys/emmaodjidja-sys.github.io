@@ -712,6 +712,19 @@
     return scrubScreens(ctx);
   }
 
+  // Recovery and backup paths hand out whatever string is in storage. If it
+  // parses, migrate it first: migrate scrubs machine_evidence on every path,
+  // so no legacy blob can leave the browser carrying confidential report
+  // text. If it does not parse, return it verbatim: unparseable data is
+  // still worth recovering and cannot be carrying structured evidence.
+  function scrubRawForExport(raw) {
+    try {
+      return JSON.stringify(migrate(JSON.parse(raw)));
+    } catch (e) {
+      return raw;
+    }
+  }
+
   window.PraxisSchema = {
     PRAXIS_VERSION: PRAXIS_VERSION,
     MAX_STATION: MAX_STATION,
@@ -721,6 +734,7 @@
     createEmptyContext: createEmptyContext,
     validateContext: validateContext,
     migrate: migrate,
+    scrubRawForExport: scrubRawForExport,
     withFileHeader: withFileHeader
   };
 })();
