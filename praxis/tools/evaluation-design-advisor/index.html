@@ -162,11 +162,16 @@ function QuestionCard({ question, value, onChange, index, total }) {
   );
 }
 
-function ScoreBar({ score }) {
-  const color = score >= 70 ? C.green : score >= 45 ? C.amber : C.slate;
+// width drives the bar (always 0-100, so it never overflows its track);
+// value is printed as-is and can exceed 100, since the ranking it reflects
+// is unclamped (Task 6). Two ranks can share a maxed-out bar while printing
+// different numbers, which is the point: the bar is a bounded visual, the
+// number is the real, unrounded evidence behind the ranking.
+function ScoreBar({ width, value }) {
+  const color = width >= 70 ? C.green : width >= 45 ? C.amber : C.slate;
   return (<div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 2 }}>
-    <div style={{ flex: 1, height: 6, background: C.off, borderRadius: 3, overflow: "hidden" }}><div style={{ width: score + "%", height: "100%", background: color, borderRadius: 3, transition: "width 0.4s ease" }} /></div>
-    <span style={{ fontSize: 13, fontWeight: 700, color: color, fontFamily: "monospace", minWidth: 32 }}>{score}</span>
+    <div style={{ flex: 1, height: 6, background: C.off, borderRadius: 3, overflow: "hidden" }}><div style={{ width: width + "%", height: "100%", background: color, borderRadius: 3, transition: "width 0.4s ease" }} /></div>
+    <span style={{ fontSize: 13, fontWeight: 700, color: color, fontFamily: "monospace", minWidth: 32 }}>{value}</span>
   </div>);
 }
 
@@ -185,7 +190,7 @@ function DesignResult({ design, rank, tiedWith }) {
           <span style={{ fontSize: 10, fontWeight: 600, padding: "2px 8px", borderRadius: 4, background: fc.bg, color: fc.text, border: "1px solid " + fc.border }}>{design.family}</span>
         </div>
       </div>
-      <ScoreBar score={design.display} />
+      <ScoreBar width={design.display} value={design.score} />
       {/* An equal score is not a ranking. Several designs here react to identical
           rules (Contribution Analysis and Realist Evaluation differ on only three
           of the thirty), so ties are common and the order within one is just the

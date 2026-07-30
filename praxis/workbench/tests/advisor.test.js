@@ -48,6 +48,8 @@ var answers = {
 };
 var ranked = Scoring.scoreDesigns(answers);
 H.eq(ranked[0].id, 'clusterRCT', 'cluster intervention ranks Cluster RCT first');
+H.eq(ranked[1].id, 'steppedWedge', 'Stepped-Wedge ranks second (raw 132, not tied with either neighbour)');
+H.eq(ranked[2].id, 'rct', 'individual RCT ranks third, not first (the exact defect this test exists to catch)');
 
 var byId = {};
 ranked.forEach(function(r) { byId[r.id] = r; });
