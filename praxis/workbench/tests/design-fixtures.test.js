@@ -53,43 +53,46 @@ function check(name, ctx, opts) {
 
   // 2. The stored ranking is exactly what the engine produces from those answers.
   //    This is the assertion that would have caught the original defect. Compared
-  //    on .display (the clamped 0-100 value the fixture's "score" field always
-  //    meant, and what the UI showed), not the ranking's raw .score: Task 6 made
-  //    the ranking itself use the unclamped raw score (see scoring.js), so two
-  //    designs that both used to clamp to 100 can now carry different, larger raw
-  //    values while still displaying as 100 apiece.
+  //    on the raw .score (what the ranking itself runs on, post Task 6), not the
+  //    clamped .display: comparing against .display cannot detect drift above
+  //    100 (two designs both raw-120 both display as 100, and so would a future
+  //    move to raw-500), so it is only used as a documented, named fallback for
+  //    fixture content this file is not allowed to correct (see opts.frozen
+  //    below), never as the default.
   var fresh = engine.scoreDesigns(norm.answers);
   H.eq(rec.ranked_designs.length, fresh.length, name + ': stored ranking has the full design set');
 
-  if (opts && opts.knownStaleTop) {
-    // This fixture's stored top two both clamped to 100 under the pre-Task-6
-    // engine: a false tie of exactly the kind Task 6 exists to stop hiding (see
-    // its brief - the same clamp collision that made an individual RCT beat a
-    // cluster RCT on declaration order). Their raw scores are genuinely
-    // different here (realist=125 vs contributionAnalysis=120 for the ZD
-    // fixture's answers), so the corrected engine now ranks them in the
-    // opposite order from what this fixture stores. That makes
-    // ranked_designs[0:2], selected_design, and the justification text (which
-    // reads "Realist evaluation scores level with it") stale. Fixing the
-    // fixture is a demo-data-zd.js content change, which is explicitly out of
-    // scope for Task 6, so the swap is asserted here by name instead of being
-    // silently passed or silently failed.
-    H.eq(fresh[0].id, opts.knownStaleTop.now,
-      name + ': known stale top swap (Task 6 clamp fix) - ' + opts.knownStaleTop.now + ' now ranks first on raw score');
-    H.eq(fresh[1].id, opts.knownStaleTop.was,
-      name + ': known stale top swap (Task 6 clamp fix) - ' + opts.knownStaleTop.was + ' now ranks second on raw score');
-    H.assert(fresh[0].score > fresh[1].score,
-      name + ': the swapped pair is a genuine raw-score difference, not another clamp tie (' +
-      fresh[0].score + ' vs ' + fresh[1].score + ')');
-    H.eq(
-      rec.ranked_designs.slice(2).map(function(d) { return d.id + ':' + d.score; }).join(','),
-      fresh.slice(2).map(function(d) { return d.id + ':' + d.display; }).join(','),
-      name + ': stored ranking beyond the known stale top is byte-for-byte what a re-score produces');
-  } else {
+  if (opts && opts.frozenDisplayOnly) {
+    // This fixture predates Task 6 (the clamp fix that made scoreDesigns rank
+    // on the raw, unclamped score) and its content is explicitly frozen by
+    // that task's brief, so it cannot be corrected here. Its stored "score"
+    // field is therefore still the OLD clamped value: for any design whose
+    // true raw score exceeds 100, that stored number no longer equals a fresh
+    // raw re-score, through no fault of the engine. The only comparison that
+    // can be honest against frozen content is against the clamped .display
+    // value, which is what pressing the button today would still show even
+    // though ranking now runs on the raw score underneath. This is a strictly
+    // weaker guarantee than the raw comparison below, and is not extended to
+    // any other fixture: it exists solely because this one cannot be touched.
     H.eq(
       rec.ranked_designs.map(function(d) { return d.id + ':' + d.score; }).join(','),
       fresh.map(function(d) { return d.id + ':' + d.display; }).join(','),
-      name + ': stored ranking is byte-for-byte what a re-score produces');
+      name + ': stored ranking is byte-for-byte what a re-score displays (frozen fixture, raw comparison not possible)');
+  } else {
+    H.eq(
+      rec.ranked_designs.map(function(d) { return d.id + ':' + d.score; }).join(','),
+      fresh.map(function(d) { return d.id + ':' + d.score; }).join(','),
+      name + ': stored ranking is byte-for-byte what a re-score produces (raw score)');
+    // Where the fixture also carries .display (true of every fixture written
+    // or corrected after Task 6), check that too, so a future change to the
+    // clamp itself would still be caught here even though the ranking no
+    // longer depends on it.
+    if (rec.ranked_designs.length && rec.ranked_designs.every(function(d) { return d.display != null; })) {
+      H.eq(
+        rec.ranked_designs.map(function(d) { return d.id + ':' + d.display; }).join(','),
+        fresh.map(function(d) { return d.id + ':' + d.display; }).join(','),
+        name + ': stored display values are byte-for-byte what a re-score produces');
+    }
   }
 
   // 3. The fingerprint vouches for the answers it was actually scored from.
@@ -121,8 +124,17 @@ function check(name, ctx, opts) {
   });
 }
 
-check('GF demo', W.PRAXIS_DEMO_GF);
-check('ZD demo', W.PRAXIS_DEMO_ZD, { knownStaleTop: { now: 'realist', was: 'contributionAnalysis' } });
+// GF is frozen (Task 6's brief: demo-data-gf.js content is out of scope), so
+// its top two, both raw 120 under the corrected engine, are still stored at
+// the old clamped 100/100. That happens to still be a true tie (GF's
+// justification says so and is correct either way), so the frozen fixture is
+// not stale, only unable to prove itself against the stronger raw check.
+check('GF demo', W.PRAXIS_DEMO_GF, { frozenDisplayOnly: true });
+// ZD was corrected for Task 6's downstream fix: realist (125) now genuinely
+// outranks contributionAnalysis (120), both display and reasons match a fresh
+// re-score exactly, and the justification no longer claims a tie that does
+// not exist. No exception needed.
+check('ZD demo', W.PRAXIS_DEMO_ZD);
 
 // The ICT-DF file is a real deliverable rather than a fixture in this repo, so it
 // is checked only when present on disk. Same invariant, no exceptions for it.

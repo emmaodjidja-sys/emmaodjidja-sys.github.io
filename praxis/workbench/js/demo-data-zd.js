@@ -593,32 +593,6 @@
     },
     "ranked_designs": [
       {
-        "id": "contributionAnalysis",
-        "name": "Contribution Analysis",
-        "short": "Contribution Analysis",
-        "family": "Theory-Based",
-        "strength": "Builds credible contribution story through structured reasoning.",
-        "when": "Complex programmes; no comparison group; need to explain how/why change occurred.",
-        "notWhen": "Strong attribution needed; donor requires experimental evidence.",
-        "threats": [
-          "Confirmation bias",
-          "Weak rival explanation testing",
-          "Subjective weighting"
-        ],
-        "requirements": "Well-articulated ToC, multiple evidence sources, stakeholder engagement.",
-        "cost": 2,
-        "rigour": 3,
-        "complexity": 3,
-        "timeNeeded": 3,
-        "score": 100,
-        "reasons": [
-          "Designed for contribution claims",
-          "Works without comparison group",
-          "Adaptable to FCV settings",
-          "Handles programme complexity"
-        ]
-      },
-      {
         "id": "realist",
         "name": "Realist Evaluation",
         "short": "Realist Eval.",
@@ -636,7 +610,35 @@
         "rigour": 3,
         "complexity": 4,
         "timeNeeded": 4,
-        "score": 100,
+        "score": 125,
+        "display": 100,
+        "reasons": [
+          "Designed for contribution claims",
+          "Works without comparison group",
+          "Adaptable to FCV settings",
+          "Handles programme complexity"
+        ]
+      },
+      {
+        "id": "contributionAnalysis",
+        "name": "Contribution Analysis",
+        "short": "Contribution Analysis",
+        "family": "Theory-Based",
+        "strength": "Builds credible contribution story through structured reasoning.",
+        "when": "Complex programmes; no comparison group; need to explain how/why change occurred.",
+        "notWhen": "Strong attribution needed; donor requires experimental evidence.",
+        "threats": [
+          "Confirmation bias",
+          "Weak rival explanation testing",
+          "Subjective weighting"
+        ],
+        "requirements": "Well-articulated ToC, multiple evidence sources, stakeholder engagement.",
+        "cost": 2,
+        "rigour": 3,
+        "complexity": 3,
+        "timeNeeded": 3,
+        "score": 120,
+        "display": 100,
         "reasons": [
           "Designed for contribution claims",
           "Works without comparison group",
@@ -662,6 +664,7 @@
         "complexity": 4,
         "timeNeeded": 3,
         "score": 98,
+        "display": 98,
         "reasons": [
           "Designed for contribution claims",
           "Handles programme complexity"
@@ -687,6 +690,7 @@
         "complexity": 3,
         "timeNeeded": 2,
         "score": 90,
+        "display": 90,
         "reasons": [
           "Works without comparison group",
           "Leverages routine data"
@@ -711,6 +715,7 @@
         "complexity": 3,
         "timeNeeded": 3,
         "score": 87,
+        "display": 87,
         "reasons": [
           "Works without comparison group",
           "Adaptable to FCV settings",
@@ -736,6 +741,7 @@
         "complexity": 3,
         "timeNeeded": 5,
         "score": 82,
+        "display": 82,
         "reasons": [
           "Adaptable to FCV settings",
           "Handles programme complexity"
@@ -760,6 +766,7 @@
         "complexity": 2,
         "timeNeeded": 2,
         "score": 72,
+        "display": 72,
         "reasons": [
           "Works without comparison group",
           "Adaptable to FCV settings"
@@ -785,6 +792,7 @@
         "complexity": 1,
         "timeNeeded": 2,
         "score": 72,
+        "display": 72,
         "reasons": [
           "Standard for outcome evaluation",
           "Works without comparison group"
@@ -809,6 +817,7 @@
         "complexity": 2,
         "timeNeeded": 3,
         "score": 72,
+        "display": 72,
         "reasons": [
           "Works without comparison group",
           "Adaptable to FCV settings"
@@ -833,6 +842,7 @@
         "complexity": 1,
         "timeNeeded": 1,
         "score": 62,
+        "display": 62,
         "reasons": [
           "Adaptable to FCV settings"
         ]
@@ -856,6 +866,7 @@
         "complexity": 3,
         "timeNeeded": 3,
         "score": 53,
+        "display": 53,
         "reasons": [
           "Budget supports rigorous design"
         ]
@@ -879,6 +890,7 @@
         "complexity": 4,
         "timeNeeded": 2,
         "score": 53,
+        "display": 53,
         "reasons": [
           "Budget supports rigorous design"
         ]
@@ -902,6 +914,7 @@
         "complexity": 3,
         "timeNeeded": 2,
         "score": 45,
+        "display": 45,
         "reasons": []
       },
       {
@@ -924,6 +937,7 @@
         "complexity": 4,
         "timeNeeded": 4,
         "score": 15,
+        "display": 15,
         "reasons": [
           "Very difficult in FCV settings",
           "Budget supports rigorous design",
@@ -949,6 +963,7 @@
         "complexity": 5,
         "timeNeeded": 4,
         "score": 15,
+        "display": 15,
         "reasons": [
           "Very difficult in FCV settings",
           "Budget supports rigorous design",
@@ -974,6 +989,7 @@
         "complexity": 5,
         "timeNeeded": 5,
         "score": 15,
+        "display": 15,
         "reasons": [
           "Very difficult in FCV settings",
           "Budget supports rigorous design",
@@ -982,7 +998,7 @@
       }
     ],
     "selected_design": "contributionAnalysis",
-    "justification": "The intervention is highly complex and system-level with no counterfactual, so a theory-based contribution analysis is the spine: it interrogates the causal logic of the ToC over time, tests the Inception Phase assumptions register, and triangulates qualitative and secondary quantitative evidence. Realist evaluation scores level with it and is used alongside it, not instead of it: the eight case-study countries span High-Impact, Core, and Fragile/Conflict-Affected segments, so what works for reaching zero-dose children differs by context in ways a single contribution story would flatten. Process tracing follows the chain from Gavi funding and non-funding instruments through country implementation to zero-dose coverage. Comparative case study across the eight countries supports causal inference where formal counterfactual methods are infeasible. Interrupted time series scores 90 on routine data availability alone and is not adopted: WUENIC and eJRF give annual coverage points, far short of the pre-intervention series the design needs, and MPM data are incomplete.",
+    "justification": "The intervention is highly complex and system-level with no counterfactual, so a theory-based approach is the spine of this design. Realist Evaluation now scores highest on the engine's criteria, 125 against Contribution Analysis's 120: its longer, more resource-intensive method profile is a marginally better fit for the three-year longitudinal grant timeline. The evaluation team selects Contribution Analysis as the primary design even so, because a single coherent contribution story, tested against the Inception Phase assumptions register and triangulated with qualitative and secondary quantitative evidence, is the more legible unit of account for a multi-country grant reporting to the Gavi Alliance board. Realist Evaluation is used alongside it, not instead of it: the eight case-study countries span High-Impact, Core, and Fragile/Conflict-Affected segments, so what works for reaching zero-dose children differs by context in ways a single contribution story would flatten. Process tracing follows the chain from Gavi funding and non-funding instruments through country implementation to zero-dose coverage. Comparative case study across the eight countries supports causal inference where formal counterfactual methods are infeasible. Interrupted time series scores 90 on routine data availability alone and is not adopted: WUENIC and eJRF give annual coverage points, far short of the pre-intervention series the design needs, and MPM data are incomplete.",
     "answers_fingerprint": "purpose=outcome|causal=contribution|comparison=none|data=routine_only|context=fragile|budget=high|timeline=long|maturity=scaling|complexity=complex|unit=system",
     "completed_at": "2026-02-10T09:00:00.000Z"
   },
