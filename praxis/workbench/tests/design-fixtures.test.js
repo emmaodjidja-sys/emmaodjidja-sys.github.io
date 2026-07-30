@@ -24,17 +24,20 @@ var V = W.PraxisDesignVocab;
 
 // Lift the live scoring engine out of the advisor. No copy, no re-implementation:
 // a re-implementation here would agree with itself and prove nothing.
-var advisorSrc = fs.readFileSync(
-  path.join(__dirname, '..', '..', 'tools', 'evaluation-design-advisor', 'index.html'), 'utf8');
-var from = advisorSrc.indexOf('const DESIGNS = {');
-var to = advisorSrc.indexOf('// ── Questions');
-H.assert(from > 0 && to > from, 'advisor scoring engine located in source');
-var engine = { console: console };
+// DESIGNS and scoreDesigns were extracted out of index.html into their own
+// scoring.js (Task 6), so this is loaded through the same window-stub sandbox
+// approach as helpers.loadWorkbench, rather than sliced out of the page source.
+var scoringSrc = fs.readFileSync(
+  path.join(__dirname, '..', '..', 'tools', 'evaluation-design-advisor', 'scoring.js'), 'utf8');
+var engine = {};
+engine.window = engine;
 vm.createContext(engine);
-vm.runInContext(advisorSrc.slice(from, to), engine, { filename: 'advisor-engine' });
+vm.runInContext(scoringSrc, engine, { filename: 'scoring.js' });
+H.assert(!!engine.AdvisorScoring, 'scoring.js exposes AdvisorScoring');
+engine.scoreDesigns = engine.AdvisorScoring && engine.AdvisorScoring.scoreDesigns;
 H.assert(typeof engine.scoreDesigns === 'function', 'advisor scoreDesigns is callable');
 
-function check(name, ctx) {
+function check(name, ctx, opts) {
   H.assert(!!ctx, name + ' fixture is present');
   if (!ctx) return;
   var rec = ctx.design_recommendation;
@@ -49,13 +52,45 @@ function check(name, ctx) {
   H.eq(Object.keys(norm.answers).length, 10, name + ': all ten design parameters are answered');
 
   // 2. The stored ranking is exactly what the engine produces from those answers.
-  //    This is the assertion that would have caught the original defect.
+  //    This is the assertion that would have caught the original defect. Compared
+  //    on .display (the clamped 0-100 value the fixture's "score" field always
+  //    meant, and what the UI showed), not the ranking's raw .score: Task 6 made
+  //    the ranking itself use the unclamped raw score (see scoring.js), so two
+  //    designs that both used to clamp to 100 can now carry different, larger raw
+  //    values while still displaying as 100 apiece.
   var fresh = engine.scoreDesigns(norm.answers);
   H.eq(rec.ranked_designs.length, fresh.length, name + ': stored ranking has the full design set');
-  H.eq(
-    rec.ranked_designs.map(function(d) { return d.id + ':' + d.score; }).join(','),
-    fresh.map(function(d) { return d.id + ':' + d.score; }).join(','),
-    name + ': stored ranking is byte-for-byte what a re-score produces');
+
+  if (opts && opts.knownStaleTop) {
+    // This fixture's stored top two both clamped to 100 under the pre-Task-6
+    // engine: a false tie of exactly the kind Task 6 exists to stop hiding (see
+    // its brief - the same clamp collision that made an individual RCT beat a
+    // cluster RCT on declaration order). Their raw scores are genuinely
+    // different here (realist=125 vs contributionAnalysis=120 for the ZD
+    // fixture's answers), so the corrected engine now ranks them in the
+    // opposite order from what this fixture stores. That makes
+    // ranked_designs[0:2], selected_design, and the justification text (which
+    // reads "Realist evaluation scores level with it") stale. Fixing the
+    // fixture is a demo-data-zd.js content change, which is explicitly out of
+    // scope for Task 6, so the swap is asserted here by name instead of being
+    // silently passed or silently failed.
+    H.eq(fresh[0].id, opts.knownStaleTop.now,
+      name + ': known stale top swap (Task 6 clamp fix) - ' + opts.knownStaleTop.now + ' now ranks first on raw score');
+    H.eq(fresh[1].id, opts.knownStaleTop.was,
+      name + ': known stale top swap (Task 6 clamp fix) - ' + opts.knownStaleTop.was + ' now ranks second on raw score');
+    H.assert(fresh[0].score > fresh[1].score,
+      name + ': the swapped pair is a genuine raw-score difference, not another clamp tie (' +
+      fresh[0].score + ' vs ' + fresh[1].score + ')');
+    H.eq(
+      rec.ranked_designs.slice(2).map(function(d) { return d.id + ':' + d.score; }).join(','),
+      fresh.slice(2).map(function(d) { return d.id + ':' + d.display; }).join(','),
+      name + ': stored ranking beyond the known stale top is byte-for-byte what a re-score produces');
+  } else {
+    H.eq(
+      rec.ranked_designs.map(function(d) { return d.id + ':' + d.score; }).join(','),
+      fresh.map(function(d) { return d.id + ':' + d.display; }).join(','),
+      name + ': stored ranking is byte-for-byte what a re-score produces');
+  }
 
   // 3. The fingerprint vouches for the answers it was actually scored from.
   H.eq(rec.answers_fingerprint, V.fingerprintAnswers(norm.answers),
@@ -87,7 +122,7 @@ function check(name, ctx) {
 }
 
 check('GF demo', W.PRAXIS_DEMO_GF);
-check('ZD demo', W.PRAXIS_DEMO_ZD);
+check('ZD demo', W.PRAXIS_DEMO_ZD, { knownStaleTop: { now: 'realist', was: 'contributionAnalysis' } });
 
 // The ICT-DF file is a real deliverable rather than a fixture in this repo, so it
 // is checked only when present on disk. Same invariant, no exceptions for it.

@@ -13,7 +13,11 @@
    (2) is the one that matters. scoreDesigns is ~30 lines of `if (answers.x ===
    "literal")` with no else and no validation, so a rule written against a literal
    that no enum contains is dead code that nothing else would ever report, and a
-   value the enums allow but no rule matches scores zero and silently re-ranks. */
+   value the enums allow but no rule matches scores zero and silently re-ranks.
+
+   QUESTIONS still lives inline in index.html, so (1) reads that file's source.
+   DESIGNS and scoreDesigns were extracted to scoring.js (Task 6, so the raw
+   ranking score could be tested standalone), so (2) reads that file instead. */
 'use strict';
 var fs = require('fs');
 var path = require('path');
@@ -22,6 +26,8 @@ var H = require('./helpers');
 
 var ADVISOR = path.join(__dirname, '..', '..', 'tools', 'evaluation-design-advisor', 'index.html');
 var src = fs.readFileSync(ADVISOR, 'utf8');
+var SCORING = path.join(__dirname, '..', '..', 'tools', 'evaluation-design-advisor', 'scoring.js');
+var scoringSrc = fs.readFileSync(SCORING, 'utf8');
 
 var sandbox = { window: {}, console: console };
 sandbox.window.window = sandbox.window;
@@ -54,10 +60,10 @@ QUESTIONS.forEach(function(q) {
 });
 
 // ── 2. Every literal the scoring rules test is a canonical value ────────────
-var sStart = src.indexOf('function scoreDesigns(');
-var sEnd = src.indexOf('\n}', src.indexOf('return Object.entries(scores)', sStart));
-H.assert(sStart > 0 && sEnd > sStart, 'advisor source still declares scoreDesigns');
-var rules = src.slice(sStart, sEnd);
+var sStart = scoringSrc.indexOf('function scoreDesigns(');
+var sEnd = scoringSrc.indexOf('\n}', scoringSrc.indexOf('return Object.entries(scores)', sStart));
+H.assert(sStart > 0 && sEnd > sStart, 'scoring.js still declares scoreDesigns');
+var rules = scoringSrc.slice(sStart, sEnd);
 
 var re = /answers\.([a-zA-Z_]+)\s*===\s*"([^"]+)"/g;
 var m, seen = {}, bad = [];
