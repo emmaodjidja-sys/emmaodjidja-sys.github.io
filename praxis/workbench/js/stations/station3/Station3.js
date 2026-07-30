@@ -174,6 +174,12 @@
     var design = props.design;
     var rank = props.rank;
     var isTop = rank === 1;
+    // display is the clamped 0-100 value the "Score: N" label's fixed scale
+    // implies; score is the raw ranking value and is not scale-bound (Task 6,
+    // scoring.js). Fall back to score for a recommendation saved before
+    // display existed, so a pre-Task-6 .praxis file still shows a number here
+    // instead of the guard below silently dropping it.
+    var shownScore = design.display != null ? design.display : design.score;
 
     return h('div', {
       className: 'wb-card wb-design-result' + (isTop ? ' wb-design-result--top' : '')
@@ -191,9 +197,9 @@
         // hypothetical and the user should not have to infer it from the numbers.
         props.tied && h('span', { className: 'wb-design-tie-badge' }, 'Tied')
       ),
-      design.score != null && h('div', {
+      shownScore != null && h('div', {
         className: 'wb-design-result-score'
-      }, 'Score: ' + design.score),
+      }, 'Score: ' + shownScore),
       props.tied && h('div', { className: 'wb-design-result-rationale' },
         'Scores level with ' + props.tied + '. The order between them is not a ranking. Choose on methodological grounds.'),
       design.rationale && h('div', {
@@ -202,7 +208,10 @@
     );
   }
 
-  /* Names of the other designs sharing each design's score, by index. */
+  /* Names of the other designs sharing each design's score, by index.
+     Deliberately compares the raw .score, not .display: a genuine tie is
+     equal underlying arithmetic, not two different scores that both happen
+     to clamp to the same displayed number. */
   function tiePartners(designs) {
     return designs.map(function(d, i) {
       if (d.score == null) return null;

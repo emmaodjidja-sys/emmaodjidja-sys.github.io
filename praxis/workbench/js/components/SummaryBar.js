@@ -58,7 +58,12 @@
       if (ranked.length > 0) {
         var top = ranked[0];
         primary = top.name || top.id || 'Selected';
-        if (top.score != null) stats.push({ label: 'Confidence', value: Math.round(top.score) + '%' });
+        // display is the clamped 0-100 value a "%" label implies; score is the
+        // raw ranking value and can exceed 100 (Task 6, scoring.js). Fall back
+        // to score for a recommendation saved before display existed (both
+        // shipped demos, and any .praxis file saved before this change).
+        var topShownScore = top.display != null ? top.display : top.score;
+        if (topShownScore != null) stats.push({ label: 'Confidence', value: Math.round(topShownScore) + '%' });
         stats.push({ label: 'Alternatives', value: String(ranked.length - 1) });
       }
     } else if (stationId === 4) {

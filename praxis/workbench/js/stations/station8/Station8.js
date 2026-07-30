@@ -97,6 +97,14 @@
     var qualPlan = sampleParams.qualitative_plan || {};
     var topDesign = designRec.ranked_designs && designRec.ranked_designs.length > 0
       ? designRec.ranked_designs[0] : (designRec.selected_design ? { id: designRec.selected_design } : null);
+    // display is the clamped 0-100 value the "Score: N / 100" field's fixed
+    // scale implies; score is the raw ranking value and can exceed 100
+    // (Task 6, scoring.js). Fall back to score for a recommendation saved
+    // before display existed (both shipped demos, and any .praxis file
+    // saved before this change).
+    var topDesignShownScore = topDesign
+      ? (topDesign.display != null ? topDesign.display : topDesign.score)
+      : null;
     var nodes = toc.nodes || [];
     var levelCounts = countByLevel(nodes);
 
@@ -223,7 +231,7 @@
           var fields = [
             { label: 'Design', value: topDesign.name || fmt(topDesign.id || topDesign.design_id || '') },
             { label: 'Family', value: topDesign.family || 'Not classified' },
-            topDesign.score != null ? { label: 'Score', value: (typeof topDesign.score === 'number' ? topDesign.score.toFixed(1) : topDesign.score) + ' / 100' } : null,
+            topDesignShownScore != null ? { label: 'Score', value: (typeof topDesignShownScore === 'number' ? topDesignShownScore.toFixed(1) : topDesignShownScore) + ' / 100' } : null,
             { label: 'Comparison Strategy', value: fmt(tor.comparison_feasibility || (designRec.answers && designRec.answers.comparison)) }
           ].filter(Boolean);
 

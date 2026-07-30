@@ -113,6 +113,13 @@
       );
     }
 
+    // display is the clamped 0-100 value the "Score: N" pill's fixed scale
+    // implies; score is the raw ranking value and can exceed 100 (Task 6,
+    // scoring.js). Fall back to score for a recommendation saved before
+    // display existed (both shipped demos, and any .praxis file saved
+    // before this change).
+    var shownScore = topDesign.display != null ? topDesign.display : topDesign.score;
+
     // ── Calculator overlay ──
     var calculatorOverlay = null;
     if (showCalculator) {
@@ -204,9 +211,9 @@
               topDesign.family
                 ? h('span', { className: 'wb-badge' }, topDesign.family)
                 : null,
-              topDesign.score != null
+              shownScore != null
                 ? h('span', { className: 'wb-pill' },
-                    'Score: ' + (typeof topDesign.score === 'number' ? topDesign.score.toFixed(1) : topDesign.score))
+                    'Score: ' + (typeof shownScore === 'number' ? shownScore.toFixed(1) : shownScore))
                 : null
             )
           ),
