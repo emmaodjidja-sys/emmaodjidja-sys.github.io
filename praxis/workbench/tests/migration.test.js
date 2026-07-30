@@ -245,4 +245,41 @@ Object.keys(S.STATION_FIELDS).forEach(function(k) {
     'project_id absent from STATION_FIELDS[' + k + ']');
 });
 
+// ---- 1.2.0 -> 1.4.0: commissioner.timeline ports into planning.deliverables ----
+// This path had no coverage before. The destructive part lives in
+// MIGRATIONS['1.3.0'] (the step that runs on a 1.3.0 file to produce 1.4.0):
+// it reads each commissioner.timeline entry by t.id, t.name, t.due_date,
+// t.status, t.type, t.reviewers, t.note and (when status is accepted) t.accepted_at;
+// on no existing-id match it appends a new planning.deliverables entry with a
+// fresh del_-prefixed uid and ported_from set to the timeline entry's own id,
+// mapping status through accepted->accepted, in_review->submitted,
+// late->in_progress, planned->not_started (anything else falls to not_started);
+// it then deletes commissioner.timeline outright. A real 1.2.0 file predates
+// the timeline field itself (added additively by the 1.2.0 step), so this
+// fixture adds one by hand to exercise the port end to end.
+var legacy = {
+  schema: 'praxis-workbench',
+  version: '1.2.0',
+  project_meta: { programme_name: 'Legacy Programme' },
+  commissioner: {
+    timeline: [
+      { id: 't1', name: 'Inception report', due_date: '2026-01-15', status: 'in_review' }
+    ]
+  }
+};
+var migrated = S.migrate(JSON.parse(JSON.stringify(legacy)));
+H.eq(migrated.version, '1.9.0', '1.2.0 file migrates to current version');
+H.eq(migrated.commissioner.timeline, undefined, 'commissioner.timeline is retired by 1.4.0');
+H.assert(Array.isArray(migrated.planning.deliverables), 'planning.deliverables exists after port');
+H.assert(migrated.planning.deliverables.length >= 1, 'timeline entry was ported into deliverables');
+H.assert(typeof migrated.project_id === 'string', '1.8.0 minted a project_id');
+
+// The ported entry carries the source data across, not just any deliverable.
+var ported = migrated.planning.deliverables[0];
+H.eq(ported.ported_from, 't1', 'ported deliverable keeps the original timeline id as provenance');
+H.eq(ported.title, 'Inception report', 'ported deliverable title comes from timeline name');
+H.eq(ported.due_date, '2026-01-15', 'ported deliverable keeps the due date');
+H.eq(ported.status, 'submitted', 'in_review timeline status maps to submitted');
+H.assert(typeof ported.id === 'string' && ported.id.indexOf('del_') === 0, 'ported deliverable gets a fresh del_ uid');
+
 H.summary('migration.test');
