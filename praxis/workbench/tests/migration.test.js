@@ -302,4 +302,34 @@ var future2 = { schema: 'praxis-workbench', version: '2.0', report_screens: [] }
 var outFuture2 = S.migrate(future2);
 H.eq(outFuture2.version, '2.0', 'major-version bump also recognised as newer');
 
+// The '2.0' case above also passes against the OLD (pre-Task-3) string
+// compare, since '2.0' > '1.9.0' lexicographically too: it does not by
+// itself prove the numeric comparator is in effect. These four pin the
+// cases that do distinguish it, and the ones a Task 3 review found the
+// first implementation got wrong: the regex is a ROUTING test (numeric
+// look vs not), never a gate that can send a well-formed-but-unusual
+// newer version down the destructive reset-to-1.0 replay path.
+function assertNotReplayed(version, label) {
+  var ctx = { schema: 'praxis-workbench', version: version };
+  var out = S.migrate(ctx);
+  H.eq(out.version, version, label + ': version survives untouched, no replay');
+}
+
+// Two components, numerically newer, still fails a plain string compare
+// ('1.10' < '1.9' character by character): only the numeric comparator
+// gets this one right.
+assertNotReplayed('1.10', '1.10');
+// Four components: fails the strict-numeric regex (major.minor.patch is
+// the most it allows), so must fall back to the old string compare rather
+// than be treated as unknown-and-old.
+assertNotReplayed('1.9.0.1', '1.9.0.1');
+// A prerelease suffix: also fails the strict-numeric regex, also must fall
+// back to the old string compare.
+assertNotReplayed('2.0.0-rc1', '2.0.0-rc1');
+// Numerically equal to PRAXIS_VERSION ('1.9.0'), not a MIGRATIONS key and
+// not a literal match for PRAXIS_VERSION as a string: the ">= 0" (not
+// "> 0") in isKnownNewer is what keeps this out of the replay path, since
+// a version already at the current schema owes no migration.
+assertNotReplayed('1.9', '1.9');
+
 H.summary('migration.test');

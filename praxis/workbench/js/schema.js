@@ -682,14 +682,20 @@
     if (!context || typeof context !== 'object') return context;
     var ctx = context;
     if (typeof ctx.version !== 'string' || (!MIGRATIONS[ctx.version] && ctx.version !== PRAXIS_VERSION)) {
-      // Numeric (component-wise) compare, so "1.10.0" reads as newer than
-      // "1.9.0" (a string compare would put "1.10.0" first). The regex
-      // guards the comparison: cmpSemver treats a missing or non-numeric
-      // component as 0, so a garbage version string would otherwise be
-      // misread as older and sent down the replay-from-1.0 path below.
+      // A version that looks strictly numeric (major, major.minor, or
+      // major.minor.patch, nothing else in it) compares component-wise, so
+      // "1.10.0" reads as newer than "1.9.0" (a string compare would put
+      // "1.10.0" first). ">= 0" and not "> 0": this branch only runs for a
+      // version that is neither a MIGRATIONS key nor PRAXIS_VERSION, so one
+      // that is numerically equal to PRAXIS_VERSION (e.g. "1.9", "1.09.0")
+      // is already current and owes no migration either. Anything that does
+      // not look numeric, e.g. "2.0.0-rc.1" or a "v" prefix, falls back to
+      // the old string compare, so no input is handled worse than it was
+      // before this branch existed.
+      var looksNumeric = /^\d+(\.\d+){0,2}$/.test(ctx.version);
       var isKnownNewer = typeof ctx.version === 'string' &&
-        /^\d+(\.\d+){0,2}$/.test(ctx.version) &&
-        cmpSemver(ctx.version, PRAXIS_VERSION) > 0;
+        (looksNumeric ? cmpSemver(ctx.version, PRAXIS_VERSION) >= 0
+                      : ctx.version > PRAXIS_VERSION);
       // A newer file's SHAPE is not guessed at, but its evidence snippets are
       // still scrubbed: the privacy invariant does not wait for a version we know.
       if (isKnownNewer) return scrubScreens(ctx);
