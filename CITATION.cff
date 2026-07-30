@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use the PRAXIS Evaluation Workbench, please cite it as below."
+title: "PRAXIS Evaluation Workbench"
+authors:
+  - family-names: "Odjidja"
+    given-names: "Emmanuel Nene"
+type: software
+license: AGPL-3.0
+url: "https://www.emmanuelneneodjidja.org/praxis/workbench/"
+repository-code: "https://github.com/emmaodjidja-sys/emmaodjidja-sys.github.io"
