@@ -89,8 +89,10 @@
       setShowCalculator(false);
     }, [dispatch]);
 
-    // Bridge hook (script order guarantees SampleBridge.js has loaded)
-    var bridge = window.useSampleBridge(iframeRef, designId, handleExport);
+    // Bridge hook (script order guarantees SampleBridge.js has loaded). Pass
+    // the answers object through so a cluster-level assignment reroutes the
+    // calculator the iframe actually loads, not only the caveat text below.
+    var bridge = window.useSampleBridge(iframeRef, designId, handleExport, designRec && designRec.answers);
     var bridgeReady = bridge.ready;
 
     useEffect(function () {
@@ -154,6 +156,28 @@
         );
       }
 
+      // Some routes size the calculator with a formula that understates the
+      // required sample (RDD, PSM) or that reroutes to the cluster module
+      // because the intervention assigns at cluster level. Either way the
+      // Workbench says so out loud rather than showing a number that looks
+      // more precise than the route actually is.
+      var caveat = PraxisSampleMap.getCalculatorCaveat({
+        design: topDesign,
+        answers: designRec && designRec.answers
+      });
+      var caveatPanel = caveat
+        // wb-design-stale-notice (stations.css) is the Workbench's one
+        // amber-bordered inline notice class; reused here rather than
+        // inventing a new one. It carries its own bottom margin; the
+        // horizontal/top margin below just matches wb-overlay-header's
+        // padding (1rem 1.5rem) since the overlay panel itself has none.
+        ? h('div', {
+            className: 'wb-design-stale-notice',
+            role: 'note',
+            style: { margin: '1rem 1.5rem 0' }
+          }, caveat)
+        : null;
+
       calculatorOverlay = h('div', { className: 'wb-overlay' },
         h('div', { className: 'wb-overlay-panel' },
           // Header
@@ -175,6 +199,7 @@
               }, PraxisIcons.close(16))
             )
           ),
+          caveatPanel,
           // iframe with loading / error overlay
           h('div', { className: 'wb-overlay-body wb-iframe-wrap' },
             h('iframe', {

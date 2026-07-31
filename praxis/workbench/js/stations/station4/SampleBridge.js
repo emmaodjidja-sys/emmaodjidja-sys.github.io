@@ -8,32 +8,20 @@
 
   var h = React.createElement;
 
-  // ── Design ID mapping: Design Advisor → Sample Calculator ──
-  var DESIGN_MAP = {
-    rct:                      'twoProportions',
-    cluster_rct:              'clusterRCT',
-    clusterRCT:               'clusterRCT',
-    stepped_wedge:            'steppedWedge',
-    steppedWedge:             'steppedWedge',
-    did:                      'did',
-    diff_in_diff:             'did',
-    its:                      'its',
-    interrupted_time_series:  'its',
-    psm:                      'twoProportions',
-    propensity_score:         'twoProportions',
-    rdd:                      'twoProportions',
-    regression_discontinuity: 'twoProportions',
-    pre_post:                 'singleProportion',
-    prePost:                  'singleProportion',
-    case_study:               'singleProportion',
-    caseStudy:                'singleProportion'
-  };
-
   var DEFAULT_CALCULATOR_ID = 'twoProportions';
 
   /**
    * Takes the design_recommendation object from Station 3 and returns
    * the corresponding Sample Calculator design ID.
+   *
+   * The design-id -> calculator-id map and the cluster-routing rule live in
+   * SampleMapCore.js (window.PraxisSampleMap), a dependency-free module that
+   * also drives the node test suite in isolation. This function's job is
+   * only to resolve WHICH design record is "the" design (deferring to
+   * PraxisUtils.resolveSelectedDesign so the calculator sizes for what the
+   * evaluator selected, not just whatever ranked first) and to hand
+   * PraxisSampleMap the id plus the answers object it needs to detect a
+   * cluster-level assignment.
    *
    * @param {Object} designRec - state.context.design_recommendation
    * @returns {string} Calculator design ID
@@ -66,7 +54,7 @@
     if (!topDesign) return DEFAULT_CALCULATOR_ID;
 
     var designId = topDesign.id || topDesign.design_id || topDesign.designId || '';
-    return DESIGN_MAP[designId] || DEFAULT_CALCULATOR_ID;
+    return PraxisSampleMap.getCalculatorId({ design: designId, answers: designRec.answers });
   }
 
   /**
@@ -76,10 +64,13 @@
    * @param {React.RefObject} iframeRef - ref to the calculator iframe element
    * @param {string} designId - raw design ID from Station 3
    * @param {Function} onExport - callback when calculator exports sample parameters
+   * @param {Object} [answers] - design_recommendation.answers, so a cluster-level
+   *   assignment (answers.unit === 'cluster') still reroutes the calculator the
+   *   embedded iframe actually loads, not only the caveat text shown beside it
    */
-  function useSampleBridge(iframeRef, designId, onExport) {
+  function useSampleBridge(iframeRef, designId, onExport, answers) {
     var calculatorDesignId = designToCalculatorId(
-      designId ? { selected: { id: designId } } : null
+      designId ? { selected: { id: designId }, answers: answers } : null
     );
 
     var readyState = React.useState(false);
