@@ -154,10 +154,11 @@
     }
 
     var design = ctx.design_recommendation || {};
-    var ranked = design.ranked_designs || [];
-    var selected = null;
-    for (var i = 0; i < ranked.length; i++) { if (ranked[i] && ranked[i].id === design.selected_design) { selected = ranked[i]; break; } }
-    if (!selected && ranked.length) selected = ranked[0];
+    // The evaluator's selection wins over the raw top rank; PraxisUtils.
+    // resolveSelectedDesign (js/utils.js) is the one place that priority
+    // is decided, so this fidelity check agrees with every other station
+    // on which design "the design" means.
+    var selected = PraxisUtils.resolveSelectedDesign(design);
     if (selected && selected.name) {
       items.push(mk({ id: 'design:fidelity', source: 'design', severity: 'critical',
         text: 'Methods used match the agreed design',

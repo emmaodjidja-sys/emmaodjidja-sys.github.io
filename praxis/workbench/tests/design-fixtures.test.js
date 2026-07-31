@@ -99,10 +99,28 @@ function check(name, ctx, opts) {
   H.eq(rec.answers_fingerprint, V.fingerprintAnswers(norm.answers),
     name + ': fingerprint matches the stored answers, so Station 3 reads it as current');
 
-  // 4. The selected design is one the engine ranked, and the justification is real.
+  // 4. The selected design is one the engine ranked, the justification is
+  //    real, and every station agrees on which design "the design" means.
+  //    ranked_designs[0] and selected_design can legitimately differ (an
+  //    evaluator choosing the second-ranked design on their own judgement,
+  //    exactly what both fixtures show), so PraxisUtils.resolveSelectedDesign
+  //    (js/utils.js), the one shared resolver every station-facing site now
+  //    goes through, must resolve to the SAME design as selected_design, not
+  //    silently fall back to rank 1. This is the assertion that would have
+  //    caught ranked_designs[0] and selected_design disagreeing in the
+  //    shipped ZD demo before the fix below: eight sites split on which one
+  //    won, so a generated report could show one design on its Methodology
+  //    slide and a different design in the justification beneath it.
   H.assert(fresh.some(function(d) { return d.id === rec.selected_design; }),
     name + ': selected_design exists in the ranking');
   H.assert((rec.justification || '').length > 80, name + ': carries a written justification');
+
+  var resolved = W.PraxisUtils.resolveSelectedDesign(rec);
+  H.assert(!!resolved, name + ': resolveSelectedDesign returns a design');
+  if (rec.selected_design) {
+    H.eq(resolved && resolved.id, rec.selected_design,
+      name + ': resolveSelectedDesign agrees with the stored selected_design (not silently ranked_designs[0])');
+  }
 
   // 5. Ties are real here and must not be silently ranked. If the top two are
   //    level, the justification has to account for the second, not leave a reader

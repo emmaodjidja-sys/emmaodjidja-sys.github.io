@@ -97,18 +97,15 @@
     }
 
     // Upstream badges. The design comes from Station 3's design_recommendation
-    // (selected_design or top ranked design); the sample from Station 4's
-    // sample_parameters. Neither context.design nor context.sampling exist.
+    // (selected_design, falling back to the top ranked design via
+    // PraxisUtils.resolveSelectedDesign, js/utils.js); the sample from
+    // Station 4's sample_parameters. Neither context.design nor
+    // context.sampling exist.
     var designRec = context.design_recommendation || {};
-    var selectedId = designRec.selected_design;
-    if (selectedId && typeof selectedId === 'object') selectedId = selectedId.id || '';
-    var designLabel = '';
-    if (selectedId) {
-      designLabel = resolveDesignName(designRec, selectedId);
-    } else if (designRec.ranked_designs && designRec.ranked_designs.length) {
-      var top0 = designRec.ranked_designs[0];
-      designLabel = top0.name || resolveDesignName(designRec, top0.id) || '';
-    }
+    var selectedDesignRecord = PraxisUtils.resolveSelectedDesign(designRec);
+    var designLabel = selectedDesignRecord
+      ? (selectedDesignRecord.name || resolveDesignName(designRec, selectedDesignRecord.id) || '')
+      : '';
     var sp = context.sample_parameters || {};
     var totalSample = (sp.result && (sp.result.totalSample || sp.result.primary)) || sp.sampleSize || null;
     var sampleInfo = totalSample ? totalSample + ' respondents' : '';

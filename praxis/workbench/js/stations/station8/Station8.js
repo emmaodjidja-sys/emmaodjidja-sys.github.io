@@ -95,8 +95,10 @@
     var rows = matrix.rows || [];
     var result = sampleParams.result || {};
     var qualPlan = sampleParams.qualitative_plan || {};
-    var topDesign = designRec.ranked_designs && designRec.ranked_designs.length > 0
-      ? designRec.ranked_designs[0] : (designRec.selected_design ? { id: designRec.selected_design } : null);
+    // The evaluator's selection wins over the raw top rank (js/utils.js,
+    // PraxisUtils.resolveSelectedDesign), so this slide agrees with the
+    // justification text printed just below it.
+    var topDesign = PraxisUtils.resolveSelectedDesign(designRec);
     // display is the clamped 0-100 value the "Score: N / 100" field's fixed
     // scale implies; score is the raw ranking value and can exceed 100
     // (Task 6, scoring.js). Fall back to score for a recommendation saved

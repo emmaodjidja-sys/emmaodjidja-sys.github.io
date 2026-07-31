@@ -16,11 +16,14 @@
 
   // ── Helpers ──
 
+  // The evaluator's selection wins over the raw top rank; PraxisUtils.
+  // resolveSelectedDesign (js/utils.js) is the one place that priority is
+  // decided, so every station agrees on which design "the design" means.
   function getTopDesign(designRec) {
     if (!designRec) return null;
-    if (designRec.ranked_designs && designRec.ranked_designs.length > 0) return designRec.ranked_designs[0];
+    var resolved = PraxisUtils.resolveSelectedDesign(designRec);
+    if (resolved) return resolved;
     if (designRec.ranked && designRec.ranked.length > 0) return designRec.ranked[0];
-    if (designRec.selected_design) return { id: designRec.selected_design };
     return null;
   }
 

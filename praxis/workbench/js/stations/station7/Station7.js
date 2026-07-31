@@ -52,10 +52,11 @@
     var analysis = ctx.analysis_plan || {};
 
     var rows    = (matrix && matrix.rows) || [];
-    var ranked  = (design.ranked_designs || []);
-    var topDesign = ranked.length > 0 ? ranked[0] : {};
-    var selectedId = design.selected_design || '';
-    var selectedDesign = ranked.find(function (d) { return d.id === selectedId; }) || topDesign;
+    // The evaluator's selection wins over the raw top rank; PraxisUtils.
+    // resolveSelectedDesign (js/utils.js) is the one place that priority
+    // is decided, so this report agrees with every other station on
+    // which design "the design" means.
+    var selectedDesign = PraxisUtils.resolveSelectedDesign(design) || {};
     var instrItems = (instr && instr.items) || [];
     var analysisRows = (analysis && analysis.rows) || [];
 

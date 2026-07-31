@@ -41,26 +41,26 @@
   function designToCalculatorId(designRec) {
     if (!designRec) return DEFAULT_CALCULATOR_ID;
 
-    // Find top-ranked design. Station 3 saves ranked_designs (scored, sorted)
-    // and selected_design; older shapes used ranked/designs/selected.
-    var topDesign = null;
+    // The evaluator's selection wins over the raw top rank
+    // (PraxisUtils.resolveSelectedDesign, js/utils.js), so the calculator
+    // sizes for the design actually chosen, not just whatever scored
+    // first. Only fall through to the older ranked/designs/selected
+    // shapes when the modern selected_design/ranked_designs pair has
+    // nothing to offer.
+    var topDesign = PraxisUtils.resolveSelectedDesign(designRec);
 
-    if (designRec.ranked_designs && Array.isArray(designRec.ranked_designs) && designRec.ranked_designs.length > 0) {
-      topDesign = designRec.ranked_designs[0];
-    } else if (designRec.ranked && Array.isArray(designRec.ranked) && designRec.ranked.length > 0) {
-      topDesign = designRec.ranked[0];
-    } else if (designRec.designs && Array.isArray(designRec.designs) && designRec.designs.length > 0) {
-      // Sort by score descending, pick first
-      var sorted = designRec.designs.slice().sort(function (a, b) {
-        return (b.score || 0) - (a.score || 0);
-      });
-      topDesign = sorted[0];
-    } else if (designRec.selected_design) {
-      topDesign = (typeof designRec.selected_design === 'object')
-        ? designRec.selected_design
-        : { id: designRec.selected_design };
-    } else if (designRec.selected) {
-      topDesign = designRec.selected;
+    if (!topDesign) {
+      if (designRec.ranked && Array.isArray(designRec.ranked) && designRec.ranked.length > 0) {
+        topDesign = designRec.ranked[0];
+      } else if (designRec.designs && Array.isArray(designRec.designs) && designRec.designs.length > 0) {
+        // Sort by score descending, pick first
+        var sorted = designRec.designs.slice().sort(function (a, b) {
+          return (b.score || 0) - (a.score || 0);
+        });
+        topDesign = sorted[0];
+      } else if (designRec.selected) {
+        topDesign = designRec.selected;
+      }
     }
 
     if (!topDesign) return DEFAULT_CALCULATOR_ID;

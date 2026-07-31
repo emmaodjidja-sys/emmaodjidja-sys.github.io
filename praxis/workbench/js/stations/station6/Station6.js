@@ -583,10 +583,18 @@
     var matrix = context.evaluation_matrix || null;
     var savedPlan = context.analysis_plan || null;
     var designRec = context.design_recommendation || {};
+    // The evaluator's selection wins over the raw top rank
+    // (PraxisUtils.resolveSelectedDesign, js/utils.js): this used to read
+    // only selected_design with no fallback, so a demo or project that
+    // never explicitly recorded a selection got no analysis suggestions
+    // at all even though a ranked design existed.
+    var selectedDesignRecord = PraxisUtils.resolveSelectedDesign(designRec);
     // Keep selectedDesign as the raw id: the analysis engine regex-tests it.
-    var selectedDesign = designRec.selected_design || null;
+    var selectedDesign = selectedDesignRecord ? selectedDesignRecord.id : null;
     // Separate human-readable name for the design context banner only.
-    var selectedDesignName = selectedDesign ? resolveDesignName(designRec, selectedDesign) : '';
+    var selectedDesignName = selectedDesignRecord
+      ? (selectedDesignRecord.name || resolveDesignName(designRec, selectedDesign))
+      : '';
     var programmeName = (context.project_meta && context.project_meta.programme_name) ||
       (matrix && matrix.context && matrix.context.programmeName) || '';
 

@@ -112,6 +112,35 @@
     return Math.min(Math.max(val, min), max);
   }
 
+  // Resolves "the design" for a design_recommendation-shaped object: the
+  // design an evaluator explicitly selected, if selected_design names one
+  // that is actually present in ranked_designs; the top-ranked design, if
+  // selected_design is absent, null, or names a design not found in the
+  // ranking; null if there is no ranking to fall back to either. Always
+  // returns the full ranked_designs record (id, name, family, score,
+  // display, reasons, ...), never a bare id, so every existing caller
+  // keeps working unchanged.
+  //
+  // Every site that answers "which design was used" (score displays,
+  // sample-size sizing, analysis-plan suggestions, report generation,
+  // first-review fidelity) must call this rather than re-deriving its own
+  // priority order. Eight call sites each did their own version of this,
+  // three different ways, which is how a demo whose evaluator picked the
+  // second-ranked design ended up showing two different designs on two
+  // slides of the same generated report: the split is latent in every
+  // project until an evaluator picks anything other than rank 1.
+  function resolveSelectedDesign(designRec) {
+    var ranked = (designRec && designRec.ranked_designs) || [];
+    var selectedId = designRec && designRec.selected_design;
+    if (selectedId && typeof selectedId === 'object') selectedId = selectedId.id;
+    if (selectedId) {
+      for (var i = 0; i < ranked.length; i++) {
+        if (ranked[i] && ranked[i].id === selectedId) return ranked[i];
+      }
+    }
+    return ranked.length > 0 ? ranked[0] : null;
+  }
+
   function downloadJSON(obj, filename) {
     var blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
     downloadBlob(blob, filename);
@@ -156,6 +185,7 @@
     deepMerge: deepMerge, clamp: clamp, sanitizeFilename: sanitizeFilename,
     downloadJSON: downloadJSON, downloadBlob: downloadBlob,
     readFileAsJSON: readFileAsJSON, estimateJSONSize: estimateJSONSize,
+    resolveSelectedDesign: resolveSelectedDesign,
     MAX_IMPORT_BYTES: MAX_IMPORT_BYTES
   };
 })();

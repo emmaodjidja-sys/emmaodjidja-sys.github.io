@@ -55,8 +55,11 @@
       }
     } else if (stationId === 3) {
       var ranked = design.ranked_designs || [];
-      if (ranked.length > 0) {
-        var top = ranked[0];
+      // The evaluator's selection wins over the raw top rank
+      // (PraxisUtils.resolveSelectedDesign), so this strip agrees with
+      // every other station on which design "the design" means.
+      var top = PraxisUtils.resolveSelectedDesign(design);
+      if (top) {
         primary = top.name || top.id || 'Selected';
         // display is the clamped 0-100 value a "%" label implies; score is the
         // raw ranking value and can exceed 100 (Task 6, scoring.js). Fall back
@@ -64,7 +67,7 @@
         // shipped demos, and any .praxis file saved before this change).
         var topShownScore = top.display != null ? top.display : top.score;
         if (topShownScore != null) stats.push({ label: 'Confidence', value: Math.round(topShownScore) + '%' });
-        stats.push({ label: 'Alternatives', value: String(ranked.length - 1) });
+        stats.push({ label: 'Alternatives', value: String(Math.max(ranked.length - 1, 0)) });
       }
     } else if (stationId === 4) {
       var result = sample.result || {};
