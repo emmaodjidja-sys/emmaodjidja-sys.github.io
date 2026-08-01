@@ -56,6 +56,12 @@
     var sampleParams = context.sample_parameters || null;
     var topDesign = getTopDesign(designRec);
 
+    // Fallback cluster signal for PraxisSampleMap, consulted only when
+    // design_recommendation.answers.unit is missing (see SampleMapCore.js
+    // isClusterUnit): an older imported .praxis file, or a project whose
+    // Station 3 answers were never saved, still gets caught.
+    var torUnit = context.tor_constraints && context.tor_constraints.unit_of_intervention;
+
     // The schema pre-creates sample_parameters as an empty object, so gate the
     // summary and the Recalculate label on an actual saved result.
     var hasSample = !!(sampleParams && (
@@ -90,9 +96,10 @@
     }, [dispatch]);
 
     // Bridge hook (script order guarantees SampleBridge.js has loaded). Pass
-    // the answers object through so a cluster-level assignment reroutes the
-    // calculator the iframe actually loads, not only the caveat text below.
-    var bridge = window.useSampleBridge(iframeRef, designId, handleExport, designRec && designRec.answers);
+    // the answers object and the tor_constraints fallback through so a
+    // cluster-level assignment reroutes the calculator the iframe actually
+    // loads, not only the caveat text below.
+    var bridge = window.useSampleBridge(iframeRef, designId, handleExport, designRec && designRec.answers, torUnit);
     var bridgeReady = bridge.ready;
 
     useEffect(function () {
@@ -164,18 +171,15 @@
       var caveat = PraxisSampleMap.getCalculatorCaveat({
         design: topDesign,
         answers: designRec && designRec.answers
-      });
+      }, torUnit);
+      // wb-design-stale-notice (stations.css) is the Workbench's one
+      // amber-bordered inline notice class, reused here as-is (same
+      // markup as Station3.js's own use of it) rather than inventing a
+      // new class or bespoke inline spacing. role: 'status' rather than
+      // 'note' so a screen reader announces it as the overlay opens,
+      // matching Station3.js's own stale-notice pattern.
       var caveatPanel = caveat
-        // wb-design-stale-notice (stations.css) is the Workbench's one
-        // amber-bordered inline notice class; reused here rather than
-        // inventing a new one. It carries its own bottom margin; the
-        // horizontal/top margin below just matches wb-overlay-header's
-        // padding (1rem 1.5rem) since the overlay panel itself has none.
-        ? h('div', {
-            className: 'wb-design-stale-notice',
-            role: 'note',
-            style: { margin: '1rem 1.5rem 0' }
-          }, caveat)
+        ? h('div', { className: 'wb-design-stale-notice', role: 'status' }, caveat)
         : null;
 
       calculatorOverlay = h('div', { className: 'wb-overlay' },

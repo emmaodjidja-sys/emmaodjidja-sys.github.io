@@ -8,8 +8,6 @@
 
   var h = React.createElement;
 
-  var DEFAULT_CALCULATOR_ID = 'twoProportions';
-
   /**
    * Takes the design_recommendation object from Station 3 and returns
    * the corresponding Sample Calculator design ID.
@@ -23,11 +21,21 @@
    * PraxisSampleMap the id plus the answers object it needs to detect a
    * cluster-level assignment.
    *
+   * Every exit routes through PraxisSampleMap.getCalculatorId, including
+   * when no design_recommendation or no resolvable design exists, so the
+   * cluster rule (and its tor_constraints fallback, torUnit) is the single
+   * place a calculator id is decided. Returning a bare default from here
+   * directly would let a falsy design id with a cluster-assigned answer
+   * bypass the cluster rule entirely.
+   *
    * @param {Object} designRec - state.context.design_recommendation
+   * @param {string} [torUnit] - tor_constraints.unit_of_intervention, the
+   *   fallback cluster signal PraxisSampleMap consults when answers.unit
+   *   is missing
    * @returns {string} Calculator design ID
    */
-  function designToCalculatorId(designRec) {
-    if (!designRec) return DEFAULT_CALCULATOR_ID;
+  function designToCalculatorId(designRec, torUnit) {
+    if (!designRec) return PraxisSampleMap.getCalculatorId({ design: null, answers: null }, torUnit);
 
     // The evaluator's selection wins over the raw top rank
     // (PraxisUtils.resolveSelectedDesign, js/utils.js), so the calculator
@@ -51,10 +59,8 @@
       }
     }
 
-    if (!topDesign) return DEFAULT_CALCULATOR_ID;
-
-    var designId = topDesign.id || topDesign.design_id || topDesign.designId || '';
-    return PraxisSampleMap.getCalculatorId({ design: designId, answers: designRec.answers });
+    var designId = topDesign ? (topDesign.id || topDesign.design_id || topDesign.designId || '') : null;
+    return PraxisSampleMap.getCalculatorId({ design: designId, answers: designRec.answers }, torUnit);
   }
 
   /**
@@ -67,10 +73,13 @@
    * @param {Object} [answers] - design_recommendation.answers, so a cluster-level
    *   assignment (answers.unit === 'cluster') still reroutes the calculator the
    *   embedded iframe actually loads, not only the caveat text shown beside it
+   * @param {string} [torUnit] - tor_constraints.unit_of_intervention, the
+   *   fallback cluster signal used when answers.unit is missing
    */
-  function useSampleBridge(iframeRef, designId, onExport, answers) {
+  function useSampleBridge(iframeRef, designId, onExport, answers, torUnit) {
     var calculatorDesignId = designToCalculatorId(
-      designId ? { selected: { id: designId }, answers: answers } : null
+      designId ? { selected: { id: designId }, answers: answers } : null,
+      torUnit
     );
 
     var readyState = React.useState(false);
