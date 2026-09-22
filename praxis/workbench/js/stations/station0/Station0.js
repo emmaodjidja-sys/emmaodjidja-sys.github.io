@@ -82,11 +82,33 @@
     var decisionDraft = decisionState[0];
     var setDecisionDraft = decisionState[1];
 
-    var overridesState = React.useState({});
+    // Evaluator overrides live on the persisted evaluability block, so reopening a
+    // project has to start from them. Seeding {} unconditionally threw away the
+    // whole override audit trail, and the justifications behind it, on every reload.
+    var overridesState = React.useState(function() {
+      var saved = ((state.context.evaluability || {}).dimensions) || [];
+      var seed = {};
+      saved.forEach(function(d) {
+        if (!d || !d.id) return;
+        if (d.adjusted_score == null && !d.justification) return;
+        seed[d.id] = {
+          adjustedScore: d.adjusted_score != null ? d.adjusted_score : null,
+          justification: d.justification || ''
+        };
+      });
+      return seed;
+    });
     var overrides = overridesState[0];
     var setOverrides = overridesState[1];
 
+    // Has the evaluator touched programme details or the ToR since this station
+    // opened? Until they have, the persisted assessment is what Phase 3 shows.
+    var dirtyState = React.useState(false);
+    var inputsDirty = dirtyState[0];
+    var setInputsDirty = dirtyState[1];
+
     function handleMetaChange(field, value) {
+      setInputsDirty(true);
       setProjectMeta(function(prev) {
         var next = Object.assign({}, prev);
         next[field] = value;
@@ -95,6 +117,7 @@
     }
 
     function handleTorChange(field, value) {
+      setInputsDirty(true);
       setTorConstraints(function(prev) {
         var next = Object.assign({}, prev);
         next[field] = value;
@@ -124,8 +147,37 @@
       });
     }
 
-    // Compute scoring result for Phase 3
-    var scoringResult = EvaluabilityScorer.score(torConstraints, projectMeta);
+    // Phase 3's scoring basis.
+    //
+    // This used to be an unconditional EvaluabilityScorer.score(...) on every render,
+    // which is what made one screen show two numbers: the Phase 3 composite card
+    // rendered a fresh recompute while the SummaryBar directly above it, the header
+    // chip, the context drawer, Station 8's report and the commissioner lens all
+    // rendered the persisted context.evaluability.score. A saved assessment is a
+    // dated professional judgment with justifications attached, not a cache of the
+    // rubric, so it wins until the evaluator actually changes an input.
+    var liveResult = EvaluabilityScorer.score(torConstraints, projectMeta);
+    var savedEvaluability = state.context.evaluability || {};
+    var savedDims = Array.isArray(savedEvaluability.dimensions) ? savedEvaluability.dimensions : [];
+    // Only trust a saved block that is on the dimension set this build renders.
+    // schema.js normalises legacy shapes on load, so this is a belt-and-braces guard
+    // against a context that reached us some other way.
+    var savedShapeMatches = savedDims.length === liveResult.dimensions.length &&
+      liveResult.dimensions.every(function(d, i) {
+        return savedDims[i] && savedDims[i].id === d.id && savedDims[i].max === d.max;
+      });
+    var usingSaved = savedEvaluability.score != null && savedShapeMatches && !inputsDirty;
+
+    var scoringResult = usingSaved
+      ? {
+          // The system column stays the system's, so the "original auto-score"
+          // line in the audit trail keeps meaning what it says.
+          score: savedDims.reduce(function(sum, d) { return sum + (d.system_score || 0); }, 0),
+          dimensions: savedDims,
+          blockers: savedEvaluability.blockers || [],
+          recommendations: savedEvaluability.recommendations || []
+        }
+      : liveResult;
 
     // Build review data for Phase 1
     var phase1ReviewData = {
@@ -255,6 +307,10 @@
     } else if (currentPhase === 3) {
       content = h(Phase3Assessment, {
         scoringResult: scoringResult,
+        // Set only when an edit this session has moved the scores off the saved
+        // assessment, so the change is stated rather than silently substituted.
+        recomputedFrom: (!usingSaved && savedEvaluability.score != null && inputsDirty)
+          ? savedEvaluability.score : null,
         overrides: overrides,
         onOverride: handleOverride,
         onSave: handleSave,

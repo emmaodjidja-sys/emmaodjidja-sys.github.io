@@ -34,6 +34,7 @@
 
     var overrideCount = Object.keys(overrides).filter(function(k) { return overrides[k] && overrides[k].adjustedScore != null; }).length;
     var originalTotal = scoringResult.score;
+    var recomputedFrom = props.recomputedFrom;
     var band = getBand(adjustedTotal);
 
     function droveText(dim) {
@@ -66,6 +67,16 @@
           h('span', { className: 'wb-score-band ' + band.css }, band.label)
         )
       ),
+
+      // Inputs changed this session, so these scores no longer match the saved
+      // assessment. Say which number moved and to what, rather than quietly
+      // showing a different total under the same label.
+      recomputedFrom != null ? h('div', { className: 'wb-guidance', style: { marginTop: 12 } },
+        h('span', { className: 'wb-guidance-text' },
+          'Programme details or terms of reference changed, so evaluability has been rescored from the new inputs. ' +
+          'The saved assessment was ' + recomputedFrom + '/100. Save to record ' + adjustedTotal + '/100 in its place.'
+        )
+      ) : null,
 
       // Override audit trail
       overrideCount > 0 ? h('div', { className: 'wb-guidance', style: { marginTop: 12 } },

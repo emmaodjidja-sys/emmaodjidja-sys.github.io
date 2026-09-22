@@ -191,12 +191,20 @@
 
       evaluability: {
         score: null,
+        // Must stay identical in id / label / max to EvaluabilityScorer.DIMENSION_META.
+        // Station 0 renders the scorer's dimensions and Station 8 renders these, so any
+        // drift between the two shows the same assessment on two different scales. The
+        // scorer split Data into availability (15) plus a quality penalty and added
+        // Attribution Complexity (10) in fc03a0e; this skeleton was left on the old
+        // 5-dimension scale until 1.10.0. Both sets total 100, which is exactly why the
+        // drift stayed invisible at the top line for six months.
         dimensions: [
-          { id: 'data', label: 'Data Availability', max: 25, system_score: null, adjusted_score: null, justification: null },
+          { id: 'data', label: 'Data Availability & Quality', max: 15, system_score: null, adjusted_score: null, justification: null },
           { id: 'toc', label: 'ToC Clarity', max: 20, system_score: null, adjusted_score: null, justification: null },
           { id: 'timeline', label: 'Timeline Adequacy', max: 20, system_score: null, adjusted_score: null, justification: null },
           { id: 'context', label: 'Operating Context', max: 15, system_score: null, adjusted_score: null, justification: null },
-          { id: 'comparison', label: 'Comparison Feasibility', max: 20, system_score: null, adjusted_score: null, justification: null }
+          { id: 'comparison', label: 'Comparison Feasibility', max: 20, system_score: null, adjusted_score: null, justification: null },
+          { id: 'complexity', label: 'Attribution Complexity', max: 10, system_score: null, adjusted_score: null, justification: null }
         ],
         blockers: [],
         recommendations: [],
@@ -662,6 +670,134 @@
     return ctx;
   }
 
+  // The dimension set a persisted evaluability block is expected to carry. Must
+  // stay identical to EvaluabilityScorer.DIMENSION_META; tests/evaluability.test.js
+  // pins the two together rather than importing one into the other, because
+  // schema.js loads before the scorer (index.html 107 vs 148).
+  var EVALUABILITY_DIMENSIONS = [
+    { id: 'data',       label: 'Data Availability & Quality', max: 15 },
+    { id: 'toc',        label: 'ToC Clarity',                 max: 20 },
+    { id: 'timeline',   label: 'Timeline Adequacy',           max: 20 },
+    { id: 'context',    label: 'Operating Context',           max: 15 },
+    { id: 'comparison', label: 'Comparison Feasibility',      max: 20 },
+    { id: 'complexity', label: 'Attribution Complexity',      max: 10 }
+  ];
+
+  function effectiveScore(d) {
+    if (!d) return null;
+    return d.adjusted_score != null ? d.adjusted_score : d.system_score;
+  }
+
+  // Bring a persisted evaluability block onto the dimension set the scorer actually
+  // produces, and make evaluability.score agree with its own dimensions.
+  //
+  // WHY THIS IS NOT A VERSION STEP, same reasoning as scrubScreens above. The
+  // 5-dimension scale (Data out of 25, no Attribution Complexity) was retired in
+  // fc03a0e, but schema.js was not updated with it, so every file written between
+  // then and now carries the OLD shape under the CURRENT version stamp. migrate()
+  // does nothing to a context already at PRAXIS_VERSION, so a keyed migration
+  // would never reach a single affected file. Only a version-independent pass does.
+  //
+  // What it fixes, concretely: Station 0 renders the scorer's dimensions while
+  // Station 8, the SummaryBar and the header chip render the persisted ones. On the
+  // old scale those are two different scales that both happen to total 100, so the
+  // same assessment reads as two different numbers depending on which surface you
+  // are looking at.
+  //
+  // The evaluator's judgment is preserved, not discarded: whatever each dimension
+  // was worth is carried across as an explicit adjusted_score wherever it differs
+  // from what the rubric now says, with its justification intact. That is what the
+  // override mechanism is for, and it keeps the "system said X, evaluator said Y"
+  // audit trail truthful instead of silently adopting either number.
+  //
+  // Idempotent: a block already on the current scale whose overrides already match
+  // its system scores comes back unchanged.
+  function normaliseEvaluability(ctx) {
+    if (!ctx || typeof ctx !== 'object') return ctx;
+    var ev = ctx.evaluability;
+    if (!ev || typeof ev !== 'object' || !Array.isArray(ev.dimensions)) return ctx;
+
+    // Nothing has been scored yet, so there is no judgment to carry and no
+    // inconsistency to fix. createEmptyContext/deepDefault owns the empty shape.
+    var scored = ev.dimensions.some(function(d) {
+      return d && (d.system_score != null || d.adjusted_score != null);
+    });
+    if (!scored) return ctx;
+
+    // Live rubric output is required. Without it there is no honest way to say
+    // which part of a legacy number was the system and which was the evaluator,
+    // and a half-remapped block is worse than an untouched one.
+    var scorer = window.EvaluabilityScorer;
+    if (!scorer || typeof scorer.score !== 'function') return ctx;
+    var system = {};
+    try {
+      var computed = scorer.score(ctx.tor_constraints || {}, ctx.project_meta || {});
+      (computed.dimensions || []).forEach(function(d) { system[d.id] = d.system_score; });
+    } catch (e) {
+      return ctx;
+    }
+
+    var byId = {};
+    ev.dimensions.forEach(function(d) { if (d && d.id) byId[d.id] = d; });
+
+    var dims = EVALUABILITY_DIMENSIONS.map(function(spec) {
+      var legacy = byId[spec.id];
+      var held = effectiveScore(legacy);
+      if (held != null) {
+        var legacyMax = (legacy && typeof legacy.max === 'number' && legacy.max > 0) ? legacy.max : spec.max;
+        if (legacyMax !== spec.max) {
+          // Proportional is the only defensible automatic remap. Data gave up 10 of
+          // its 25 points to the new Attribution Complexity dimension and nothing in
+          // a legacy file records how that evaluator would have split them.
+          held = Math.round(held * spec.max / legacyMax);
+        }
+        held = PraxisUtils.clamp(held, 0, spec.max);
+      }
+
+      var sys = system[spec.id] != null ? system[spec.id] : (held != null ? held : 0);
+      // Equal values leave adjusted_score null so the override count stays honest.
+      var adjusted = (held != null && held !== sys) ? held : null;
+
+      return {
+        id: spec.id,
+        label: spec.label,
+        max: spec.max,
+        system_score: sys,
+        adjusted_score: adjusted,
+        justification: (legacy && legacy.justification) ? legacy.justification : null
+      };
+    });
+
+    ev.dimensions = dims;
+    ev.score = dims.reduce(function(sum, d) { return sum + (effectiveScore(d) || 0); }, 0);
+
+    // Blockers are rescaled and unioned, never recomputed from scratch. A blocker a
+    // previous build recorded is a constraint the evaluator put their name to and
+    // Station 8 prints it under "Key Constraints"; dropping it because it no longer
+    // clears the scorer's own <40% rule would quietly delete findings from a report.
+    // Anything that newly qualifies is added, so nothing genuine is missed either.
+    var dimById = {};
+    dims.forEach(function(d) { dimById[d.id] = d; });
+    var flagged = {};
+    var blockers = [];
+    function flag(id) {
+      var d = dimById[id];
+      if (!d || flagged[id]) return;
+      flagged[id] = true;
+      blockers.push({ dimension: d.id, label: d.label, score: effectiveScore(d), max: d.max });
+    }
+    if (Array.isArray(ev.blockers)) {
+      ev.blockers.forEach(function(b) { if (b && b.dimension) flag(b.dimension); });
+    }
+    dims.forEach(function(d) {
+      var v = effectiveScore(d);
+      if (v != null && d.max > 0 && (v / d.max) < 0.4) flag(d.id);
+    });
+    ev.blockers = blockers;
+
+    return ctx;
+  }
+
   // Component-wise numeric version compare. '1.10.0' is newer than '1.9.0',
   // which a string compare gets wrong. Missing components count as 0.
   function cmpSemver(a, b) {
@@ -709,7 +845,10 @@
     }
     // Covers both the migrated chain and the context that was already at
     // PRAXIS_VERSION (the loop body never ran), which is the case that matters.
-    return scrubScreens(ctx);
+    // normaliseEvaluability is deliberately NOT on the isKnownNewer early return
+    // above: a newer file's shape is not guessed at, and unlike the privacy scrub
+    // this one reshapes rather than blanks.
+    return normaliseEvaluability(scrubScreens(ctx));
   }
 
   // Recovery and backup paths hand out whatever string is in storage. If it
@@ -734,6 +873,9 @@
     createEmptyContext: createEmptyContext,
     validateContext: validateContext,
     migrate: migrate,
+    normaliseEvaluability: normaliseEvaluability,
+    EVALUABILITY_DIMENSIONS: EVALUABILITY_DIMENSIONS,
+    effectiveScore: effectiveScore,
     scrubRawForExport: scrubRawForExport,
     withFileHeader: withFileHeader
   };
