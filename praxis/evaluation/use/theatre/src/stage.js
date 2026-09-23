@@ -438,24 +438,63 @@ function drawGates(w){
   const inv = .5 * FACT[state.scen].meanEng + .5 * sc.posture;
   const pen = penaltyAt(inv, state.lam, state.guard);
   const ls = fit(Math.min(9.5, L.gateW * .075));
+  const depth = Math.min(7, L.gh * .16);          /* the slab's extruded edge */
 
   for(let u = 1; u <= 9; u++){
     const g = gateBox(u);
     const wins = sc.evals.filter(e => e.user === u).map(e => [e.win_open, e.win_close]);
     const open = wins.find(iv => w >= iv[0] && w <= iv[1]);
     const closing = open ? open[1] - w : null;
+    /* shutter progress: 0 fully open aperture, 1 fully shut. Drops over the
+       final half week of an open window and stays down when no window is open. */
+    let shut = 1;
+    if(open) shut = closing < .5 ? 1 - closing / .5 : 0;
+    const justShut = wins.some(iv => w - iv[1] > 0 && w - iv[1] < .7);
 
-    if(open){
-      const pulse = reduce ? 1 : .82 + .18 * Math.sin(T * 2.1 + u);
-      glow(g.x + g.w * .5, g.cy, g.h * 2.1, 'rgba(46,196,182,.30)', pulse);
-    }
-    ctx.fillStyle = open ? 'rgba(20,52,60,.74)' : 'rgba(16,24,42,.62)';
+    /* extruded slab: dark face, lighter top edge, engraved side */
+    ctx.fillStyle = '#0A1322';
+    rr(g.x + 3, g.y + 3, g.w, g.h, 6); ctx.fill();          /* drop shadow */
+    ctx.fillStyle = open ? 'rgba(18,42,50,.92)' : 'rgba(15,22,38,.94)';
     rr(g.x, g.y, g.w, g.h, 6); ctx.fill();
-    ctx.lineWidth = open ? 1.5 : 1;
-    ctx.strokeStyle = open ? TEAL : RULE;
+    ctx.fillStyle = 'rgba(148,178,214,.07)';
+    rr(g.x, g.y, g.w, depth, 6); ctx.fill();                /* top bevel light */
+    ctx.lineWidth = open ? 1.4 : 1;
+    ctx.strokeStyle = open ? 'rgba(46,196,182,.8)' : RULE;
     rr(g.x, g.y, g.w, g.h, 6); ctx.stroke();
 
-    /* the independence discount, drawn at the size the formula gives it */
+    /* the aperture: an inner slot that glows while open */
+    const ax = g.x + 6, aw = g.w - 12, ay = g.y + depth + 2, ah = g.h - depth - 8;
+    if(ah > 4){
+      ctx.fillStyle = '#060B15';
+      rr(ax, ay, aw, ah, 3); ctx.fill();
+      if(open){
+        const pulse = reduce ? 1 : .8 + .2 * Math.sin(T * 2.1 + u);
+        drawSprite(SPR.teal, ax + aw * .5, ay + ah * .5, aw * .7, .5 * pulse * (1 - shut));
+        /* landing corridor: a faint wedge spilling left across the field */
+        if(!L.narrow && shut < 1){
+          const cg = ctx.createLinearGradient(g.x - L.fh * .8, 0, g.x, 0);
+          cg.addColorStop(0, 'rgba(46,196,182,0)');
+          cg.addColorStop(1, 'rgba(46,196,182,' + (.10 * (1 - shut)) + ')');
+          ctx.fillStyle = cg;
+          ctx.beginPath();
+          ctx.moveTo(g.x - L.fh * .8, g.cy - L.gh * 1.1);
+          ctx.lineTo(g.x, g.cy - g.h * .5);
+          ctx.lineTo(g.x, g.cy + g.h * .5);
+          ctx.lineTo(g.x - L.fh * .8, g.cy + L.gh * 1.1);
+          ctx.closePath(); ctx.fill();
+        }
+      }
+      /* the physical shutter */
+      if(shut > 0){
+        ctx.fillStyle = 'rgba(26,36,56,.96)';
+        rr(ax, ay, aw, Math.max(2, ah * shut), 3); ctx.fill();
+        ctx.strokeStyle = 'rgba(148,178,214,.25)'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(ax, ay + ah * shut); ctx.lineTo(ax + aw, ay + ah * shut); ctx.stroke();
+      }
+      if(justShut && !reduce) fxRing(g.x + g.w * .5, g.cy, g.w * .5, 'rgba(245,158,11,.85)');
+    }
+
+    /* lambda discount overlay: unchanged semantics, drawn over the slab */
     if(pen > .012){
       const sh = pen * g.h;
       ctx.save(); rr(g.x, g.y, g.w, g.h, 6); ctx.clip();
@@ -467,38 +506,61 @@ function drawGates(w){
       ctx.restore();
       if(u === 1 && sh > 15) haloLabel('λ discount', g.x + 13, g.y + sh - 5, fit(8), '#E8A6BA', 'left', 600, .4);
     }
+    /* guard brackets: drawn when the guard is on */
+    if(state.guard){
+      ctx.strokeStyle = 'rgba(94,234,212,.65)'; ctx.lineWidth = 1.4;
+      const k = 6;
+      ctx.beginPath();
+      ctx.moveTo(g.x - 4, g.y + k); ctx.lineTo(g.x - 4, g.y - 2); ctx.lineTo(g.x + k, g.y - 2);
+      ctx.moveTo(g.x + g.w - k, g.y + g.h + 2); ctx.lineTo(g.x + g.w + 4, g.y + g.h + 2); ctx.lineTo(g.x + g.w + 4, g.y + g.h - k);
+      ctx.stroke();
+    }
 
-    /* open/shut light */
-    ctx.fillStyle = open ? TEAL_HI : 'rgba(120,140,168,.34)';
-    rr(g.x + 6, g.cy - g.h * .19, 2.6, g.h * .38, 1.3); ctx.fill();
+    /* a plate under the GATE N label: the docking beam in drawFlights crosses
+       the box at g.cy on its way in, and this keeps the label reading as
+       text on a panel rather than a line drawn over bare digits */
+    ctx.font = `600 ${ls}px ${MONO}`;
+    let gtw = 0; for(const ch of 'GATE ' + u) gtw += ctx.measureText(ch).width + .5;
+    const plateTop = Math.max(g.y + depth + 1, g.cy - ls * .78);
+    const plateBot = Math.min(g.y + g.h - 1, plateTop + ls * 1.5);
+    ctx.fillStyle = 'rgba(6,11,21,.5)';
+    rr(g.x + 9, plateTop, Math.min(g.w - 18, gtw + 10), Math.max(0, plateBot - plateTop), 3); ctx.fill();
 
     haloLabel('GATE ' + u, g.x + 13, g.cy + ls * .36, ls,
               open ? '#BFF3ED' : (pen > .012 ? '#E4C2CD' : INK3), 'left', 600, .5);
-
     if(open && closing != null && g.h > 15){
       const late = closing <= 4;
       haloLabel(Math.max(0, Math.round(closing)) + 'w', g.x + g.w - 9, g.cy + ls * .36,
-                fit(ls - .5), late ? '#F59E0B' : '#7FD9CE', 'right', 600);
+                fit(ls - .5), late ? COL.timing_miss : '#7FD9CE', 'right', 600);
+      /* countdown pips burning down across the window */
+      const span = open[1] - open[0];
+      const left = clamp(closing / Math.max(1, span), 0, 1);
+      const pw = Math.min(3, g.h * .12);
+      for(let k2 = 0; k2 < 5; k2++){
+        ctx.fillStyle = k2 < Math.ceil(left * 5) ? 'rgba(94,234,212,.8)' : 'rgba(148,178,214,.14)';
+        ctx.fillRect(g.x + 13 + k2 * (pw + 2), g.y + 4, pw, pw);
+      }
     } else if(!open && g.h > 15){
       haloLabel('shut', g.x + g.w - 9, g.cy + ls * .36, fit(ls - 1),
                 pen > .012 ? 'rgba(200,160,176,.75)' : 'rgba(120,140,168,.42)', 'right', 500);
     }
 
-    /* desk congestion: the competing demands on this desk this week */
+    /* desk congestion dots: unchanged, top right */
     const dots = Math.round(load * 5);
-    for(let k = 0; k < 5; k++){
-      ctx.fillStyle = k < dots ? 'rgba(168,186,208,.55)' : 'rgba(148,178,214,.13)';
+    for(let k3 = 0; k3 < 5; k3++){
+      ctx.fillStyle = k3 < dots ? 'rgba(168,186,208,.55)' : 'rgba(148,178,214,.13)';
       const dw = Math.min(3, g.h * .12);
-      ctx.fillRect(g.x + g.w - 9 - k * (dw + 2), g.y + 4, dw, dw);
+      ctx.fillRect(g.x + g.w - 9 - k3 * (dw + 2), g.y + 4, dw, dw);
     }
 
-    /* docked: evaluations from this gate that informed a decision */
+    /* docked cells: lit inside the slab bottom */
     const docked = sc.evals.filter(e => e.user === u && e.resolve != null &&
       w >= e.resolve && e.outcome === 'used');
     docked.forEach((e, i) => {
       const dx = g.x + 13 + i * 6.5, dy = g.y + g.h - 4.5;
       if(dx > g.x + g.w - 14) return;
       ctx.fillStyle = TEAL_HI; ctx.fillRect(dx, dy - 3, 3.4, 3.4);
+      if(!reduce && Math.abs(w - e.resolve) < .6) drawSprite(SPR.tealHi, dx + 1.7, dy - 1.3, 8, .8);
     });
   }
 }
