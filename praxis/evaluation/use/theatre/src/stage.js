@@ -451,16 +451,25 @@ function drawGates(w){
     if(open) shut = closing < .5 ? 1 - closing / .5 : 0;
     const justShut = wins.some(iv => w - iv[1] > 0 && w - iv[1] < .7);
 
-    /* extruded slab: dark face, lighter top edge, engraved side */
+    /* extruded slab: dark face, lighter top edge, engraved side.
+       Face fill and border stroke ride `shut` continuously rather than
+       switching on the `open` boolean, so the whole slab visibly cools
+       as the window closes instead of staying static until the instant
+       it flips. shut is exactly 0 or 1 at both rest states, so this
+       reduces to the old boolean look whenever nothing is mid-close. */
     ctx.fillStyle = '#0A1322';
     rr(g.x + 3, g.y + 3, g.w, g.h, 6); ctx.fill();          /* drop shadow */
-    ctx.fillStyle = open ? 'rgba(18,42,50,.92)' : 'rgba(15,22,38,.94)';
+    ctx.fillStyle = mix('#122A32', '#0F1626', shut);
+    ctx.globalAlpha = lerp(.92, .94, shut);
     rr(g.x, g.y, g.w, g.h, 6); ctx.fill();
+    ctx.globalAlpha = 1;
     ctx.fillStyle = 'rgba(148,178,214,.07)';
     rr(g.x, g.y, g.w, depth, 6); ctx.fill();                /* top bevel light */
-    ctx.lineWidth = open ? 1.4 : 1;
-    ctx.strokeStyle = open ? 'rgba(46,196,182,.8)' : RULE;
+    ctx.lineWidth = lerp(1.4, 1, shut);
+    ctx.strokeStyle = mix(TEAL, '#94B2D6', shut);
+    ctx.globalAlpha = lerp(.8, .17, shut);
     rr(g.x, g.y, g.w, g.h, 6); ctx.stroke();
+    ctx.globalAlpha = 1;
 
     /* the aperture: an inner slot that glows while open */
     const ax = g.x + 6, aw = g.w - 12, ay = g.y + depth + 2, ah = g.h - depth - 8;
@@ -488,10 +497,23 @@ function drawGates(w){
       if(shut > 0){
         ctx.fillStyle = 'rgba(26,36,56,.96)';
         rr(ax, ay, aw, Math.max(2, ah * shut), 3); ctx.fill();
-        ctx.strokeStyle = 'rgba(148,178,214,.25)'; ctx.lineWidth = 1;
+        /* the travelling edge catches a brief amber tint while it is
+           actually mid-drop (open still true, shut ramping); once it
+           settles into the static shut state the tint is gone, so it
+           reads as a passing highlight on the moving edge, not a
+           permanent stain on every shut gate */
+        ctx.strokeStyle = open ? mix('#94B2D6', COL.timing_miss, shut * .5) : '#94B2D6';
+        ctx.globalAlpha = .25; ctx.lineWidth = 1;
         ctx.beginPath(); ctx.moveTo(ax, ay + ah * shut); ctx.lineTo(ax + aw, ay + ah * shut); ctx.stroke();
+        ctx.globalAlpha = 1;
       }
-      if(justShut && !reduce) fxRing(g.x + g.w * .5, g.cy, g.w * .5, 'rgba(245,158,11,.85)');
+      /* amber flare at the instant the window shuts: strengthened (wider
+         ring, brighter, thicker stroke) now that the slab itself eases
+         into its shut colours over the preceding half week, so the exact
+         closing instant still reads as a distinct event and not just the
+         tail of a fade. Colour comes from COL.timing_miss's own channels
+         rather than a raw hex duplicate. */
+      if(justShut && !reduce) fxRing(g.x + g.w * .5, g.cy, g.w * .62, 'rgba(' + rgbOf(COL.timing_miss).join(',') + ',.95)', 2.4);
     }
 
     /* lambda discount overlay: unchanged semantics, drawn over the slab */
