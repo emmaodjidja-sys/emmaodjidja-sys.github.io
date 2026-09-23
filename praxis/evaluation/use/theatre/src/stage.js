@@ -595,12 +595,20 @@ function drawUnit(w){
 
   /* a pulse on the week an evaluation is commissioned */
   const justOut = sc.evals.some(e => Math.abs(w - e.commission) < .9);
-  if(justOut && !reduce) glow(L.src.x, L.src.y, hh * 1.5, 'rgba(46,196,182,.34)', 1);
+  if(justOut && !reduce){
+    drawSprite(SPR.tealHi, L.src.x, L.src.y, hh * 1.1, .5);
+    fxRing(L.src.x, L.src.y, hh * .9, 'rgba(94,234,212,.7)');
+  }
+  /* the standing beacon: a quiet breathing glow at the mouth */
+  drawSprite(SPR.teal, L.src.x, L.src.y, hh * .55,
+             reduce ? .28 : .22 + .1 * Math.sin(T * 1.3));
 
-  ctx.fillStyle = 'rgba(16,26,46,.86)';
-  rr(x, y, ww, hh, 10); ctx.fill();
-  ctx.lineWidth = 1.2; ctx.strokeStyle = RULE;
-  rr(x, y, ww, hh, 10); ctx.stroke();
+  ctx.fillStyle = 'rgba(14,24,44,.72)';
+  rr(x, y, ww, hh, 12); ctx.fill();
+  ctx.fillStyle = 'rgba(148,178,214,.05)';
+  rr(x, y, ww, hh * .38, 12); ctx.fill();
+  ctx.lineWidth = 1.2; ctx.strokeStyle = 'rgba(148,178,214,.28)';
+  rr(x, y, ww, hh, 12); ctx.stroke();
 
   const s = fit(Math.min(9.5, ww * .062));
   label('EVALUATION UNIT', x + 12, y + s + 11, s, INK, 'left', 600, .7);
