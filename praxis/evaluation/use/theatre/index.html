@@ -936,32 +936,64 @@ function drawHaze(w){
   /* decisions that are live right now with nobody aimed at them. In the
      baseline run this is where almost all the open windows are. */
   const open = E.filter(e => e.user < 0 && w >= e.win_open && w <= e.win_close).length;
-  /* each swallowed flight leaves an ember; a ring marks a fresh arrival.
-     Kept along the box's left edge, well clear of the title/status text at
-     top left and the arrived count/caption at bottom right. */
+  const cx = L.hazeX + L.hazeW * .5, cy = L.hazeY + L.hazeH * .5;
+
+  /* the void itself: a hole, not an object. Darkest at the centre, fading
+     out toward the dashed rim, so the box reads as recessed rather than
+     lit. Drawn before the embers so the pile sits legibly on top of it,
+     and before the open-window pulse so that pulse still reads as light
+     inside a hollow, not as the hollow itself. */
+  if(n > 0){
+    ctx.save();
+    rr(L.hazeX, L.hazeY, L.hazeW, L.hazeH, 9); ctx.clip();
+    const hole = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(L.hazeW, L.hazeH) * .72);
+    hole.addColorStop(0, 'rgba(4,2,7,.62)');
+    hole.addColorStop(.55, 'rgba(9,5,12,.32)');
+    hole.addColorStop(1, 'rgba(9,5,12,0)');
+    ctx.fillStyle = hole;
+    ctx.fillRect(L.hazeX, L.hazeY, L.hazeW, L.hazeH);
+    ctx.restore();
+
+    /* the one thing in the box allowed to glow: an open decision window
+       with nobody attached. This pulse carries real meaning (Task 5) and
+       must survive the void becoming a hole rather than a lit disc. */
+    if(open > 0){
+      const pulse = reduce ? .9 : .72 + .28 * Math.sin(T * 1.9);
+      glow(cx, cy, L.hazeH * 1.1, 'rgba(46,196,182,.20)', pulse);
+    }
+  }
+
+  /* embers: the accumulated evidence, the pile that should visibly grow as
+     the run proceeds. Deterministic pseudo-random scatter keyed on the
+     ember index (a hash, not the sim clock or a small modulus), so
+     scrubbing backward always reproduces the same picture, and distinct
+     counts no longer collapse onto a handful of repeated positions.
+     Settles toward the bottom like sediment and narrows toward the top of
+     the pile, staying clear of the title/status text above and the
+     arrived count at lower right. */
   if(n > 0 && inHere > 0){
     for(let i = 0; i < inHere; i++){
-      const ex = L.hazeX + 10 + ((i * 17) % Math.max(16, L.hazeW * .32));
-      const ey = L.hazeY + L.hazeH * .58 + ((i * 11) % Math.max(10, L.hazeH * .3));
-      ctx.globalAlpha = .5;
-      ctx.fillStyle = '#6B4763';
-      ctx.fillRect(ex, ey, 2.6, 2.6);
+      const h1 = Math.sin(i * 12.9898 + 1.7) * 43758.5453; const r1 = h1 - Math.floor(h1);
+      const h2 = Math.sin(i * 78.233 + 4.1) * 12543.987;   const r2 = h2 - Math.floor(h2);
+      const settle = Math.pow(r2, 1.7);
+      const yFrac = .90 - settle * .46;
+      const spread = .50 - settle * .30;
+      const xFrac = .32 + (r1 - .5) * spread;
+      const ex = L.hazeX + xFrac * L.hazeW, ey = L.hazeY + yFrac * L.hazeH;
+      const sz = 2.2 + r1 * 1.1;
+      ctx.globalAlpha = .5 + r2 * .32;
+      ctx.fillStyle = r1 > .5 ? '#A8395B' : '#6B4763';
+      ctx.fillRect(ex - sz * .5, ey - sz * .5, sz, sz);
     }
     ctx.globalAlpha = 1;
   }
+
   if(!reduce){
     const fresh = E.some(e => e.user < 0 && Math.abs(w - e.arrival) < .6);
-    if(fresh) fxRing(L.hazeX + L.hazeW * .5, L.hazeY + L.hazeH * .5, L.hazeH * .7, 'rgba(107,71,99,.8)');
+    if(fresh) fxRing(cx, cy, L.hazeH * .7, 'rgba(107,71,99,.8)');
   }
   ctx.save(); ctx.globalAlpha = n === 0 ? .3 : 1;
 
-  if(n > 0){
-    glow(L.hazeX + L.hazeW * .5, L.hazeY + L.hazeH * .5, L.hazeH * .95, 'rgba(107,71,99,.30)', 1);
-    if(open > 0){
-      const pulse = reduce ? .9 : .72 + .28 * Math.sin(T * 1.9);
-      glow(L.hazeX + L.hazeW * .5, L.hazeY + L.hazeH * .5, L.hazeH * 1.25, 'rgba(46,196,182,.22)', pulse);
-    }
-  }
   ctx.setLineDash([5, 4]); ctx.lineWidth = open > 0 ? 1.5 : 1.1;
   ctx.strokeStyle = open > 0 ? 'rgba(46,196,182,.75)' : (n > 0 ? 'rgba(168,140,170,.48)' : RULE_SOFT);
   rr(L.hazeX, L.hazeY, L.hazeW, L.hazeH, 9); ctx.stroke();
@@ -1150,7 +1182,7 @@ function drawFlights(w){
     const holding = f.st === 'hold';
     const ramp = holding ? holdRamp(e, w) : 0;
     const failHex = COL[e.pre || 'timing_miss'] || COL.timing_miss;
-    const c = holding ? mix('#2EC4B6', failHex, ramp) : TEAL;
+    const c = holding ? mix(TEAL, failHex, ramp) : TEAL;
     const base = bez(P, f.p);
     let px = base.x, py = base.y, ang;
 
@@ -1161,7 +1193,7 @@ function drawFlights(w){
       py = base.y + Math.sin(ph) * r;
       ang = Math.atan2(Math.cos(ph) * r, -Math.sin(ph) * r * 1.5) + Math.PI;
       /* decaying orbit ring, in the decayed color */
-      ctx.strokeStyle = mix('#2EC4B6', failHex, ramp);
+      ctx.strokeStyle = mix(TEAL, failHex, ramp);
       ctx.globalAlpha = .34 - ramp * .12; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.ellipse(base.x, base.y, r * 1.5, r, 0, 0, 6.2832); ctx.stroke();
       ctx.globalAlpha = 1;
@@ -1194,7 +1226,7 @@ function drawFlights(w){
         const q = bez(P, Math.max(0, f.p - .012));
         POOL.spawn(q.x + (e.ix % 3 - 1), q.y + (e.ix % 5 - 2) * .6,
                    -(base.x - q.x) * 2.2, -(base.y - q.y) * 2.2,
-                   .7, 1.4, e.ix % 3 ? '#2EC4B6' : '#5EEAD4');
+                   .7, 1.4, e.ix % 3 ? TEAL : TEAL_HI);
       }
     }
 
@@ -1205,7 +1237,7 @@ function drawFlights(w){
     drawSprite(spr, px, py, sz * (4.2 + boost * 2), .5 + boost * .35);
     if(boost > .6 && !reduce) fxRing(px, py, 14, 'rgba(94,234,212,.5)', 1);
     ctx.save(); ctx.translate(px, py); ctx.rotate(ang);
-    ctx.fillStyle = holding ? mix('#F59E0B', failHex, ramp) : TEAL_HI;
+    ctx.fillStyle = holding ? mix(COL.timing_miss, failHex, ramp) : TEAL_HI;
     ctx.beginPath();
     ctx.moveTo(sz * 1.6, 0); ctx.lineTo(-sz, sz * .8);
     ctx.lineTo(-sz * .45, 0); ctx.lineTo(-sz, -sz * .8);
