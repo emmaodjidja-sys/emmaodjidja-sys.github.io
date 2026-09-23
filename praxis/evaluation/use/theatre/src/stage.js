@@ -8,6 +8,125 @@ const cv = document.getElementById('sky');
 const ctx = cv.getContext('2d');
 let W = 0, Hh = 0, DPR = 1;
 
+/* ---------- baked sprites: all glow comes from these, never shadowBlur ---------- */
+function bakeGlow(hex){
+  const s = 96, c = document.createElement('canvas');
+  c.width = c.height = s;
+  const x = c.getContext('2d');
+  const g = x.createRadialGradient(s/2, s/2, 0, s/2, s/2, s/2);
+  g.addColorStop(0, hex);
+  g.addColorStop(.35, hex + 'AA');
+  g.addColorStop(1, hex + '00');
+  x.fillStyle = g; x.fillRect(0, 0, s, s);
+  return c;
+}
+function bakeHaze(){
+  const s = 512, c = document.createElement('canvas');
+  c.width = c.height = s;
+  const x = c.getContext('2d');
+  /* a soft cloud: many faint offset radial blobs, deterministic */
+  for(let i = 0; i < 46; i++){
+    const a = i * 2.399963;                       /* golden angle */
+    const rr = s * .12 + (i % 7) * s * .035;
+    const px = s/2 + Math.cos(a) * rr, py = s/2 + Math.sin(a) * rr * .62;
+    const r = s * .10 + (i % 5) * s * .022;
+    const g = x.createRadialGradient(px, py, 0, px, py, r);
+    g.addColorStop(0, 'rgba(46,90,120,.05)');
+    g.addColorStop(1, 'rgba(46,90,120,0)');
+    x.fillStyle = g;
+    x.beginPath(); x.arc(px, py, r, 0, 6.2832); x.fill();
+  }
+  return c;
+}
+const SPR = {
+  teal:   bakeGlow('#2EC4B6'),
+  tealHi: bakeGlow('#5EEAD4'),
+  gold:   bakeGlow('#F59E0B'),
+  wine:   bakeGlow('#A8395B'),
+  ink:    bakeGlow('#A8BAD0'),
+  haze:   bakeHaze()
+};
+function drawSprite(img, x, y, r, alpha){
+  const prev = ctx.globalCompositeOperation;
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.globalAlpha = alpha;
+  ctx.drawImage(img, x - r, y - r, r * 2, r * 2);
+  ctx.globalAlpha = 1;
+  ctx.globalCompositeOperation = prev;
+}
+
+/* ---------- particle pool: fixed slots, zero allocation in the loop ---------- */
+function makePool(cap){
+  const P = new Array(cap);
+  for(let i = 0; i < cap; i++) P[i] = { on:false, x:0, y:0, vx:0, vy:0, t:0, ttl:1, size:1, color:'#fff' };
+  let cursor = 0;
+  return {
+    spawn(x, y, vx, vy, ttl, size, color){
+      for(let k = 0; k < cap; k++){
+        const p = P[(cursor + k) % cap];
+        if(!p.on){
+          cursor = (cursor + k + 1) % cap;
+          p.on = true; p.x = x; p.y = y; p.vx = vx; p.vy = vy;
+          p.t = 0; p.ttl = ttl; p.size = size; p.color = color;
+          return p;
+        }
+      }
+      return null;                                 /* pool saturated: drop, never grow */
+    },
+    update(dt){
+      for(let i = 0; i < cap; i++){
+        const p = P[i];
+        if(!p.on) continue;
+        p.t += dt;
+        if(p.t >= p.ttl){ p.on = false; continue; }
+        p.x += p.vx * dt; p.y += p.vy * dt;
+      }
+    },
+    draw(){
+      const prev = ctx.globalCompositeOperation;
+      ctx.globalCompositeOperation = 'lighter';
+      for(let i = 0; i < cap; i++){
+        const p = P[i];
+        if(!p.on) continue;
+        const a = 1 - p.t / p.ttl;
+        ctx.globalAlpha = a * a * .55;
+        ctx.fillStyle = p.color;
+        ctx.fillRect(p.x - p.size/2, p.y - p.size/2, p.size, p.size);
+      }
+      ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = prev;
+    },
+    count(){ let n = 0; for(let i = 0; i < cap; i++) if(P[i].on) n++; return n; }
+  };
+}
+const POOL = makePool(600);
+
+/* ---------- one-shot FX: expanding rings ---------- */
+const FX = { rings: [] };
+function fxRing(x, y, r1, color, width){
+  if(reduce) return;
+  if(FX.rings.length > 40) FX.rings.shift();
+  FX.rings.push({ x, y, r0: 2, r1, t: 0, ttl: .9, color, width: width || 1.6 });
+}
+function fxUpdate(dt){
+  POOL.update(dt);
+  for(let i = FX.rings.length - 1; i >= 0; i--){
+    const r = FX.rings[i];
+    r.t += dt;
+    if(r.t >= r.ttl) FX.rings.splice(i, 1);
+  }
+}
+function fxDraw(){
+  for(const r of FX.rings){
+    const u = r.t / r.ttl;
+    ctx.globalAlpha = (1 - u) * .8;
+    ctx.strokeStyle = r.color; ctx.lineWidth = r.width * (1 - u * .5);
+    ctx.beginPath(); ctx.arc(r.x, r.y, r.r0 + (r.r1 - r.r0) * (1 - Math.pow(1 - u, 3)), 0, 6.2832);
+    ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+}
+
 function layout(){
   const r = cv.getBoundingClientRect();
   DPR = Math.min(2, window.devicePixelRatio || 1);
@@ -429,15 +548,21 @@ function aimCamera(){
   else if(a === 4){ z = 1.10; cx = L.gateX + L.gateW * .25; cy = L.gTop + L.gh * 4.2; }
   CAM.tz = z; CAM.tx = cx; CAM.ty = cy;
 }
-function applyCamera(){
-  const k = reduce ? 1 : .07;
+function stepCamera(dt){
+  const k = reduce ? 1 : Math.min(1, dt * 4.2);
   CAM.z += (CAM.tz - CAM.z) * k;
   CAM.x += (CAM.tx - CAM.x) * k;
   CAM.y += (CAM.ty - CAM.y) * k;
-  ctx.translate(W / 2, Hh / 2);
-  ctx.scale(CAM.z, CAM.z);
-  ctx.translate(-CAM.x, -CAM.y);
 }
+function applyCameraLayer(par){
+  const cx = W / 2 + (CAM.x - W / 2) * par;
+  const cy = Hh / 2 + (CAM.y - Hh / 2) * par;
+  const z = 1 + (CAM.z - 1) * par;
+  ctx.translate(W / 2, Hh / 2);
+  ctx.scale(z, z);
+  ctx.translate(-cx, -cy);
+}
+function applyCamera(){ applyCameraLayer(1); }
 
 /* =====================================================================
    the frame

@@ -293,6 +293,8 @@ function frame(now){
   }
 
   aimCamera();
+  stepCamera(dt);
+  fxUpdate(dt);
   draw();
   hud();
   requestAnimationFrame(frame);
