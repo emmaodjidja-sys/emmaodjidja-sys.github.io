@@ -857,10 +857,13 @@ for(let i = 0; i < 42; i++){
 }
 
 function drawAtmosphere(w){
-  /* haze layer, slowest parallax */
+  /* haze layer, slowest parallax. Offsets frozen under reduced motion, matching
+     the sweep (early return) and the motes (if(!reduce) block) below. */
+  const hx = reduce ? 0 : Math.sin(T * .05) * 8;
+  const hy = reduce ? 0 : Math.cos(T * .04) * 10;
   ctx.save(); applyCameraLayer(.25);
-  drawSprite(SPR.haze, W * .30 + Math.sin(T * .05) * 8, Hh * .38, Math.max(W, Hh) * .5, .5);
-  drawSprite(SPR.haze, W * .68 - Math.cos(T * .04) * 10, Hh * .62, Math.max(W, Hh) * .42, .38);
+  drawSprite(SPR.haze, W * .30 + hx, Hh * .38, Math.max(W, Hh) * .5, .5);
+  drawSprite(SPR.haze, W * .68 - hy, Hh * .62, Math.max(W, Hh) * .42, .38);
   ctx.restore();
 
   /* grid + motes layer */
