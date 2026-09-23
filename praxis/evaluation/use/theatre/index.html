@@ -840,10 +840,90 @@ let T = 0;
 
 function background(){
   const g = ctx.createLinearGradient(0, 0, W * .35, Hh);
-  g.addColorStop(0, '#0B1120'); g.addColorStop(1, '#0D1526');
+  g.addColorStop(0, '#0A0F1D'); g.addColorStop(.55, '#0B1120'); g.addColorStop(1, '#0D1526');
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, Hh);
-  glow(L.gateX + L.gateW * .5, L.top + L.fh * .34, Math.max(L.fh * .8, 240), 'rgba(46,196,182,.055)', 1);
-  glow(L.unitX + L.unitW * .5, L.src.y, Math.max(L.fh * .5, 170), 'rgba(46,196,182,.045)', 1);
+  /* corner vignette, screen space */
+  const v = ctx.createRadialGradient(W * .5, Hh * .46, Math.min(W, Hh) * .28,
+                                     W * .5, Hh * .46, Math.max(W, Hh) * .78);
+  v.addColorStop(0, 'rgba(4,7,14,0)'); v.addColorStop(1, 'rgba(3,5,11,.55)');
+  ctx.fillStyle = v; ctx.fillRect(0, 0, W, Hh);
+}
+
+/* motes: fixed deterministic field, drifting with time */
+const MOTES = [];
+for(let i = 0; i < 42; i++){
+  MOTES.push({ sx: (i * 137.508) % 1, sy: (i * 61.803) % 1,
+               dx: .5 + (i % 5) * .28, r: .6 + (i % 3) * .5, a: .05 + (i % 4) * .022 });
+}
+
+function drawAtmosphere(w){
+  /* haze layer, slowest parallax */
+  ctx.save(); applyCameraLayer(.25);
+  drawSprite(SPR.haze, W * .30 + Math.sin(T * .05) * 8, Hh * .38, Math.max(W, Hh) * .5, .5);
+  drawSprite(SPR.haze, W * .68 - Math.cos(T * .04) * 10, Hh * .62, Math.max(W, Hh) * .42, .38);
+  ctx.restore();
+
+  /* grid + motes layer */
+  ctx.save(); applyCameraLayer(.55);
+  const cx = L.src.x, cy = L.src.y;
+  /* halved from .045: at full strength the rings and fan read as a radar
+     chart rather than faint texture, competing with flights and gates */
+  ctx.strokeStyle = 'rgba(148,178,214,.0225)'; ctx.lineWidth = 1;
+  for(let r = 1; r <= 6; r++){
+    ctx.beginPath(); ctx.arc(cx, cy, r * Math.max(W, Hh) * .11, 0, 6.2832); ctx.stroke();
+  }
+  for(let b = 0; b < 10; b++){
+    const a = -0.55 + b * 0.14;                     /* fan toward the gates */
+    ctx.beginPath(); ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + Math.cos(a) * W * 1.2, cy + Math.sin(a) * W * 1.2);
+    ctx.stroke();
+  }
+  if(!reduce){
+    for(const m of MOTES){
+      const mx = ((m.sx + T * .004 * m.dx) % 1) * W;
+      const my = m.sy * Hh;
+      ctx.globalAlpha = m.a * (0.7 + 0.3 * Math.sin(T * .8 + m.sx * 20));
+      ctx.fillStyle = '#A8BAD0';
+      ctx.fillRect(mx, my, m.r, m.r);
+    }
+    ctx.globalAlpha = 1;
+  }
+  ctx.restore();
+}
+
+/* radar sweep: a rotating additive wedge from the unit. Angle follows the
+   sim clock so scrubbing rewinds it. Flights inside the wedge brighten
+   (handled in drawFlights via sweepBoost). */
+let SWEEP_A = 0;
+function sweepAngle(w){ return (w * .55) % 6.2832; }
+/* consumed by drawFlights in the next task, to brighten aircraft the sweep has just passed */
+function sweepBoost(x, y){
+  if(reduce) return 0;
+  const a = Math.atan2(y - L.src.y, x - L.src.x);
+  let d = a - SWEEP_A;
+  while(d > Math.PI) d -= 6.2832;
+  while(d < -Math.PI) d += 6.2832;
+  return d < 0 && d > -.5 ? (1 + d / .5) : 0;      /* trailing edge glow */
+}
+function drawSweep(w){
+  if(reduce) return;
+  SWEEP_A = sweepAngle(w);
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  const R = Math.max(W, Hh) * .95;
+  const g = ctx.createConicGradient
+    ? ctx.createConicGradient(SWEEP_A, L.src.x, L.src.y)
+    : null;
+  if(g){
+    g.addColorStop(0, 'rgba(46,196,182,.10)');
+    g.addColorStop(.06, 'rgba(46,196,182,.028)');
+    g.addColorStop(.12, 'rgba(46,196,182,0)');
+    g.addColorStop(1, 'rgba(46,196,182,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.moveTo(L.src.x, L.src.y);
+    ctx.arc(L.src.x, L.src.y, R, SWEEP_A - .55, SWEEP_A + .1); ctx.closePath(); ctx.fill();
+  }
+  ctx.restore();
 }
 
 function drawHaze(w){
@@ -1161,12 +1241,16 @@ function applyCamera(){ applyCameraLayer(1); }
 function draw(){
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   background();
+  drawAtmosphere(state.wShown);
   ctx.save();
   applyCamera();
   const w = state.wShown;
+  drawSweep(w);
   drawHaze(w);
   drawGates(w);
   drawFlights(w);
+  POOL.draw();
+  fxDraw();
   drawUnit(w);
   drawExemplar(w, state.exAlpha || 0);
   ctx.restore();
