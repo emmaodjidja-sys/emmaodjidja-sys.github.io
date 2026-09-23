@@ -529,56 +529,9 @@ const FACT = (() => {
 })();
 
 /* =====================================================================
-   layout
+   layout geometry. Filled by stage.layout(), read by the kinematics.
    ===================================================================== */
-const cv = document.getElementById('sky');
-const ctx = cv.getContext('2d');
-let W = 0, Hh = 0, DPR = 1;
 const L = {};
-
-function layout(){
-  const r = cv.getBoundingClientRect();
-  DPR = Math.min(2, window.devicePixelRatio || 1);
-  W = Math.max(320, r.width); Hh = Math.max(360, r.height);
-  cv.width = Math.round(W * DPR); cv.height = Math.round(Hh * DPR);
-
-  const narrow = W < 780;
-  const PAD = clamp(W * .024, 18, 34);
-  const top = PAD + clamp(Hh * .14, 62, 108);
-  /* on narrow the act copy owns the bottom half of the stage in its own panel,
-     so the field stops well short of it rather than being drawn underneath */
-  const bot = narrow ? Math.max(top + 200, Hh * .52)
-                     : Hh - PAD - clamp(Hh * .115, 58, 88);
-  const fh = Math.max(180, bot - top);
-
-  L.PAD = PAD; L.top = top; L.bot = bot; L.fh = fh;
-  L.narrow = narrow;
-
-  L.gateW = narrow ? clamp(W * .30, 96, 132) : clamp(W * .165, 112, 212);
-  L.gateX = W - PAD - L.gateW;
-  const gTop = top, gSpan = fh * (L.narrow ? .76 : .715);
-  L.gh = gSpan / 9;
-  L.gTop = gTop;
-  L.gateH = Math.max(13, L.gh - Math.min(6, L.gh * .18));
-
-  L.hazeX = L.gateX;
-  L.hazeW = L.gateW;
-  L.hazeY = gTop + gSpan + fh * .045;
-  L.hazeH = Math.max(46, bot - L.hazeY - fh * .02);
-
-  L.unitW = narrow ? clamp(W * .36, 116, 150) : clamp(W * .175, 132, 226);
-  L.unitH = clamp(fh * .225, 74, 116);
-  L.unitX = PAD;
-  L.unitY = top + fh * .085;
-  L.src = { x: L.unitX + L.unitW, y: L.unitY + L.unitH * .52 };
-
-  /* the run strip sits along the top, clear of the week readout on the left and
-     the gate column on the right, so the act copy owns the bottom left corner */
-  L.stripX = PAD + clamp(W * .135, 150, 210);
-  L.stripW = L.gateX - 26 - L.stripX;
-  L.stripY = PAD + clamp(Hh * .052, 34, 52);
-  L.stripH = 7;
-}
 
 function gateBox(u){
   const y = L.gTop + (u - 1) * L.gh;
@@ -635,6 +588,59 @@ function census(w){
     if(f.st === 'resolved' && f.o === 'used') c.used++;
   }
   return c;
+}
+/* =====================================================================
+   the stage. Everything that touches the canvas lives here.
+   engine.js above provides: DATA, FACT, state, L, gateBox, targetOf,
+   pathOf, bez, flight, census, rebuild, COL, LABEL, ORDER, palette
+   constants, reduce, pad2, pad3, clamp, lerp, ease.
+   ===================================================================== */
+const cv = document.getElementById('sky');
+const ctx = cv.getContext('2d');
+let W = 0, Hh = 0, DPR = 1;
+
+function layout(){
+  const r = cv.getBoundingClientRect();
+  DPR = Math.min(2, window.devicePixelRatio || 1);
+  W = Math.max(320, r.width); Hh = Math.max(360, r.height);
+  cv.width = Math.round(W * DPR); cv.height = Math.round(Hh * DPR);
+
+  const narrow = W < 780;
+  const PAD = clamp(W * .024, 18, 34);
+  const top = PAD + clamp(Hh * .14, 62, 108);
+  /* on narrow the act copy owns the bottom half of the stage in its own panel,
+     so the field stops well short of it rather than being drawn underneath */
+  const bot = narrow ? Math.max(top + 200, Hh * .52)
+                     : Hh - PAD - clamp(Hh * .115, 58, 88);
+  const fh = Math.max(180, bot - top);
+
+  L.PAD = PAD; L.top = top; L.bot = bot; L.fh = fh;
+  L.narrow = narrow;
+
+  L.gateW = narrow ? clamp(W * .30, 96, 132) : clamp(W * .165, 112, 212);
+  L.gateX = W - PAD - L.gateW;
+  const gTop = top, gSpan = fh * (L.narrow ? .76 : .715);
+  L.gh = gSpan / 9;
+  L.gTop = gTop;
+  L.gateH = Math.max(13, L.gh - Math.min(6, L.gh * .18));
+
+  L.hazeX = L.gateX;
+  L.hazeW = L.gateW;
+  L.hazeY = gTop + gSpan + fh * .045;
+  L.hazeH = Math.max(46, bot - L.hazeY - fh * .02);
+
+  L.unitW = narrow ? clamp(W * .36, 116, 150) : clamp(W * .175, 132, 226);
+  L.unitH = clamp(fh * .225, 74, 116);
+  L.unitX = PAD;
+  L.unitY = top + fh * .085;
+  L.src = { x: L.unitX + L.unitW, y: L.unitY + L.unitH * .52 };
+
+  /* the run strip sits along the top, clear of the week readout on the left and
+     the gate column on the right, so the act copy owns the bottom left corner */
+  L.stripX = PAD + clamp(W * .135, 150, 210);
+  L.stripW = L.gateX - 26 - L.stripX;
+  L.stripY = PAD + clamp(Hh * .052, 34, 52);
+  L.stripH = 7;
 }
 
 /* =====================================================================

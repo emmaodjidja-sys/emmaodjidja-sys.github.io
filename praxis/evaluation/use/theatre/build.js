@@ -4,7 +4,7 @@
    Run: node praxis/evaluation/use/theatre/build.js                       */
 const fs = require('fs'), path = require('path');
 const S = path.join(__dirname, 'src');
-const parts = ['shell.html', 'data.js', 'engine.js', 'director.js'];
+const parts = ['shell.html', 'data.js', 'engine.js', 'stage.js', 'director.js'];
 
 const out = parts.map(p => {
   const fp = path.join(S, p);
