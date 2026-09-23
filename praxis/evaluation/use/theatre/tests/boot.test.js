@@ -9,18 +9,25 @@ const puppeteer = require('puppeteer');
 
 const PAGE = 'file:///' + path.join(__dirname, '..', 'index.html').replace(/\\/g, '/');
 
-async function canvasInk(page){
-  /* fraction of sampled canvas pixels that are not the raw field color */
+async function canvasMetrics(page){
+  /* painted = fraction of sampled pixels that are opaque at all. A canvas that
+     was never drawn to is transparent black, so this collapses to zero.
+     lit = fraction of the OPAQUE pixels that differ from the raw field colour.
+     A painted but empty field gives painted 1, lit 0. Both must hold. */
   return page.evaluate(() => {
     const c = document.getElementById('sky');
+    if(!c || !c.width || !c.height) return { painted:0, lit:0, w:c?c.width:0, h:c?c.height:0 };
     const x = c.getContext('2d');
     const d = x.getImageData(0, 0, c.width, c.height).data;
-    let lit = 0, n = 0;
-    for(let i = 0; i < d.length; i += 4 * 97){   /* stride sample */
+    let painted = 0, lit = 0, n = 0;
+    for(let i = 0; i < d.length; i += 4 * 97){
       n++;
-      if(Math.abs(d[i] - 11) + Math.abs(d[i+1] - 17) + Math.abs(d[i+2] - 32) > 18) lit++;
+      if(d[i+3] > 250){
+        painted++;
+        if(Math.abs(d[i] - 11) + Math.abs(d[i+1] - 17) + Math.abs(d[i+2] - 32) > 18) lit++;
+      }
     }
-    return lit / n;
+    return { painted: painted / n, lit: painted ? lit / painted : 0, w: c.width, h: c.height };
   });
 }
 
@@ -35,14 +42,14 @@ async function run(reducedMotion){
   await page.goto(PAGE, { waitUntil: 'networkidle0' });
 
   const depths = [0.02, 0.30, 0.95];
-  const inks = [];
+  const metrics = [];
   for(const f of depths){
     await page.evaluate(fr => {
       const h = document.documentElement.scrollHeight - innerHeight;
       scrollTo(0, Math.round(h * fr));
     }, f);
     await new Promise(r => setTimeout(r, 1400));
-    inks.push(await canvasInk(page));
+    metrics.push(await canvasMetrics(page));
   }
 
   /* act copy must be visible somewhere mid-scroll */
@@ -50,7 +57,7 @@ async function run(reducedMotion){
     !!document.querySelector('.act.on') || !!document.querySelector('.deck.on'));
 
   await browser.close();
-  return { errors, inks, actVisible };
+  return { errors, metrics, actVisible };
 }
 
 (async () => {
@@ -61,9 +68,13 @@ async function run(reducedMotion){
     const r = await run(rm);
     const tag = rm ? '[reduced motion] ' : '';
     ok(r.errors.length === 0, tag + 'console errors: ' + r.errors.join(' | '));
-    r.inks.forEach((v, i) => ok(v > 0.005, tag + 'canvas near blank at depth ' + i + ' (' + v.toFixed(4) + ')'));
+    r.metrics.forEach((m, i) => {
+      ok(m.w > 0 && m.h > 0, tag + 'canvas has zero backing size at depth ' + i);
+      ok(m.painted > 0.98, tag + 'canvas not fully painted at depth ' + i + ' (' + m.painted.toFixed(3) + ')');
+      ok(m.lit > 0.06, tag + 'too little drawn content at depth ' + i + ' (' + m.lit.toFixed(3) + ')');
+    });
     ok(r.actVisible, tag + 'no act copy or deck visible at final depth');
-    console.log(tag + 'ink per depth: ' + r.inks.map(v => v.toFixed(3)).join(', '));
+    console.log(tag + 'painted/lit per depth: ' + r.metrics.map(m => m.painted.toFixed(3) + '/' + m.lit.toFixed(3)).join(', '));
   }
 
   console.log(failures === 0 ? '\nboot test PASS' : '\nboot test FAIL (' + failures + ')');
