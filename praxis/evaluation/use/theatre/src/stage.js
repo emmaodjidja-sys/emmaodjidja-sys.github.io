@@ -345,6 +345,23 @@ function drawHaze(w){
   /* decisions that are live right now with nobody aimed at them. In the
      baseline run this is where almost all the open windows are. */
   const open = E.filter(e => e.user < 0 && w >= e.win_open && w <= e.win_close).length;
+  /* each swallowed flight leaves an ember; a ring marks a fresh arrival.
+     Kept along the box's left edge, well clear of the title/status text at
+     top left and the arrived count/caption at bottom right. */
+  if(n > 0 && inHere > 0){
+    for(let i = 0; i < inHere; i++){
+      const ex = L.hazeX + 10 + ((i * 17) % Math.max(16, L.hazeW * .32));
+      const ey = L.hazeY + L.hazeH * .58 + ((i * 11) % Math.max(10, L.hazeH * .3));
+      ctx.globalAlpha = .5;
+      ctx.fillStyle = '#6B4763';
+      ctx.fillRect(ex, ey, 2.6, 2.6);
+    }
+    ctx.globalAlpha = 1;
+  }
+  if(!reduce){
+    const fresh = E.some(e => e.user < 0 && Math.abs(w - e.arrival) < .6);
+    if(fresh) fxRing(L.hazeX + L.hazeW * .5, L.hazeY + L.hazeH * .5, L.hazeH * .7, 'rgba(107,71,99,.8)');
+  }
   ctx.save(); ctx.globalAlpha = n === 0 ? .3 : 1;
 
   if(n > 0){
@@ -489,10 +506,26 @@ function drawUnit(w){
   ctx.setLineDash([]);
 }
 
+/* color mix helper: hex to rgb once, cached */
+const RGB = {};
+function rgbOf(hex){
+  if(!RGB[hex]){
+    RGB[hex] = [parseInt(hex.slice(1,3),16), parseInt(hex.slice(3,5),16), parseInt(hex.slice(5,7),16)];
+  }
+  return RGB[hex];
+}
+function mix(hexA, hexB, t){
+  const a = rgbOf(hexA), b = rgbOf(hexB);
+  return 'rgb(' + Math.round(a[0]+(b[0]-a[0])*t) + ',' + Math.round(a[1]+(b[1]-a[1])*t) + ',' +
+         Math.round(a[2]+(b[2]-a[2])*t) + ')';
+}
+/* how far a holding flight has decayed toward its failure color, 0..1 */
+function holdRamp(e, w){ return clamp((w - e.win_close) / 2, 0, 1); }
+
 function drawFlights(w){
   const sc = DATA.scenarios[state.scen];
-  const TRAIL = .085;                       /* trail length, in path progress */
-  const seg = reduce ? 5 : 9;
+  const TRAIL = .10;
+  const seg = reduce ? 5 : 10;
 
   for(const e of sc.evals){
     const f = flight(e, w);
@@ -505,50 +538,91 @@ function drawFlights(w){
       ctx.fillStyle = c; ctx.globalAlpha = .9;
       ctx.beginPath(); ctx.arc(at.x - 4, at.y, 2.4, 0, 6.2832); ctx.fill();
       ctx.globalAlpha = 1;
+      /* landing: a short docking beam from the gate plus a burst ring,
+         drawn around the arrival week so scrubbing replays it.
+         targetOf() puts the arrival point at the gate box's near (left)
+         edge, i.e. exactly gb.x,gb.cy, so a beam drawn from that same
+         point to itself is a zero-length no-op. Start it from the box's
+         far edge instead, so it reads as a jet bridge reaching out across
+         the gate to the aircraft. */
+      if(!f.late && e.user >= 1 && Math.abs(w - e.arrival) < 1.4){
+        const gb = gateBox(e.user);
+        const k = 1 - Math.abs(w - e.arrival) / 1.4;
+        ctx.strokeStyle = 'rgba(94,234,212,' + (k * .55) + ')';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(gb.x + gb.w, gb.cy); ctx.lineTo(at.x, at.y); ctx.stroke();
+        if(!reduce && Math.abs(w - e.arrival) < .6) fxRing(at.x, at.y, 26, 'rgba(94,234,212,.9)');
+      }
       continue;
     }
 
     const holding = f.st === 'hold';
-    const c = holding ? COL.timing_miss : TEAL;
+    const ramp = holding ? holdRamp(e, w) : 0;
+    const failHex = COL[e.pre || 'timing_miss'] || COL.timing_miss;
+    const c = holding ? mix('#2EC4B6', failHex, ramp) : TEAL;
     const base = bez(P, f.p);
     let px = base.x, py = base.y, ang;
 
     if(holding){
-      /* a holding pattern: it has not arrived, and nobody is waiting */
-      const r = Math.min(13, L.fh * .026);
+      const r = Math.min(15, L.fh * .03);
       const ph = reduce ? e.ix : T * 1.15 + e.ix * .7;
       px = base.x + Math.cos(ph) * r * 1.5;
       py = base.y + Math.sin(ph) * r;
       ang = Math.atan2(Math.cos(ph) * r, -Math.sin(ph) * r * 1.5) + Math.PI;
-      ctx.strokeStyle = 'rgba(245,158,11,.30)'; ctx.lineWidth = 1;
+      /* decaying orbit ring, in the decayed color */
+      ctx.strokeStyle = mix('#2EC4B6', failHex, ramp);
+      ctx.globalAlpha = .34 - ramp * .12; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.ellipse(base.x, base.y, r * 1.5, r, 0, 0, 6.2832); ctx.stroke();
+      ctx.globalAlpha = 1;
+      /* the corridor it lost: a snapped dashed remnant toward its gate */
+      if(ramp < 1){
+        const t = P.t;
+        ctx.setLineDash([2, 6]); ctx.globalAlpha = (1 - ramp) * .3;
+        ctx.strokeStyle = failHex; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(base.x, base.y); ctx.lineTo(t.x, t.y); ctx.stroke();
+        ctx.setLineDash([]); ctx.globalAlpha = 1;
+      }
     } else {
       const a0 = bez(P, Math.max(0, f.p - .01));
       ang = Math.atan2(base.y - a0.y, base.x - a0.x);
-      /* analytic trail: redrawn from the curve each frame, so scrubbing is exact */
+      /* analytic trail (scrub-exact), brighter and tapered */
       ctx.lineCap = 'round';
       for(let k = 0; k < seg; k++){
         const u1 = Math.max(0, f.p - TRAIL * (k + 1) / seg);
         const u2 = Math.max(0, f.p - TRAIL * k / seg);
         if(u2 <= 0) break;
         const q1 = bez(P, u1), q2 = bez(P, u2);
-        ctx.globalAlpha = (1 - k / seg) * .5;
-        ctx.strokeStyle = c; ctx.lineWidth = (1 - k / seg) * 1.9 + .25;
+        ctx.globalAlpha = Math.pow(1 - k / seg, 1.6) * .65;
+        ctx.strokeStyle = c; ctx.lineWidth = Math.pow(1 - k / seg, 1.4) * 2.6 + .2;
         ctx.beginPath(); ctx.moveTo(q1.x, q1.y); ctx.lineTo(q2.x, q2.y); ctx.stroke();
       }
       ctx.globalAlpha = 1;
+      /* particle garnish along the trail, only while the clock advances.
+         Every second evaluation emits particles, to halve the cost. */
+      if(!reduce && Math.abs(state.w - state.wShown) < 3 && e.ix % 2 === 0){
+        const q = bez(P, Math.max(0, f.p - .012));
+        POOL.spawn(q.x + (e.ix % 3 - 1), q.y + (e.ix % 5 - 2) * .6,
+                   -(base.x - q.x) * 2.2, -(base.y - q.y) * 2.2,
+                   .7, 1.4, e.ix % 3 ? '#2EC4B6' : '#5EEAD4');
+      }
     }
 
-    /* the aircraft */
-    const sz = Math.max(3.4, Math.min(5.4, L.fh * .0105));
+    /* the comet head: glow sprite under a small bright core */
+    const sz = Math.max(3.6, Math.min(5.8, L.fh * .011));
+    const boost = sweepBoost(px, py);
+    const spr = holding ? (ramp > .55 ? SPR.wine : SPR.gold) : SPR.teal;
+    drawSprite(spr, px, py, sz * (4.2 + boost * 2), .5 + boost * .35);
+    if(boost > .6 && !reduce) fxRing(px, py, 14, 'rgba(94,234,212,.5)', 1);
     ctx.save(); ctx.translate(px, py); ctx.rotate(ang);
-    ctx.fillStyle = holding ? COL.timing_miss : TEAL_HI;
+    ctx.fillStyle = holding ? mix('#F59E0B', failHex, ramp) : TEAL_HI;
     ctx.beginPath();
-    ctx.moveTo(sz * 1.5, 0); ctx.lineTo(-sz, sz * .78);
-    ctx.lineTo(-sz * .45, 0); ctx.lineTo(-sz, -sz * .78);
+    ctx.moveTo(sz * 1.6, 0); ctx.lineTo(-sz, sz * .8);
+    ctx.lineTo(-sz * .45, 0); ctx.lineTo(-sz, -sz * .8);
     ctx.closePath(); ctx.fill();
+    /* bright nose */
+    ctx.fillStyle = '#EAFFFB';
+    ctx.beginPath(); ctx.arc(sz * .9, 0, sz * .34, 0, 6.2832); ctx.fill();
     ctx.restore();
-    if(holding && !reduce) glow(px, py, sz * 4.4, 'rgba(245,158,11,.30)', 1);
   }
   ctx.globalAlpha = 1;
 }
