@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Evaluation departures · the theatre · PRAXIS</title>
+<meta name="description" content="A full-screen agent-based theatre of evaluation use. Fifty-two evaluations depart an evaluation unit and race decision windows that close without them. Watch the timing catastrophe, the redesign that fixes it, and the credibility gate that only becomes a problem once timing is solved.">
+<meta name="theme-color" content="#0B1120">
+<meta property="og:title" content="Evaluation departures · the theatre">
+<meta property="og:description" content="Fifty-two evaluations, nine gates, 208 weeks. An agent-based model of why evaluations miss their moment.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.emmanuelneneodjidja.org/praxis/evaluation/use/theatre/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230B1120'/%3E%3Crect x='7' y='7' width='3.5' height='18' rx='1' fill='%232EC4B6'/%3E%3Cpath d='M10.5 7h7c4.5 0 8 3 8 7.5s-3.5 7.5-8 7.5h-7' fill='none' stroke='%232EC4B6' stroke-width='3.5' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='25' r='1.5' fill='%232EC4B6' opacity='.5'/%3E%3C/svg%3E">
+<style>
+  /* vendored, zero CDN: shared with the Workbench build */
+  @font-face{font-family:'DM Sans';src:url('../../../workbench/vendor/fonts/dm-sans-var.woff2') format('woff2-variations');
+    font-weight:100 1000;font-style:normal;font-display:swap}
+  @font-face{font-family:'JetBrains Mono';src:url('../../../workbench/vendor/fonts/jetbrains-mono-var.woff2') format('woff2-variations');
+    font-weight:100 800;font-style:normal;font-display:swap}
+
+  :root{
+    /* PRAXIS field */
+    --field:#0B1120; --field-2:#0E1729; --field-3:#131F36;
+    --rule:rgba(148,178,214,.16); --rule-soft:rgba(148,178,214,.09);
+    --ink:#E9F0F8; --ink-2:#A8BAD0; --ink-3:#6C819B;
+
+    /* the only cool thing on screen */
+    --teal:#2EC4B6; --teal-hi:#5EEAD4; --teal-lo:#0F766E;
+    --alarm:#F59E0B;
+
+    /* failure ramp, ordered by how early the evaluation died */
+    --gold:#F59E0B; --amber:#EA8C3E; --clay:#D2624A; --wine:#A8395B; --mauve:#6B4763;
+
+    --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+    --sans:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  }
+
+  *{box-sizing:border-box}
+  html{background:var(--field);scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+  body{margin:0;background:var(--field);color:var(--ink);font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;line-height:1.5;overflow-x:hidden}
+  :focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:4px}
+
+  .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+    clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  .skip{position:absolute;left:14px;top:-60px;z-index:60;background:var(--teal);color:#04232A;
+    font:600 13px var(--sans);padding:10px 16px;border-radius:8px;transition:top .15s}
+  .skip:focus{top:14px}
+
+  /* ---------- the scroll stage ---------- */
+  .stage-wrap{position:relative}
+  .stage{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--field)}
+  canvas#sky{display:block;width:100%;height:100%;
+    /* the field is drawn edge to edge; all chrome is DOM on top */}
+
+  /* ---------- HUD: fixed chrome over the canvas ---------- */
+  .hud{position:absolute;inset:0;pointer-events:none;
+    padding:clamp(16px,2.4vw,34px);display:flex;flex-direction:column}
+  .hud a,.hud button,.hud input,.hud .deck{pointer-events:auto}
+
+  .hud-top{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;
+    flex:0 0 auto}
+  .wk{font-family:var(--mono);font-weight:600;letter-spacing:-.02em;
+    font-size:clamp(30px,5.2vw,62px);line-height:.92;color:var(--ink);
+    font-variant-numeric:tabular-nums;display:block}
+  .wk small{display:block;font-size:clamp(8.5px,1vw,10.5px);font-weight:500;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--ink-3);margin-top:7px}
+  .hud-right{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+  .mark{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11px;
+    font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2)}
+  .mark svg{width:19px;height:19px;display:block}
+  .scen{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+    padding:5px 11px;border-radius:999px;border:1px solid var(--rule);color:var(--ink-2);
+    background:rgba(11,17,32,.55);backdrop-filter:blur(6px);transition:color .4s,border-color .4s}
+  .scen.redesign{color:var(--teal-hi);border-color:rgba(46,196,182,.45)}
+
+  .hud-mid{flex:1 1 auto;min-height:0}
+
+  /* ---------- act copy ---------- */
+  .acts{position:absolute;left:clamp(16px,2.4vw,34px);bottom:clamp(118px,15vh,152px);
+    max-width:min(430px,40vw);pointer-events:none}
+    .act{position:absolute;bottom:0;left:0;right:0;opacity:0;transform:translateY(14px);
+    transition:opacity .5s ease,transform .5s ease;will-change:opacity,transform}
+  .act.on{opacity:1;transform:none;position:relative}
+  .act .no{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--teal);margin:0 0 9px}
+  .act h2{font-size:clamp(19px,2.5vw,29px);font-weight:600;letter-spacing:-.016em;line-height:1.14;
+    margin:0 0 11px;color:var(--ink);text-wrap:balance}
+  .act p{margin:0;font-size:clamp(12.5px,1.25vw,14.5px);color:var(--ink-2);max-width:44ch}
+  .act p b{color:var(--ink);font-weight:600}
+  .act .fig{font-family:var(--mono);font-weight:600;color:var(--teal-hi);
+    font-variant-numeric:tabular-nums}
+  .act .fig.bad{color:var(--gold)}
+  @media (prefers-reduced-motion: reduce){.act{transition:none}}
+
+  /* ---------- bottom ribbon: the running score ---------- */
+  .ribbon{flex:0 0 auto;display:flex;align-items:flex-end;justify-content:space-between;
+    gap:18px;flex-wrap:wrap}
+  .tally{display:flex;gap:clamp(12px,2vw,26px);font-family:var(--mono);font-size:10px;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+  .tally b{display:block;font-size:clamp(15px,1.9vw,21px);letter-spacing:-.01em;color:var(--ink);
+    font-variant-numeric:tabular-nums;margin-top:3px;text-transform:none}
+  .tally .t-as{color:var(--ink-3);opacity:.85;padding-right:clamp(4px,1vw,12px);
+    border-right:1px solid var(--rule-soft)}
+  .tally .t-as b{color:var(--ink-2);font-weight:500}
+  .tally .t-land b{color:var(--teal-hi)}
+  .tally .t-hold b{color:var(--gold)}
+  .key{display:flex;gap:11px;flex-wrap:wrap;font-family:var(--mono);font-size:9.5px;
+    letter-spacing:.06em;color:var(--ink-3);align-items:center;justify-content:flex-end}
+  .key span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+  .key i{width:7px;height:7px;border-radius:2px;display:block;flex:0 0 auto}
+
+  /* scroll cue */
+  .cue{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--ink-3);display:flex;align-items:center;gap:8px;transition:opacity .4s}
+  .cue svg{width:11px;height:11px;animation:nudge 2.4s ease-in-out infinite}
+  @keyframes nudge{0%,100%{transform:translateY(0);opacity:.55}50%{transform:translateY(4px);opacity:1}}
+  @media (prefers-reduced-motion: reduce){.cue svg{animation:none}}
+
+  /* ---------- the tower: free-play control deck ---------- */
+  /* the deck must clear the tally ribbon: those five counters are the whole
+     point of free play and cannot be hidden behind the controls */
+  .deck{position:absolute;left:50%;transform:translate(-50%,16px);
+    bottom:clamp(148px,17.5vh,200px);z-index:5;
+    display:flex;align-items:center;gap:clamp(9px,1.4vw,16px);flex-wrap:wrap;
+    justify-content:center;
+    padding:9px clamp(11px,1.5vw,17px);border-radius:13px;
+    background:rgba(14,23,41,.9);border:1px solid var(--rule);
+    backdrop-filter:blur(11px);box-shadow:0 14px 44px rgba(0,0,0,.5);
+    opacity:0;visibility:hidden;transition:opacity .45s ease,transform .45s ease,visibility .45s}
+  .deck.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+  @media (prefers-reduced-motion: reduce){.deck{transition:none}}
+  .deck .grp{display:inline-flex;align-items:center;gap:7px}
+  .deck .lbl{font-family:var(--mono);font-size:9px;letter-spacing:.17em;text-transform:uppercase;
+    color:var(--ink-3);white-space:nowrap}
+  .seg{display:inline-flex;background:rgba(255,255,255,.05);border:1px solid var(--rule);
+    border-radius:9px;padding:3px;gap:2px}
+  .seg button{font-family:var(--sans);font-size:11.5px;font-weight:600;color:var(--ink-3);
+    background:transparent;border:0;padding:5px 11px;border-radius:6px;cursor:pointer;
+    transition:color .15s,background .15s;white-space:nowrap}
+  .seg button[aria-pressed="true"]{color:#04232A;background:var(--teal)}
+  .seg button:hover:not([aria-pressed="true"]){color:var(--ink)}
+  .play{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;
+    border-radius:10px;background:var(--teal);color:#04232A;border:0;cursor:pointer;flex:0 0 auto;
+    transition:background .15s}
+  .play:hover{background:var(--teal-hi)}
+  .play svg{width:14px;height:14px;display:block}
+  .deck input[type=range]{-webkit-appearance:none;appearance:none;height:4px;border-radius:3px;
+    background:linear-gradient(90deg,rgba(255,255,255,.16),rgba(168,57,91,.85));
+    outline:none;cursor:pointer;width:clamp(74px,9vw,116px)}
+  .deck input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;
+    border-radius:50%;background:var(--wine);border:2px solid #0B1120;cursor:pointer}
+  .deck input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;
+    background:var(--wine);border:2px solid #0B1120;cursor:pointer}
+  .deck .num{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--wine);
+    font-variant-numeric:tabular-nums;min-width:32px}
+  .deck .num.teal{color:var(--teal-hi)}
+  .gbtn{font-family:var(--mono);font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;
+    color:var(--ink-3);background:rgba(255,255,255,.05);border:1px solid var(--rule);
+    border-radius:9px;padding:7px 12px;cursor:pointer;transition:all .18s;white-space:nowrap}
+  .gbtn[aria-pressed="true"]{color:#04232A;background:var(--teal);border-color:var(--teal)}
+  .scrubwrap{display:inline-flex;align-items:center;gap:7px}
+  .scrubwrap input[type=range]{width:clamp(90px,13vw,190px);
+    background:linear-gradient(90deg,rgba(46,196,182,.55),rgba(255,255,255,.14))}
+  .scrubwrap input[type=range]::-webkit-slider-thumb{background:var(--teal)}
+  .scrubwrap input[type=range]::-moz-range-thumb{background:var(--teal)}
+
+  .jump{position:absolute;right:clamp(16px,2.4vw,34px);bottom:16px;
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;
+    color:var(--ink-3);background:transparent;border:1px solid var(--rule);border-radius:8px;
+    padding:7px 12px;cursor:pointer;transition:all .18s}
+  .jump:hover{color:var(--ink);border-color:var(--ink-3)}
+
+  /* ---------- colophon ---------- */
+  .colophon{position:relative;z-index:2;background:var(--field-2);
+    border-top:1px solid var(--rule);padding:clamp(40px,7vh,84px) clamp(18px,4vw,60px)}
+  .col-in{max-width:1080px;margin:0 auto}
+  .colophon h2{font-size:clamp(20px,2.4vw,27px);font-weight:600;letter-spacing:-.015em;
+    margin:0 0 6px;color:var(--ink)}
+  .colophon .eyebrow{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--teal);margin:0 0 10px}
+  .colophon p{color:var(--ink-2);font-size:14.5px;max-width:68ch;margin:0 0 14px}
+  .colophon a{color:var(--teal-hi);text-underline-offset:3px}
+  .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));
+    gap:clamp(18px,3vw,38px);margin-top:clamp(24px,4vh,42px)}
+  .cols h3{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--ink-3);margin:0 0 11px;padding-bottom:9px;
+    border-bottom:1px solid var(--rule-soft)}
+  .cols p{font-size:13.5px;margin:0 0 10px}
+  .ftab{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12px;
+    font-variant-numeric:tabular-nums;margin:6px 0 4px}
+  .ftab th{text-align:left;font-weight:600;color:var(--ink-3);font-size:9.5px;letter-spacing:.14em;
+    text-transform:uppercase;padding:0 10px 8px 0;border-bottom:1px solid var(--rule-soft)}
+  .ftab th:not(:first-child),.ftab td:not(:first-child){text-align:right}
+  .ftab td{padding:7px 10px 7px 0;color:var(--ink-2);border-bottom:1px solid var(--rule-soft)}
+  .ftab td:first-child{font-family:var(--sans);font-size:13px;color:var(--ink)}
+  .ftab .hi{color:var(--teal-hi);font-weight:600}
+  .ftab .lo{color:var(--gold);font-weight:600}
+  .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+  .links a{font-family:var(--mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--ink-2);border:1px solid var(--rule);border-radius:9px;padding:10px 15px;
+    text-decoration:none;transition:all .18s;display:inline-flex;align-items:center;gap:8px}
+  .links a:hover{color:var(--teal-hi);border-color:rgba(46,196,182,.45);background:rgba(46,196,182,.07)}
+  .fine{margin-top:clamp(26px,4vh,44px);padding-top:18px;border-top:1px solid var(--rule-soft);
+    font-family:var(--mono);font-size:10.5px;line-height:1.75;color:var(--ink-3);max-width:96ch}
+
+  /* ---------- narrow: the field cannot be squeezed, so it is stacked ----------
+     Below 780px the canvas takes the top half of the stage and the act copy
+     gets its own opaque panel underneath, instead of lying over the gates. */
+  @media (max-width:780px){
+    .hud{padding:13px 14px}
+    .acts{left:0;right:0;bottom:0;max-width:none;z-index:3;
+      padding:20px 14px calc(env(safe-area-inset-bottom,0px) + 126px);
+      background:linear-gradient(180deg,rgba(11,17,32,0) 0,rgba(11,17,32,.97) 13%,#0B1120 34%)}
+    .act .no{margin-bottom:7px}
+    .act h2{font-size:clamp(20px,5.6vw,26px);margin-bottom:9px}
+    .act p{font-size:13.5px;max-width:none}
+    .ribbon{z-index:4;position:relative}
+    .tally{display:grid;grid-template-columns:repeat(3,1fr);gap:9px 10px;width:100%;
+      font-size:9px;letter-spacing:.09em}
+    .tally b{font-size:17px;margin-top:1px}
+    .tally .t-as{border-right:0;padding-right:0}
+    .key{display:none}
+    .cue{bottom:auto;top:calc(50% - 26px)}
+    .jump{bottom:auto;top:76px;right:14px;padding:6px 9px;font-size:9px;z-index:6}
+    .deck{gap:8px;padding:8px 10px;bottom:clamp(104px,13vh,132px);
+      max-width:calc(100vw - 20px)}
+    .deck .scrubwrap{display:none}
+    .deck .lbl{display:none}
+  }
+  @media (max-width:780px) and (orientation:landscape){
+    .acts{padding-bottom:108px}
+    .act h2{font-size:19px}
+    .act p{font-size:12.5px}
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#tower-controls">Skip the theatre, go to the controls</a>
+
+<div class="stage-wrap" id="stage-wrap">
+  <div class="stage">
+    <canvas id="sky" role="img" aria-label="Animated field of fifty-two evaluations departing an evaluation unit toward nine decision gates."></canvas>
+
+    <div class="hud">
+      <div class="hud-top">
+        <div>
+          <span class="wk" id="wk">000<small>week of 208</small></span>
+        </div>
+        <div class="hud-right">
+          <span class="mark">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <rect x="7" y="7" width="3.5" height="18" rx="1" fill="#2EC4B6"/>
+              <path d="M10.5 7h7c4.5 0 8 3 8 7.5s-3.5 7.5-8 7.5h-7" fill="none" stroke="#2EC4B6" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="24" cy="25" r="1.5" fill="#2EC4B6" opacity=".5"/>
+            </svg>
+            Praxis · departures
+          </span>
+          <span class="scen" id="scen">Baseline rules</span>
+        </div>
+      </div>
+
+      <div class="hud-mid"></div>
+
+      <div class="ribbon">
+        <div class="tally">
+          <span class="t-as">As of week<b id="t-as">000</b></span>
+          <span class="t-land">Arrived in time<b id="t-land">0</b></span>
+          <span class="t-air">In the air<b id="t-air">0</b></span>
+          <span class="t-hold">Circling<b id="t-hold">0</b></span>
+          <span class="t-div">Arrived too late<b id="t-div">0</b></span>
+          <span class="t-use">Informed a decision<b id="t-use">0</b></span>
+        </div>
+        <div class="key" id="key"></div>
+      </div>
+    </div>
+
+    <div class="acts" id="acts"></div>
+
+    <div class="cue" id="cue">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M8 2v11M3.5 9l4.5 4.5L12.5 9"/>
+      </svg>
+      Scroll
+    </div>
+
+    <button class="jump" id="jump">Skip to free play</button>
+
+    <div class="deck" id="tower-controls" role="group" aria-label="Simulation controls">
+      <button class="play" id="play" aria-label="Play"><svg id="play-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg></button>
+      <div class="seg" role="group" aria-label="Rule set">
+        <button id="sc-baseline" aria-pressed="true">Baseline</button>
+        <button id="sc-redesign" aria-pressed="false">Full redesign</button>
+      </div>
+      <div class="grp">
+        <span class="lbl" id="lam-lbl">&#955; discount</span>
+        <input type="range" id="lam" min="0" max="1" step="0.05" value="0" aria-labelledby="lam-lbl">
+        <span class="num" id="lam-v">0.00</span>
+      </div>
+      <button class="gbtn" id="guard" aria-pressed="false">Guard off</button>
+      <div class="scrubwrap">
+        <input type="range" id="scrub" min="0" max="207" step="1" value="0" aria-label="Week">
+        <span class="num teal" id="scrub-v">000</span>
+      </div>
+    </div>
+
+    <p class="sr" id="live" role="status" aria-live="polite"></p>
+  </div>
+</div>
+
+<section class="colophon">
+  <div class="col-in">
+    <p class="eyebrow">What you were watching</p>
+    <h2>Fifty-two evaluations, nine gates, two hundred and eight weeks</h2>
+    <p>Every evaluation in this model is racing a decision window it can only inform while that
+      window is still open. Arriving in time is the first hurdle. The second is being believed:
+      a user who reads an evaluation as co-produced discounts its independence, and that discount
+      is priced by the &#955; dial. The guard is the reform that protects how involvement is read.</p>
+    <p>The finding the theatre is built around is the one below. Under baseline rules the &#955;
+      dial changes nothing, because almost nothing survives long enough to be judged. It is only
+      once the redesign fixes timing that credibility starts to cost anything at all.
+      <b>A credibility problem is a luxury you earn by first fixing timing.</b></p>
+
+    <table class="ftab" id="ftab">
+      <caption class="sr">Outcomes of 52 commissioned evaluations under each rule set</caption>
+      <thead><tr><th scope="col">Of 52 commissioned</th><th scope="col">Baseline</th><th scope="col">Full redesign</th></tr></thead>
+      <tbody id="ftab-b"></tbody>
+    </table>
+
+    <div class="cols">
+      <div>
+        <h3>The model</h3>
+        <p>One seeded run of <span style="font-family:var(--mono)">eval_use_abm_v3</span> with
+          coupled wiring. The theatre draws all fifty-two commissioned evaluations; the row-based
+          player draws every second one so its rows stay legible.</p>
+        <p>The credibility gate is re-scored live and mirrors the model's gate-5 formula exactly:
+          &#961;&nbsp;=&nbsp;0.60, penalty cap 0.60, validation bonus 0.25.</p>
+      </div>
+      <div>
+        <h3>Reading the field</h3>
+        <p>A gate glows teal while its decision window is open and goes dark the week it shuts.
+          An evaluation still in the air when its gate goes dark enters a holding pattern and its
+          trail turns gold. It will still arrive. There will be nobody waiting.</p>
+        <p>Raising &#955; lowers a shutter across every gate. That shutter is the independence
+          discount, drawn at the size the formula gives it.</p>
+      </div>
+      <div>
+        <h3>Elsewhere</h3>
+        <div class="links">
+          <a href="../">The row player</a>
+          <a href="../../../workbench/">PRAXIS Workbench</a>
+          <a href="../../../">PRAXIS</a>
+        </div>
+      </div>
+    </div>
+
+    <p class="fine">One seeded run, not an estimate. The statistics that matter come from 300-seed
+      averages, not this single trace. Costs elsewhere in this series use a US$350k average per
+      evaluation scaled by length; no costs are shown here. Every figure on this page is computed
+      from the model data at load time rather than written into the copy, so it cannot drift from
+      the model. Built by Emmanuel Nene Odjidja &#183; PRAXIS AI for Good Lab.</p>
+  </div>
+</section>
+
+<script>
