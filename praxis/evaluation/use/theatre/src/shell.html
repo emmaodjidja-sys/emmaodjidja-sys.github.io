@@ -232,8 +232,17 @@
   @media (max-width:780px){
     .hud{padding:13px 14px}
     .acts{left:0;right:0;bottom:0;max-width:none;z-index:3;
-      padding:20px 14px calc(env(safe-area-inset-bottom,0px) + 168px);
+      padding:20px 14px calc(env(safe-area-inset-bottom,0px) + 176px);
       background:linear-gradient(180deg,rgba(11,17,32,0) 0,rgba(11,17,32,.97) 13%,#0B1120 34%)}
+    /* the settled clearance under the act copy at this width is tight enough
+       (measured at only a few px) that the base entrance's 14px downward
+       slide (see the base .act rule above) drives the paragraph straight
+       into the tally ribbon during the transition, not just at rest. Below
+       780px the reveal is opacity only: the off state's transform is pinned
+       to the same "none" the .on state already settles to, so the panel
+       never moves, it only fades in, and the 8px bump above gives the
+       settled state real clearance instead of a coincidence of a few px. */
+    .act{transform:none}
     .act .no{margin-bottom:7px}
     .act h2{font-size:clamp(20px,5.6vw,26px);margin-bottom:9px}
     .act p{font-size:13.5px;max-width:none}
