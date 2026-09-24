@@ -364,7 +364,7 @@ function frame(now){
 
   aimCamera();
   stepCamera(dt);
-  fxUpdate(dt);
+  POOL.update(dt);
   draw();
   hud();
   requestAnimationFrame(frame);

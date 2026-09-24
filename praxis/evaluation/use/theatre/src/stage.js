@@ -101,30 +101,31 @@ function makePool(cap){
 }
 const POOL = makePool(600);
 
-/* ---------- one-shot FX: expanding rings ---------- */
-const FX = { rings: [] };
-function fxRing(x, y, r1, color, width){
-  if(reduce) return;
-  if(FX.rings.length > 40) FX.rings.shift();
-  FX.rings.push({ x, y, r0: 2, r1, t: 0, ttl: .9, color, width: width || 1.6 });
-}
-function fxUpdate(dt){
-  POOL.update(dt);
-  for(let i = FX.rings.length - 1; i >= 0; i--){
-    const r = FX.rings[i];
-    r.t += dt;
-    if(r.t >= r.ttl) FX.rings.splice(i, 1);
-  }
-}
-function fxDraw(){
-  for(const r of FX.rings){
-    const u = r.t / r.ttl;
-    ctx.globalAlpha = (1 - u) * .8;
-    ctx.strokeStyle = r.color; ctx.lineWidth = r.width * (1 - u * .5);
-    ctx.beginPath(); ctx.arc(r.x, r.y, r.r0 + (r.r1 - r.r0) * (1 - Math.pow(1 - u, 3)), 0, 6.2832);
-    ctx.stroke();
-  }
+/* ---------- event rings: pure functions of the week, nothing stored ----------
+   An event fires once at sim week E. While w - E sits inside a short forward
+   window, the ring is drawn directly from that delta: radius and alpha are a
+   closed-form function of (w - E). Nothing is pushed into an array, nothing
+   is aged per frame, there is no per-frame state at all.
+
+   This replaces the old fxRing, which pushed a new transient object into a
+   40-entry array on EVERY frame its trigger condition held, rather than once
+   per event. Parking the clock inside a trigger window saturated that array
+   in about 120ms and turned a discrete event into a static bullseye of
+   concentric rings; the same stacking happened on any large scroll jump,
+   because the eased wShown chase sweeps through intermediate trigger weeks
+   on its way to the target. Deriving the ring purely from (w - E) cannot
+   stack no matter how the clock moves (parked, jumped, or scrubbed
+   backward), and it reproduces byte-identically at a given w, which is the
+   same scrub-exactness discipline the rest of the field already follows. */
+function ring(x, y, r, alpha, color, width){
+  ctx.globalAlpha = alpha; ctx.strokeStyle = color; ctx.lineWidth = width;
+  ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.stroke();
   ctx.globalAlpha = 1;
+}
+function eventRing(x, y, d, win, r1, color, width){
+  if(reduce || d < 0 || d >= win) return;
+  const u = d / win;
+  ring(x, y, 2 + (r1 - 2) * (1 - Math.pow(1 - u, 3)), (1 - u) * .8, color, (width || 1.6) * (1 - u * .5));
 }
 
 function layout(){
@@ -254,15 +255,20 @@ function scrims(){
 function drawGateScrim(){
   if(state.tower || state.act !== 3 || L.narrow) return;
   const u = state.actU || 0;
+  /* the real gate column extent, not the full field height: L.gh is
+     gSpan/9 (see layout()), so L.gh*9 recovers gSpan exactly. Using L.fh
+     here previously let the scrim bleed past the ninth gate into the haze
+     and void box below it. */
+  const colH = L.gh * 9;
   const drop = clamp(u * 1.4, 0, 1);
   const sx = L.gateX - 18, sw = W - sx;
-  const g = ctx.createLinearGradient(0, L.top, 0, L.top + L.fh * drop);
+  const g = ctx.createLinearGradient(0, L.gTop, 0, L.gTop + colH * drop);
   g.addColorStop(0, 'rgba(' + rgbOf(COL.credibility_fail).join(',') + ',.16)');
   g.addColorStop(1, 'rgba(' + rgbOf(COL.credibility_fail).join(',') + ',.02)');
   ctx.fillStyle = g;
-  ctx.fillRect(sx, L.top - 8, sw, L.fh * drop + 8);
+  ctx.fillRect(sx, L.gTop - 8, sw, colH * drop + 8);
   ctx.strokeStyle = 'rgba(200,90,126,.5)'; ctx.lineWidth = 1;
-  ctx.beginPath(); ctx.moveTo(sx, L.top + L.fh * drop); ctx.lineTo(sx + sw, L.top + L.fh * drop); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(sx, L.gTop + colH * drop); ctx.lineTo(sx + sw, L.gTop + colH * drop); ctx.stroke();
 }
 
 /* the full-screen grade: a per-act colour wash, act four's desaturation, and
@@ -456,10 +462,14 @@ function drawHaze(w){
     ctx.globalAlpha = 1;
   }
 
-  if(!reduce){
-    const fresh = E.some(e => e.user < 0 && Math.abs(w - e.arrival) < .6);
-    if(fresh) fxRing(cx, cy, L.hazeH * .7, 'rgba(107,71,99,.8)');
+  /* void implosion: drawn from the freshest ghost arrival's delta rather
+     than spawned as a transient, so it cannot pile up (named fix, see
+     eventRing above) */
+  let voidD = Infinity;
+  for(const e of E){
+    if(e.user < 0){ const d = w - e.arrival; if(d >= 0 && d < voidD) voidD = d; }
   }
+  eventRing(cx, cy, voidD, 1.2, L.hazeH * .7, 'rgba(107,71,99,.8)');
   ctx.save(); ctx.globalAlpha = n === 0 ? .3 : 1;
 
   ctx.setLineDash([5, 4]); ctx.lineWidth = open > 0 ? 1.5 : 1.1;
@@ -508,7 +518,8 @@ function drawGates(w){
        final half week of an open window and stays down when no window is open. */
     let shut = 1;
     if(open) shut = closing < .5 ? 1 - closing / .5 : 0;
-    const justShut = wins.some(iv => w - iv[1] > 0 && w - iv[1] < .7);
+    let shutD = Infinity;
+    for(const iv of wins){ const d = w - iv[1]; if(d >= 0 && d < shutD) shutD = d; }
 
     /* extruded slab: dark face, lighter top edge, engraved side.
        Face fill and border stroke ride `shut` continuously rather than
@@ -572,7 +583,7 @@ function drawGates(w){
          closing instant still reads as a distinct event and not just the
          tail of a fade. Colour comes from COL.timing_miss's own channels
          rather than a raw hex duplicate. */
-      if(justShut && !reduce) fxRing(g.x + g.w * .5, g.cy, g.w * .62, 'rgba(' + rgbOf(COL.timing_miss).join(',') + ',.95)', 2.4);
+      eventRing(g.x + g.w * .5, g.cy, shutD, .7, g.w * .62, 'rgba(' + rgbOf(COL.timing_miss).join(',') + ',.95)', 2.4);
     }
 
     /* lambda discount overlay: unchanged semantics, drawn over the slab */
@@ -654,10 +665,11 @@ function drawUnit(w){
 
   /* a pulse on the week an evaluation is commissioned */
   const justOut = sc.evals.some(e => Math.abs(w - e.commission) < .9);
-  if(justOut && !reduce){
-    drawSprite(SPR.tealHi, L.src.x, L.src.y, hh * 1.1, .5);
-    fxRing(L.src.x, L.src.y, hh * .9, 'rgba(94,234,212,.7)');
-  }
+  if(justOut && !reduce) drawSprite(SPR.tealHi, L.src.x, L.src.y, hh * 1.1, .5);
+  /* departure ring: drawn from the nearest commission delta (named fix) */
+  let outD = Infinity;
+  for(const e of sc.evals){ const d = w - e.commission; if(d >= 0 && d < outD) outD = d; }
+  eventRing(L.src.x, L.src.y, outD, 1.8, hh * .9, 'rgba(94,234,212,.7)');
   /* the standing beacon: a quiet breathing glow at the mouth */
   drawSprite(SPR.teal, L.src.x, L.src.y, hh * .55,
              reduce ? .28 : .22 + .1 * Math.sin(T * 1.3));
@@ -734,7 +746,9 @@ function drawFlights(w){
         ctx.strokeStyle = 'rgba(94,234,212,' + (k * .55) + ')';
         ctx.lineWidth = 1.4;
         ctx.beginPath(); ctx.moveTo(gb.x + gb.w, gb.cy); ctx.lineTo(at.x, at.y); ctx.stroke();
-        if(!reduce && Math.abs(w - e.arrival) < .6) fxRing(at.x, at.y, 26, 'rgba(94,234,212,.9)');
+        /* landing burst: drawn from this evaluation's own arrival delta
+           (named fix); no transient object, cannot pile up */
+        eventRing(at.x, at.y, w - e.arrival, 1.2, 26, 'rgba(94,234,212,.9)');
       }
       continue;
     }
@@ -748,7 +762,13 @@ function drawFlights(w){
 
     if(holding){
       const r = Math.min(15, L.fh * .03);
-      const ph = reduce ? e.ix : T * 1.15 + e.ix * .7;
+      /* orbit phase is a function of the week, not the wall clock (named
+         fix): everything else in a holding pattern already derives from w,
+         and driving this one term from T made it the sole non-transient
+         thing on the field that failed to reproduce when scrubbing away
+         from a position and back. .105 rad/week matches the old visual
+         rate (1.15 rad/sec) at the free-play playback speed of 11 weeks/sec. */
+      const ph = reduce ? e.ix : w * .105 + e.ix * .7;
       px = base.x + Math.cos(ph) * r * 1.5;
       py = base.y + Math.sin(ph) * r;
       ang = Math.atan2(Math.cos(ph) * r, -Math.sin(ph) * r * 1.5) + Math.PI;
@@ -795,7 +815,15 @@ function drawFlights(w){
     const boost = sweepBoost(px, py);
     const spr = holding ? (ramp > .55 ? SPR.wine : SPR.gold) : SPR.teal;
     drawSprite(spr, px, py, sz * (4.2 + boost * 2), .5 + boost * .35);
-    if(boost > .6 && !reduce) fxRing(px, py, 14, 'rgba(94,234,212,.5)', 1);
+    /* radar sweep ping: boost is already a pure function of w and this
+       comet's position (via sweepAngle(w)), so it is drawn directly rather
+       than spawning a transient (named fix); this is the one call site
+       that was not week-delta based at all, since the sweep repeats every
+       revolution rather than firing once. */
+    if(!reduce && boost > .6){
+      const su = (boost - .6) / .4;
+      ring(px, py, 14 * (.5 + .5 * su), su * .5, 'rgba(94,234,212,.5)', 1);
+    }
     ctx.save(); ctx.translate(px, py); ctx.rotate(ang);
     ctx.fillStyle = holding ? mix(COL.timing_miss, failHex, ramp) : TEAL_HI;
     ctx.beginPath();
@@ -952,7 +980,6 @@ function draw(){
   drawGates(w);
   drawFlights(w);
   POOL.draw();
-  fxDraw();
   drawUnit(w);
   drawExemplar(w, state.exAlpha || 0);
   drawGateScrim();
