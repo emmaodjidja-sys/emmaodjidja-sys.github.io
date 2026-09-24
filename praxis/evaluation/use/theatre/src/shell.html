@@ -266,10 +266,16 @@
        clear the tally ribbon above it is close to constant regardless of
        viewport height: the tally is itself bottom-anchored at a near-fixed
        distance from the viewport edge. 104-132px measured about 8-48px of
-       real overlap into the tally's top row across all three audited
-       narrow sizes (420x800, 780x1000, 780x420); 160-190px clears all three
-       with margin. */
-    .deck{gap:8px;padding:8px 10px;bottom:clamp(160px,17vh,190px);
+       real overlap into the tally's top row across the three sizes first
+       audited (420x800, 780x1000, 780x420); 160-190px cleared all three
+       with margin. Narrower than that, below roughly 420px wide, the
+       tally's own labels wrap to an extra line and add about 13px to its
+       height that those three sizes did not have to budget for, which put
+       400x800 and 360x740 a few px into the ribbon at a 160px floor.
+       Raising the floor to 170px restores clearance there without moving
+       the already comfortable sizes, since each of those already sits at
+       or above 170px once the floor is raised. */
+    .deck{gap:8px;padding:8px 10px;bottom:clamp(170px,17vh,190px);
       max-width:calc(100vw - 20px)}
     .deck .scrubwrap{display:none}
     .deck .lbl{display:none}
