@@ -1323,14 +1323,25 @@ function drawGates(w){
       ctx.fillRect(g.x + g.w - 9 - k3 * (dw + 2), g.y + 4, dw, dw);
     }
 
-    /* docked cells: lit inside the slab bottom */
-    const docked = sc.evals.filter(e => e.user === u && e.resolve != null &&
-      w >= e.resolve && e.outcome === 'used');
+    /* docked cells: every resolved evaluation at this gate, lit inside the
+       slab bottom and coloured by its actual outcome from the established
+       COL failure ramp, not just the ones that landed well. Showing only
+       'used' cells here made every gate read as good news during act four,
+       the one act about things going wrong: at lambda 0.60 most of a
+       redesign gate's resolved evaluations are credibility_fail, and that
+       has to be visible in the slab, not just in the tally ribbon. */
+    const docked = sc.evals.filter(e => e.user === u && e.resolve != null && w >= e.resolve);
     docked.forEach((e, i) => {
       const dx = g.x + 13 + i * 6.5, dy = g.y + g.h - 4.5;
       if(dx > g.x + g.w - 14) return;
-      ctx.fillStyle = TEAL_HI; ctx.fillRect(dx, dy - 3, 3.4, 3.4);
-      if(!reduce && Math.abs(w - e.resolve) < .6) drawSprite(SPR.tealHi, dx + 1.7, dy - 1.3, 8, .8);
+      ctx.fillStyle = COL[e.outcome] || COL.pending;
+      ctx.fillRect(dx, dy - 3, 3.4, 3.4);
+      if(!reduce && Math.abs(w - e.resolve) < .6){
+        const spr = e.outcome === 'used' ? SPR.tealHi
+                  : (e.outcome === 'credibility_fail' || e.outcome === 'relationship_severed') ? SPR.wine
+                  : SPR.gold;
+        drawSprite(spr, dx + 1.7, dy - 1.3, 8, .8);
+      }
     });
   }
 }
