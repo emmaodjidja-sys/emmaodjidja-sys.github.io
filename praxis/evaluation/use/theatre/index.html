@@ -906,32 +906,47 @@ function scrims(){
   }
 }
 
-/* the act four scrim: the lambda shutter descending over the gate column.
-   Drawn WHILE the camera transform is still active (called from inside the
-   applyCamera() block in draw(), unlike drawGrade below), because act four's
-   whole point is a push-in that recentres the gate column on screen; a
-   screen-space rect anchored on the untransformed L.gateX would stay
-   pinned at the gate column's un-panned position and miss the column by a
-   few hundred pixels once the camera has zoomed and recentred on it. This
-   is a purely decorative overlay, separate from the real lambda discount
-   gradient drawn per-gate in drawGates, and never touches its geometry. */
+/* the act four/five scrim: a shutter descending over the gate column in act
+   four, then lifting partway across act five. Drawn WHILE the camera
+   transform is still active (called from inside the applyCamera() block in
+   draw(), unlike drawGrade below), because act four's whole point is a
+   push-in that recentres the gate column on screen; a screen-space rect
+   anchored on the untransformed L.gateX would stay pinned at the gate
+   column's un-panned position and miss the column by a few hundred pixels
+   once the camera has zoomed and recentred on it. This is a purely
+   decorative overlay, a loss of light rather than a measurement, and never
+   touches the real lambda discount gradient drawn per-gate in drawGates.
+
+   It used to wash the column in COL.credibility_fail (the same wine/pink
+   the real per-gate penalty overlay uses) and draw its own pink boundary
+   rule, so the composed frame carried ten pink rules where only nine were
+   real: nine faithful readouts of penaltyAt(inv,lam,guard)*g.h, and one
+   mood with no model quantity behind it, in a colour that told the viewer
+   it was data. The shutter is now a neutral darkening (no hue from the
+   failure ramp at all) with no boundary rule of its own, so every pink
+   rule left in frame is the real one. */
 function drawGateScrim(){
-  if(state.tower || state.act !== 3 || L.narrow) return;
+  if(state.tower || L.narrow) return;
+  if(state.act !== 3 && state.act !== 4) return;
   const u = state.actU || 0;
   /* the real gate column extent, not the full field height: L.gh is
      gSpan/9 (see layout()), so L.gh*9 recovers gSpan exactly. Using L.fh
      here previously let the scrim bleed past the ninth gate into the haze
      and void box below it. */
   const colH = L.gh * 9;
-  const drop = clamp(u * 1.4, 0, 1);
+  /* act four: the shutter drops from nothing to fully down over the first
+     five-sevenths of the act. Act five: it lifts from fully down to 35%
+     down over roughly the first three-quarters of the act, then holds
+     there rather than snapping to nothing at the act boundary, so the
+     act four -> five transition reads as a lift, not a cut. */
+  const drop = state.act === 3 ? clamp(u * 1.4, 0, 1) : lerp(1, .35, clamp(u * 1.3, 0, 1));
+  if(drop <= .002) return;
   const sx = L.gateX - 18, sw = W - sx;
   const g = ctx.createLinearGradient(0, L.gTop, 0, L.gTop + colH * drop);
-  g.addColorStop(0, 'rgba(' + rgbOf(COL.credibility_fail).join(',') + ',.16)');
-  g.addColorStop(1, 'rgba(' + rgbOf(COL.credibility_fail).join(',') + ',.02)');
+  g.addColorStop(0, 'rgba(6,10,20,.36)');
+  g.addColorStop(1, 'rgba(6,10,20,.05)');
   ctx.fillStyle = g;
   ctx.fillRect(sx, L.gTop - 8, sw, colH * drop + 8);
-  ctx.strokeStyle = 'rgba(200,90,126,.5)'; ctx.lineWidth = 1;
-  ctx.beginPath(); ctx.moveTo(sx, L.gTop + colH * drop); ctx.lineTo(sx + sw, L.gTop + colH * drop); ctx.stroke();
 }
 
 /* the full-screen grade: a per-act colour wash, act four's desaturation, and
