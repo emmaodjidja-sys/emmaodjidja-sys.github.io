@@ -67,6 +67,9 @@
     font-variant-numeric:tabular-nums;display:block}
   .wk small{display:block;font-size:clamp(8.5px,1vw,10.5px);font-weight:500;letter-spacing:.2em;
     text-transform:uppercase;color:var(--ink-3);margin-top:7px}
+  .tc{width:clamp(120px,12vw,190px);height:2px;background:rgba(148,178,214,.15);
+    margin-top:9px;border-radius:1px;overflow:hidden}
+  .tc i{display:block;height:100%;width:0;background:var(--teal);border-radius:1px}
   .hud-right{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
   .mark{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11px;
     font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2)}
@@ -95,15 +98,31 @@
   .act .fig.bad{color:var(--gold)}
   @media (prefers-reduced-motion: reduce){.act{transition:none}}
 
+  /* the act numeral: a watermark set behind the copy, inside the act's own
+     stacking context so it never drops behind the canvas or the page field */
+  .act{padding-left:0}
+  .act::before{content:attr(data-roman);position:absolute;left:-10px;top:-58px;z-index:-1;
+    font-family:var(--mono);font-weight:700;font-size:clamp(90px,11vw,150px);line-height:1;
+    color:transparent;-webkit-text-stroke:1px rgba(148,178,214,.10);pointer-events:none}
+  .act h2 .ln{display:block;opacity:0;transform:translateY(12px);
+    transition:opacity .5s ease,transform .5s ease}
+  .act.on h2 .ln{opacity:1;transform:none}
+  .act.on h2 .ln:nth-child(2){transition-delay:.09s}
+  @media (prefers-reduced-motion: reduce){.act h2 .ln{transition:none}}
+
   /* ---------- bottom ribbon: the running score ---------- */
   .ribbon{flex:0 0 auto;display:flex;align-items:flex-end;justify-content:space-between;
     gap:18px;flex-wrap:wrap}
-  .tally{display:flex;gap:clamp(12px,2vw,26px);font-family:var(--mono);font-size:10px;
-    letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+  .tally{display:flex;gap:clamp(8px,1.2vw,14px);font-family:var(--mono);font-size:9.5px;
+    letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+  .tally>span{background:rgba(14,23,41,.55);border:1px solid var(--rule-soft);
+    border-radius:9px;padding:8px 12px;backdrop-filter:blur(5px)}
   .tally b{display:block;font-size:clamp(15px,1.9vw,21px);letter-spacing:-.01em;color:var(--ink);
-    font-variant-numeric:tabular-nums;margin-top:3px;text-transform:none}
-  .tally .t-as{color:var(--ink-3);opacity:.85;padding-right:clamp(4px,1vw,12px);
-    border-right:1px solid var(--rule-soft)}
+    font-variant-numeric:tabular-nums;margin-top:3px;text-transform:none;
+    transition:transform .18s ease}
+  .tally b.tick{transform:scale(1.18)}
+  @media (prefers-reduced-motion: reduce){.tally b{transition:none}.tally b.tick{transform:none}}
+  .tally .t-as{border-right:1px solid var(--rule-soft)}
   .tally .t-as b{color:var(--ink-2);font-weight:500}
   .tally .t-land b{color:var(--teal-hi)}
   .tally .t-hold b{color:var(--gold)}
@@ -213,7 +232,7 @@
   @media (max-width:780px){
     .hud{padding:13px 14px}
     .acts{left:0;right:0;bottom:0;max-width:none;z-index:3;
-      padding:20px 14px calc(env(safe-area-inset-bottom,0px) + 126px);
+      padding:20px 14px calc(env(safe-area-inset-bottom,0px) + 168px);
       background:linear-gradient(180deg,rgba(11,17,32,0) 0,rgba(11,17,32,.97) 13%,#0B1120 34%)}
     .act .no{margin-bottom:7px}
     .act h2{font-size:clamp(20px,5.6vw,26px);margin-bottom:9px}
@@ -232,7 +251,7 @@
     .deck .lbl{display:none}
   }
   @media (max-width:780px) and (orientation:landscape){
-    .acts{padding-bottom:108px}
+    .acts{padding-bottom:148px}
     .act h2{font-size:19px}
     .act p{font-size:12.5px}
   }
@@ -250,6 +269,7 @@
       <div class="hud-top">
         <div>
           <span class="wk" id="wk">000<small>week of 208</small></span>
+          <div class="tc" aria-hidden="true"><i id="tc-i"></i></div>
         </div>
         <div class="hud-right">
           <span class="mark">

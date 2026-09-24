@@ -13,7 +13,7 @@ const ACTS = [
     cam:[{z:1.26, cx:()=>W*.34, cy:()=>L.src.y+L.fh*.10}, {z:1.02, cx:()=>W*.5, cy:()=>(L.top+L.bot)/2}],
     grade:{tint:'rgba(' + rgbOf(TEAL).join(',') + ',.04)', desat:0},
     no:'Act one · the commission',
-    h:'Fifty-two evaluations leave the building',
+    h:'Fifty-two evaluations | leave the building',
     p:`One every four weeks, each aimed at a real decision. The unit is busy and the
        commissioner is hopeful. Under baseline rules the median evaluation takes
        ${f(B.durMed + ' weeks')} to deliver.` },
@@ -22,7 +22,7 @@ const ACTS = [
     cam:[{z:1.0, cx:()=>W*.5, cy:()=>(L.top+L.bot)/2}, {z:1.07, cx:()=>W*.58, cy:()=>(L.top+L.bot)/2}],
     grade:{tint:'rgba(' + rgbOf(COL.timing_miss).join(',') + ',.03)', desat:0},
     no:'Act two · the race',
-    h:'Each one is racing a gate that will close',
+    h:'Each one is racing | a gate that will close',
     p:`A gate glows while its window is open and goes dark the week it shuts. An
        evaluation still airborne when that happens enters a holding pattern. Across
        the run ${fb(B.late)} of the ${B.n} arrive after their gate has gone dark, a
@@ -33,7 +33,7 @@ const ACTS = [
     cam:[{z:1.0, cx:()=>W*.5, cy:()=>(L.top+L.bot)/2}, {z:1.0, cx:()=>W*.5, cy:()=>(L.top+L.bot)/2}],
     grade:{tint:'rgba(' + rgbOf(TEAL_HI).join(',') + ',.05)', desat:0},
     no:'Act three · the redesign',
-    h:'Shorten the work. Name the user.',
+    h:'Shorten the work. | Name the user.',
     p:`The same seeded run, rewound to week zero and replayed under redesign rules.
        Median delivery falls from ${B.durMed} weeks to ${f(R.durMed)}. Every evaluation
        now has a named user, the unassigned airspace empties, and ${f(R.used0)} of
@@ -43,7 +43,7 @@ const ACTS = [
     cam:[{z:1.05, cx:()=>L.gateX+L.gateW*.2, cy:()=>L.gTop+L.gh*4.2}, {z:1.16, cx:()=>L.gateX+L.gateW*.3, cy:()=>L.gTop+L.gh*4.2}],
     grade:{tint:'rgba(' + rgbOf(COL.credibility_fail).join(',') + ',.06)', desat:.45},
     no:'Act four · the turn',
-    h:'Arriving is not enough',
+    h:'Arriving | is not enough',
     p:`What makes the redesign fast is involvement: the unit works alongside the user.
        That same involvement is what a sceptic discounts. Price independence at
        ${fb('&#955; = 0.60')} and a shutter falls across every gate.
@@ -55,7 +55,7 @@ const ACTS = [
     cam:[{z:1.12, cx:()=>L.gateX+L.gateW*.25, cy:()=>L.gTop+L.gh*4.2}, {z:1.0, cx:()=>W*.5, cy:()=>(L.top+L.bot)/2}],
     grade:{tint:'rgba(' + rgbOf(TEAL).join(',') + ',.05)', desat:.1},
     no:'Act five · the guard',
-    h:'Keep the closeness. Protect the reading.',
+    h:'Keep the closeness. | Protect the reading.',
     p:`Transparent method, pre-committed questions, arms-length quality assurance.
        The guard neutralises ${f('&#961; = 0.60')} of the discount without undoing the
        involvement that made the work fast. ${fb(R.used6)} returns to ${f(R.used6g)}.` }
@@ -63,11 +63,15 @@ const ACTS = [
 const TOWER_S = ACTS[ACTS.length - 1].s1;
 
 /* ---------- act panels ---------- */
+const ROMAN = ['I','II','III','IV','V'];
 const actsEl = document.getElementById('acts');
 ACTS.forEach((a, i) => {
   const d = document.createElement('div');
   d.className = 'act'; d.id = 'act-' + i;
-  d.innerHTML = `<p class="no">${a.no}</p><h2>${a.h}</h2><p>${a.p}</p>`;
+  d.dataset.roman = ROMAN[i] || '';
+  d.innerHTML = `<p class="no">${a.no}</p><h2>${
+    (a.h.includes('|') ? a.h.split('|') : [a.h]).map(t => `<span class="ln">${t.trim()}</span>`).join('')
+  }</h2><p>${a.p}</p>`;
   actsEl.appendChild(d);
 });
 
@@ -106,6 +110,7 @@ const el = {
   land: document.getElementById('t-land'), air: document.getElementById('t-air'),
   hold: document.getElementById('t-hold'), div: document.getElementById('t-div'),
   use: document.getElementById('t-use'), as: document.getElementById('t-as'),
+  tc: document.getElementById('tc-i'),
   cue: document.getElementById('cue'),
   deck: document.getElementById('tower-controls'), live: document.getElementById('live'),
   lam: document.getElementById('lam'), lamV: document.getElementById('lam-v'),
@@ -115,15 +120,25 @@ const el = {
   wrap: document.getElementById('stage-wrap')
 };
 
+/* hoisted rather than defined inside hud(), which runs every animation
+   frame: a fresh closure sixty times a second buys nothing here. */
+function setT(node, v){
+  if(node.textContent !== String(v)){
+    node.textContent = v;
+    node.classList.remove('tick'); void node.offsetWidth; node.classList.add('tick');
+  }
+}
+
 let lastAct = -1;
 function hud(){
   const w = state.wShown;
   el.wk.firstChild.nodeValue = pad3(w);
+  el.tc.style.width = (w / (H - 1) * 100) + '%';
   el.scen.textContent = state.scen === 'redesign' ? 'Full redesign' : 'Baseline rules';
   el.scen.classList.toggle('redesign', state.scen === 'redesign');
   const c = census(w);
-  el.air.textContent = c.air; el.hold.textContent = c.hold;
-  el.land.textContent = c.intime; el.div.textContent = c.late; el.use.textContent = c.used;
+  setT(el.air, c.air); setT(el.hold, c.hold);
+  setT(el.land, c.intime); setT(el.div, c.late); setT(el.use, c.used);
   el.as.textContent = pad3(w);
   el.lamV.textContent = state.lam.toFixed(2);
   el.guard.setAttribute('aria-pressed', String(state.guard));
@@ -140,9 +155,38 @@ function hud(){
       .classList.toggle('on', i === state.act && !state.tower));
     if(!state.tower && ACTS[state.act]){
       const a = ACTS[state.act];
-      el.live.textContent = a.no + '. ' + a.h + '. ' +
+      el.live.textContent = a.no + '. ' + a.h.replace(/\s*\|\s*/g, ' ') + '. ' +
         a.p.replace(/<[^>]+>/g, '').replace(/&#955;/g, 'lambda')
            .replace(/&#961;/g, 'rho').replace(/\s+/g, ' ').trim();
+    }
+
+    /* count the act's figures up from zero on entry. Each figure's true target
+       is captured once, in a data attribute, the first time this ever runs for
+       that node: if a viewer scrolls back into an act mid count-up the live
+       textContent is a partial value, and re-reading it as a fresh target would
+       leave the figure permanently short. Every restart also bumps a generation
+       token so a stale in-flight tick recognises itself as superseded and stops
+       writing, rather than fighting a newer count-up over the same node. */
+    const panel = document.getElementById('act-' + state.act);
+    if(panel && !reduce){
+      panel.querySelectorAll('.fig').forEach(fg => {
+        if(fg.dataset.target === undefined){
+          const m = fg.textContent.match(/^(\d+)(.*)$/);
+          if(!m) return;
+          fg.dataset.target = m[1];
+          fg.dataset.tail = m[2];
+        }
+        const target = parseInt(fg.dataset.target, 10), tail = fg.dataset.tail;
+        if(target < 2) return;
+        const gen = (fg._figGen = (fg._figGen || 0) + 1);
+        const t0 = performance.now(), dur = 700;
+        (function tick(now){
+          if(fg._figGen !== gen) return;
+          const u = clamp((now - t0) / dur, 0, 1);
+          fg.textContent = Math.round(target * (1 - Math.pow(1 - u, 3))) + tail;
+          if(u < 1) requestAnimationFrame(tick);
+        })(t0);
+      });
     }
   }
 }

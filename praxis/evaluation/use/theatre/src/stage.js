@@ -823,6 +823,10 @@ function drawStrip(w){
     const done = e.resolve != null && w >= e.resolve;
     ctx.fillStyle = done ? COL[e.outcome] : (w >= e.commission ? 'rgba(148,178,214,.22)' : 'rgba(148,178,214,.08)');
     ctx.fillRect(x, L.stripY, cw, L.stripH);
+    if(!reduce && done && Math.abs(w - e.resolve) < 1.2){
+      drawSprite(e.outcome === 'used' ? SPR.tealHi : SPR.gold,
+                 x + cw / 2, L.stripY + L.stripH / 2, 9, .8);
+    }
   }
   label('EACH OF THE ' + n + ' EVALUATIONS, IN ORDER OF COMMISSION',
         L.stripX, L.stripY - 7, fit(8), INK3, 'left', 500, .5);
