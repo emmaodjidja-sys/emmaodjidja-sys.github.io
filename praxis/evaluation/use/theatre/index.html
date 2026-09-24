@@ -763,7 +763,20 @@ function layout(){
 
   const narrow = W < 780;
   const PAD = clamp(W * .024, 18, 34);
-  const top = PAD + clamp(Hh * .14, 62, 108);
+  /* the shell's own CSS breakpoint (max-width:780px) is INCLUSIVE, so at
+     exactly W===780 the chrome is already in phone/narrow mode (the
+     skip/jump button relocates to a fixed top:76/height:26, bottom edge
+     102) while narrow (W<780) is still false, so this file keeps using the
+     wide, full-height field geometry underneath it. On a short landscape
+     viewport in that single-pixel gap (found at 780x420) GATE 1's label
+     then lands under that relocated button. Only in that gap, raise the
+     top floor enough to clear it (worked out from the field's screen-space
+     centring, screen_y = Hh/2 - fh/2 + top/2 when bot does not depend on
+     top, which holds for the wide bot formula below); every other width
+     keeps the original floor, since only this exact gap combines
+     wide-field geometry with a relocated button. */
+  const camGapAt780 = !narrow && W <= 780;
+  const top = PAD + clamp(Hh * .14, camGapAt780 ? 125 : 62, camGapAt780 ? 145 : 108);
   /* on narrow the act copy owns the bottom half of the stage in its own panel,
      so the field stops well short of it rather than being drawn underneath */
   const bot = narrow ? Math.max(top + 200, Hh * .52)
@@ -1319,7 +1332,7 @@ function drawUnit(w){
   const bx = x + 12, by = y + hh - 15, bw = ww - 24, bh = 4;
   ctx.fillStyle = 'rgba(148,178,214,.16)'; rr(bx, by, bw, bh, 2); ctx.fill();
   ctx.fillStyle = TEAL; rr(bx, by, Math.max(1, bw * bel), bh, 2); ctx.fill();
-  label('commissioner belief', bx, by - 5, fit(s - 1.6), INK3, 'left', 500, .4);
+  label('commissioner belief', bx, by - 5, fit(s - 1.6), INK3B, 'left', 500, .4);
   label(bel.toFixed(2), bx + bw, by - 5, fit(s - 1.2), INK2, 'right', 600);
 
   /* the spine down to the field */
@@ -1547,7 +1560,17 @@ const CAM = { x:0, y:0, z:1, tx:0, ty:0, tz:1 };
    returning 'undefined', so such a guard would misfire instead of guarding. */
 function aimCamera(){
   if(reduce){ CAM.tx = W / 2; CAM.ty = (L.top + L.bot) / 2; CAM.tz = 1; return; }
-  if(L.narrow || state.tower || state.act < 0 || !ACTS[state.act] || !ACTS[state.act].cam){
+  /* W <= 780, not L.narrow (W < 780): the shell's own CSS breakpoint is
+     inclusive of 780, so at exactly that width the chrome is already in
+     phone/narrow mode (compact deck, relocated jump button, stacked act
+     copy) while L.narrow would still say "wide". Camera zoom on top of
+     that narrow chrome pushed content above the CAM.y centre (starting
+     with GATE 1) upward on screen enough to collide with the relocated
+     jump button on short landscape phones (found at 780x420, Act Two,
+     zoom as mild as 1.002-1.05): matching the camera's cutoff to the CSS
+     breakpoint removes the interaction at its source instead of fighting
+     it with a layout offset. */
+  if(W <= 780 || state.tower || state.act < 0 || !ACTS[state.act] || !ACTS[state.act].cam){
     CAM.tx = W / 2; CAM.ty = (L.top + L.bot) / 2; CAM.tz = 1; return;
   }
   const a = ACTS[state.act];

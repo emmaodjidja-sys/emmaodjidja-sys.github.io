@@ -245,7 +245,18 @@
     .key{display:none}
     .cue{bottom:auto;top:calc(50% - 26px)}
     .jump{bottom:auto;top:76px;right:14px;padding:6px 9px;font-size:9px;z-index:6}
-    .deck{gap:8px;padding:8px 10px;bottom:clamp(104px,13vh,132px);
+    /* the deck's own height varies with how many rows its controls wrap to
+       (two rows on the narrowest phones, since even with the scrub slider
+       and its label hidden below, the play button, rule-set toggle, lambda
+       slider and guard button do not all fit on one row under ~440px), but
+       it grows UPWARD from this bottom offset, so the offset needed to
+       clear the tally ribbon above it is close to constant regardless of
+       viewport height: the tally is itself bottom-anchored at a near-fixed
+       distance from the viewport edge. 104-132px measured about 8-48px of
+       real overlap into the tally's top row across all three audited
+       narrow sizes (420x800, 780x1000, 780x420); 160-190px clears all three
+       with margin. */
+    .deck{gap:8px;padding:8px 10px;bottom:clamp(160px,17vh,190px);
       max-width:calc(100vw - 20px)}
     .deck .scrubwrap{display:none}
     .deck .lbl{display:none}

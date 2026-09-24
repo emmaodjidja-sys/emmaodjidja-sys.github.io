@@ -51,6 +51,11 @@ const LABEL = {
 const ORDER = ['used','timing_miss','attention_lost','relevance_miss','credibility_fail','relationship_severed'];
 
 const INK = '#E9F0F8', INK2 = '#A8BAD0', INK3 = '#6C819B';
+/* one step brighter than INK3, for the sole caption measured under WCAG AA's
+   4.5:1 small-text floor (the unit panel's "commissioner belief" label).
+   Not a general replacement for INK3, which is correct everywhere else it
+   is used; see stage.js drawUnit. */
+const INK3B = '#7E92AC';
 const RULE = 'rgba(148,178,214,.17)', RULE_SOFT = 'rgba(148,178,214,.085)';
 const TEAL = '#2EC4B6', TEAL_HI = '#5EEAD4', FIELD2 = '#0E1729';
 const MONO = '"JetBrains Mono",ui-monospace,Menlo,monospace';
