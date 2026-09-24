@@ -228,7 +228,11 @@
 
   /* ---------- narrow: the field cannot be squeezed, so it is stacked ----------
      Below 780px the canvas takes the top half of the stage and the act copy
-     gets its own opaque panel underneath, instead of lying over the gates. */
+     gets its own opaque panel underneath, instead of lying over the gates.
+     This 780px figure is mirrored by the NARROW_BP constant near the top of
+     src/stage.js (used there by layout() and aimCamera()). A stylesheet has
+     no way to read that constant back out, so the two must be moved
+     together by hand if this breakpoint ever changes. */
   @media (max-width:780px){
     .hud{padding:13px 14px}
     .acts{left:0;right:0;bottom:0;max-width:none;z-index:3;
@@ -270,6 +274,8 @@
     .deck .scrubwrap{display:none}
     .deck .lbl{display:none}
   }
+  /* same 780px figure as the narrow block above, same NARROW_BP mirror in
+     src/stage.js */
   @media (max-width:780px) and (orientation:landscape){
     .acts{padding-bottom:148px}
     .act h2{font-size:19px}

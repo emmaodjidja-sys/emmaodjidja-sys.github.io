@@ -8,6 +8,12 @@ const cv = document.getElementById('sky');
 const ctx = cv.getContext('2d');
 let W = 0, Hh = 0, DPR = 1;
 
+/* the narrow-layout breakpoint, single JS source of truth for layout() and
+   aimCamera() below. Mirrors the CSS media query @media (max-width:780px)
+   in src/shell.html; if one moves, the other must move with it, since
+   nothing at runtime reads the stylesheet back to keep them in step. */
+const NARROW_BP = 780;
+
 /* ---------- baked sprites: all glow comes from these, never shadowBlur ---------- */
 function bakeGlow(hex){
   const s = 96, c = document.createElement('canvas');
@@ -134,13 +140,13 @@ function layout(){
   W = Math.max(320, r.width); Hh = Math.max(360, r.height);
   cv.width = Math.round(W * DPR); cv.height = Math.round(Hh * DPR);
 
-  const narrow = W < 780;
+  const narrow = W < NARROW_BP;
   const PAD = clamp(W * .024, 18, 34);
-  /* the shell's own CSS breakpoint (max-width:780px) is INCLUSIVE, so at
-     exactly W===780 the chrome is already in phone/narrow mode (the
-     skip/jump button relocates to a fixed top:76/height:26, bottom edge
-     102) while narrow (W<780) is still false, so this file keeps using the
-     wide, full-height field geometry underneath it. On a short landscape
+  /* the shell's own CSS breakpoint (max-width:780px, NARROW_BP) is INCLUSIVE,
+     so at exactly W===NARROW_BP the chrome is already in phone/narrow mode
+     (the skip/jump button relocates to a fixed top:76/height:26, bottom edge
+     102) while narrow (W<NARROW_BP) is still false, so this file keeps using
+     the wide, full-height field geometry underneath it. On a short landscape
      viewport in that single-pixel gap (found at 780x420) GATE 1's label
      then lands under that relocated button. Only in that gap, raise the
      top floor enough to clear it (worked out from the field's screen-space
@@ -148,7 +154,7 @@ function layout(){
      top, which holds for the wide bot formula below); every other width
      keeps the original floor, since only this exact gap combines
      wide-field geometry with a relocated button. */
-  const camGapAt780 = !narrow && W <= 780;
+  const camGapAt780 = !narrow && W <= NARROW_BP;
   const top = PAD + clamp(Hh * .14, camGapAt780 ? 125 : 62, camGapAt780 ? 145 : 108);
   /* on narrow the act copy owns the bottom half of the stage in its own panel,
      so the field stops well short of it rather than being drawn underneath */
@@ -933,17 +939,17 @@ const CAM = { x:0, y:0, z:1, tx:0, ty:0, tz:1 };
    returning 'undefined', so such a guard would misfire instead of guarding. */
 function aimCamera(){
   if(reduce){ CAM.tx = W / 2; CAM.ty = (L.top + L.bot) / 2; CAM.tz = 1; return; }
-  /* W <= 780, not L.narrow (W < 780): the shell's own CSS breakpoint is
-     inclusive of 780, so at exactly that width the chrome is already in
-     phone/narrow mode (compact deck, relocated jump button, stacked act
-     copy) while L.narrow would still say "wide". Camera zoom on top of
-     that narrow chrome pushed content above the CAM.y centre (starting
-     with GATE 1) upward on screen enough to collide with the relocated
-     jump button on short landscape phones (found at 780x420, Act Two,
-     zoom as mild as 1.002-1.05): matching the camera's cutoff to the CSS
-     breakpoint removes the interaction at its source instead of fighting
-     it with a layout offset. */
-  if(W <= 780 || state.tower || state.act < 0 || !ACTS[state.act] || !ACTS[state.act].cam){
+  /* W <= NARROW_BP, not L.narrow (W < NARROW_BP): the shell's own CSS
+     breakpoint is inclusive of 780, so at exactly that width the chrome is
+     already in phone/narrow mode (compact deck, relocated jump button,
+     stacked act copy) while L.narrow would still say "wide". Camera zoom on
+     top of that narrow chrome pushed content above the CAM.y centre
+     (starting with GATE 1) upward on screen enough to collide with the
+     relocated jump button on short landscape phones (found at 780x420, Act
+     Two, zoom as mild as 1.002-1.05): matching the camera's cutoff to the
+     CSS breakpoint removes the interaction at its source instead of
+     fighting it with a layout offset. */
+  if(W <= NARROW_BP || state.tower || state.act < 0 || !ACTS[state.act] || !ACTS[state.act].cam){
     CAM.tx = W / 2; CAM.ty = (L.top + L.bot) / 2; CAM.tz = 1; return;
   }
   const a = ACTS[state.act];
