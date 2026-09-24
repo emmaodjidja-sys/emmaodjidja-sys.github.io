@@ -12,33 +12,36 @@ const PAGE = 'file:///' + path.join(__dirname, '..', 'index.html').replace(/\\/g
 /* Floors derived by measurement, not guesswork. Method: run this test against
    the unmodified page (full render) at all three depths in both passes, then
    edit src/stage.js so draw() returns immediately after background() and does
-   nothing else, rebuild, run again (background only), and restore. See the
-   task report for the full table.
+   nothing else, rebuild, run again (background only), and restore.
+
+   Re-derived after the fix that moved the unit panel's readable text (title,
+   in-the-air count, commissioner belief bar) off the canvas and into the DOM
+   tally ribbon (see stage.js drawUnit and director.js hud()): that text used
+   to contribute much of the bright signal at the opening depth, where act
+   one's camera sits close on the unit, so the full-render bright floor moved.
 
    Background only (draw() returning right after background(), so only the
-   navy gradient and its two soft radial glows are on screen): lit measured
-   0.105, 0.105, 0.102 at the three depths, identical in both the normal and
+   navy gradient and its corner vignette are on screen): lit measured 0.0006
+   to 0.0009 across the three depths, identical in both the normal and
    reduced-motion pass (the background has no motion-gated content). bright
    measured 0.000 at every depth in both passes: the composite 'lighter' glow
    layer never pushes a channel anywhere near the cutoff even at its own
    centre, so this is a structural zero, not just an observed one.
 
-   Full render (unmodified page): lit measured from 0.129 (its lowest value,
-   free-play depth, both passes) up to 0.158. bright measured from 0.003 (its
-   lowest value, opening depth, both passes, 42 of 14846 sampled pixels) up to
-   0.013.
+   Full render (current page): lit measured from 0.479 (its lowest value,
+   opening depth, both passes) up to 0.612. bright measured from 0.0006 (its
+   lowest value, opening depth, normal-motion pass) up to 0.0203.
 
-   LIT_FLOOR sits between 0.105 and 0.129: comfortably above the background-
-   only ceiling (+0.010) and comfortably below the full-render floor (+0.014).
-   BRIGHT_FLOOR sits between a structural 0.000 and 0.003: 0.0015 is above the
-   background ceiling by a margin equal to roughly 22 sampled pixels, and
-   below the full-render floor by roughly 20 sampled pixels. Both gaps are an
-   order of magnitude wider than the run-to-run jitter observed while
-   measuring (the last decimal place, driven by the T-based glow pulse phase
-   at the instant of sampling), so neither floor sits inside measurement
-   noise. */
+   LIT_FLOOR sits at 0.115: comfortably above the background-only ceiling
+   (+0.114) and comfortably below the full-render floor (+0.364). The margin
+   is now so wide on both sides that this assertion cannot meaningfully fail;
+   see the note at its use below. BRIGHT_FLOOR sits at 0.0003, between the
+   structural background zero and the full-render floor of 0.0006. Both
+   figures were stable to four decimal places across repeated runs, so
+   neither floor sits inside measurement noise despite the smaller absolute
+   gap than before. */
 const LIT_FLOOR = 0.115;
-const BRIGHT_FLOOR = 0.0015;
+const BRIGHT_FLOOR = 0.0003;
 
 async function canvasMetrics(page){
   /* painted = fraction of sampled pixels that are opaque at all. A canvas that

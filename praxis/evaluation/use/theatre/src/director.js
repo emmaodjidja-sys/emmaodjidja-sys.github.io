@@ -110,6 +110,7 @@ const el = {
   land: document.getElementById('t-land'), air: document.getElementById('t-air'),
   hold: document.getElementById('t-hold'), div: document.getElementById('t-div'),
   use: document.getElementById('t-use'), as: document.getElementById('t-as'),
+  bel: document.getElementById('t-bel'),
   tc: document.getElementById('tc-i'),
   cue: document.getElementById('cue'),
   deck: document.getElementById('tower-controls'), live: document.getElementById('live'),
@@ -139,6 +140,11 @@ function hud(){
   const c = census(w);
   setT(el.air, c.air); setT(el.hold, c.hold);
   setT(el.land, c.intime); setT(el.div, c.late); setT(el.use, c.used);
+  /* same source, same rounding, same cadence as the canvas readout this
+     replaces (see drawUnit in stage.js): BELIEF[scen] sampled at the shown
+     week, once per frame */
+  const bel = BELIEF[state.scen][clamp(Math.round(w), 0, H - 1)] || 0;
+  setT(el.bel, bel.toFixed(2));
   el.as.textContent = pad3(w);
   el.lamV.textContent = state.lam.toFixed(2);
   el.guard.setAttribute('aria-pressed', String(state.guard));
