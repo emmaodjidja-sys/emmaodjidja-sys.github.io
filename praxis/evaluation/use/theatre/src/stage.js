@@ -49,7 +49,6 @@ const SPR = {
   tealHi: bakeGlow('#5EEAD4'),
   gold:   bakeGlow('#F59E0B'),
   wine:   bakeGlow('#A8395B'),
-  ink:    bakeGlow('#A8BAD0'),
   haze:   bakeHaze()
 };
 function drawSprite(img, x, y, r, alpha){
@@ -407,7 +406,7 @@ function drawAtmosphere(w){
    (handled in drawFlights via sweepBoost). */
 let SWEEP_A = 0;
 function sweepAngle(w){ return (w * .55) % 6.2832; }
-/* consumed by drawFlights in the next task, to brighten aircraft the sweep has just passed */
+/* consumed by drawFlights, to brighten aircraft the sweep has just passed */
 function sweepBoost(x, y){
   if(reduce) return 0;
   const a = Math.atan2(y - L.src.y, x - L.src.x);
@@ -836,6 +835,7 @@ function drawFlights(w){
         ctx.strokeStyle = c; ctx.lineWidth = Math.pow(1 - k / seg, 1.4) * 2.6 + .2;
         ctx.beginPath(); ctx.moveTo(q1.x, q1.y); ctx.lineTo(q2.x, q2.y); ctx.stroke();
       }
+      ctx.lineCap = 'butt';
       ctx.globalAlpha = 1;
       /* particle garnish along the trail, only while the clock advances.
          Every second evaluation emits particles, to halve the cost. */

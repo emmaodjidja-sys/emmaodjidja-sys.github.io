@@ -2,6 +2,10 @@
    Three scroll depths (opening, mid act two, free play) plus a
    reduced-motion pass. Zero console errors tolerated at any depth.
 
+   Needs puppeteer, which is not recorded as a project dependency: npm
+   install --no-save puppeteer, or run from an environment where it is
+   already installed.
+
    Run: node praxis/evaluation/use/theatre/tests/boot.test.js        */
 
 const path = require('path');
@@ -47,16 +51,19 @@ async function canvasMetrics(page){
   /* painted = fraction of sampled pixels that are opaque at all. A canvas that
      was never drawn to is transparent black, so this collapses to zero.
      lit = fraction of the OPAQUE pixels that differ from the raw field colour.
-     A painted but empty field gives painted 1, lit 0. This alone does not
-     catch total loss of foreground content, because background() itself is
-     a gradient plus two soft radial glows, not a flat fill: it reads lit
-     up to 0.105 on its own (see LIT_FLOOR derivation above).
+     A painted but empty field gives painted 1, lit 0. Honestly: LIT_FLOOR now
+     sits so far above the background-only ceiling and so far below the
+     full-render floor (see the derivation above) that this assertion cannot
+     meaningfully fail. It stays as a coarse sanity check, not protection;
+     do not mistake it for a gate that is actually watching anything.
      bright = fraction of the OPAQUE pixels whose brightest channel exceeds a
      cutoff. The field is a dark navy gradient with faint low-alpha glows,
      so it stays dim; real content (teal aircraft and gates, near-white
      text) pushes a channel well past the cutoff, while the background alone
-     never does. This is the metric that actually separates "background
-     only" from "background plus content". */
+     never does. BRIGHT_FLOOR sits close to that structural zero (see the
+     derivation above), so bright is the metric doing the real work of
+     separating "background only" from "background plus content"; it is the
+     load-bearing assertion in this file. */
   return page.evaluate(() => {
     const c = document.getElementById('sky');
     if(!c || !c.width || !c.height) return { painted:0, lit:0, bright:0, w:c?c.width:0, h:c?c.height:0 };

@@ -51,7 +51,7 @@ const LABEL = {
 const ORDER = ['used','timing_miss','attention_lost','relevance_miss','credibility_fail','relationship_severed'];
 
 const INK2 = '#A8BAD0', INK3 = '#6C819B';
-const RULE = 'rgba(148,178,214,.17)', RULE_SOFT = 'rgba(148,178,214,.085)';
+const RULE_SOFT = 'rgba(148,178,214,.085)';
 const TEAL = '#2EC4B6', TEAL_HI = '#5EEAD4', FIELD2 = '#0E1729';
 const MONO = '"JetBrains Mono",ui-monospace,Menlo,monospace';
 const SANS = '"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif';
