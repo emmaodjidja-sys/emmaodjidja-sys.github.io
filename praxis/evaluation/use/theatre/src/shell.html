@@ -251,9 +251,13 @@
     .act h2{font-size:clamp(20px,5.6vw,26px);margin-bottom:9px}
     .act p{font-size:13.5px;max-width:none}
     .ribbon{z-index:4;position:relative}
-    .tally{display:grid;grid-template-columns:repeat(3,1fr);gap:9px 10px;width:100%;
-      font-size:9px;letter-spacing:.09em}
-    .tally b{font-size:17px;margin-top:1px}
+    /* seven tiles now (commissioner belief joined the original six): four
+       columns keeps this at the same two rows the six-tile layout used
+       (4+3 instead of 3+3), rather than spilling to a third row that would
+       eat into the .acts bottom padding tuned below for a two-row ribbon */
+    .tally{display:grid;grid-template-columns:repeat(4,1fr);gap:9px 8px;width:100%;
+      font-size:8.2px;letter-spacing:.05em}
+    .tally b{font-size:16px;margin-top:1px}
     .tally .t-as{border-right:0;padding-right:0}
     .key{display:none}
     .cue{bottom:auto;top:calc(50% - 26px)}
