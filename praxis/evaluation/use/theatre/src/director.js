@@ -10,6 +10,8 @@ const fb = (v) => `<span class="fig bad">${v}</span>`;
 
 const ACTS = [
   { s0:0.00, s1:0.15, scen:'baseline', w:[0, 52],    lam:[0,0],   guard:()=>false, ex:0,
+    cam:[{z:1.26, cx:()=>W*.34, cy:()=>L.src.y+L.fh*.10}, {z:1.02, cx:()=>W*.5, cy:()=>(L.top+L.bot)/2}],
+    grade:{tint:'rgba(' + rgbOf(TEAL).join(',') + ',.04)', desat:0},
     no:'Act one · the commission',
     h:'Fifty-two evaluations leave the building',
     p:`One every four weeks, each aimed at a real decision. The unit is busy and the
@@ -17,6 +19,8 @@ const ACTS = [
        ${f(B.durMed + ' weeks')} to deliver.` },
 
   { s0:0.15, s1:0.40, scen:'baseline', w:[52, H-1],  lam:[0,0],   guard:()=>false, ex:1,
+    cam:[{z:1.0, cx:()=>W*.5, cy:()=>(L.top+L.bot)/2}, {z:1.07, cx:()=>W*.58, cy:()=>(L.top+L.bot)/2}],
+    grade:{tint:'rgba(' + rgbOf(COL.timing_miss).join(',') + ',.03)', desat:0},
     no:'Act two · the race',
     h:'Each one is racing a gate that will close',
     p:`A gate glows while its window is open and goes dark the week it shuts. An
@@ -26,6 +30,8 @@ const ACTS = [
        decisions are happening, but ${fb(B.ghost)} evaluations were aimed at nobody.` },
 
   { s0:0.40, s1:0.62, scen:'redesign', w:[0, H-1],   lam:[0,0],   guard:()=>false, ex:0,
+    cam:[{z:1.0, cx:()=>W*.5, cy:()=>(L.top+L.bot)/2}, {z:1.0, cx:()=>W*.5, cy:()=>(L.top+L.bot)/2}],
+    grade:{tint:'rgba(' + rgbOf(TEAL_HI).join(',') + ',.05)', desat:0},
     no:'Act three · the redesign',
     h:'Shorten the work. Name the user.',
     p:`The same seeded run, rewound to week zero and replayed under redesign rules.
@@ -34,6 +40,8 @@ const ACTS = [
        ${R.n} inform a decision.` },
 
   { s0:0.62, s1:0.77, scen:'redesign', w:[H-1, H-1], lam:[0,0.6], guard:()=>false, ex:0,
+    cam:[{z:1.05, cx:()=>L.gateX+L.gateW*.2, cy:()=>L.gTop+L.gh*4.2}, {z:1.16, cx:()=>L.gateX+L.gateW*.3, cy:()=>L.gTop+L.gh*4.2}],
+    grade:{tint:'rgba(' + rgbOf(COL.credibility_fail).join(',') + ',.06)', desat:.45},
     no:'Act four · the turn',
     h:'Arriving is not enough',
     p:`What makes the redesign fast is involvement: the unit works alongside the user.
@@ -44,6 +52,8 @@ const ACTS = [
        to be doubted.` },
 
   { s0:0.77, s1:0.89, scen:'redesign', w:[H-1, H-1], lam:[0.6,0.6], guard:(u)=>u>0.32, ex:0,
+    cam:[{z:1.12, cx:()=>L.gateX+L.gateW*.25, cy:()=>L.gTop+L.gh*4.2}, {z:1.0, cx:()=>W*.5, cy:()=>(L.top+L.bot)/2}],
+    grade:{tint:'rgba(' + rgbOf(TEAL).join(',') + ',.05)', desat:.1},
     no:'Act five · the guard',
     h:'Keep the closeness. Protect the reading.',
     p:`Transparent method, pre-committed questions, arms-length quality assurance.
@@ -178,6 +188,7 @@ function director(){
   const eu = ease(u);
 
   state.act = i;
+  state.actU = eu;
   state.exAlpha = a.ex ? clamp((u - .12) * 3.2, 0, 1) : 0;
 
   const scenChanged = state.scen !== a.scen;
@@ -287,9 +298,24 @@ function frame(now){
     if(state.w >= H - 1){ state.w = H - 1; setPlaying(false); }
     state.wShown = state.w;
   } else {
-    /* ease the shown week toward the scroll target so the field never snaps */
-    state.wShown += (state.w - state.wShown) * (reduce ? 1 : .18);
-    if(Math.abs(state.w - state.wShown) < .02) state.wShown = state.w;
+    /* ease the shown week toward the scroll target so the field never snaps.
+       Act three opens by rewinding the sim clock from week 207 to week 0: at
+       the ordinary rate that gap closes in a couple of frames and reads as a
+       cut, not a rewind, so a large backward jump eases much more slowly and
+       stays visible as the counter spinning down (see drawGrade's scanlines).
+       The decay is expressed as a per-second time constant, not a fixed
+       per-frame fraction: a fraction tuned by eye at 60fps would complete
+       the whole rewind in half the wall-clock time on a 120Hz display, and
+       measurement here showed it collapsing to well under 300ms on an
+       uncapped headless run, too fast to read as anything but a cut. The
+       constants below are chosen so that at a reference 60fps this reduces
+       to exactly the .045 / .18 per-frame fractions the rewind was tuned
+       against, but the wall-clock duration now holds regardless of the
+       display's refresh rate. */
+    const gap = state.w - state.wShown;
+    const rate = reduce ? 1e6 : (gap < -40 ? 2.8 : 12);
+    state.wShown += gap * (1 - Math.exp(-rate * dt));
+    if(Math.abs(gap) < .02) state.wShown = state.w;
   }
 
   aimCamera();

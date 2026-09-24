@@ -242,6 +242,65 @@ function scrims(){
   }
 }
 
+/* the act four scrim: the lambda shutter descending over the gate column.
+   Drawn WHILE the camera transform is still active (called from inside the
+   applyCamera() block in draw(), unlike drawGrade below), because act four's
+   whole point is a push-in that recentres the gate column on screen; a
+   screen-space rect anchored on the untransformed L.gateX would stay
+   pinned at the gate column's un-panned position and miss the column by a
+   few hundred pixels once the camera has zoomed and recentred on it. This
+   is a purely decorative overlay, separate from the real lambda discount
+   gradient drawn per-gate in drawGates, and never touches its geometry. */
+function drawGateScrim(){
+  if(state.tower || state.act !== 3 || L.narrow) return;
+  const u = state.actU || 0;
+  const drop = clamp(u * 1.4, 0, 1);
+  const sx = L.gateX - 18, sw = W - sx;
+  const g = ctx.createLinearGradient(0, L.top, 0, L.top + L.fh * drop);
+  g.addColorStop(0, 'rgba(' + rgbOf(COL.credibility_fail).join(',') + ',.16)');
+  g.addColorStop(1, 'rgba(' + rgbOf(COL.credibility_fail).join(',') + ',.02)');
+  ctx.fillStyle = g;
+  ctx.fillRect(sx, L.top - 8, sw, L.fh * drop + 8);
+  ctx.strokeStyle = 'rgba(200,90,126,.5)'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(sx, L.top + L.fh * drop); ctx.lineTo(sx + sw, L.top + L.fh * drop); ctx.stroke();
+}
+
+/* the full-screen grade: a per-act colour wash, act four's desaturation, and
+   the rewind beat's scanlines. Screen space, drawn after the camera has been
+   restored, because a colour grade should wash the whole visible frame
+   evenly rather than pan and zoom with the field beneath it. */
+function drawGrade(){
+  if(state.tower || state.act < 0 || !ACTS[state.act] || !ACTS[state.act].grade) return;
+  const a = ACTS[state.act];
+  const u = state.actU || 0;
+  /* fade the grade in over the first fifth of the act */
+  const on = clamp(u * 5, 0, 1);
+  if(a.grade.desat > 0){
+    ctx.save();
+    ctx.globalCompositeOperation = 'saturation';
+    ctx.globalAlpha = a.grade.desat * on;
+    ctx.fillStyle = '#7A8699';
+    ctx.fillRect(0, 0, W, Hh);
+    ctx.restore();
+  }
+  ctx.fillStyle = a.grade.tint;
+  ctx.globalAlpha = on;
+  ctx.fillRect(0, 0, W, Hh);
+  ctx.globalAlpha = 1;
+
+  /* the rewind beat: while the shown week chases a big jump backward, draw
+     scanlines whose density follows the gap. Exposed as state.rewind (0..1)
+     as well, so the same signal is available to anything else that wants it. */
+  const gap = state.w - state.wShown;
+  state.rewind = (!reduce && gap < 0) ? clamp(-gap / 60, 0, 1) : 0;
+  if(state.rewind > 0 && gap < -8){
+    ctx.globalAlpha = state.rewind * .16;
+    ctx.fillStyle = TEAL_HI;
+    for(let y = 0; y < Hh; y += 7) ctx.fillRect(0, y, W, 1);
+    ctx.globalAlpha = 1;
+  }
+}
+
 /* =====================================================================
    scene
    ===================================================================== */
@@ -819,15 +878,44 @@ function drawExemplar(w, alpha){
    camera
    ===================================================================== */
 const CAM = { x:0, y:0, z:1, tx:0, ty:0, tz:1 };
+/* ACTS (with its cam/grade keyframes) is declared later in director.js, in
+   the same script scope. Every caller of aimCamera (the frame loop, boot,
+   the resize handler) lives in director.js and runs only after ACTS has
+   been initialised, so referencing it directly here is safe. A helper that
+   does typeof ACTS === 'undefined' would look like a safe guard but is not:
+   a same-scope `const ACTS` sits in the temporal dead zone until that line
+   runs, and `typeof` on a TDZ binding throws a ReferenceError rather than
+   returning 'undefined', so such a guard would misfire instead of guarding. */
 function aimCamera(){
-  const a = state.act;
-  let z = 1, cx = W / 2, cy = (L.top + L.bot) / 2;
-  if(L.narrow){ CAM.tx = cx; CAM.ty = cy; CAM.tz = 1; return; }
-  /* the opening still has to establish the whole stage: unit left, gates right */
-  if(a === 0){ z = 1.12; cx = W * .44; cy = L.src.y + L.fh * .14; }
-  else if(a === 3){ z = 1.14; cx = L.gateX + L.gateW * .3; cy = L.gTop + L.gh * 4.2; }
-  else if(a === 4){ z = 1.10; cx = L.gateX + L.gateW * .25; cy = L.gTop + L.gh * 4.2; }
-  CAM.tz = z; CAM.tx = cx; CAM.ty = cy;
+  if(reduce){ CAM.tx = W / 2; CAM.ty = (L.top + L.bot) / 2; CAM.tz = 1; return; }
+  if(L.narrow || state.tower || state.act < 0 || !ACTS[state.act] || !ACTS[state.act].cam){
+    CAM.tx = W / 2; CAM.ty = (L.top + L.bot) / 2; CAM.tz = 1; return;
+  }
+  const a = ACTS[state.act];
+  const u = state.actU || 0;
+  const k0 = a.cam[0], k1 = a.cam[1];
+  let tz = lerp(k0.z, k1.z, u);
+  let tx = lerp(k0.cx(), k1.cx(), u);
+  let ty = lerp(k0.cy(), k1.cy(), u);
+
+  /* act two: the plan calls for the camera to track the exemplar and push in
+     when its gate shuts. The base keyframes above only drift right, so bias
+     the target toward the exemplar's gate as the sim clock nears its
+     win_close, and ease back out afterward. Restrained: focus is a
+     symmetric hat centred on the closing week, and bias tops out at .5 of
+     the way there, so this is a nudge on top of the drift, not a lock-on. */
+  if(state.act === 1 && FACT.ex){
+    const e = FACT.ex;
+    const gap = Math.abs(state.wShown - e.win_close);
+    const focus = clamp(1 - gap / 16, 0, 1);
+    const bias = focus * focus * .5;
+    const g = gateBox(e.user);
+    tx = lerp(tx, g.x - L.gateW * .05, bias);
+    ty = lerp(ty, g.cy, bias);
+    tz = lerp(tz, k1.z + .08, bias);
+  }
+
+  CAM.tz = tz; CAM.tx = tx; CAM.ty = ty;
 }
 function stepCamera(dt){
   const k = reduce ? 1 : Math.min(1, dt * 4.2);
@@ -863,8 +951,10 @@ function draw(){
   fxDraw();
   drawUnit(w);
   drawExemplar(w, state.exAlpha || 0);
+  drawGateScrim();
   ctx.restore();
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   scrims();
+  drawGrade();
   drawStrip(w);
 }
