@@ -178,12 +178,21 @@ function hud(){
         }
         const target = parseInt(fg.dataset.target, 10), tail = fg.dataset.tail;
         if(target < 2) return;
+        /* pad the in-flight value with leading zeros to the target's own digit
+           count, so the element's text is the same width on every frame: at a
+           narrow viewport a shrinking digit count reflows the act paragraph by
+           a line, which briefly overlaps the tally ribbon below it. .fig is
+           already tabular-nums, so a constant digit count makes the element
+           width exactly constant. The last frame equals target itself, whose
+           string is already 'digits' long, so no unpadding step is needed. */
+        const digits = fg.dataset.target.length;
         const gen = (fg._figGen = (fg._figGen || 0) + 1);
         const t0 = performance.now(), dur = 700;
         (function tick(now){
           if(fg._figGen !== gen) return;
           const u = clamp((now - t0) / dur, 0, 1);
-          fg.textContent = Math.round(target * (1 - Math.pow(1 - u, 3))) + tail;
+          const v = Math.round(target * (1 - Math.pow(1 - u, 3)));
+          fg.textContent = String(v).padStart(digits, '0') + tail;
           if(u < 1) requestAnimationFrame(tick);
         })(t0);
       });
