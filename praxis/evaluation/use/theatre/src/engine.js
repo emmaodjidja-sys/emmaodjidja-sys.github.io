@@ -91,13 +91,24 @@ function rebuild(){
 
 /* stable per-evaluation identity and routing, computed once */
 Object.keys(DATA.scenarios).forEach(k => {
-  DATA.scenarios[k].evals.forEach((e,i) => {
+  const evals = DATA.scenarios[k].evals;
+  /* comet size varies subtly with duration (spec 3.3), so the population
+     reads as individuals rather than identical dots. Normalised against
+     this scenario's own duration range, not a shared constant, since
+     baseline and redesign durations sit on very different scales; computed
+     once here rather than per frame. */
+  let durMin = Infinity, durMax = -Infinity;
+  evals.forEach(e => { if(e.duration < durMin) durMin = e.duration; if(e.duration > durMax) durMax = e.duration; });
+  const durSpan = Math.max(1, durMax - durMin);
+  evals.forEach((e,i) => {
     e.id = 'E' + pad2(i+1);
     e.ix = i;
     e.lane = ((i * 37) % 9) - 4;         /* deterministic path separation */
     e.dock = 0;
     /* the week the gate shut on it while still airborne, as path progress */
     e.pHold = clamp((e.win_close - e.commission) / Math.max(1, e.duration), .08, .94);
+    /* +-12% around the field's base comet size */
+    e.szK = 0.88 + ((e.duration - durMin) / durSpan) * 0.24;
   });
   /* dock slots: used evaluations stack at their gate in resolve order */
   const per = {};

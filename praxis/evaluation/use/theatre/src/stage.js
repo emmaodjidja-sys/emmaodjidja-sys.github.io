@@ -377,8 +377,27 @@ function drawAtmosphere(w){
   ctx.save(); applyCameraLayer(.55);
   const cx = L.src.x, cy = L.src.y;
   /* halved from .045: at full strength the rings and fan read as a radar
-     chart rather than faint texture, competing with flights and gates */
-  ctx.strokeStyle = 'rgba(148,178,214,.0225)'; ctx.lineWidth = 1;
+     chart rather than faint texture, competing with flights and gates.
+     Brightened where the sweep currently points (spec 3.1): a conic
+     gradient centred on the unit, computed from sweepAngle(w) directly
+     (a pure function of the simulated week) rather than the module-level
+     SWEEP_A, since drawSweep has not run yet this frame and SWEEP_A would
+     still hold last frame's angle. Off under reduced motion, matching the
+     sweep wedge itself (drawSweep's own early return below), since this is
+     cosmetically the same rotating-sweep effect the reduced-motion pass
+     already disables. Falls back to the flat colour if conic gradients
+     are not supported. */
+  let gridStroke = 'rgba(148,178,214,.0225)';
+  if(!reduce && ctx.createConicGradient){
+    const sweepA = sweepAngle(w);
+    const gg = ctx.createConicGradient(sweepA, cx, cy);
+    gg.addColorStop(0, 'rgba(148,178,214,.085)');
+    gg.addColorStop(.04, 'rgba(148,178,214,.03)');
+    gg.addColorStop(.12, 'rgba(148,178,214,.0225)');
+    gg.addColorStop(1, 'rgba(148,178,214,.0225)');
+    gridStroke = gg;
+  }
+  ctx.strokeStyle = gridStroke; ctx.lineWidth = 1;
   for(let r = 1; r <= 6; r++){
     ctx.beginPath(); ctx.arc(cx, cy, r * Math.max(W, Hh) * .11, 0, 6.2832); ctx.stroke();
   }
@@ -847,8 +866,11 @@ function drawFlights(w){
       }
     }
 
-    /* the comet head: glow sprite under a small bright core */
-    const sz = Math.max(3.6, Math.min(5.8, L.fh * .011));
+    /* the comet head: glow sprite under a small bright core. Scaled by
+       e.szK (spec 3.3, +-12% keyed to this evaluation's own duration
+       against its scenario's range, computed once in engine.js) so the
+       population reads as individuals rather than identical dots. */
+    const sz = Math.max(3.6, Math.min(5.8, L.fh * .011)) * (e.szK || 1);
     const boost = sweepBoost(px, py);
     const spr = holding ? (ramp > .55 ? SPR.wine : SPR.gold) : SPR.teal;
     drawSprite(spr, px, py, sz * (4.2 + boost * 2), .5 + boost * .35);
