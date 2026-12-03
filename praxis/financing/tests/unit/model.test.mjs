@@ -84,9 +84,9 @@ test('square sizes step at 1, 2, 4 and 8', () => {
 test('counts add up', () => {
   const c = X.mechCounts(); assert.equal(c.total, 249); assert.ok(c.raise > c.move && c.move > 0 && c.thin > 0 && c.thin < 60);
 });
-test('sources register lists 73 and splits 68, 4, 1', () => {
-  const s = X.sourcesRegister(); assert.equal(s.length, 73);
-  assert.equal(s.filter(x => x.records > 0).length, 68);
+test('sources register lists 74 and splits 69, 4, 1', () => {
+  const s = X.sourcesRegister(); assert.equal(s.length, 74);
+  assert.equal(s.filter(x => x.records > 0).length, 69);
   assert.equal(s.filter(x => x.records === 0 && x.movements > 0).length, 4);
   assert.equal(s.filter(x => x.records === 0 && x.movements === 0).length, 1);
 });

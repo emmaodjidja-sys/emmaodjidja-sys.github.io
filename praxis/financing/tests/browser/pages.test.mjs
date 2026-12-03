@@ -384,7 +384,7 @@ test('the overview: navy ground, the edition figures, and the seven sections', a
     const p = A.page;
     assert.equal(await p.evaluate(() => getComputedStyle(document.body).backgroundColor), 'rgb(11, 17, 32)');
     assert.equal(await p.evaluate(() => getComputedStyle(document.documentElement).backgroundColor), 'rgb(11, 17, 32)');
-    assert.deepEqual(await p.$$eval('#openFigs dd', ds => ds.map(d => d.textContent.trim())), ['249', '68', '16']);
+    assert.deepEqual(await p.$$eval('#openFigs dd', ds => ds.map(d => d.textContent.trim())), ['249', '69', '16']);
     assert.deepEqual(await p.$$eval('#openFigs dt', ds => ds.map(d => d.textContent.trim())), ['Records', 'Sources', 'Groups']);
     assert.equal(tidy(await p.$eval('#openEdition', e => e.textContent)), 'Edition of 1 Dec 2026');
     assert.equal(await p.getAttribute('.opening a.btn', 'href'), '#edition');
@@ -705,11 +705,11 @@ test('mechanisms: arrow keys move between squares that hold records', async () =
   } finally { await A.close(); }
 });
 
-test('ledger: the sources register lists 73 and a row filters the ledger', async () => {
+test('ledger: the sources register lists 74 and a row filters the ledger', async () => {
   const A = await open({ page: 'ledger' });
   try {
     const p = A.page, reg = X.sourcesRegister();
-    assert.equal(tidy(await text(p, '#srcCount')), '73 sources: 68 behind records, 4 behind dated movements only, 1 for the gold price.');
+    assert.equal(tidy(await text(p, '#srcCount')), '74 sources: 69 behind records, 4 behind dated movements only, 1 for the gold price.');
     assert.deepEqual(await p.$$eval('#srcBody tr', rs => rs.map(r => r.dataset.src)), reg.map(s => s.id));
     assert.deepEqual(await p.$$eval('#sources-register thead th', ts => ts.map(t => t.textContent.trim())), ['Grade', 'Publisher', 'Title', 'Published', 'Records']);
     assert.equal(tidy(await text(p, '#sources-register h2')), 'Sources');

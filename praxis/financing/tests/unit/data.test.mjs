@@ -9,26 +9,28 @@ const SIX = ['raise', 'use', 'move', 'store', 'manage', 'obscure'];
 
 // The first 155 records are the handoff's, recoded. Records added since are appended after them.
 const IMPORTED = fx.length;
-// Statements corrected on 2026-12-03 after two sources reviews; every other imported statement is unchanged.
+// Statements corrected on 2026-12-03 after two sources reviews and an independent check of that update; every other imported statement is unchanged.
 const CORRECTED = {
-  R036: 'A press investigation, drawn from interviews with fishers, traders and former members, puts ISWAP\'s tax take at about $191 million a year from levies on fishers, farmers, traders and migrant workers.',
+  R036: 'A press investigation, drawn from interviews with fishers, traders and former members, conservatively puts ISWAP\'s tax take at more than $191 million a year, largely from fishers and livestock owners on the Lake Chad islands.',
   R037: 'FATF repeats a 2022 UN estimate of income from fishing permits of up to $116,000 a day in the Lake Chad Basin. Sustained for a year, that would be about $42 million.',
-  R108: 'Mozambican authorities put its income from ruby mining at about $30 million, a figure FATF repeats. ACLED calls it likely significantly exaggerated.',
-  R124: 'Up to 2025, online campaigns for families in al-Hol and al-Roj camps raised from twenty to tens of thousands of dollars each, moved by hawala.',
-  R141: 'Its finances run through a central financial manager.',
+  R108: 'FATF gives an estimate, naming no source, that it made about $30 million from ruby mining alone. ACLED calls the figure likely significantly exaggerated.',
+  R124: 'FATF, relaying a 2022 TRM Labs study cited by the UN, says online campaigns for ISIL families in Syrian camps raised from twenty to tens of thousands of dollars each, taking many kinds of crypto. Some networks sent funds to al-Hol by hawala.',
+  R141: 'Pakistan told FATF that the group has a central financial manager.',
   R153: "The Philippines' third national risk assessment rates terrorism financing risk as medium and names no group. It lists small cash donations, local fundraising, family networks, remittances, cash couriers and occasional abuse of non-profits, concentrated in parts of Mindanao."
 };
+// Years corrected on purpose: R124's range comes from a 2022 study that FATF relays.
+const CORRECTED_YEAR = { R124: 2022 };
 
 test('counts', () => {
   assert.equal(IMPORTED, 155);
   assert.equal(D.records.length, 249);
-  assert.equal(Object.keys(D.sources).length, 73);
+  assert.equal(Object.keys(D.sources).length, 74);
   assert.equal(Object.keys(D.cells).length, 105);
   assert.equal(D.hubs.length, 33);
   assert.equal(D.flows.length, 30);
   assert.equal(D.movements.length, 27);
   assert.equal(D.gaps.length, 10);
-  assert.equal(new Set(D.records.map(r => r.s)).size, 68);
+  assert.equal(new Set(D.records.map(r => r.s)).size, 69);
 });
 
 test('every imported statement, group, method, source and year is unchanged, bar the listed corrections', () => {
@@ -36,7 +38,7 @@ test('every imported statement, group, method, source and year is unchanged, bar
     const f = fx[i];
     assert.equal(r.id, f.id);
     assert.equal(r.t, CORRECTED[r.id] ?? f.t, r.id + ' text changed');
-    assert.deepEqual(r.g, f.g); assert.equal(r.m, f.m); assert.equal(r.s, f.s); assert.equal(r.y, f.y);
+    assert.deepEqual(r.g, f.g); assert.equal(r.m, f.m); assert.equal(r.s, f.s); assert.equal(r.y, CORRECTED_YEAR[r.id] ?? f.y, r.id + ' year changed');
   });
 });
 
