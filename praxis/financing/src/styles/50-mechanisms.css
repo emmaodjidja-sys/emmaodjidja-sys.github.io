@@ -1,0 +1,18 @@
+/* ---------- 04 six mechanisms: the count, the six definitions, then groups by mechanisms ---------- */
+.mechhead{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(22px,3vw,34px) var(--col-gap);align-items:start}
+.frame{font-size:14.5px;color:var(--paper-soft);max-width:56ch;padding-top:5px}
+.frame a{display:inline-block;margin-top:10px;color:var(--paper)}
+.defs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(20px,3vw,36px);margin:clamp(26px,3.4vw,40px) 0 clamp(26px,3.6vw,44px)}
+.defs div{border-top:1px solid var(--rule);padding:12px 0 18px}
+.defs dt{font:600 22px/1.1 var(--display);font-variation-settings:"opsz" 18}
+.defs dd{font-size:14.5px;line-height:1.42;color:var(--paper-soft);margin-top:5px;max-width:44ch}
+
+/* The grid keeps the matrix's parts. Its columns are wide enough to print the count beside each dot. */
+.mx.mech{grid-template-columns:150px repeat(6,minmax(0,1fr)) 22px minmax(0,1.2fr);width:100%;padding-right:0}
+.mx.mech .span{grid-column:span 6;padding-left:5px}
+.mx.mech .span.one{grid-column:span 1;line-height:1.15}
+.mhead{font:600 16px/1 var(--display);font-variation-settings:"opsz" 16;padding:8px 0 8px 5px;white-space:nowrap}
+.mx.mech .cell{width:auto;justify-self:start;display:flex;align-items:center;padding-right:8px}
+.mx.mech .cell svg{width:34px;height:34px;flex:none}
+.mx.mech .ct{min-width:2ch;font:500 11.5px/1 var(--mono);text-align:right;color:var(--paper-soft)}
+.mx.mech .cell.empty{width:34px;padding:0;justify-content:center}

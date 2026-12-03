@@ -1,0 +1,51 @@
+/* ---------- the live scene: the stage's canvas in a picture box, and the stills it has not printed yet ---------- */
+/* The canvas fills the picture box as the still does, and lies over it. Every still shows until the dots have taken the
+   page (data-dots); from then a still shows once the dots have printed its host, and the others wait on the same ground. */
+.pic > canvas.gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+[data-scene="live"][data-dots] [data-host]:not([data-thumb]):not([data-printed]) > [data-pic] > canvas.still{opacity:0}
+/* on Places the globe takes the place of the 2D map once it stands in the opener */
+[data-scene="live"]:has([data-host].live) #map{display:none}
+
+/* ---------- the instrument overlay, laid in the picture box by the live scene: group rail, method chips, file drawer, zoom, ticker ---------- */
+.host-stage{container-type:size}
+.slabs{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.slab{position:absolute;left:0;top:0;white-space:nowrap;font:600 12.5px/22px var(--text);padding:0 8px;background:color-mix(in srgb,var(--ink-4) 88%,transparent);color:var(--paper);border-radius:2px}
+.slab.end{font-weight:500;font-style:italic;color:var(--paper-soft);line-height:20px;padding:0 7px}
+.slab.row,.slab.col{background:none;padding:0;font-weight:500;font-size:12px;color:var(--paper-soft);line-height:1;text-shadow:0 0 4px var(--ink-4),0 0 4px var(--ink-4)}
+.slab.col{transform-origin:0 50%}
+/* a row label the stage had to move in from its row's end can stand over a column, so it takes the slab's ground */
+.slab.row.held{background:color-mix(in srgb,var(--ink-4) 88%,transparent);padding:0 8px;line-height:22px;text-shadow:none}
+.slab.cur{color:var(--paper);font-weight:700}
+.hud{position:absolute;inset:0;z-index:4;pointer-events:none;visibility:hidden;opacity:0;transition:opacity .9s ease}
+.live .hud{visibility:visible;opacity:1}
+.hud > *{pointer-events:auto}
+.hud::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to right,color-mix(in srgb,var(--ink-4) 94%,transparent),color-mix(in srgb,var(--ink-4) 84%,transparent) 190px,transparent 320px),linear-gradient(to top,color-mix(in srgb,var(--ink-4) 94%,transparent),color-mix(in srgb,var(--ink-4) 72%,transparent) 70px,transparent 150px)}
+.rail{position:absolute;left:22px;top:56px;width:188px;display:grid}
+.rail h3{font:500 14.5px/1 var(--display);color:var(--paper-soft);margin:12px 0 5px}
+.rail button{background:none;border:0;text-align:left;padding:3.5px 0;font-size:13.5px;line-height:1.2;color:var(--paper-soft);display:flex;gap:9px;align-items:center}
+.rail button::before{content:"";width:6px;height:6px;border-radius:50%;box-shadow:inset 0 0 0 1px currentColor;flex:none}
+.rail button:hover{color:var(--paper)}
+.rail button[aria-current="true"]{color:var(--paper);font-weight:700}
+.rail button[aria-current="true"]::before{background:var(--paper)}
+.hud .drawer{position:absolute;right:20px;top:54px;bottom:20px;width:392px;max-height:none;overflow:auto;background:color-mix(in srgb,var(--ink-3) 90%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:20px 20px 24px}
+.dclose{float:right;font-size:13px;margin:-2px 0 0 12px}
+.chips{position:absolute;left:226px;right:428px;bottom:18px;display:grid;gap:6px;justify-items:center}
+.chips .row{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;align-items:center}
+.chips .lab{font-size:12.5px;color:var(--paper-soft);margin-right:3px}
+.chip{background:color-mix(in srgb,var(--ink-4) 82%,transparent);border:1px solid var(--rule);border-radius:99px;padding:4px 10px;font-size:12.5px;font-weight:500;color:var(--paper);white-space:nowrap}
+.chip:hover{border-color:var(--paper)}
+.chip[aria-pressed="true"]{background:var(--paper);color:var(--ink-4);border-color:var(--paper)}
+.ctl{position:absolute;right:428px;top:60px;display:grid;gap:6px;justify-items:end}
+.ctl button{width:32px;height:32px;border-radius:50%;border:1px solid var(--rule);background:color-mix(in srgb,var(--ink-4) 88%,transparent);color:var(--paper);display:grid;place-items:center;padding:0}
+.ctl button:hover{border-color:var(--paper)}
+.ctl svg{width:12px;height:12px}
+.ctl .txt{width:auto;height:28px;border-radius:99px;padding:0 11px;font-size:12.5px}
+/* the ticker holds one item, a button that opens a file here or a link to another page; a short picture box has no room for it */
+.ticker{position:absolute;left:22px;bottom:18px;width:190px;border-top:1px solid var(--rule);padding:9px 0 0}
+.ticker > *{display:grid;gap:3px;width:100%;background:none;border:0;padding:0;text-align:left;text-decoration:none;color:var(--paper-soft);font-size:12.5px;line-height:1.35}
+.ticker .d{font:500 14.5px/1.1 var(--display);color:var(--paper)}
+.ticker .t{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.ticker > :hover .t{color:var(--paper)}
+.ticker.in > * > *{animation:tick .6s ease both}
+@keyframes tick{from{opacity:0;transform:translateY(5px)}}
+@container (max-height:619.98px){.ticker{display:none}}

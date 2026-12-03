@@ -1,0 +1,153 @@
+/* ---------- smaller screens ---------- */
+@media (max-width:1100px){
+  .ticker,.hud::before{display:none}
+  .rail{left:0;right:0;top:48px;width:auto;display:flex;gap:6px;overflow-x:auto;padding:2px 12px;scrollbar-width:none}
+  .rail::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none}
+  .rail h3{display:none}
+  .rail button{flex:none;border:1px solid var(--rule);border-radius:99px;padding:5px 11px;background:color-mix(in srgb,var(--ink-4) 62%,transparent);color:var(--paper);font-size:12.5px}
+  .rail button::before{display:none}
+  .rail button[aria-current="true"]{background:var(--paper);color:var(--ink-4);border-color:var(--paper)}
+  .chips{left:0;right:0;top:86px;bottom:auto;display:flex;gap:5px;overflow-x:auto;padding:2px 12px;scrollbar-width:none}
+  .chips .row{flex-wrap:nowrap;flex:none}
+  .ctl{right:12px;top:126px}
+  .hud .drawer{left:10px;right:10px;top:auto;bottom:10px;width:auto;max-height:46%;display:none}
+  .has-sel .drawer{display:block}
+  .split{grid-template-columns:minmax(0,1fr)}
+  .file{position:static;max-height:none}
+  /* the chapter list scrolls sideways from here down: its ends fade, so a cut name reads as more to come */
+  .chaps{-webkit-mask-image:linear-gradient(to right,transparent,#000 12px,#000 calc(100% - 12px),transparent);mask-image:linear-gradient(to right,transparent,#000 12px,#000 calc(100% - 12px),transparent)}
+}
+/* Between a phone and a small laptop the seven sections fit the bar without their numbers, so the list does not
+     scroll and no cut name stands beside the page's own. */
+@media (min-width:701px) and (max-width:960px){
+  .chaps{-webkit-mask-image:none;mask-image:none}
+  .chaps .n{display:none}
+  .chaps a{padding-left:7px;padding-right:7px;letter-spacing:.6px}
+}
+@media (max-width:900px){
+  .defs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .filters{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .filters #lq{grid-column:1/-1}
+  /* the footer's words no longer fit above the frieze: the words first, then the plate in a block of its own */
+  .foot{display:flex;flex-direction:column;min-height:0;padding-bottom:0}
+  .foot > .host-text{grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+  .foot .brandcol{grid-column:1/-1}
+  .foot .col a{width:auto}
+  .foot > .pic{position:relative;inset:auto;order:2;flex:none;height:clamp(300px,62vw,470px)}
+
+  /* eight columns no longer fit: the ledger and the register read as stacked entries */
+  .ledger-t,.ledger-t thead,.ledger-t tbody,.ledger-t tr,.ledger-t td,.reg-t,.reg-t thead,.reg-t tbody,.reg-t tr,.reg-t td{display:block}
+  .ledger-t thead,.reg-t thead{display:none}
+  .ledger-t tbody tr,.reg-t tbody tr{padding:10px 0;border-bottom:1px solid var(--rule-ink)}
+  .ledger-t td,.reg-t td{border:0;padding:1px 2px}
+  .ledger-t td.st{min-width:0;padding-top:3px}
+  .ledger-t td.id{float:right}
+  .ledger-t td:nth-child(2),.ledger-t td:nth-child(3),.ledger-t td:nth-child(4){display:inline;font-weight:600;padding:0}
+  .ledger-t td:nth-child(2){padding-left:2px}
+  .ledger-t td:nth-child(3),.ledger-t td:nth-child(4){text-transform:lowercase}
+  .ledger-t td:nth-child(3)::before,.ledger-t td:nth-child(4)::before{content:", "}
+  .ledger-t td:nth-child(6)::before{content:"Covers "}
+  .ledger-t td:nth-child(6),.ledger-t td.so{color:var(--ink-soft);font-size:13px}
+  .ledger-t td:nth-child(8){display:none}
+  .reg-t td:first-child{float:right;width:auto}
+  .reg-t td:nth-child(3){min-width:0}
+  .reg-t td:nth-child(4),.reg-t td.rc{display:inline;padding:0;color:var(--ink-soft);font-size:13px}
+  .reg-t td:nth-child(4){padding-left:2px}
+  .reg-t td:nth-child(4)::before{content:"Published "}
+  .reg-t td.rc::before{content:", "}
+  .reg-t td.rc[data-n]::after{content:" records"}
+  .reg-t td.rc[data-n="1"]::after{content:" record"}
+  .reg-t td.rc small{display:inline;font-size:13px;text-transform:lowercase}
+  .reg-t tbody tr[aria-current="true"] td:first-child{box-shadow:none}
+}
+@media (max-width:820px){
+  .two,.mechhead{grid-template-columns:minmax(0,1fr)}
+  .rgrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "c" "b"}
+  .mx{grid-template-columns:116px repeat(10,36px) 12px repeat(5,36px);padding-right:44px}
+  .cell{width:36px;height:36px}
+  .mx .rowhead,.mx .corner{position:sticky;left:0;z-index:2;background:var(--ink)}
+  .mx .rowhead{height:38px;font-size:13px}
+  .mx .region span{position:sticky;left:0}
+  .mx.mech{grid-template-columns:116px repeat(6,minmax(0,1fr)) 14px minmax(0,1.2fr)}
+  .mx.mech .cell{height:36px}
+  .form{grid-template-columns:1fr 1fr}
+  .mapbox{aspect-ratio:4/3.6}
+}
+/* a narrow or an upright screen: the words stand below the picture, or above it where the plate says so.
+   No opener asks for "above" today (only the footer does, in its own rule); the opener rule is kept for a plate whose manifest says so. */
+@media (max-width:700px),(max-aspect-ratio:1/1){
+  .opener[data-small="above"] > .host-text{order:-1;padding-top:calc(var(--bar) + 26px);padding-bottom:0}
+}
+@media (max-width:767px){
+  .sitenav{padding:20px 16px}
+  .menu{display:flex}
+  #sitemenu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:flex-start;gap:16px;padding:24px 16px;background:rgba(11,17,32,.95);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.05);font-size:14px;line-height:20px;letter-spacing:1.4px}
+  #sitemenu.open{display:flex}
+  #sitemenu .gh{padding:0;border:0;color:inherit;text-transform:uppercase}
+  .chapbar{padding:0 16px}
+  .chapbar .here{display:none}
+}
+@media (max-width:700px){
+  /* on a phone the field of columns stands alone: the two rows of chips above it name the groups and the methods */
+  .slab.row,.slab.col{display:none}
+  .host-text h2,.opener:not(.opening) .host-text h1{font-size:clamp(34px,10vw,46px)}
+  .opening h1{font-size:clamp(36px,10.6vw,52px)}
+  .opening .figs dd{font-size:24px}
+  .chapbar .brand{display:none}
+  .chaps{margin-left:-10px}
+  /* two lists side by side, then the six PRAXIS links in a line under them */
+  .foot > .host-text{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #footPraxis{grid-column:1/-1;display:flex;flex-wrap:wrap;column-gap:22px}
+  #footPraxis h2{flex:0 0 100%}
+  /* On a phone the relief fills only the lower two fifths of its plate. The picture box is made wider than the screen,
+     which crops its sides, and only as tall as the relief: the plate prints at the size it had, held by its lower edge,
+     and the empty upper part falls outside the box. */
+  .foot > .pic{--fh:clamp(128px,40vw,200px);height:var(--fh);width:calc(var(--fh) * 4.1);margin-left:calc(50% - var(--fh) * 2.05)}
+
+  /* the contents: the words take two thirds of the band, the plate the rest */
+  .entry{min-height:124px}
+  .entry > .pic{left:66%}
+  .entry > .words{grid-template-columns:28px minmax(0,1fr);width:auto;margin-right:calc(34% + 10px);padding:20px 0 18px;row-gap:6px}
+  .entry .n{font-size:11px;letter-spacing:1px}
+  .entry .t{font-size:22px}
+  .entry .s{font-size:13.5px;line-height:1.38}
+  .next .wrap{grid-template-columns:minmax(0,1fr);row-gap:18px}
+  /* the seven map views wrap to four rows: each view keeps its own outline, with none round the group */
+  #segMap{border:0;padding:0;gap:6px;border-radius:0}
+  #segMap button{border:1px solid var(--rule)}
+  #segMap button[aria-pressed="true"]{border-color:var(--paper)}
+
+  .form{grid-template-columns:1fr}
+  .moves li{grid-template-columns:70px 1fr}
+  .coinkey{flex-direction:column;align-items:flex-start}
+
+  /* mechanisms: seven narrow columns, the count under its dot, heads on the slant as in the matrix; the last head leans into the room on the right */
+  .mx.mech{grid-template-columns:108px repeat(6,minmax(0,1fr)) 6px minmax(0,1fr);padding-right:26px}
+  .mx.mech .sp{display:none}
+  .mhead{position:relative;height:60px;padding:0;align-self:end}
+  .mhead span{position:absolute;left:50%;bottom:6px;transform-origin:0 100%;transform:rotate(-52deg) translateX(2px);font-size:14.5px}
+  .mx.mech .rowhead{height:48px}
+  .mx.mech .cell{flex-direction:column;justify-self:center;height:46px;padding:0;gap:0}
+  .mx.mech .cell svg{width:30px;height:30px}
+  .mx.mech .ct{min-width:0;font-size:10.5px;text-align:center}
+  .mx.mech .cell.empty{width:30px}
+}
+@media (max-width:560px){
+  .defs{grid-template-columns:minmax(0,1fr)}
+  .filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .filters #lsrc{grid-column:1/-1}
+  .opening .figs{gap:20px}
+  /* a reach row keeps its full width for the words: the tag drops under them */
+  .reach-list:not(.figs) a{grid-template-columns:34px minmax(0,1fr);row-gap:8px}
+  .reach-list:not(.figs) .rk{grid-row:1/span 2}
+  .reach-list .tag{grid-column:2;justify-self:start}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .dot{animation:none}
+  #matrixPane .cell svg{opacity:1!important;animation:none!important}
+  .chart .draw{stroke-dashoffset:0!important;animation:none!important}
+  .chart .late{opacity:1!important;animation:none!important}
+  .ticker.in > * > *{animation:none}
+  .flow{animation:none}
+}

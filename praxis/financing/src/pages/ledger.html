@@ -1,0 +1,52 @@
+  <article id="ledger" data-ch="ledger">
+    <header class="opener" data-host data-ch="ledger" data-plate="08" data-side="right" data-v="middle" data-small="below">
+      <div class="pic" data-pic><canvas class="still" role="img" aria-label="A marble head of Athena in a crested helmet, printed in black and bone."></canvas></div>
+      <div class="host-text">
+        <p class="no">05 / Ledger</p>
+        <h1>The ledger</h1>
+        <p class="sub">Every record, its source and its grade. Add your own.</p>
+      </div>
+    </header>
+    <canvas class="screen" data-from="ledger.ink4" data-to="ledger.paper" aria-hidden="true"></canvas>
+    <div class="body paper">
+      <div class="wrap">
+        <div class="records" id="records">
+          <p class="sub num count" id="ledgerCount"></p>
+          <div class="filters">
+            <input class="field" type="search" id="lq" maxlength="80" placeholder="Search statements" aria-label="Search statements">
+            <select class="field" id="lg" aria-label="Group"></select>
+            <select class="field" id="lm" aria-label="Method"></select>
+            <select class="field" id="lmech" aria-label="Mechanism"></select>
+            <select class="field" id="lgr" aria-label="Source grade"><option value="">All grades</option><option value="A">A, official</option><option value="B">B, research</option><option value="C">C, press or single account</option></select>
+            <select class="field" id="lsrc" aria-label="Source"></select>
+          </div>
+          <div class="tools acts">
+            <button class="btn fill" type="button" id="addBtn">Add a record</button>
+            <button class="btn" type="button" id="csvBtn">Download CSV</button>
+            <button class="btn" type="button" id="edBtn">Download the edition</button>
+            <button class="btn" type="button" id="importBtn">Import records</button>
+            <button class="btn" type="button" id="exportBtn" hidden>Export your records</button>
+            <input type="file" id="importFile" accept=".json,application/json" hidden aria-label="Records file to import">
+          </div>
+          <div class="panel" id="addPanel" hidden></div>
+          <div class="tablewrap" tabindex="0" role="region" aria-label="Ledger records">
+            <table class="num ledger-t">
+              <thead><tr><th>No.</th><th>Group</th><th>Method</th><th>Mechanism</th><th>Statement</th><th>Covers</th><th>Source</th><th>Grade</th></tr></thead>
+              <tbody id="ledgerBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="register" id="sources-register">
+          <h2 class="sec">Sources</h2>
+          <p class="sub num" id="srcCount"></p>
+          <div class="tablewrap" tabindex="0" role="region" aria-label="Sources register">
+            <table class="num reg-t">
+              <thead><tr><th>Grade</th><th>Publisher</th><th>Title</th><th>Published</th><th>Records</th></tr></thead>
+              <tbody id="srcBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <canvas class="screen" data-from="ledger.paper" data-to="ledger.ink" aria-hidden="true"></canvas>
+  </article>

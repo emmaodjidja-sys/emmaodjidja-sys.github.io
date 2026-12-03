@@ -1,0 +1,38 @@
+/* ---------- the PRAXIS frame: site nav over the cover of the overview, then a section bar that stays ---------- */
+.skip{position:absolute;left:12px;top:-80px;z-index:80;background:#f8fafc;color:var(--navy);padding:10px 14px;border-radius:4px;font-weight:600;font-size:14px}
+.skip:focus{top:12px}
+
+/* The wordmark and its dot. The dot takes the paper ink of the chapter in view. */
+.brand{display:inline-flex;align-items:center;gap:16px;font:700 20px/28px var(--text);letter-spacing:-.5px;color:#fff;text-decoration:none;white-space:nowrap}
+.dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--dot);box-shadow:0 0 10px var(--dot);transition:background-color .2s,box-shadow .2s;animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}
+@keyframes pulse{50%{opacity:.5}}
+
+/* Site nav: the metrics of the PRAXIS landing page nav, in plain CSS. */
+.sitenav{position:absolute;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:20px 32px;background:rgba(11,17,32,.8);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.05)}
+#sitemenu{display:flex;align-items:center;gap:32px;font:400 12px/16px var(--mono);letter-spacing:1.2px;color:#94a3b8}
+#sitemenu a{color:inherit;text-decoration:none;transition:color .15s}
+#sitemenu a:hover{color:#14b8a6}
+#sitemenu a[aria-current="page"]{color:var(--dot)}
+#sitemenu .gh{padding:8px 16px;border:1px solid #334155;border-radius:4px;color:#fff;transition:color .15s,border-color .15s}
+#sitemenu .gh:hover{border-color:#14b8a6;color:#14b8a6}
+.menu{display:none;align-items:center;justify-content:center;width:34px;height:34px;margin-right:-7px;padding:0;background:none;border:0;color:#94a3b8}
+
+/* Section bar: sticky, after the cover on the overview and at the top of a section page. Its current item is written into the page. */
+/* One page cross-fades into the next for a reader who has not asked for less motion. The bar is named, so it keeps its
+   place through the fade and only its current item changes. */
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+.chapbar{view-transition-name:chapbar;position:sticky;top:0;z-index:30;height:var(--bar);display:flex;align-items:center;gap:14px;padding:0 32px;background:rgba(11,17,32,.8);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.05)}
+.chapbar .brand{font-size:15px;line-height:1;letter-spacing:-.3px;gap:10px}
+.chapbar .dot{width:6px;height:6px;box-shadow:0 0 8px var(--dot)}
+.chapbar .here{font:400 11px/1 var(--mono);letter-spacing:1.1px;text-transform:uppercase;color:#94a3b8;text-decoration:none}
+.chapbar .here:hover{color:#14b8a6}
+.chapbar .here[aria-current]{color:var(--dot)}
+.chaps{display:flex;margin-left:auto;margin-right:-10px;min-width:0;overflow-x:auto;scrollbar-width:none}
+.chaps::-webkit-scrollbar{display:none}
+.chaps a{display:block;padding:16px 10px 15px;font:400 11px/12px var(--mono);letter-spacing:1.1px;text-transform:uppercase;color:#94a3b8;text-decoration:none;white-space:nowrap;transition:color .15s}
+.chaps a:hover{color:#14b8a6}
+.chaps a[aria-current]{color:var(--dot)}
+.chaps a:focus-visible{outline-offset:-4px}
+.chaps .n{margin-right:2px}
+/* a chapter opened by its address, or by the cover's button, lands under the bar */
+main > article{scroll-margin-top:var(--bar)}

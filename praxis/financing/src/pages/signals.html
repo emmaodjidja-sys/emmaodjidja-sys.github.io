@@ -1,0 +1,34 @@
+  <article id="signals" data-ch="signals">
+    <header class="opener" data-host data-ch="signals" data-plate="02" data-side="left" data-v="middle" data-small="below">
+      <div class="pic" data-pic><canvas class="still" role="img" aria-label="The head of a bronze horse, printed as a dark sepia halftone."></canvas></div>
+      <div class="host-text">
+        <p class="no">04 / Signals</p>
+        <h1>Gold and what moved</h1>
+        <p class="sub">A price signal for mining sites, and the dated events behind this edition.</p>
+      </div>
+    </header>
+    <canvas class="screen" data-from="signals.ink4" data-to="signals.paper" aria-hidden="true"></canvas>
+    <div class="body paper">
+      <div class="wrap two">
+        <div id="gold">
+          <h2 class="sec">Gold price window</h2>
+          <p class="sub lead">A price signal for mining sites. When gold climbs fast, a pit is worth more to whoever controls it.</p>
+          <p class="status num" id="goldStatus"></p>
+          <div class="chart" id="goldChart"></div>
+          <div class="rule">
+            <span>Open the window when gold rises by</span>
+            <select id="ruleRise" aria-label="Rise in per cent"><option>5</option><option selected>10</option><option>15</option><option>20</option><option>25</option></select>
+            <span>per cent over</span>
+            <select id="ruleMonths" aria-label="Months"><option>1</option><option selected>3</option><option>6</option><option>12</option></select>
+            <span>months.</span>
+          </div>
+          <div class="read num" id="goldRead"></div>
+        </div>
+        <div>
+          <h2 class="sec">What moved</h2>
+          <ol class="moves" id="moves"></ol>
+        </div>
+      </div>
+    </div>
+    <canvas class="screen" data-from="signals.paper" data-to="signals.ink" aria-hidden="true"></canvas>
+  </article>

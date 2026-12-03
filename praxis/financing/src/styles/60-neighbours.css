@@ -1,0 +1,13 @@
+/* ---------- 08 what else exists: a typeset list, a rule above each entry, no boxes ---------- */
+.nbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:28px 36px}
+.nbs .lede{max-width:none;padding-right:8px}
+.nb{display:flex;flex-direction:column;border-top:1px solid var(--rule);padding-top:14px}
+.nb .org{font:500 11px/1.3 var(--mono);letter-spacing:1.1px;text-transform:uppercase;color:var(--paper-soft)}
+.nb h2{font:600 24px/1.1 var(--display);font-variation-settings:"opsz" 20;margin:7px 0 10px;text-wrap:balance}
+.nb .covers{font-size:15px;line-height:1.45}
+.nb dl{display:grid;gap:10px;margin-top:14px}
+.nb dt{font-size:12.5px;color:var(--paper-soft)}
+.nb dd{font-size:14.5px;line-height:1.42}
+.nb dd .tag{margin-top:3px}
+.nb .links{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:14.5px}
+.nb .checked{font:500 11px/1 var(--mono);letter-spacing:1.1px;text-transform:uppercase;color:var(--paper-soft);margin-top:auto;padding-top:18px}

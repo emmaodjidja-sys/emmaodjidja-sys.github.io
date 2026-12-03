@@ -1,0 +1,1719 @@
+[
+ {
+  "id": "R001",
+  "g": [
+   "jnim"
+  ],
+  "m": "kfr",
+  "s": "mt37",
+  "y": 2025,
+  "t": "More than 20 foreigners were abducted around Bamako and in southern Mali. Foreign kidnappings from May to October 2025 nearly doubled to 22 cases.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R002",
+  "g": [
+   "jnim"
+  ],
+  "m": "kfr",
+  "s": "mt37",
+  "y": 2025,
+  "t": "A single ransom of about $50 million was reported for the September 2025 abduction of a member of a Gulf royal family.",
+  "oldSt": "convert"
+ },
+ {
+  "id": "R003",
+  "g": [
+   "jnim"
+  ],
+  "m": "kfr",
+  "s": "mt38",
+  "y": 2025,
+  "t": "The ransom of about $50 million was received in 2025. Most of it was redistributed among JNIM's katibas.",
+  "oldSt": "convert"
+ },
+ {
+  "id": "R004",
+  "g": [
+   "jnim"
+  ],
+  "m": "kfr",
+  "s": "mt38",
+  "y": 2026,
+  "t": "That ransom played a key part in financing the offensive in Mali that began on 25 April 2026.",
+  "oldSt": "spend"
+ },
+ {
+  "id": "R005",
+  "g": [
+   "jnim",
+   "aqap"
+  ],
+  "m": "net",
+  "s": "mt38",
+  "y": 2026,
+  "t": "A portion of the ransom went to AQIM, which likely passed a share on to Al-Qaida's core and to AQAP.",
+  "oldSt": "spend"
+ },
+ {
+  "id": "R006",
+  "g": [
+   "jnim",
+   "issahel"
+  ],
+  "m": "kfr",
+  "s": "bow",
+  "y": 2026,
+  "t": "1,835 kidnapping incidents were recorded in the central Sahel from 2017 to August 2026. 1,776 of them targeted Sahelian citizens.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R007",
+  "g": [
+   "jnim"
+  ],
+  "m": "tax",
+  "s": "mt37",
+  "y": 2025,
+  "t": "Taxes commercial activity and collects zakat in areas under its control. Zakat is raised to extortive levels where residents resist.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R008",
+  "g": [
+   "jnim"
+  ],
+  "m": "toll",
+  "s": "mt37",
+  "y": 2025,
+  "t": "Collects road tolls and transport fees.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R009",
+  "g": [
+   "jnim"
+  ],
+  "m": "toll",
+  "s": "bow",
+  "y": 2025,
+  "t": "More than 90% of JNIM attacks in southern Mali in 2025 took place within 10 km of a major road. 87% of 350 mapped illicit hubs lie on or near one.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R010",
+  "g": [
+   "jnim"
+  ],
+  "m": "toll",
+  "s": "mt37",
+  "y": 2025,
+  "t": "A fuel blockade around Bamako from September 2025 destroyed hundreds of tankers. It is presented as pressure on the government; no revenue is stated.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R011",
+  "g": [
+   "jnim"
+  ],
+  "m": "gold",
+  "s": "mt37",
+  "y": 2025,
+  "t": "Taxes and controls gold mining in areas it holds.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R012",
+  "g": [
+   "jnim"
+  ],
+  "m": "gold",
+  "s": "bow",
+  "y": 2026,
+  "t": "In Mali it takes about 5% of miners' earnings, indirectly, through local site managers known as tomboloma.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R013",
+  "g": [
+   "jnim"
+  ],
+  "m": "gold",
+  "s": "bow",
+  "y": 2026,
+  "t": "Mali's artisanal output is likely 36 to 63 tonnes a year, against 6 tonnes declared. Kayes produces about 80% of the country's gold.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R014",
+  "g": [
+   "jnim",
+   "issahel"
+  ],
+  "m": "gold",
+  "s": "fatf",
+  "y": 2025,
+  "t": "JNIM and IS Sahel tax small-scale gold miners in Mali, Burkina Faso and Niger.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R015",
+  "g": [
+   "jnim"
+  ],
+  "m": "gold",
+  "s": "ghgold",
+  "y": 2025,
+  "t": "An estimated 60 to 70% of northern Ghana's gold is sold to Burkinabe traders and taken north across the border. Burkinabe sponsors dominate the advance financing of pits. The networks are opaque and no armed group is named as the beneficiary.",
+  "oldSt": "convert"
+ },
+ {
+  "id": "R016",
+  "g": [
+   "jnim"
+  ],
+  "m": "gold",
+  "s": "gcerf",
+  "y": 2025,
+  "t": "GCERF's analysis: in Mali, a 10% rise in the world gold price goes with about a third more jihadist events in gold-suitable areas.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R017",
+  "g": [
+   "jnim"
+  ],
+  "m": "_spend",
+  "s": "gcerf",
+  "y": 2026,
+  "t": "Mining explosives made in Ghana have been found in jihadist camps in Burkina Faso. Illegal mining is the opening through which they leak.",
+  "oldSt": "spend"
+ },
+ {
+  "id": "R018",
+  "g": [
+   "jnim"
+  ],
+  "m": "herd",
+  "s": "mt37",
+  "y": 2025,
+  "t": "Rustles livestock in areas it controls.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R019",
+  "g": [
+   "jnim"
+  ],
+  "m": "herd",
+  "s": "adfm2",
+  "y": 2024,
+  "t": "By 2024 about 70% of the livestock in south-west Burkina Faso had disappeared, presumed stolen, according to Clingendael.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R020",
+  "g": [
+   "jnim"
+  ],
+  "m": "herd",
+  "s": "cling",
+  "y": 2025,
+  "t": "Cattle stolen in the Sahel are sold into Ghana's legal markets through trusted go-betweens such as butchers and traders. Chiefs, vets and local security staff sometimes help without knowing.",
+  "oldSt": "convert"
+ },
+ {
+  "id": "R021",
+  "g": [
+   "jnim"
+  ],
+  "m": "herd",
+  "s": "adfm2",
+  "y": 2025,
+  "t": "A butcher in northern Ghana estimates that half the cattle he buys are stolen. Sellers accept half the usual price or less.",
+  "oldSt": "convert"
+ },
+ {
+  "id": "R022",
+  "g": [
+   "jnim"
+  ],
+  "m": "herd",
+  "s": "adfm1",
+  "y": 2026,
+  "t": "Hamile and Bawku are named as markets where cattle taken as zakat in Burkina Faso are sold.",
+  "oldSt": "convert"
+ },
+ {
+  "id": "R023",
+  "g": [
+   "jnim"
+  ],
+  "m": "herd",
+  "s": "cink",
+  "y": 2025,
+  "t": "Togo closed the Cinkassé cattle market in October 2024, calling it a JNIM laundering node. It reopened a month later with 21 brokers in place of more than 40, a receipt for every sale and no movement at night.",
+  "oldSt": "response"
+ },
+ {
+  "id": "R024",
+  "g": [
+   "jnim"
+  ],
+  "m": "herd",
+  "s": "cink",
+  "y": 2025,
+  "t": "After the reform, 23,000 animals were sold from January to August 2025, against 14,500 in all of 2024. No parallel market appeared.",
+  "oldSt": "response"
+ },
+ {
+  "id": "R025",
+  "g": [
+   "jnim"
+  ],
+  "m": "trade",
+  "s": "mt37",
+  "y": 2025,
+  "t": "Earns from smuggling in areas it controls.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R026",
+  "g": [
+   "jnim"
+  ],
+  "m": "trade",
+  "s": "xcept",
+  "y": 2025,
+  "t": "Sets up roadblocks in northern and eastern Burkina Faso and northern Mali to tax fuel traders.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R027",
+  "g": [
+   "jnim"
+  ],
+  "m": "trade",
+  "s": "xcept",
+  "y": 2025,
+  "t": "Its facilitators buy fuel from smugglers in larger towns for fighters in remote areas. By 2022 smugglers were reportedly paid to move weapons and ammunition in fuel drums.",
+  "oldSt": "spend"
+ },
+ {
+  "id": "R028",
+  "g": [
+   "jnim"
+  ],
+  "m": "trade",
+  "s": "fatf",
+  "y": 2025,
+  "t": "Logs timber. No figure is given.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R029",
+  "g": [
+   "jnim",
+   "issahel"
+  ],
+  "m": "drug",
+  "s": "coke",
+  "y": 2026,
+  "t": "Both groups profit indirectly: they tax consignments crossing their territory and protect convoys. Passage is settled in advance by senior figures. Kidnapping and gold are likely far more important to both.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R030",
+  "g": [
+   "jnim",
+   "issahel"
+  ],
+  "m": "drug",
+  "s": "unicri",
+  "y": 2026,
+  "t": "Links between terrorist groups and criminal economies in West Africa centre less on drug or human trafficking than is often assumed.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R031",
+  "g": [
+   "jnim"
+  ],
+  "m": "ch_cash",
+  "s": "mt37",
+  "y": 2025,
+  "t": "Most ransoms are modest and paid mainly in cash.",
+  "oldSt": "move"
+ },
+ {
+  "id": "R032",
+  "g": [
+   "issahel"
+  ],
+  "m": "tax",
+  "s": "bow",
+  "y": 2026,
+  "t": "Taxes herders in Ménaka. Villages pay 500,000 to 3 million CFA francs a year.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R033",
+  "g": [
+   "issahel"
+  ],
+  "m": "herd",
+  "s": "bow",
+  "y": 2026,
+  "t": "Has moved from looting cattle to regulating and taxing the livestock economy.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R034",
+  "g": [
+   "issahel"
+  ],
+  "m": "kfr",
+  "s": "bow",
+  "y": 2026,
+  "t": "Took at least 10 foreign hostages in the past year. Bandits reportedly earn €130,000 to €350,000 for each hostage delivered.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R035",
+  "g": [
+   "issahel"
+  ],
+  "m": "drug",
+  "s": "coke",
+  "y": 2026,
+  "t": "Holds the key corridors of the Ménaka region alone since late 2023. Cocaine is reportedly handed to it for transit east, which may give it a growing share of passage fees.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R036",
+  "g": [
+   "iswap"
+  ],
+  "m": "_scale",
+  "s": "tnh",
+  "y": 2025,
+  "t": "A press investigation puts ISWAP's tax take at about $191 million a year, built from levy rates and catch volumes.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R037",
+  "g": [
+   "iswap"
+  ],
+  "m": "_scale",
+  "s": "fatf",
+  "y": 2025,
+  "t": "FATF cites income from fishing permits of up to $116,000 a day in the Lake Chad Basin. Sustained for a year, that would be about $42 million.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R038",
+  "g": [
+   "iswap"
+  ],
+  "m": "tax",
+  "s": "tnh",
+  "y": 2025,
+  "t": "Runs three taxes, zakat, haraji and darayib, each with its own receipt. Fishers, fish dealers and farmers pay haraji, and fishing brings in most of the revenue.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R039",
+  "g": [
+   "iswap"
+  ],
+  "m": "tax",
+  "s": "iss",
+  "y": 2025,
+  "t": "In northern Cameroon the levy rose to ₦40,000 per field after each harvest, from ₦10,000, and to ₦25,000 per bag of fish, from ₦15,000. People who do not pay are killed.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R040",
+  "g": [
+   "iswap"
+  ],
+  "m": "tax",
+  "s": "mt37",
+  "y": 2025,
+  "t": "Extortion in Cameroon's Far North, Diffa in Niger and Lac in Chad.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R041",
+  "g": [
+   "iswap"
+  ],
+  "m": "tax",
+  "s": "fatf",
+  "y": 2021,
+  "t": "Fines for petty offences brought in about $65,000 between August 2020 and March 2021.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R042",
+  "g": [
+   "iswap"
+  ],
+  "m": "herd",
+  "s": "adfm5",
+  "y": 2025,
+  "t": "Its taxes fall on livestock owners as well as farmers and fishers.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R043",
+  "g": [
+   "iswap"
+  ],
+  "m": "net",
+  "s": "fatf",
+  "y": 2025,
+  "t": "ISIL's al-Furqan office collects half of the funds ISWAP generates in Nigeria and redistributes them to smaller regional branches.",
+  "oldSt": "spend"
+ },
+ {
+  "id": "R044",
+  "g": [
+   "iswap"
+  ],
+  "m": "gift",
+  "s": "mt37",
+  "y": 2025,
+  "t": "ISIL appeals online for digital currency donations to its affiliates, ISWAP among them.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R045",
+  "g": [
+   "iswap"
+  ],
+  "m": "ch_hawala",
+  "s": "fatf",
+  "y": 2025,
+  "t": "Uses hawala and online remittances.",
+  "oldSt": "move"
+ },
+ {
+  "id": "R046",
+  "g": [
+   "iswap"
+  ],
+  "m": "ch_bank",
+  "s": "fatf",
+  "y": 2025,
+  "t": "The al-Furqan office moves money through bank accounts.",
+  "oldSt": "move"
+ },
+ {
+  "id": "R047",
+  "g": [
+   "iswap"
+  ],
+  "m": "ch_crypto",
+  "s": "mt37",
+  "y": 2025,
+  "t": "Donation appeals for the group name digital currency.",
+  "oldSt": "move"
+ },
+ {
+  "id": "R048",
+  "g": [
+   "iswap"
+  ],
+  "m": "_spend",
+  "s": "mt38",
+  "y": 2026,
+  "t": "Acquired about 35 commercial drones in mid-February 2026. Some are assessed to have been used in the Sahel and the Lake Chad Basin.",
+  "oldSt": "spend"
+ },
+ {
+  "id": "R049",
+  "g": [
+   "jas"
+  ],
+  "m": "kfr",
+  "s": "sbm",
+  "y": 2026,
+  "t": "7,825 people were abducted in Nigeria between July 2025 and June 2026, 66% more than the year before. ₦7.78 billion, about $5.8 million, in ransom was confirmed paid.",
+  "oldSt": "convert"
+ },
+ {
+  "id": "R050",
+  "g": [
+   "jas"
+  ],
+  "m": "kfr",
+  "s": "sbmn",
+  "y": 2026,
+  "t": "About 90% of the ransom recorded, ₦7 billion, went to the JAS faction and allied cells, almost all of it from two mass abductions in Borno and Niger states.",
+  "oldSt": "convert"
+ },
+ {
+  "id": "R051",
+  "g": [
+   "jas"
+  ],
+  "m": "kfr",
+  "s": "mt37",
+  "y": 2025,
+  "t": "A marked increase in kidnapping for ransom, described as a move to more profitable and durable financing.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R052",
+  "g": [
+   "jas"
+  ],
+  "m": "kfr",
+  "s": "mt38",
+  "y": 2026,
+  "t": "More than 416 civilians were abducted at Ngoshe, Borno State, in early March 2026.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R053",
+  "g": [
+   "jas"
+  ],
+  "m": "kfr",
+  "s": "mt38",
+  "y": 2026,
+  "t": "Ransom demanded for Chadian hostages in March 2026: about €760,000 for a doctor and €76,000 for the others.",
+  "oldSt": "convert"
+ },
+ {
+  "id": "R054",
+  "g": [
+   "jas",
+   "ism"
+  ],
+  "m": "kfr",
+  "s": "rusi",
+  "y": 2025,
+  "t": "In Nigeria and Mozambique kidnapping runs as a chain of roles, from informants who pick victims in their own community to negotiators. Ransoms are mostly cash. Cases were seen to fall sharply during Nigeria's 2023 banknote shortage.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R055",
+  "g": [
+   "jas"
+  ],
+  "m": "herd",
+  "s": "fatf",
+  "y": 2025,
+  "t": "Steals livestock in the Lake Chad Basin. FATF records one ransom demand set at 40 herds of cattle.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R056",
+  "g": [
+   "jas"
+  ],
+  "m": "trade",
+  "s": "fatf",
+  "y": 2025,
+  "t": "Trades illegal fuel with local dealers, sells scrap metal and aluminium, and traffics smoked fish.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R057",
+  "g": [
+   "jas"
+  ],
+  "m": "tax",
+  "s": "adfm3",
+  "y": 2026,
+  "t": "Taxes and watches communities across the Lake Chad Basin, alongside ISWAP.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R058",
+  "g": [
+   "jas"
+  ],
+  "m": "ch_hawala",
+  "s": "fatf",
+  "y": 2025,
+  "t": "Collects funds through hawala, then withdraws cash.",
+  "oldSt": "move"
+ },
+ {
+  "id": "R059",
+  "g": [
+   "lakurawa"
+  ],
+  "m": "tax",
+  "s": "mt37",
+  "y": 2025,
+  "t": "Collects illegal taxes in north-west Nigeria.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R060",
+  "g": [
+   "lakurawa"
+  ],
+  "m": "herd",
+  "s": "mt37",
+  "y": 2025,
+  "t": "Rustles cattle in north-west Nigeria.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R061",
+  "g": [
+   "shabaab"
+  ],
+  "m": "_scale",
+  "s": "poe24",
+  "y": 2023,
+  "t": "Total income for 2023 exceeded $150 million, according to information received by the UN Panel.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R062",
+  "g": [
+   "shabaab"
+  ],
+  "m": "_scale",
+  "s": "mt38",
+  "y": 2026,
+  "t": "Revenue fell in 2026. Tighter security cut collections in Mogadishu from $12 to 15 million a month to $5 to 9 million, and drought cut them in Jubbaland and the Shabelle regions. Its finances are described as resilient.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R063",
+  "g": [
+   "shabaab"
+  ],
+  "m": "tax",
+  "s": "poe25",
+  "y": 2025,
+  "t": "Extorts businesses beyond the areas it holds, Mogadishu above all. Bakara, Suuq Bacaad and Xamar Weyne markets are named as key earners.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R064",
+  "g": [
+   "shabaab"
+  ],
+  "m": "tax",
+  "s": "poe25",
+  "y": 2025,
+  "t": "Zakat collection rose wherever the group is present, causing conflict with clans.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R065",
+  "g": [
+   "shabaab"
+  ],
+  "m": "tax",
+  "s": "gmog",
+  "y": 2025,
+  "t": "Its Mogadishu system adds levies on trade and on real estate transactions to zakat.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R066",
+  "g": [
+   "shabaab"
+  ],
+  "m": "tax",
+  "s": "poe25",
+  "y": 2025,
+  "t": "In February and July 2025 the government told Mogadishu businesses not to pay, on pain of legal action. A 2023 order to install CCTV drew 10 attacks on businesses in October and November 2024.",
+  "oldSt": "response"
+ },
+ {
+  "id": "R067",
+  "g": [
+   "shabaab"
+  ],
+  "m": "herd",
+  "s": "poe25",
+  "y": 2024,
+  "t": "In November 2024 clans in Lower Shabelle were made to hand over 100 recruits, $100,000, 100 camels and 300 sheep. A dedicated unit registers cattle.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R068",
+  "g": [
+   "shabaab"
+  ],
+  "m": "toll",
+  "s": "poe25",
+  "y": 2025,
+  "t": "Checkpoints are one of its primary sources of income. The early 2025 advance in Lower and Middle Shabelle gave it more roads and checkpoints.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R069",
+  "g": [
+   "shabaab"
+  ],
+  "m": "toll",
+  "s": "fatf",
+  "y": 2016,
+  "t": "Truck drivers are taxed in US dollars only. A 2016 UN estimate put the levy at $1,500 per truckload of sugar.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R070",
+  "g": [
+   "shabaab",
+   "aqap"
+  ],
+  "m": "toll",
+  "s": "mt37",
+  "y": 2025,
+  "t": "Vessels pay Al-Shabaab for safe passage in high-risk waters. AQAP receives a share.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R071",
+  "g": [
+   "shabaab"
+  ],
+  "m": "trade",
+  "s": "fatf",
+  "y": 2022,
+  "t": "A charcoal smuggling network earned millions of dollars each year.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R072",
+  "g": [
+   "shabaab"
+  ],
+  "m": "biz",
+  "s": "fatf",
+  "y": 2025,
+  "t": "Uses cash-heavy businesses, among them a transport firm in Kenya designated by the United States.",
+  "oldSt": "convert"
+ },
+ {
+  "id": "R073",
+  "g": [
+   "shabaab"
+  ],
+  "m": "ch_bank",
+  "s": "mt38",
+  "y": 2026,
+  "t": "Pays unwitting third parties for identity documents, then uses them to open bank accounts and make transfers.",
+  "oldSt": "move"
+ },
+ {
+  "id": "R074",
+  "g": [
+   "shabaab"
+  ],
+  "m": "ch_momo",
+  "s": "fatf",
+  "y": 2025,
+  "t": "Holds mobile money accounts with limits as high as $100,000.",
+  "oldSt": "move"
+ },
+ {
+  "id": "R075",
+  "g": [
+   "shabaab",
+   "aqap"
+  ],
+  "m": "net",
+  "s": "mt38",
+  "y": 2026,
+  "t": "Al-Shabaab partly funds AQAP.",
+  "oldSt": "spend"
+ },
+ {
+  "id": "R076",
+  "g": [
+   "shabaab"
+  ],
+  "m": "_spend",
+  "s": "poe25",
+  "y": 2025,
+  "t": "Increased its investment in medical equipment during 2025.",
+  "oldSt": "spend"
+ },
+ {
+  "id": "R077",
+  "g": [
+   "issom"
+  ],
+  "m": "_scale",
+  "s": "poe25",
+  "y": 2025,
+  "t": "Estimated to make $4 million a year.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R078",
+  "g": [
+   "issom"
+  ],
+  "m": "tax",
+  "s": "poe25",
+  "y": 2025,
+  "t": "Extortion centres on Bosaso. Some businesses have closed or moved because of the demands.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R079",
+  "g": [
+   "issom"
+  ],
+  "m": "tax",
+  "s": "mt38",
+  "y": 2026,
+  "t": "Extorts businesses in Bosaso and Qandala for low-level revenue.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R080",
+  "g": [
+   "issom"
+  ],
+  "m": "tax",
+  "s": "mt37",
+  "y": 2025,
+  "t": "The ports of Bosaso, Qandala and Ba'ad are now too tightly secured for it to collect there.",
+  "oldSt": "response"
+ },
+ {
+  "id": "R081",
+  "g": [
+   "issom"
+  ],
+  "m": "biz",
+  "s": "mt37",
+  "y": 2025,
+  "t": "Earns from its own businesses.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R082",
+  "g": [
+   "issom",
+   "ism",
+   "adf"
+  ],
+  "m": "net",
+  "s": "poe25",
+  "y": 2025,
+  "t": "IS Somalia used extortion money to finance cells in other countries, among them ISIL in Mozambique and elements in DR Congo.",
+  "oldSt": "spend"
+ },
+ {
+  "id": "R083",
+  "g": [
+   "issom",
+   "adf"
+  ],
+  "m": "net",
+  "s": "fatf",
+  "y": 2025,
+  "t": "Through the al-Karrar office it sent hundreds of thousands of dollars to operatives in South Africa, who passed cash on to Kenya, Uganda and Tanzania.",
+  "oldSt": "spend"
+ },
+ {
+  "id": "R084",
+  "g": [
+   "issom"
+  ],
+  "m": "net",
+  "s": "mt38",
+  "y": 2026,
+  "t": "Its financial capacity is now limited and it cannot support other affiliates.",
+  "oldSt": "spend"
+ },
+ {
+  "id": "R085",
+  "g": [
+   "issom",
+   "ism"
+  ],
+  "m": "net",
+  "s": "poe25",
+  "y": 2025,
+  "t": "The al-Karrar function has reportedly moved to ISIL in Mozambique.",
+  "oldSt": "spend"
+ },
+ {
+  "id": "R086",
+  "g": [
+   "issom"
+  ],
+  "m": "ch_hawala",
+  "s": "mt38",
+  "y": 2026,
+  "t": "Uses hawala despite a steep fall in revenue.",
+  "oldSt": "move"
+ },
+ {
+  "id": "R087",
+  "g": [
+   "issom"
+  ],
+  "m": "ch_crypto",
+  "s": "mt38",
+  "y": 2026,
+  "t": "Uses virtual payments, a Skrill wallet and Yellow Card stablecoin among them.",
+  "oldSt": "move"
+ },
+ {
+  "id": "R088",
+  "g": [
+   "issom"
+  ],
+  "m": "ch_crypto",
+  "s": "poe25",
+  "y": 2025,
+  "t": "Traces of cryptocurrency transfers were found at its base in the Cal Miskaat mountains.",
+  "oldSt": "move"
+ },
+ {
+  "id": "R089",
+  "g": [
+   "issom"
+  ],
+  "m": "ch_cash",
+  "s": "poe25",
+  "y": 2025,
+  "t": "A courier is paid up to $1,000 to take a box to the Cal Miskaat mountains.",
+  "oldSt": "move"
+ },
+ {
+  "id": "R090",
+  "g": [
+   "issom"
+  ],
+  "m": "net",
+  "s": "poe25",
+  "y": 2025,
+  "t": "Its finance emir was reportedly captured in July 2025.",
+  "oldSt": "response"
+ },
+ {
+  "id": "R091",
+  "g": [
+   "adf"
+  ],
+  "m": "tax",
+  "s": "mt38",
+  "y": 2026,
+  "t": "Lives on illicit taxation and extortion. Two of its groups collect illegal taxes from farmers in Irumu territory, Ituri.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R092",
+  "g": [
+   "adf"
+  ],
+  "m": "tax",
+  "s": "mt37",
+  "y": 2025,
+  "t": "Largely self-sufficient, with little outside financing. Extorts small local industries in Ituri and North Kivu.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R093",
+  "g": [
+   "adf"
+  ],
+  "m": "trade",
+  "s": "fatf",
+  "y": 2025,
+  "t": "Timber trafficking, rosewood above all, brings in about $3 million a year.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R094",
+  "g": [
+   "adf"
+  ],
+  "m": "gold",
+  "s": "fatf",
+  "y": 2025,
+  "t": "Mines gold illegally near Bialose village.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R095",
+  "g": [
+   "adf"
+  ],
+  "m": "kfr",
+  "s": "fatf",
+  "y": 2025,
+  "t": "Kidnaps for ransom in DR Congo and northern Uganda.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R096",
+  "g": [
+   "adf"
+  ],
+  "m": "net",
+  "s": "fatf",
+  "y": 2025,
+  "t": "Receives cash through ISIL operatives in South Africa.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R097",
+  "g": [
+   "adf"
+  ],
+  "m": "ch_momo",
+  "s": "mt37",
+  "y": 2025,
+  "t": "Converts cryptocurrency into funds for mobile money and wallets, in the bush by satellite link.",
+  "oldSt": "move"
+ },
+ {
+  "id": "R098",
+  "g": [
+   "adf"
+  ],
+  "m": "ch_momo",
+  "s": "fatf",
+  "y": 2019,
+  "t": "Mobile money reaches members in prison. In a Uganda case it paid for recruitment and transport from May 2018 to July 2019.",
+  "oldSt": "move"
+ },
+ {
+  "id": "R099",
+  "g": [
+   "adf"
+  ],
+  "m": "ch_crypto",
+  "s": "mt38",
+  "y": 2026,
+  "t": "A senior figure runs his own crypto wallet. A crypto network broken up with an arrest in 2024 has been rebuilt.",
+  "oldSt": "move"
+ },
+ {
+  "id": "R100",
+  "g": [
+   "adf"
+  ],
+  "m": "ch_bank",
+  "s": "mt38",
+  "y": 2026,
+  "t": "Uses banking and informal value transfers. One member bought goods online by credit card for delivery abroad, brought in overland by couriers.",
+  "oldSt": "move"
+ },
+ {
+  "id": "R101",
+  "g": [
+   "ism"
+  ],
+  "m": "kfr",
+  "s": "acled",
+  "y": 2025,
+  "t": "Kidnappings for ransom quadrupled in 2025 and made up about 10% of all the group's activity.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R102",
+  "g": [
+   "ism"
+  ],
+  "m": "kfr",
+  "s": "acled",
+  "y": 2025,
+  "t": "Bus passengers paid up to $600 each, by one victim's account. One truck was held for 250,000 meticais, about $4,000.",
+  "oldSt": "convert"
+ },
+ {
+  "id": "R103",
+  "g": [
+   "ism"
+  ],
+  "m": "kfr",
+  "s": "mt38",
+  "y": 2026,
+  "t": "Ransom demands run from $20 to $50 and in some cases pass $500, depending on the target.",
+  "oldSt": "convert"
+ },
+ {
+  "id": "R104",
+  "g": [
+   "ism"
+  ],
+  "m": "toll",
+  "s": "acled",
+  "y": 2025,
+  "t": "More than a third of 2025's ransom and extortion actions took place on the N380 road, mostly between Macomia and Awasse.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R105",
+  "g": [
+   "ism"
+  ],
+  "m": "toll",
+  "s": "mt38",
+  "y": 2026,
+  "t": "Extorts fishing boats, trucks and the trade in sea cucumber and sea horse.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R106",
+  "g": [
+   "ism"
+  ],
+  "m": "toll",
+  "s": "acled",
+  "y": 2025,
+  "t": "Since August 2025 only two such incidents are recorded on the N380, after more military escorts. Kidnapping goes on elsewhere.",
+  "oldSt": "response"
+ },
+ {
+  "id": "R107",
+  "g": [
+   "ism"
+  ],
+  "m": "gold",
+  "s": "acled",
+  "y": 2025,
+  "t": "Activity around gold and gem sites in Meluco and Montepuez rose steeply in 2025. At the Ntola gold mine on 7 October it demanded daily contributions. There is no evidence that it controls any mine.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R108",
+  "g": [
+   "ism"
+  ],
+  "m": "gold",
+  "s": "fatf",
+  "y": 2025,
+  "t": "FATF cites about $30 million raised from ruby mining. ACLED calls the figure likely significantly exaggerated.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R109",
+  "g": [
+   "ism"
+  ],
+  "m": "biz",
+  "s": "fatf",
+  "y": 2025,
+  "t": "Raises funds through small grocery shops, car markets and electronic money agencies.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R110",
+  "g": [
+   "ism"
+  ],
+  "m": "net",
+  "s": "acled",
+  "y": 2025,
+  "t": "Outside funding through the al-Karrar office is neither large nor regular. It arrives by hawala, by cash from South Africa and Tanzania, and by international mobile money.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R111",
+  "g": [
+   "ism"
+  ],
+  "m": "ch_momo",
+  "s": "acled",
+  "y": 2025,
+  "t": "Victims pay by M-Pesa, e-Mola or mKesh to accounts likely held by collaborators in towns, who withdraw quickly. ACLED reads this as a breakdown in SIM and account registration.",
+  "oldSt": "move"
+ },
+ {
+  "id": "R112",
+  "g": [
+   "ism"
+  ],
+  "m": "ch_hawala",
+  "s": "fatf",
+  "y": 2025,
+  "t": "Uses hawala for proceeds from natural resources.",
+  "oldSt": "move"
+ },
+ {
+  "id": "R113",
+  "g": [
+   "ism"
+  ],
+  "m": "ch_hawala",
+  "s": "mt38",
+  "y": 2026,
+  "t": "Small, recurrent informal transfers are blended into legitimate flows.",
+  "oldSt": "move"
+ },
+ {
+  "id": "R114",
+  "g": [
+   "ism"
+  ],
+  "m": "ch_crypto",
+  "s": "adfm4",
+  "y": 2026,
+  "t": "An analyst told an ACLED webinar that bitcoin is cashed at machines in South Africa and sent on by mobile money.",
+  "oldSt": "move"
+ },
+ {
+  "id": "R115",
+  "g": [
+   "aqap"
+  ],
+  "m": "trade",
+  "s": "mt37",
+  "y": 2025,
+  "t": "Earns from smuggling commodities and weapons between Somalia and Yemen.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R116",
+  "g": [
+   "aqap"
+  ],
+  "m": "kfr",
+  "s": "mt37",
+  "y": 2025,
+  "t": "Kidnaps for ransom. One hostage was killed in July 2025 after a ransom was refused.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R117",
+  "g": [
+   "aqap"
+  ],
+  "m": "tax",
+  "s": "mt37",
+  "y": 2025,
+  "t": "Extorts businessmen.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R118",
+  "g": [
+   "aqap"
+  ],
+  "m": "biz",
+  "s": "mt38",
+  "y": 2026,
+  "t": "Earns through front individuals in real estate and vehicle trading. Sympathisers and third parties hide its investments in property, local businesses and car sales.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R119",
+  "g": [
+   "aqap"
+  ],
+  "m": "net",
+  "s": "mt38",
+  "y": 2026,
+  "t": "Funded partly by Al-Shabaab and likely by AQIM. Some states report partial Houthi financial and logistical support. It is no longer under financial pressure.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R120",
+  "g": [
+   "aqap"
+  ],
+  "m": "net",
+  "s": "mt37",
+  "y": 2025,
+  "t": "One state reports a Houthi payment of 250,000 Saudi riyals, about $65,000, as reward for an attack in June 2025.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R121",
+  "g": [
+   "aqap"
+  ],
+  "m": "gift",
+  "s": "mt37",
+  "y": 2025,
+  "t": "Solicits funds on encrypted platforms such as Telegram and connects supporters to intermediaries.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R122",
+  "g": [
+   "aqap"
+  ],
+  "m": "ch_hawala",
+  "s": "mt37",
+  "y": 2025,
+  "t": "Relied on hawala in the past and has moved to encrypted platforms.",
+  "oldSt": "move"
+ },
+ {
+  "id": "R123",
+  "g": [
+   "isil"
+  ],
+  "m": "tax",
+  "s": "mt38",
+  "y": 2026,
+  "t": "Extorts and taxes shepherds and farmers in Iraq's desert areas for about $500,000 a year. This pays for basic operations and for fighters and detained families.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R124",
+  "g": [
+   "isil"
+  ],
+  "m": "gift",
+  "s": "fatf",
+  "y": 2025,
+  "t": "Online campaigns for families in al-Hol and al-Roj camps raise from twenty to tens of thousands of dollars each, moved by hawala.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R125",
+  "g": [
+   "isil"
+  ],
+  "m": "net",
+  "s": "fatf",
+  "y": 2022,
+  "t": "Cash couriered to cells in Syria fell from $90,000 a month to $40,000 or less in 2021 to 2022.",
+  "oldSt": "move"
+ },
+ {
+  "id": "R126",
+  "g": [
+   "isil"
+  ],
+  "m": "net",
+  "s": "mt37",
+  "y": 2025,
+  "t": "In August and September 2025 Iraq broke up an ISIL financial network reaching Côte d'Ivoire, Madagascar and Togo. The UN records 10 arrests in those countries, tied to a senior financier based in Africa.",
+  "oldSt": "response"
+ },
+ {
+  "id": "R127",
+  "g": [
+   "isil"
+  ],
+  "m": "trade",
+  "s": "mt37",
+  "y": 2025,
+  "t": "Sells weapons in Syria to raise funds.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R128",
+  "g": [
+   "isil"
+  ],
+  "m": "ch_cash",
+  "s": "fatf",
+  "y": 2021,
+  "t": "$1.7 million in buried cash was seized in Mosul in April 2021. Reserves were dug up and smuggled out over time.",
+  "oldSt": "move"
+ },
+ {
+  "id": "R129",
+  "g": [
+   "isil"
+  ],
+  "m": "ch_hawala",
+  "s": "fatf",
+  "y": 2025,
+  "t": "Camp fundraising reaches Syria by hawala.",
+  "oldSt": "move"
+ },
+ {
+  "id": "R130",
+  "g": [
+   "iskp"
+  ],
+  "m": "gift",
+  "s": "chain",
+  "y": 2026,
+  "t": "The United States listed 134 of its wallet addresses on 1 July 2026: 131 on TRON and 3 on Monero. They had received more than $1.4 million since 2023 and sent on more than $880,000.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R131",
+  "g": [
+   "iskp"
+  ],
+  "m": "gift",
+  "s": "chain",
+  "y": 2026,
+  "t": "Tether froze the 131 TRON wallets after the listing. Monero addresses cannot be frozen by an issuer.",
+  "oldSt": "response"
+ },
+ {
+  "id": "R132",
+  "g": [
+   "iskp"
+  ],
+  "m": "gift",
+  "s": "fatf",
+  "y": 2025,
+  "t": "About $2 million in USDT on TRON was linked to a recruitment campaign in Tajikistan.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R133",
+  "g": [
+   "iskp"
+  ],
+  "m": "gift",
+  "s": "mt38",
+  "y": 2026,
+  "t": "Crypto appeals in its magazine became inconsistent and the donation codes were removed from the April 2026 edition.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R134",
+  "g": [
+   "iskp"
+  ],
+  "m": "gift",
+  "s": "mt37",
+  "y": 2025,
+  "t": "Lost control of about $100,000 in Monero after arrests left the wallets out of reach.",
+  "oldSt": "response"
+ },
+ {
+  "id": "R135",
+  "g": [
+   "iskp"
+  ],
+  "m": "kfr",
+  "s": "mt38",
+  "y": 2026,
+  "t": "Kidnaps foreign workers and targets companies for ransom in northern Afghanistan.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R136",
+  "g": [
+   "iskp"
+  ],
+  "m": "tax",
+  "s": "fatf",
+  "y": 2025,
+  "t": "Its al-Siddiq office funds itself through extortion and robbery as well as kidnapping.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R137",
+  "g": [
+   "iskp"
+  ],
+  "m": "ch_crypto",
+  "s": "chain",
+  "y": 2026,
+  "t": "Donation addresses run on TRON, Monero and Bitcoin. Several listed wallets sent funds to crypto exchangers based in Syria.",
+  "oldSt": "move"
+ },
+ {
+  "id": "R138",
+  "g": [
+   "iskp"
+  ],
+  "m": "ch_hawala",
+  "s": "fatf",
+  "y": 2025,
+  "t": "Stores tens of thousands of dollars with hawala dealers in Jalalabad and Kabul.",
+  "oldSt": "move"
+ },
+ {
+  "id": "R139",
+  "g": [
+   "iskp"
+  ],
+  "m": "ch_cash",
+  "s": "fatf",
+  "y": 2025,
+  "t": "The al-Siddiq office uses unregistered money service businesses and cash couriers to reach India, Bangladesh, the Maldives and the Philippines.",
+  "oldSt": "move"
+ },
+ {
+  "id": "R140",
+  "g": [
+   "ttp"
+  ],
+  "m": "net",
+  "s": "fatf",
+  "y": 2021,
+  "t": "A 2021 bombing it claimed was paid for with small cash withdrawals and remittances from abroad of 150,000 and 100,000 rupees, about $900 in all.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R141",
+  "g": [
+   "ttp"
+  ],
+  "m": "_scale",
+  "s": "fatf",
+  "y": 2025,
+  "t": "Its finances run through a central financial manager. Neither of the last two UN Monitoring Team reports makes a statement on how it raises money.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R142",
+  "g": [
+   "ttp"
+  ],
+  "m": "ch_cash",
+  "s": "fatf",
+  "y": 2021,
+  "t": "The same case moved money by cash withdrawal and one cash payment.",
+  "oldSt": "move"
+ },
+ {
+  "id": "R143",
+  "g": [
+   "etim"
+  ],
+  "m": "drug",
+  "s": "mt37",
+  "y": 2025,
+  "t": "One state reports fundraising from poppy cultivation in Badakhshan.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R144",
+  "g": [
+   "etim"
+  ],
+  "m": "gold",
+  "s": "mt37",
+  "y": 2025,
+  "t": "The same state names mining in Badakhshan as a source of funds.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R145",
+  "g": [
+   "etim"
+  ],
+  "m": "_spend",
+  "s": "mt38",
+  "y": 2026,
+  "t": "Its leader ordered purchases of weapons and equipment, with weight on drones.",
+  "oldSt": "spend"
+ },
+ {
+  "id": "R146",
+  "g": [
+   "ji"
+  ],
+  "m": "gift",
+  "s": "jp",
+  "y": 2020,
+  "t": "Police found 20,068 collection boxes in 12 regions in December 2020, registered to a charity foundation and placed in shops and restaurants.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R147",
+  "g": [
+   "ji"
+  ],
+  "m": "gift",
+  "s": "uca",
+  "y": 2019,
+  "t": "Police say the group received $1.5 million from charity foundations in 2019.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R148",
+  "g": [
+   "ji"
+  ],
+  "m": "biz",
+  "s": "jp",
+  "y": 2020,
+  "t": "Police also name a company owned by members as a source of funds.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R149",
+  "g": [
+   "ji"
+  ],
+  "m": "ch_bank",
+  "s": "uca",
+  "y": 2021,
+  "t": "Police froze the foundation's bank accounts in 2021.",
+  "oldSt": "response"
+ },
+ {
+  "id": "R150",
+  "g": [
+   "ji"
+  ],
+  "m": "_scale",
+  "s": "mt37",
+  "y": 2025,
+  "t": "The group's disbandment is continuing. The UN records no current financing.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R151",
+  "g": [
+   "issea"
+  ],
+  "m": "gift",
+  "s": "mt37",
+  "y": 2025,
+  "t": "An ISIL-inspired group in Malaysia charged members about $120 a year and raised money for ISIL operations in Syria and Bangladesh. It had 100 to 150 members; 36 were arrested in June 2025.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R152",
+  "g": [
+   "issea"
+  ],
+  "m": "gift",
+  "s": "fatf",
+  "y": 2025,
+  "t": "An Indonesia-linked network sent bank, remittance and crypto transfers to camps in Syria. One case totals about $5,192.",
+  "oldSt": "move"
+ },
+ {
+  "id": "R153",
+  "g": [
+   "issea"
+  ],
+  "m": "gift",
+  "s": "amlc",
+  "y": 2025,
+  "t": "The Philippines' third national risk assessment keeps abuse of non-profit organisations among its terrorism financing risks, with Mindanao's conflict zones and cross-border transfers.",
+  "oldSt": "take"
+ },
+ {
+  "id": "R154",
+  "g": [
+   "issea"
+  ],
+  "m": "ch_bank",
+  "s": "fatf",
+  "y": 2025,
+  "t": "The Indonesian case ran through bank accounts and remittance services.",
+  "oldSt": "move"
+ },
+ {
+  "id": "R155",
+  "g": [
+   "issea"
+  ],
+  "m": "ch_crypto",
+  "s": "fatf",
+  "y": 2025,
+  "t": "Part of the money was converted to USDT.",
+  "oldSt": "move"
+ }
+]

@@ -1,0 +1,28 @@
+/* ---------- footer: the frieze plate fills the frame, with the words set at its top, clear of the horses ---------- */
+.foot{position:relative;overflow:hidden;background:var(--ink-4);color:var(--paper);min-height:min(86vh,760px);min-height:min(86svh,760px);padding:clamp(36px,5vw,60px) 0 max(27vw,280px)}
+.foot::before{content:"";position:absolute;left:0;right:0;top:0;height:96px;z-index:1;pointer-events:none;background:linear-gradient(to bottom,var(--navy),rgba(11,17,32,0))}
+.foot > .pic{position:absolute;inset:0}
+/* the words keep to the 1280 measure of the chapter bodies */
+.foot > .host-text{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:28px clamp(28px,4.4vw,64px);align-items:start;max-width:1280px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+.foot .brand{font-size:22px}
+/* the footer's dot keeps the footer's own ink while the chapter above it is still the one in view */
+.foot .dot{background:var(--paper);box-shadow:0 0 10px var(--paper)}
+.foot .say{max-width:30ch;margin-top:12px;text-wrap:balance}
+.foot .small{font-size:13px;color:var(--paper-soft);margin-top:10px}
+.foot .small + .small{margin-top:4px}
+.foot .col h2{font:500 11px/1 var(--mono);letter-spacing:1.1px;text-transform:uppercase;color:var(--paper-soft);margin:9px 0 14px}
+.foot .col a{display:block;width:max-content;max-width:100%;margin-bottom:9px;font-size:14.5px;text-decoration:none}
+.foot .col a:hover,.foot .small a:hover{text-decoration:underline}
+
+/* ---------- the next line: a band in the page's own ink before the footer, set like the band of an opener ---------- */
+/* The chapter's last band runs into this ink, so the body and the band read as one ground under a rule. The label,
+   then the title of the page that follows in the first column, large, and the way back to the contents in the second
+   on the same baseline. */
+.next{background:var(--ink);color:var(--paper);padding:clamp(8px,2vw,24px) 0 clamp(44px,5.4vw,68px)}
+.next .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:var(--col-gap);align-items:end;align-items:last baseline}
+.next .no{grid-column:1/-1;font:500 12px/1 var(--mono);letter-spacing:1.4px;color:var(--paper-soft);margin-bottom:14px;padding-top:20px;border-top:1px solid var(--rule)}
+.next .to{font:600 clamp(36px,4.6vw,68px)/1 var(--display);font-variation-settings:"opsz" 40;letter-spacing:-.006em;text-wrap:balance}
+.next .to a{text-decoration:none}
+.next .to a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.14em}
+.next .all{font:600 15.5px/1.3 var(--text)}
+.next .all a:hover{text-decoration-thickness:2px}

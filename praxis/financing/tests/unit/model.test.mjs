@@ -1,0 +1,99 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { createModel, inMech } from '../../src/app/model.js';
+const D = JSON.parse(fs.readFileSync(new URL('../../data.json', import.meta.url), 'utf8'));
+const X = createModel(D);
+
+test('cell info matches the handoff rules', () => {
+  const c = X.cellInfo('jnim', 'herd');
+  assert.equal(c.w, 3); assert.equal(c.reach, 3); assert.equal(c.mode, 'solid'); assert.equal(c.recs.length, 7);
+  assert.equal(X.cellInfo('ji', 'gift').mode, 'ring');
+  assert.equal(X.cellInfo('ttp', 'toll'), null);
+});
+test('mechanism grid counts main and second mechanisms once each', () => {
+  const g = X.mechGrid();
+  assert.ok(g.jnim.raise.length >= 20);
+  assert.ok(g.shabaab.obscure.some(r => r.id === 'R073'));
+  assert.ok(g.shabaab.move.some(r => r.id === 'R073'));
+  assert.ok(g.aqap.raise.some(r => r.id === 'R005'));
+  assert.ok(g.jnim.use.some(r => r.id === 'R005'));
+  for (const gid of Object.keys(g)) for (const k of Object.keys(g[gid])) assert.equal(new Set(g[gid][k].map(r => r.id)).size, g[gid][k].length);
+});
+test('a record with a junk mechanism is ignored by the grid and the lookups', () => {
+  const Y = createModel(D);
+  const src = { org: 'O', title: 'T', date: '', grade: 'B', url: '' };
+  Y.setYours([
+    { id: 'Y-J1', yours: true, g: ['jnim'], m: 'gold', st: 'constructor', also: 'toString', t: 'x', y: 2027, src },
+    { id: 'Y-J2', yours: true, g: ['jnim', 'constructor'], m: 'gold', st: 'use', stg: { jnim: '__proto__' }, t: 'y', y: 2027, src }
+  ]);
+  const g = Y.mechGrid();
+  assert.equal(Object.hasOwn(g, 'constructor'), false);
+  for (const k of Object.keys(g.jnim)) assert.ok(g.jnim[k].every(r => r.id !== 'Y-J1' && r.id !== 'Y-J2'), k);
+  assert.equal(Y.cellInfo('jnim', 'toString'), null);
+  assert.equal(Y.cellInfo('constructor', 'gold'), null);
+  assert.equal(Y.methodName('toString'), 'toString');
+  assert.equal(Y.ledgerRows({ mech: 'store' }).some(r => r.id.startsWith('Y-J')), false);
+  assert.doesNotThrow(() => Y.mechCounts());
+});
+test('one predicate decides mechanism membership for counts and the ledger filter', () => {
+  assert.ok(inMech({ st: 'use', stg: { aqap: 'raise' } }, 'raise'));
+  assert.ok(inMech({ st: 'obscure', also: 'move' }, 'move'));
+  assert.equal(inMech({ st: 'use' }, 'raise'), false);
+  for (const k of ['raise', 'move']) assert.equal(X.mechCounts()[k], X.ledgerRows({ mech: k }).length, k);
+});
+test('every square of the grid holds the ledger rows for its group and mechanism', () => {
+  const Y = createModel(D);
+  const src = { org: 'O', title: 'T', date: '', grade: 'B', url: '' };
+  // added records: one with a second mechanism, one filed apart for each of its two groups
+  Y.setYours([
+    { id: 'Y-A1', yours: true, g: ['jnim'], m: 'gold', st: 'raise', step: 'take', also: 'store', t: 'x', y: 2027, src },
+    { id: 'Y-A2', yours: true, g: ['jnim', 'aqap'], m: 'net', st: 'use', stg: { aqap: 'raise' }, t: 'y', y: 2027, src }
+  ]);
+  const cols = ['raise', 'use', 'move', 'store', 'manage', 'obscure', 'response'];
+  for (const model of [X, Y]) {
+    const grid = model.mechGrid();
+    assert.equal(Object.keys(grid).length, 16);
+    let filled = 0;
+    for (const g of D.groups) {
+      assert.deepEqual(Object.keys(grid[g.id]).sort(), cols.slice().sort(), g.id);
+      for (const k of cols) {
+        assert.deepEqual(model.ledgerRows({ g: g.id, mech: k }).map(r => r.id), grid[g.id][k].map(r => r.id), `${g.id}:${k}`);
+        if (grid[g.id][k].length) filled++;
+      }
+    }
+    assert.ok(filled > 40, String(filled));
+  }
+  // money passed between affiliates is a use for the sender and a raise for the receiver, in the ledger as in the grid
+  for (const [id, sender, receiver] of [['R005', 'jnim', 'aqap'], ['R075', 'shabaab', 'aqap'], ['R082', 'issom', 'ism'], ['R083', 'issom', 'adf']]) {
+    assert.equal(X.ledgerRows({ g: sender, mech: 'raise' }).some(r => r.id === id), false, id);
+    assert.ok(X.ledgerRows({ g: sender, mech: 'use' }).some(r => r.id === id), id);
+    assert.ok(X.ledgerRows({ g: receiver, mech: 'raise' }).some(r => r.id === id), id);
+    assert.equal(X.ledgerRows({ g: receiver, mech: 'use' }).some(r => r.id === id), false, id);
+  }
+  // with no group named, the same records still count under both mechanisms
+  assert.ok(X.ledgerRows({ mech: 'raise' }).some(r => r.id === 'R005') && X.ledgerRows({ mech: 'use' }).some(r => r.id === 'R005'));
+  assert.ok(Y.ledgerRows({ g: 'jnim', mech: 'store' }).some(r => r.id === 'Y-A1'));
+  assert.equal(Y.ledgerRows({ g: 'jnim', mech: 'raise' }).some(r => r.id === 'Y-A2'), false);
+  assert.ok(Y.ledgerRows({ g: 'aqap', mech: 'raise' }).some(r => r.id === 'Y-A2'));
+});
+test('square sizes step at 1, 2, 4 and 8', () => {
+  const mk = n => Array.from({ length: n }, () => ({ y: 2025, s: 'mt38' }));
+  assert.deepEqual([0, 1, 2, 3, 4, 7, 8, 20].map(n => X.mechSquare(mk(n)).w), [0, 1, 2, 2, 3, 3, 4, 4]);
+});
+test('counts add up', () => {
+  const c = X.mechCounts(); assert.equal(c.total, 155); assert.ok(c.raise > c.move && c.move > 0 && c.thin > 0 && c.thin < 60);
+});
+test('sources register lists 34 and splits 29, 4, 1', () => {
+  const s = X.sourcesRegister(); assert.equal(s.length, 34);
+  assert.equal(s.filter(x => x.records > 0).length, 29);
+  assert.equal(s.filter(x => x.records === 0 && x.movements > 0).length, 4);
+  assert.equal(s.filter(x => x.records === 0 && x.movements === 0).length, 1);
+});
+test('ledger filters', () => {
+  assert.equal(X.ledgerRows({ q: '', g: '', m: '', gr: '', mech: '', src: '' }).length, 155);
+  assert.ok(X.ledgerRows({ q: 'ruby', g: '', m: '', gr: '', mech: '', src: '' }).length >= 1);
+  assert.ok(X.ledgerRows({ q: '', g: 'iskp', m: '', gr: 'A', mech: '', src: '' }).every(r => r.g.includes('iskp')));
+  assert.ok(X.ledgerRows({ q: '', g: '', m: '', gr: '', mech: 'store', src: '' }).some(r => r.id === 'R128'));
+  assert.ok(X.ledgerRows({ q: '', g: '', m: '', gr: '', mech: '', src: 'mt38' }).every(r => r.s === 'mt38'));
+});

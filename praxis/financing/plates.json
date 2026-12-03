@@ -1,0 +1,267 @@
+{
+  "w": 292,
+  "h": 164,
+  "plates": {
+    "13": {
+      "file": "plates/13.bin",
+      "pos": [
+        1,
+        1
+      ],
+      "text": {
+        "side": "left",
+        "v": "foot",
+        "base": 0.165,
+        "small": "below"
+      },
+      "gain": 0.9,
+      "alt": "An aqueduct crossing a plain at dusk, printed as a violet halftone.",
+      "palette": {
+        "ink": "#543e7c",
+        "ink2": "#463368",
+        "ink3": "#352650",
+        "ink4": "#231936",
+        "paper": "#fdd7d6",
+        "paper2": "#f3c8c7",
+        "paperSoft": "#debcc8",
+        "inkSoft": "#654f87",
+        "rim": "#7e61b5"
+      }
+    },
+    "16": {
+      "file": "plates/16.bin",
+      "pos": [
+        0,
+        0.35
+      ],
+      "text": {
+        "side": "right",
+        "v": "top",
+        "keep": 0.45,
+        "small": "below"
+      },
+      "gain": 1,
+      "alt": "Four caryatids holding up a temple porch, printed as a teal and straw halftone.",
+      "palette": {
+        "ink": "#0c4a61",
+        "ink2": "#0a3f53",
+        "ink3": "#07303f",
+        "ink4": "#051f29",
+        "paper": "#f6dea0",
+        "paper2": "#ecd08a",
+        "paperSoft": "#c9c79b",
+        "inkSoft": "#335a64",
+        "rim": "#1d7590"
+      }
+    },
+    "20": {
+      "file": "plates/20.bin",
+      "pos": [
+        1,
+        1
+      ],
+      "text": {
+        "side": "left",
+        "v": "foot",
+        "base": 0.25,
+        "small": "below"
+      },
+      "gain": 0.82,
+      "alt": "A ruined temple on a headland above the sea, printed as a rose and navy halftone.",
+      "palette": {
+        "ink": "#193168",
+        "ink2": "#132858",
+        "ink3": "#0d1d42",
+        "ink4": "#07122b",
+        "paper": "#fabcab",
+        "paper2": "#f2ae9b",
+        "paperSoft": "#d1a4a2",
+        "inkSoft": "#324271",
+        "rim": "#3456a2"
+      }
+    },
+    "09": {
+      "file": "plates/09.bin",
+      "pos": [
+        0,
+        0.6
+      ],
+      "text": {
+        "side": "left",
+        "v": "foot",
+        "base": 0.08,
+        "small": "below"
+      },
+      "gain": 1,
+      "alt": "A curved colonnade in low sun, printed as a red and bone halftone.",
+      "palette": {
+        "ink": "#6a2421",
+        "ink2": "#591c1a",
+        "ink3": "#441513",
+        "ink4": "#2d0d0b",
+        "paper": "#ffecd2",
+        "paper2": "#f3dec0",
+        "paperSoft": "#e6c8b1",
+        "inkSoft": "#7c3b33",
+        "rim": "#a2423d"
+      }
+    },
+    "01": {
+      "file": "plates/01.bin",
+      "pos": [
+        0.15,
+        0.2
+      ],
+      "text": {
+        "side": "left",
+        "v": "foot",
+        "base": 0.1,
+        "small": "below"
+      },
+      "gain": 1,
+      "alt": "The coffered dome of the Pantheon with light falling from its oculus, printed as a sepia halftone.",
+      "palette": {
+        "ink": "#503012",
+        "ink2": "#43270d",
+        "ink3": "#321d09",
+        "ink4": "#211205",
+        "paper": "#fee7bc",
+        "paper2": "#f3d9a8",
+        "paperSoft": "#dfc69d",
+        "inkSoft": "#634325",
+        "rim": "#7f532b"
+      }
+    },
+    "02": {
+      "file": "plates/02.bin",
+      "pos": [
+        1,
+        0.5
+      ],
+      "strip": [
+        1,
+        0.73
+      ],
+      "text": {
+        "side": "left",
+        "v": "middle",
+        "small": "below"
+      },
+      "gain": 1,
+      "alt": "The head of a bronze horse, printed as a dark sepia halftone.",
+      "palette": {
+        "ink": "#3d220a",
+        "ink2": "#321b07",
+        "ink3": "#251304",
+        "ink4": "#170b03",
+        "paper": "#fee5c1",
+        "paper2": "#f3d7ae",
+        "paperSoft": "#dbc19f",
+        "inkSoft": "#52361e",
+        "rim": "#6a4425"
+      }
+    },
+    "08": {
+      "file": "plates/08.bin",
+      "pos": [
+        0,
+        0.4
+      ],
+      "text": {
+        "side": "right",
+        "v": "middle",
+        "small": "below"
+      },
+      "gain": 1,
+      "alt": "A marble head of Athena in a crested helmet, printed in black and bone.",
+      "palette": {
+        "ink": "#1a181a",
+        "ink2": "#141314",
+        "ink3": "#0d0c0d",
+        "ink4": "#070607",
+        "paper": "#f7f4e9",
+        "paper2": "#e9e6d9",
+        "paperSoft": "#cdcac2",
+        "inkSoft": "#302d2e",
+        "rim": "#3d3a3d"
+      }
+    },
+    "04": {
+      "file": "plates/04.bin",
+      "pos": [
+        0.85,
+        1
+      ],
+      "text": {
+        "side": "left",
+        "v": "foot",
+        "base": 0.1,
+        "small": "below"
+      },
+      "gain": 0.8,
+      "alt": "A ruined arch and cypresses in mist, printed as a slate halftone.",
+      "palette": {
+        "ink": "#454d5d",
+        "ink2": "#39404e",
+        "ink3": "#2b313b",
+        "ink4": "#1c2027",
+        "paper": "#ebf4fb",
+        "paper2": "#dce6ee",
+        "paperSoft": "#cdd6df",
+        "inkSoft": "#565f6e",
+        "rim": "#69758b"
+      }
+    },
+    "06": {
+      "file": "plates/06.bin",
+      "pos": [
+        0,
+        1
+      ],
+      "text": {
+        "side": "left",
+        "v": "foot",
+        "base": 0.26,
+        "small": "below"
+      },
+      "gain": 0.85,
+      "alt": "A temple on a cape at sunset, printed as a navy and rose halftone.",
+      "palette": {
+        "ink": "#162d64",
+        "ink2": "#112554",
+        "ink3": "#0b1b40",
+        "ink4": "#06102a",
+        "paper": "#fbbead",
+        "paper2": "#f3af9d",
+        "paperSoft": "#d1a5a3",
+        "inkSoft": "#303f6e",
+        "rim": "#32529e"
+      }
+    },
+    "03": {
+      "file": "plates/03.bin",
+      "pos": [
+        0.5,
+        1
+      ],
+      "text": {
+        "side": "left",
+        "v": "top",
+        "small": "above"
+      },
+      "gain": 1,
+      "alt": "A relief of running horses, printed as a teal halftone.",
+      "palette": {
+        "ink": "#0c4a61",
+        "ink2": "#0a3f53",
+        "ink3": "#07303f",
+        "ink4": "#051f29",
+        "paper": "#f6dea0",
+        "paper2": "#ecd08a",
+        "paperSoft": "#c9c79b",
+        "inkSoft": "#335a64",
+        "rim": "#1d7590"
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+/* ---------- the contents of the overview: seven bands, each a section's opener in small ---------- */
+/* An entry is one link across the whole page, on its section's own ink (data-ch gives the palette). Its words keep to
+   the first column of the measure: the number in mono, the title in Bodoni, the section's line under it. A strip of
+   the section's plate fills the band from the second column out to the edge of the page, and its dots clear toward
+   the words. Stacked, the seven make an index of the tracker's inks. */
+#contents{padding-top:clamp(44px,6vw,76px);scroll-margin-top:var(--bar)}
+#contents h2{font:600 clamp(26px,2.8vw,38px)/1.08 var(--display);font-variation-settings:"opsz" 26;letter-spacing:-.004em;margin-bottom:clamp(20px,2.4vw,30px)}
+.entry{position:relative;display:block;overflow:hidden;min-height:clamp(132px,11vw,164px);background:var(--ink);color:var(--paper);text-decoration:none;transition:background-color .15s;
+  --edge:max(clamp(16px,4vw,48px),calc(50% - 592px));--col2:calc(var(--edge) + (100% - 2 * var(--edge) - var(--col-gap)) * .5349 + var(--col-gap))}
+/* pressed or pointed at, the band goes to its deeper ink and the plate stands out of it; nothing moves */
+.entry:hover,.entry:active{background:var(--ink-3)}
+.entry:focus-visible{outline:2px solid var(--paper);outline-offset:-7px}
+.entry > .pic{position:absolute;left:var(--col2);right:0;top:0;bottom:0;display:block}
+/* the still is printed on the plate's deepest ink; only its dots show on the band, so the strip has no box */
+.entry .still{mix-blend-mode:lighten}
+.entry > .words{position:relative;display:grid;grid-template-columns:clamp(40px,4.4vw,64px) minmax(0,1fr);align-items:baseline;row-gap:7px;
+  margin-left:var(--edge);width:calc(var(--col2) - var(--edge) - var(--col-gap));padding:clamp(22px,2.3vw,32px) 0 clamp(20px,2.1vw,28px)}
+.entry .n{font:500 12px/1 var(--mono);letter-spacing:1.4px;color:var(--paper-soft)}
+.entry .t{font:600 clamp(24px,2.4vw,34px)/1.06 var(--display);font-variation-settings:"opsz" 26;letter-spacing:-.004em;text-wrap:balance}
+.entry .s{grid-column:2;font:400 15px/1.4 var(--text);color:var(--paper-soft);text-wrap:balance}

@@ -1,0 +1,154 @@
+# Terrorism Financing Tracker
+
+A static site of eight pages for PRAXIS, published at `/praxis/financing/`: an overview and seven sections, each in its own folder (`sources/`, `places/`, `mechanisms/`, `signals/`, `ledger/`, `limits/`, `elsewhere/`). It shows how armed groups in Africa and Asia raise and move money, where a programme can reach it, and how good the evidence is. The site has no framework and no server. GitHub Pages serves the folder as it is, so the built files are committed beside their sources.
+
+## Layout
+
+```
+index.html                 built: the overview
+sources/index.html  places/index.html  mechanisms/index.html  signals/index.html
+ledger/index.html  limits/index.html  elsewhere/index.html   built: the seven sections
+app.css  app.js  stage.js  built from src/
+data.json  plates.json     built from src/data and src/plates
+plates/NN.bin              built tone grids, one per plate
+og/<page id>.jpg           the share picture of each page, written by scripts/og.mjs
+world.json  land.json  gold.json   map geometry
+fonts/                     Bodoni Moda, Archivo, JetBrains Mono
+src/
+  data/data.mjs            groups, methods, sources, records, cells, hubs, flows, movements, gaps
+  data/neighbours.mjs      the five neighbouring resources and the frame credit
+  data/chapters.mjs        the chapters, the plate each one uses, and the pages (id, chapter, description)
+  pages/layout.html        the head, section bar, footer and shared tail of every page
+  pages/<page id>.html     one partial per page: its openers and its body
+  plates/NN-*.jpg          the ten source plates
+  plates/plates.config.mjs crop anchor, title position and text of each plate
+  plates/palettes.json     palettes, written once and then frozen
+  styles/*.css             joined in file name order into app.css; 35-hud.css is the overlay of the live scene,
+                           65-contents.css the contents on the overview, 90-small.css the narrow screens
+  app/*.js                 the pages: state, router, ledger, matrix, map, gold, store and the rest; nav.js names
+                           the pages and which addresses each one shows, main.js starts what a page holds, and
+                           scene.js and hosts.js run the live scene over the plates and place it in the picture in view
+  stage/*.js               the three.js scene (entry.js, stage.js), bundled into stage.js
+  shared/plate-layout.js   crop and text placement shared by the page and the scene
+scripts/                   build, build-data, build-pages, build-plates, build-world, check-links, og, serve, shots, preview-plates
+tests/unit/                the data, the model, the router, the page list, the page builder, the plates, the copy rules, the share pictures
+tests/browser/             pages, static, live, hardening, stage, praxis-nav (helpers.mjs opens a page in Chrome)
+```
+
+## Setup and commands
+
+Node is the only tool. From this folder:
+
+```
+npm install
+```
+
+| Command | What it does |
+| --- | --- |
+| `npm run build` | Builds `data.json`, `app.js`, `stage.js`, `app.css` and the eight pages from `src/`. |
+| `npm run build:data` | Validates the evidence and writes `data.json`. |
+| `npm run build:plates` | Turns the ten source plates into `plates/NN.bin`, `plates.json` and `src/styles/05-palettes.css`. |
+| `npm run build:world` | Rebuilds `world.json` from world-atlas. |
+| `npm run serve` | Serves the repository root on port 8765. The tracker is at `http://localhost:8765/praxis/financing/`. |
+| `npm test` | Runs the unit tests. |
+| `npm run test:browser` | Runs the browser tests in the installed Chrome. |
+| `npm run og` | Writes the eight share pictures to `og/`. |
+| `npm run check:links` | Opens every source and neighbour link in Chrome and writes `tests/out/links.json`. |
+
+`node scripts/build.mjs --out <dir>` builds into another folder and leaves the committed files alone. `node scripts/shots.mjs [--w 1440 --h 900]` takes a screen of every opener, body and footer of the eight pages into `tests/out/shots/`, for looking at.
+
+## Pages
+
+Each page is built from `src/pages/layout.html` and its partial in `src/pages/` by `scripts/build-pages.mjs`, which `npm run build` calls. Edit the layout or a partial, never a built page. A partial may use `{{root}}`, which is `./` on the overview and `../` on a section page; every address in a page is relative to it. The overview's partial marks with a line `<!--bar-->` where the section bar goes, after the PRAXIS site nav and the cover.
+
+One `app.js` serves the eight pages and starts only what the page it runs on holds. An address the page cannot show (`#record/R042` on the overview) is sent on to the page that can, the ledger here, in place of the first so Back is not trapped.
+
+## Changing the data
+
+The evidence lives in `src/data/data.mjs`. Edit it, then run:
+
+```
+npm run build:data
+npm run build
+```
+
+`scripts/build-data.mjs` checks every id, the vocabularies, the step and mechanism rules, the dates, that links start with `https://`, and the copy rules in `scripts/copy-rules.mjs`. It stops with a list of what is wrong, so a bad edit never reaches `data.json`. The five neighbouring resources are in `src/data/neighbours.mjs`.
+
+## Recasting a plate
+
+Each chapter shows one plate. `src/data/chapters.mjs` names the plate for a chapter in its `plate` field. Change that value to another plate id and rebuild.
+
+`src/plates/plates.config.mjs` holds one entry per plate:
+
+- `src` is the source image in `src/plates/`.
+- `pos` is the crop anchor, `[x, y]` from 0 to 1, for the part of the plate that stays in view when the picture box is narrower or lower than the plate.
+- `strip` is optional. It is the anchor for the wide, low strip of a contents entry, when `pos` would crop the subject out of it. Without it the strip uses `pos`.
+- `gain` is the brightness of the plate's dots, where 1 is full. A light plate takes a lower value (0.8 to 0.9) so its dots do not wash out. The live scene and the printed stills both apply it, so the two agree.
+- `fixed`, when true, gives the plate the teal palette and keeps it there when palettes are derived again.
+- `text` places the chapter title. `side` is `left` or `right`. `v` is `top`, `middle` or `bottom` to lay the words on the plate, with `keep` the share of the plate's width its subject fills; or `foot` to stand them below the picture, with `base` the share of the plate's height from its lower edge that may run on under the words. `small` says where the words go on a narrow screen: `above` or `below` the picture.
+- `alt` is the description read out for the plate.
+
+After changing the config or a source image, run:
+
+```
+npm run build:plates
+npm run build
+```
+
+Palettes are read from `src/plates/palettes.json`. `node scripts/build-plates.mjs --refresh-palettes` derives them again from the plates; do that only when a plate image changes. `node scripts/preview-plates.mjs` renders every plate to `tests/out/plates/` for looking at.
+
+## Share pictures
+
+`node scripts/og.mjs` (or `npm run og`) opens each of the eight pages in Chrome, in static mode, in a window of 1200 by 630. It waits until the first still is printed and the fonts have loaded, and saves the window as `og/<page id>.jpg`. The JPEG quality starts at 86 and goes down in steps of 4 until the file is under 250 KB. A page's picture is written only when that page reported no error and fits the limit; otherwise the earlier picture stays, the errors are listed and the script exits with 1 after the last page. Each built page names its own picture in `og:image`. Run it again after a change to a page's top, a plate or the fonts, and commit the new pictures.
+
+## Adding a page
+
+1. Add the id to `PAGES` and `SLUG` in `src/app/nav.js`, and, if the page shows an address kind, to `SHOWS`. If a chapter id leads to it, add that to `CHAPTER_PAGE`.
+2. Add a chapter to `src/data/chapters.mjs` (its plate, ground and title) and the page to `pages` there, with its description.
+3. Write the partial `src/pages/<page id>.html`: one `h1`, the opener, the body. Use `{{root}}` in every address.
+4. List the parts the page starts in `PAGE_PARTS` in `src/app/main.js`.
+5. Run `npm run build`, then `npm run og` for its share picture, and update the tests that list the pages: `tests/unit/nav.test.mjs`, `tests/unit/pages.test.mjs`, `tests/unit/og.test.mjs` and the browser suites. The page list is read from `nav.js`, so the hardening cases, the share picture check and the shots cover a new page once it is named there.
+6. Add the page to `sitemap.xml` at the root of the site.
+
+## Tests
+
+```
+npm test
+npm run test:browser
+```
+
+The unit tests cover the data, the model, the router, the page list, the page builder, the store, the CSV, the layout, the plates, the copy rules, and whether the committed built files match a fresh build. The browser tests start the static server on a free port and drive Chrome through `playwright-core`; they cover each of the eight pages, the pages without WebGL and the ways they lead to one another, the live scene (`live.test.mjs`), small screens, hostile addresses, import, accessibility and fonts (`hardening.test.mjs`), the stage, and the nav links in the other PRAXIS pages. Cases with WebGL on run on software rendering at about ten frames a second, so they wait on the state of the stage and `hardening.test.mjs` takes several minutes. To run one suite on its own:
+
+```
+node --test --test-concurrency=1 tests/browser/praxis-nav.test.mjs
+```
+
+Scratch output of scripts and tests goes to `tests/out/`, which git ignores.
+
+## Measured frame times
+
+Measured with the pixel budget below on an AMD Radeon 680M, renderer `ANGLE (AMD, AMD Radeon(TM) 680M (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)`, in Chrome with a window, at 1440 by 900, with `?perf`. Each figure is the stage's frame time in milliseconds (`debug().ms`, an average that eases over about twenty frames); the display runs at 60 Hz, so 16.7 is the floor. Each state was read after at least 180 further frames. Device pixel ratio 1 and 2, two runs each:
+
+| State | ratio 1, run 1 | ratio 1, run 2 | ratio 2, run 1 | ratio 2, run 2 |
+| --- | --- | --- | --- | --- |
+| Overview cover at rest | 16.7 | 16.7 | 17.7 | 16.8 |
+| Pixel ratio drawn, bloom | 1.00, on | 1.00, on | 1.67, on | 1.67, on |
+| Cover to This edition, mean of samples (n) | 18.0 (33) | 17.5 (28) | 18.6 (29) | 17.1 (31) |
+| Cover to This edition, worst sample | 24.3 | 20.4 | 24.2 | 18.7 |
+| This edition at rest | 16.7 | 16.7 | 16.7 | 16.7 |
+| Sources, columns idle | 16.7 | 16.7 | 16.7 | 16.7 |
+| Places, globe idle | 16.7 | 16.9 | 16.7 | 16.7 |
+| Places, globe dragged, mean and worst (n) | 16.7, 16.9 (28) | 16.7, 16.8 (28) | 16.7, 16.7 (29) | 16.8, 17.8 (28) |
+
+Settings in force (`src/stage/stage.js`):
+
+- Pixel budget: 3.4 million pixels a picture box. The pixel ratio drawn is the smallest of the device pixel ratio, the cap and the square root of 3.4 million over the box's area, and never under 1. At ratio 2 the cover (1425 by 856) draws at 1.67; the shorter boxes of This edition, Sources and Places draw at 1.93 to 1.97.
+- Pixel ratio cap: 2.
+- Bloom: on (`UnrealBloomPass`, strength 0.4, radius 0.5, threshold 1.0).
+- Slow guard: every 90 frames it averages the frame time, and over 45 ms it caps the pixel ratio 0.5 below the one drawn (while that is above 1), then turns bloom off, then makes the page static. It is on everywhere but localhost, and on localhost with `?perf`.
+
+The slow guard did not fire in any of the four runs: no step was taken, bloom stayed on, and every page ended live. No page error, console error or context loss was seen.
+
+## Licence
+
+The code is AGPL-3.0, as in `package.json`. The plates were supplied by the owner and cleared for public use. Map shapes come from Natural Earth through the `world-atlas` package. The fonts (Bodoni Moda, Archivo and JetBrains Mono) are under the SIL Open Font License, whose text and the fonts' copyright lines are in `fonts/OFL.txt`.

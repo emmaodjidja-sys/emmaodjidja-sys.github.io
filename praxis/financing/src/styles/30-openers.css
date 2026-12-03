@@ -1,0 +1,71 @@
+/* ---------- openers: a plate printed in dots, with the chapter title standing on its dark ground ---------- */
+/* An opener is a column: the picture box, then the words on the plate's deepest ink. That is how it stays on a narrow
+   or an upright screen, where the picture fades through its dots into the ground the words stand on.
+   --edge and --col2 are the two lines the page is set on: the left edge of the 1280 measure, and the start of the
+   second column of the chapter bodies. --keepout is how far the plate's subject reaches in from the side it is held on. */
+.opener{position:relative;overflow:hidden;display:flex;flex-direction:column;background:var(--ink-4);color:var(--paper);--h:clamp(480px,72vh,760px);height:var(--h);
+  --edge:max(clamp(16px,4vw,48px),calc(50% - 592px));--col2:calc(var(--edge) + (100% - 2 * var(--edge) - var(--col-gap)) * .5349 + var(--col-gap));
+  --keepout:calc(var(--keep,0) * max(100%,1.7805 * var(--h)) + 40px)}
+/* The cover of the overview and the two instrument openers fill the first screen less the section bar: under the
+   cover the bar shows at the foot of the screen, and on a section page it stands above the opener. */
+.opener.opening,.opener.tall{--h:clamp(600px - var(--bar),100vh - var(--bar),980px - var(--bar))}
+@supports (height:1svh){
+  .opener{--h:clamp(480px,72svh,760px)}
+  .opener.opening,.opener.tall{--h:clamp(600px - var(--bar),100svh - var(--bar),980px - var(--bar))}
+}
+/* the picture box: the plate covers it; the still fills it, and so does the stage of an instrument */
+.pic{position:relative;flex:1 1 0;min-height:0}
+.still{position:absolute;inset:0;width:100%;height:100%;display:block}
+.host-stage{position:absolute;inset:0;z-index:2;pointer-events:none}
+.host-stage > *{pointer-events:auto}
+/* the plate rises out of the navy frame and settles into its own deepest ink */
+.opener::before{content:"";position:absolute;left:0;right:0;top:0;height:96px;z-index:1;pointer-events:none;background:linear-gradient(to bottom,var(--navy),rgba(11,17,32,0))}
+.opener::after{content:"";position:absolute;left:0;right:0;bottom:0;height:64px;z-index:1;pointer-events:none;background:linear-gradient(to bottom,transparent,var(--ink-4))}
+/* the opening has no band below it: it meets the chapter bar */
+.opener.opening::after{background:linear-gradient(to bottom,rgba(11,17,32,0),var(--navy))}
+
+.host-text{position:relative;z-index:3}
+.opener > .host-text{padding:0 var(--edge) 28px}
+.host-text .no{font:500 12px/1 var(--mono);letter-spacing:1.4px;text-transform:uppercase;color:var(--paper-soft);margin-bottom:14px}
+.host-text h2,.opener:not(.opening) .host-text h1{font:600 clamp(36px,4.6vw,68px)/1 var(--display);font-variation-settings:"opsz" 40;letter-spacing:-.006em;text-wrap:balance}
+.host-text .sub{font:500 clamp(16px,1.4vw,19px)/1.36 var(--text);color:var(--paper);max-width:38ch;margin-top:clamp(12px,1.4vw,20px);text-wrap:balance}
+
+@media (min-width:701px){
+  /* Under a picture the words make a band on the two columns of the measure: the title in the first, its line in the
+     second, on one baseline. */
+  .opener > .host-text{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:var(--col-gap);align-items:end;align-items:last baseline;padding-top:4px;padding-bottom:clamp(40px,7vh,52px)}
+  .opener .no{grid-column:1/-1}
+  /* the opening's title and its lead start on one line */
+  .opener.opening > .host-text{align-items:start}
+}
+@media (min-width:701px) and (min-aspect-ratio:1001/1000){
+  /* top, middle and bottom: the words lie on the plate, which fills the opener. They take the column of the measure
+     that the plate leaves dark, and stop short of its subject. */
+  .opener:not([data-v="foot"]) > .pic{position:absolute;inset:0}
+  .opener:not([data-v="foot"]) > .host-text{position:absolute;display:block;padding:0}
+  .opener[data-side="left"]:not([data-v="foot"]) > .host-text{left:var(--edge);right:max(calc(100% - var(--col2)),var(--keepout))}
+  .opener[data-side="right"]:not([data-v="foot"]) > .host-text{left:max(var(--col2),var(--keepout));right:var(--edge)}
+  /* a title on the left of a plate breaks before it comes near the subject */
+  .opener[data-side="left"]:not([data-v="foot"]) h1,.opener[data-side="left"]:not([data-v="foot"]) h2{max-width:9.5em}
+  .opener[data-v="top"] > .host-text{top:16%}
+  .opener[data-v="middle"] > .host-text{top:50%;transform:translateY(-50%)}
+  .opener[data-v="bottom"] > .host-text{bottom:clamp(40px,7vh,52px)}
+  /* foot: the words stand below the picture, which runs on under them by its dark base, less 80 px, so the dots fade
+     out on dark ground. --base is that base as a share of the plate's height, and a plate that fills the width is
+     56.16 per cent of it high. The run stops at 150 px, the height of the words, so on a very wide screen they stay
+     at the foot of the opener, and the picture box never outgrows it. */
+  .opener[data-v="foot"] > .pic{margin-bottom:clamp(-150px,calc(80px - 56.16vw * var(--base,0)),0px);max-height:100%}
+}
+
+/* the opening: title, then the stand-first, three figures from the edition, and the way in */
+.opening h1{font:700 clamp(40px,5vw,78px)/.95 var(--display);font-variation-settings:"opsz" 30;letter-spacing:-.006em;margin-bottom:clamp(12px,1.5vw,22px)}
+.stand{font:500 clamp(16px,1.45vw,20px)/1.36 var(--text);max-width:39ch;text-wrap:pretty}
+.opening .figs{display:flex;gap:clamp(22px,3vw,44px);margin-top:clamp(18px,2vw,28px);padding-top:16px;border-top:1px solid var(--rule);font-size:clamp(16px,1.45vw,20px);max-width:39ch}
+.opening .figs div{display:flex;flex-direction:column-reverse;gap:8px}
+.opening .figs dd{font:700 28px/1 var(--mono);letter-spacing:-.5px}
+.opening .figs dt,.opening .ed{font:500 11px/1 var(--mono);letter-spacing:1.1px;text-transform:uppercase;color:var(--paper-soft)}
+.opening .ed{margin-top:16px}
+.opening .btn{margin-top:22px}
+
+/* ---------- bands: a halftone ramp from one ground to the next ---------- */
+.screen{display:block;width:100%;height:84px}
