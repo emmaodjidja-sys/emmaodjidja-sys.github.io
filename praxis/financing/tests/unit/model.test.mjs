@@ -7,8 +7,8 @@ const X = createModel(D);
 
 test('cell info matches the handoff rules', () => {
   const c = X.cellInfo('jnim', 'herd');
-  assert.equal(c.w, 3); assert.equal(c.reach, 3); assert.equal(c.mode, 'solid'); assert.equal(c.recs.length, 8);
-  assert.equal(X.cellInfo('ji', 'gift').mode, 'ring');
+  assert.equal(c.w, 3); assert.equal(c.reach, 3); assert.equal(c.mode, 'solid'); assert.equal(c.recs.length, 13);
+  assert.equal(X.cellInfo('ji', 'ch_bank').mode, 'ring');
   assert.equal(X.cellInfo('ttp', 'toll'), null);
 });
 test('mechanism grid counts main and second mechanisms once each', () => {
@@ -82,16 +82,16 @@ test('square sizes step at 1, 2, 4 and 8', () => {
   assert.deepEqual([0, 1, 2, 3, 4, 7, 8, 20].map(n => X.mechSquare(mk(n)).w), [0, 1, 2, 2, 3, 3, 4, 4]);
 });
 test('counts add up', () => {
-  const c = X.mechCounts(); assert.equal(c.total, 249); assert.ok(c.raise > c.move && c.move > 0 && c.thin > 0 && c.thin < 60);
+  const c = X.mechCounts(); assert.equal(c.total, 448); assert.ok(c.raise > c.move && c.move > c.thin && c.thin > 0);
 });
-test('sources register lists 74 and splits 69, 4, 1', () => {
-  const s = X.sourcesRegister(); assert.equal(s.length, 74);
-  assert.equal(s.filter(x => x.records > 0).length, 69);
+test('sources register lists 169 and splits 164, 4, 1', () => {
+  const s = X.sourcesRegister(); assert.equal(s.length, 169);
+  assert.equal(s.filter(x => x.records > 0).length, 164);
   assert.equal(s.filter(x => x.records === 0 && x.movements > 0).length, 4);
   assert.equal(s.filter(x => x.records === 0 && x.movements === 0).length, 1);
 });
 test('ledger filters', () => {
-  assert.equal(X.ledgerRows({ q: '', g: '', m: '', gr: '', mech: '', src: '' }).length, 249);
+  assert.equal(X.ledgerRows({ q: '', g: '', m: '', gr: '', mech: '', src: '' }).length, 448);
   assert.ok(X.ledgerRows({ q: 'ruby', g: '', m: '', gr: '', mech: '', src: '' }).length >= 1);
   assert.ok(X.ledgerRows({ q: '', g: 'iskp', m: '', gr: 'A', mech: '', src: '' }).every(r => r.g.includes('iskp')));
   assert.ok(X.ledgerRows({ q: '', g: '', m: '', gr: '', mech: 'store', src: '' }).some(r => r.id === 'R128'));

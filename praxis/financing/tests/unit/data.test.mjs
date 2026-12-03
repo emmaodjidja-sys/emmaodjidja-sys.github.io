@@ -9,28 +9,35 @@ const SIX = ['raise', 'use', 'move', 'store', 'manage', 'obscure'];
 
 // The first 155 records are the handoff's, recoded. Records added since are appended after them.
 const IMPORTED = fx.length;
-// Statements corrected on 2026-12-03 after two sources reviews and an independent check of that update; every other imported statement is unchanged.
+// Statements corrected on 2026-12-03 after two sources reviews and an independent check of that update, then after a source sweep whose second readers checked five more against their sources; every other imported statement is unchanged.
 const CORRECTED = {
   R036: 'A press investigation, drawn from interviews with fishers, traders and former members, conservatively puts ISWAP\'s tax take at more than $191 million a year, largely from fishers and livestock owners on the Lake Chad islands.',
   R037: 'FATF repeats a 2022 UN estimate of income from fishing permits of up to $116,000 a day in the Lake Chad Basin. Sustained for a year, that would be about $42 million.',
   R108: 'FATF gives an estimate, naming no source, that it made about $30 million from ruby mining alone. ACLED calls the figure likely significantly exaggerated.',
   R124: 'FATF, relaying a 2022 TRM Labs study cited by the UN, says online campaigns for ISIL families in Syrian camps raised from twenty to tens of thousands of dollars each, taking many kinds of crypto. Some networks sent funds to al-Hol by hawala.',
   R141: 'Pakistan told FATF that the group has a central financial manager.',
+  R130: "On 1 July 2026 the US Treasury added 134 crypto wallet addresses to the group's sanctions entry: 131 on TRON and 3 on Monero. It added no Bitcoin address.",
+  R131: "Chainalysis says Tether froze the balances on all 131 TRON addresses after the listing.",
+  R137: "Chainalysis has collected historical donation addresses for the group on TRON, Monero and Bitcoin. It says several of the listed wallets sent funds to crypto exchangers based in Syria.",
+  R140: "A 2021 car bombing claimed on its behalf was allegedly paid for with cash withdrawn from a reactivated dormant account. The key suspect, who owned the vehicle, had also received about $900 in two remittances from abroad and about $3,590 in cash from an associate.",
+  R145: "Regional states report that its leader ordered purchases of weapons and military equipment, and that the group stressed investing in and developing drones. One state judged it small, militarily inactive and without access to advanced drones.",
   R153: "The Philippines' third national risk assessment rates terrorism financing risk as medium and names no group. It lists small cash donations, local fundraising, family networks, remittances, cash couriers and occasional abuse of non-profits, concentrated in parts of Mindanao."
 };
 // Years corrected on purpose: R124's range comes from a 2022 study that FATF relays.
 const CORRECTED_YEAR = { R124: 2022 };
+// Sources corrected on purpose: R130's listing is OFAC's own notice; its flow figures moved to a new Chainalysis record.
+const CORRECTED_SOURCE = { R130: 'ofacra260701' };
 
 test('counts', () => {
   assert.equal(IMPORTED, 155);
-  assert.equal(D.records.length, 249);
-  assert.equal(Object.keys(D.sources).length, 74);
-  assert.equal(Object.keys(D.cells).length, 105);
+  assert.equal(D.records.length, 448);
+  assert.equal(Object.keys(D.sources).length, 169);
+  assert.equal(Object.keys(D.cells).length, 125);
   assert.equal(D.hubs.length, 33);
   assert.equal(D.flows.length, 30);
   assert.equal(D.movements.length, 27);
-  assert.equal(D.gaps.length, 10);
-  assert.equal(new Set(D.records.map(r => r.s)).size, 69);
+  assert.equal(D.gaps.length, 13);
+  assert.equal(new Set(D.records.map(r => r.s)).size, 164);
 });
 
 test('every imported statement, group, method, source and year is unchanged, bar the listed corrections', () => {
@@ -38,7 +45,7 @@ test('every imported statement, group, method, source and year is unchanged, bar
     const f = fx[i];
     assert.equal(r.id, f.id);
     assert.equal(r.t, CORRECTED[r.id] ?? f.t, r.id + ' text changed');
-    assert.deepEqual(r.g, f.g); assert.equal(r.m, f.m); assert.equal(r.s, f.s); assert.equal(r.y, CORRECTED_YEAR[r.id] ?? f.y, r.id + ' year changed');
+    assert.deepEqual(r.g, f.g); assert.equal(r.m, f.m); assert.equal(r.s, CORRECTED_SOURCE[r.id] ?? f.s, r.id + ' source changed'); assert.equal(r.y, CORRECTED_YEAR[r.id] ?? f.y, r.id + ' year changed');
   });
 });
 
@@ -53,7 +60,7 @@ test('mechanism vocabulary and step rules', () => {
 
 test('mechanical rules hold wherever no judgment applied', () => {
   const MAP = { take: 'raise', convert: 'raise', move: 'move', spend: 'use', response: 'response' };
-  const judged = new Set(['R073', 'R085', 'R128', 'R138', 'R141']);
+  const judged = new Set(['R073', 'R085', 'R128', 'R130', 'R138', 'R141']);
   D.records.slice(0, IMPORTED).forEach((r, i) => {
     if (judged.has(r.id)) return;
     assert.equal(r.st, MAP[fx[i].oldSt], r.id);
@@ -68,6 +75,7 @@ test('judged records hold the agreed coding', () => {
   assert.deepEqual([by.R128.st, by.R128.also], ['store', 'move']);
   assert.deepEqual([by.R138.st, by.R138.also], ['store', undefined]);
   assert.equal(by.R141.st, 'manage');
+  assert.deepEqual([by.R130.st, by.R130.step], ['response', undefined]);
   assert.equal(by.R005.stg.aqap, 'raise');
 });
 
