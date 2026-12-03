@@ -7,22 +7,35 @@ const fx = JSON.parse(fs.readFileSync(new URL('../fixtures/statements.json', imp
 const D = build({ write: false });
 const SIX = ['raise', 'use', 'move', 'store', 'manage', 'obscure'];
 
-test('counts are preserved', () => {
-  assert.equal(D.records.length, 155);
-  assert.equal(Object.keys(D.sources).length, 34);
-  assert.equal(Object.keys(D.cells).length, 88);
-  assert.equal(D.hubs.length, 32);
-  assert.equal(D.flows.length, 28);
-  assert.equal(D.movements.length, 17);
-  assert.equal(D.gaps.length, 8);
-  assert.equal(new Set(D.records.map(r => r.s)).size, 29);
+// The first 155 records are the handoff's, recoded. Records added since are appended after them.
+const IMPORTED = fx.length;
+// Statements corrected on 2026-12-03 after two sources reviews; every other imported statement is unchanged.
+const CORRECTED = {
+  R036: 'A press investigation, drawn from interviews with fishers, traders and former members, puts ISWAP\'s tax take at about $191 million a year from levies on fishers, farmers, traders and migrant workers.',
+  R037: 'FATF repeats a 2022 UN estimate of income from fishing permits of up to $116,000 a day in the Lake Chad Basin. Sustained for a year, that would be about $42 million.',
+  R108: 'Mozambican authorities put its income from ruby mining at about $30 million, a figure FATF repeats. ACLED calls it likely significantly exaggerated.',
+  R124: 'Up to 2025, online campaigns for families in al-Hol and al-Roj camps raised from twenty to tens of thousands of dollars each, moved by hawala.',
+  R141: 'Its finances run through a central financial manager.',
+  R153: "The Philippines' third national risk assessment rates terrorism financing risk as medium and names no group. It lists small cash donations, local fundraising, family networks, remittances, cash couriers and occasional abuse of non-profits, concentrated in parts of Mindanao."
+};
+
+test('counts', () => {
+  assert.equal(IMPORTED, 155);
+  assert.equal(D.records.length, 249);
+  assert.equal(Object.keys(D.sources).length, 73);
+  assert.equal(Object.keys(D.cells).length, 105);
+  assert.equal(D.hubs.length, 33);
+  assert.equal(D.flows.length, 30);
+  assert.equal(D.movements.length, 27);
+  assert.equal(D.gaps.length, 10);
+  assert.equal(new Set(D.records.map(r => r.s)).size, 68);
 });
 
-test('every statement, group, method, source and year is unchanged', () => {
-  D.records.forEach((r, i) => {
+test('every imported statement, group, method, source and year is unchanged, bar the listed corrections', () => {
+  D.records.slice(0, IMPORTED).forEach((r, i) => {
     const f = fx[i];
     assert.equal(r.id, f.id);
-    assert.equal(r.t, f.t, r.id + ' text changed');
+    assert.equal(r.t, CORRECTED[r.id] ?? f.t, r.id + ' text changed');
     assert.deepEqual(r.g, f.g); assert.equal(r.m, f.m); assert.equal(r.s, f.s); assert.equal(r.y, f.y);
   });
 });
@@ -39,7 +52,7 @@ test('mechanism vocabulary and step rules', () => {
 test('mechanical rules hold wherever no judgment applied', () => {
   const MAP = { take: 'raise', convert: 'raise', move: 'move', spend: 'use', response: 'response' };
   const judged = new Set(['R073', 'R085', 'R128', 'R138', 'R141']);
-  D.records.forEach((r, i) => {
+  D.records.slice(0, IMPORTED).forEach((r, i) => {
     if (judged.has(r.id)) return;
     assert.equal(r.st, MAP[fx[i].oldSt], r.id);
     if (r.st === 'raise') assert.equal(r.step, fx[i].oldSt, r.id);
@@ -56,14 +69,14 @@ test('judged records hold the agreed coding', () => {
   assert.equal(by.R005.stg.aqap, 'raise');
 });
 
-test('exactly these 24 records name a second mechanism', () => {
+test('of the imported records, exactly these 24 name a second mechanism', () => {
   const expected = {
     R003: 'manage', R020: 'obscure', R038: 'manage', R043: 'manage', R067: 'manage', R072: 'obscure',
     R073: 'move', R074: 'store', R083: 'move', R090: 'manage', R098: 'use', R099: 'manage',
     R100: 'use', R110: 'move', R111: 'obscure', R113: 'obscure', R118: 'obscure', R123: 'use',
     R124: 'move', R128: 'move', R134: 'store', R137: 'obscure', R140: 'use', R146: 'obscure'
   };
-  const actual = Object.fromEntries(D.records.filter(r => r.also).map(r => [r.id, r.also]));
+  const actual = Object.fromEntries(D.records.slice(0, IMPORTED).filter(r => r.also).map(r => [r.id, r.also]));
   assert.deepEqual(actual, expected);
 });
 

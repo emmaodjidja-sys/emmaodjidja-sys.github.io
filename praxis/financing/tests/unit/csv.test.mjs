@@ -8,7 +8,7 @@ const X = createModel(JSON.parse(fs.readFileSync(new URL('../../data.json', impo
 test('header, row count and quoting', () => {
   const rows = X.ledgerRows({ q: '', g: '', m: '', gr: '', mech: '', src: '' });
   const lines = toCSV(rows, X).split('\r\n');
-  assert.equal(lines.length, 156);
+  assert.equal(lines.length, 250);
   assert.equal(lines[0], '"No","Groups","Method","Mechanism","Step","Also","Statement","Figure","Covers","Source","Title","Published","Grade","URL","Flag","Origin"');
   assert.ok(lines[1].startsWith('"R001","JNIM","Kidnapping for ransom","Raise","Take"'));
   assert.ok(toCSV([{ id: 'Y-1', g: ['jnim'], m: 'gold', st: 'raise', step: 'take', t: 'He said "pay"', yours: true, src: { org: 'O', title: 'T', date: '', grade: 'C', url: '' } }], X).includes('"He said ""pay"""'));

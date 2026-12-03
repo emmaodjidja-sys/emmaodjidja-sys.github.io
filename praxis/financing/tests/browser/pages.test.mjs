@@ -384,7 +384,7 @@ test('the overview: navy ground, the edition figures, and the seven sections', a
     const p = A.page;
     assert.equal(await p.evaluate(() => getComputedStyle(document.body).backgroundColor), 'rgb(11, 17, 32)');
     assert.equal(await p.evaluate(() => getComputedStyle(document.documentElement).backgroundColor), 'rgb(11, 17, 32)');
-    assert.deepEqual(await p.$$eval('#openFigs dd', ds => ds.map(d => d.textContent.trim())), ['155', '29', '16']);
+    assert.deepEqual(await p.$$eval('#openFigs dd', ds => ds.map(d => d.textContent.trim())), ['249', '68', '16']);
     assert.deepEqual(await p.$$eval('#openFigs dt', ds => ds.map(d => d.textContent.trim())), ['Records', 'Sources', 'Groups']);
     assert.equal(tidy(await p.$eval('#openEdition', e => e.textContent)), 'Edition of 1 Dec 2026');
     assert.equal(await p.getAttribute('.opening a.btn', 'href'), '#edition');
@@ -648,7 +648,7 @@ test('a page folder opened without its closing slash ends at the slash form and 
     const p = A.page;
     assert.equal(A.requests[0], A.url + 'ledger');
     assert.equal(new URL(p.url()).pathname, '/praxis/financing/ledger/');
-    assert.match(await text(p, '#ledgerCount'), /^155 records/);
+    assert.match(await text(p, '#ledgerCount'), /^249 records/);
     assert.deepEqual(A.errors, []);
   } finally { await A.close(); }
 });
@@ -663,8 +663,8 @@ test('mechanisms: the grid opens a square, writes it into the address, and leads
     assert.equal(cells.length, 16 * 7);
     for (const g of D.groups) assert.deepEqual(cells.filter(c => c[0] === g.id).map(c => c[1]), ['raise', 'use', 'move', 'store', 'manage', 'obscure', 'response'], g.id);
     for (const [g, m, isButton] of cells) assert.equal(isButton, grid[g][m].length > 0, `${g}:${m}`);
-    assert.equal(await p.getAttribute('#mechGrid .cell[data-mg="shabaab"][data-mm="obscure"]', 'aria-label'), 'Al-Shabaab, obscure. 2 records.');
-    assert.equal(tidy(await text(p, '#mechLede')), `Of 155 records, ${X.mechCounts().raise} are filed under raise and ${X.mechCounts().move} under move. Store, manage and obscure appear in ${X.mechCounts().thin}, as a main or second mechanism.`);
+    assert.equal(await p.getAttribute('#mechGrid .cell[data-mg="shabaab"][data-mm="obscure"]', 'aria-label'), 'Al-Shabaab, obscure. 4 records.');
+    assert.equal(tidy(await text(p, '#mechLede')), `Of 249 records, ${X.mechCounts().raise} are filed under raise and ${X.mechCounts().move} under move. Store, manage and obscure appear in ${X.mechCounts().thin}, as a main or second mechanism.`);
     assert.deepEqual(await p.$$eval('#mechDefs dt', ds => ds.map(d => d.textContent.trim())), D.mechanisms.map(m => m.n));
     assert.equal(await p.getAttribute('#mechFrame a', 'href'), D.frame.u);
     assert.equal(tidy(await text(p, '#mechFile .t')), 'Pick a square');
@@ -693,18 +693,23 @@ test('mechanisms: arrow keys move between squares that hold records', async () =
     await p.keyboard.press('ArrowRight');
     assert.deepEqual(await p.evaluate(() => [document.activeElement.dataset.mg, document.activeElement.dataset.mm]), ['jnim', 'use']);
     await p.keyboard.press('ArrowDown');
+    assert.deepEqual(await p.evaluate(() => [document.activeElement.dataset.mg, document.activeElement.dataset.mm]), ['issahel', 'use']);
+    await p.keyboard.press('ArrowDown');
     assert.deepEqual(await p.evaluate(() => [document.activeElement.dataset.mg, document.activeElement.dataset.mm]), ['iswap', 'use']);
+    // Boko Haram (JAS) holds no use record, so the next step down passes over it
+    await p.keyboard.press('ArrowDown');
+    assert.deepEqual(await p.evaluate(() => [document.activeElement.dataset.mg, document.activeElement.dataset.mm]), ['lakurawa', 'use']);
     await p.keyboard.press('Enter');
-    assert.equal(tidy(await text(p, '#mechFile .t')), 'ISWAP, use');
+    assert.equal(tidy(await text(p, '#mechFile .t')), 'Lakurawa, use');
     assert.deepEqual(A.errors, []);
   } finally { await A.close(); }
 });
 
-test('ledger: the sources register lists 34 and a row filters the ledger', async () => {
+test('ledger: the sources register lists 73 and a row filters the ledger', async () => {
   const A = await open({ page: 'ledger' });
   try {
     const p = A.page, reg = X.sourcesRegister();
-    assert.equal(tidy(await text(p, '#srcCount')), '34 sources: 29 behind records, 4 behind dated movements only, 1 for the gold price.');
+    assert.equal(tidy(await text(p, '#srcCount')), '73 sources: 68 behind records, 4 behind dated movements only, 1 for the gold price.');
     assert.deepEqual(await p.$$eval('#srcBody tr', rs => rs.map(r => r.dataset.src)), reg.map(s => s.id));
     assert.deepEqual(await p.$$eval('#sources-register thead th', ts => ts.map(t => t.textContent.trim())), ['Grade', 'Publisher', 'Title', 'Published', 'Records']);
     assert.equal(tidy(await text(p, '#sources-register h2')), 'Sources');
@@ -729,7 +734,7 @@ test('ledger: the sources register lists 34 and a row filters the ledger', async
     assert.equal(await p.inputValue('#lsrc'), '');
     assert.equal(new URL(p.url()).hash, '');
     assert.equal(await p.$('#srcBody tr[aria-current]'), null);
-    assert.equal((await rowIds(p)).length, 155);
+    assert.equal((await rowIds(p)).length, 249);
     // the filter above the table marks the same row
     await p.selectOption('#lsrc', 'fatf');
     assert.deepEqual(await p.$$eval('#srcBody tr[aria-current="true"]', rs => rs.map(r => r.dataset.src)), ['fatf']);
@@ -749,7 +754,7 @@ test('ledger: a source address filters it, or marks the register row when the so
     const C = await open({ page: 'ledger', hash: '#source/' + id });
     try {
       assert.equal(await C.page.inputValue('#lsrc'), '');
-      assert.equal((await rowIds(C.page)).length, 155);
+      assert.equal((await rowIds(C.page)).length, 249);
       assert.deepEqual(await C.page.$$eval('#srcBody tr[aria-current="true"]', rs => rs.map(r => r.dataset.src)), [id]);
       await C.page.waitForFunction(s => { const r = document.querySelector(`#srcBody tr[data-src="${s}"]`).getBoundingClientRect(); return r.top >= 44 && r.bottom <= innerHeight; }, id);
       assert.deepEqual(C.errors, []);
@@ -848,13 +853,13 @@ test('ledger: the rendered page obeys the copy rules, whatever the ledger shows'
   } finally { await A.close(); }
 });
 
-test('signals: What moved shows all seventeen, and its links lead to the files and the sources', async () => {
+test('signals: What moved shows all twenty-seven, and its links lead to the files and the sources', async () => {
   const A = await open({ page: 'signals' });
   try {
     const p = A.page;
     assert.equal(await p.$$eval('#moves li:not(.more)', ls => ls.length), 7);
     await p.click('#movesMore');
-    await p.waitForFunction(() => document.querySelectorAll('#moves li:not(.more)').length === 17);
+    await p.waitForFunction(() => document.querySelectorAll('#moves li:not(.more)').length === 27);
     const body = await p.evaluate(() => document.body.innerText);
     for (const re of BANNED) assert.equal(body.match(re), null, String(re));
     // under each movement: its publisher's own page in a new tab, then the files it names on Sources
