@@ -4,16 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>Evaluation departures · an agent trace</title>
-<meta name="description" content="An agent-based model of evaluation use. Every evaluation races a decision window it can only inform if it arrives while the window is still open, and arriving is not enough: the last hurdle is being believed. The lambda dial prices how heavily users discount an involved evaluation's independence; the guard is the reform that protects how involvement is read.">
-<meta name="theme-color" content="#0B1120">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DzXYHKr+Eu4+fIVsNvXISlqRg5QOCoUrEXhKe2dAcYA='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Watching evaluations miss their moment · PRAXIS</title>
+<meta name="description" content="An agent-based model of evaluation use: 52 evaluations race their decision windows over four years, under today's rules and under a full redesign.">
+<meta name="theme-color" content="#F4F6F9">
+<link rel="canonical" href="https://www.emmanuelneneodjidja.org/praxis/evaluation/use/">
 <meta property="og:title" content="Watching evaluations miss their moment · PRAXIS">
 <meta property="og:description" content="An agent-based model of evaluation use: a seeded trace of evaluations racing their decision windows, with a live credibility gate you can re-price.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.emmanuelneneodjidja.org/praxis/evaluation/use/">
+<meta property="og:image" content="https://www.emmanuelneneodjidja.org/praxis/evaluation/use/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="In one seeded run, 3% of resolved evaluations are used under today's rules against 79% under a full redesign.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Watching evaluations miss their moment · PRAXIS">
+<meta name="twitter:description" content="An agent-based model of evaluation use: 52 evaluations race their decision windows, under today's rules and under a full redesign.">
+<meta name="twitter:image" content="https://www.emmanuelneneodjidja.org/praxis/evaluation/use/og.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='32' y2='32' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%230B1120'/%3E%3Cstop offset='1' stop-color='%23162032'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='6' fill='url(%23g)'/%3E%3Crect x='7' y='7' width='3.5' height='18' rx='1' fill='%2314b8a6'/%3E%3Cpath d='M10.5 7h7c4.5 0 8 3 8 7.5s-3.5 7.5-8 7.5h-7' fill='none' stroke='%2314b8a6' stroke-width='3.5' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='25' r='1.5' fill='%2314b8a6' opacity='.5'/%3E%3C/svg%3E">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+  /* vendored, so the page makes no third-party requests. The mono file only
+     carries weights 400 to 500, so mono text is set at 500 at most. */
+  @font-face{font-family:'DM Sans';font-style:normal;font-weight:400 800;font-display:swap;
+    src:url('../../workbench/vendor/fonts/dm-sans-var.woff2') format('woff2')}
+  @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400 500;font-display:swap;
+    src:url('../../workbench/vendor/fonts/jetbrains-mono-var.woff2') format('woff2')}
 
   :root{
     /* PRAXIS Workbench tokens */
@@ -39,7 +54,7 @@
   }
   *{box-sizing:border-box}
   html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);
-    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-synthesis-weight:none}
   /* one-screen shell: the page owns exactly the viewport; the timeline stage
      absorbs all spare height. The sidebar alone may scroll a touch when its
      three cards outgrow the column, so the reasons tally is never clipped. */
@@ -60,6 +75,15 @@
     line-height:1.12;margin:0 0 7px;max-width:30ch;color:var(--text)}
   .sub{color:var(--text-secondary);font-size:12.5px;max-width:58ch;margin:0}
   .sub b{color:var(--text);font-weight:600}
+  .finding{margin:8px 0 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;
+    font-size:12.5px;color:var(--text-secondary);max-width:70ch}
+  .finding .n{font-family:var(--mono);font-size:20px;font-weight:600;letter-spacing:-.01em;
+    font-variant-numeric:tabular-nums}
+  .finding .n.base{color:var(--slate)}
+  .finding .n.red{color:var(--green-strong)}
+  .finding .of{font-family:var(--mono);font-size:11px;color:var(--text-tertiary)}
+  .finding .grp{display:inline-flex;align-items:baseline;gap:8px;white-space:nowrap}
+  .finding .ctx{flex-basis:100%;font-family:var(--mono);font-size:10.5px;color:var(--text-tertiary)}
 
   /* agent interaction floor (top right) */
   .floorcard{flex:0 0 auto;min-width:0;background:var(--surface);
@@ -91,6 +115,9 @@
     transition:background .15s}
   .play:hover{background:var(--teal-deep)}
   .play svg{width:15px;height:15px;display:block}
+  .play.ghost{background:transparent;border:1px solid rgba(255,255,255,.16);color:var(--chrome-dim);
+    width:30px;height:30px}
+  .play.ghost:hover{background:var(--chrome-raised);color:var(--chrome-text)}
   @keyframes breathe{0%,100%{box-shadow:0 0 0 0 rgba(46,196,182,.4)}
     60%{box-shadow:0 0 0 10px rgba(46,196,182,0)}}
   .play.breathe{animation:breathe 2.1s ease-out infinite}
@@ -103,14 +130,22 @@
     padding:4px 8px;cursor:pointer}
   .spd button[aria-pressed="true"]{color:var(--teal);border-color:var(--teal-dark)}
 
-  .dial{display:inline-flex;align-items:center;gap:7px;flex:0 1 170px;min-width:150px}
+  .dial{display:inline-flex;align-items:center;gap:7px;flex:0 0 auto}
   .dial .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;
-    color:var(--chrome-dim);text-transform:uppercase;white-space:nowrap}
+    color:var(--chrome-dim);white-space:nowrap}
   .dial .v{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--teal);
-    font-variant-numeric:tabular-nums;min-width:34px}
-  .dial input[type=range]{flex:1;-webkit-appearance:none;appearance:none;height:4px;
+    font-variant-numeric:tabular-nums;min-width:38px;white-space:nowrap}
+  .dial .track{position:relative;display:flex;align-items:center;width:110px}
+  .dial input[type=range]{flex:1;width:100%;-webkit-appearance:none;appearance:none;height:4px;
     border-radius:3px;background:linear-gradient(90deg,rgba(255,255,255,.18),rgba(124,58,237,.55));
-    outline:none;cursor:pointer;min-width:80px}
+    cursor:pointer;margin:0}
+  /* where the penalty on an engaged evaluation hits its cap: past this mark
+     the dial changes nothing */
+  .dial .captick{position:absolute;top:-6px;bottom:-6px;width:0;border-left:1.5px solid var(--amber-on-dark);
+    pointer-events:none;display:none}
+  .dial .captick::after{content:'cap';position:absolute;top:-11px;left:-8px;font-family:var(--mono);
+    font-size:8px;letter-spacing:.08em;color:var(--amber-on-dark)}
+  input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:4px}
   .dial input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;
     border-radius:50%;background:var(--purple);border:2px solid var(--chrome-bg);cursor:pointer}
   .dial input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;
@@ -124,7 +159,7 @@
 
   .scrub{flex:1 1 110px;display:flex;align-items:center;gap:10px;min-width:100px}
   .scrub input[type=range]{flex:1;-webkit-appearance:none;appearance:none;height:4px;
-    border-radius:3px;background:rgba(255,255,255,.18);outline:none;cursor:pointer}
+    border-radius:3px;background:rgba(255,255,255,.18);cursor:pointer}
   .scrub input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;
     border-radius:50%;background:var(--teal);border:2px solid var(--chrome-bg);cursor:pointer}
   .scrub input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;
@@ -202,6 +237,8 @@
   .money b{color:var(--text);font-weight:600;font-variant-numeric:tabular-nums}
   .money .lost b{color:var(--red-strong)}
   .money .won b{color:var(--green-strong)}
+  .money .note,.gate-note{font-family:var(--mono);font-size:10px;color:var(--text-tertiary);
+    line-height:1.4;margin-top:3px}
 
   /* departure board: dark card, fixed columns, split-flap on status change;
      fills whatever height the sidebar has left, down to a floor of a few rows;
@@ -245,8 +282,7 @@
   #tip .t-b b{color:var(--chrome-text);font-weight:600;font-family:var(--mono);font-size:11px}
 
   .foot{color:var(--text-tertiary);font-size:10.5px;margin:8px 0 0;
-    font-family:var(--mono);line-height:1.4;
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    font-family:var(--mono);line-height:1.4}
 
   /* short screens (small laptops, half-height windows): compress the fixed
      rows further so the timeline keeps a workable share of the viewport */
@@ -294,13 +330,14 @@
         believed</b>. The <b>λ dial</b> prices how heavily users discount an involved
         evaluation's independence; the <b>guard</b> is the reform that protects how
         involvement is read.</p>
+      <p class="finding" id="finding" aria-live="polite"></p>
     </div>
 
     <div class="floorcard">
       <h3>Agent interactions · live</h3>
       <p class="floor-key">grey line: scoped · <i>teal line: delivered</i> ·
         <i>teal ring: window open</i> · grey blocks: competing demands ·
-        bar: commissioner belief</p>
+        bar: belief (illustrative)</p>
       <svg id="floor" viewBox="0 0 520 216" preserveAspectRatio="xMinYMin meet" role="img"
         aria-label="Live map of interactions between the commissioner, the evaluation unit and nine decision desks"></svg>
     </div>
@@ -311,10 +348,10 @@
       <button id="sc-baseline" aria-pressed="true">Baseline</button>
       <button id="sc-redesign" aria-pressed="false">Full redesign</button>
     </div>
-    <div class="dial" title="Independence discount: how heavily users devalue an evaluation they read as co-produced. Prices gate 5 live.">
-      <span class="k">λ&nbsp;discount</span>
-      <input type="range" id="lam" min="0" max="1" value="0" step="0.05"
-        aria-label="Lambda, the independence discount">
+    <div class="dial" title="Independence discount: how heavily users devalue an evaluation they read as co-produced. Re-prices the credibility gate, the last of the gates, live.">
+      <span class="k">λ DISCOUNT</span>
+      <span class="track"><input type="range" id="lam" min="0" max="1" value="0" step="0.05"
+        aria-label="Lambda, the independence discount"><span class="captick" id="captick"></span></span>
       <span class="v" id="lam-v">0.00</span>
     </div>
     <button class="guard" id="guard" aria-pressed="false"
@@ -322,28 +359,31 @@
     <button class="play breathe" id="play" aria-label="Play">
       <svg id="play-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>
     </button>
+    <button class="play ghost" id="to-end" aria-label="Skip to the end of the run" title="Skip to the end of the run (End)">
+      <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2.5 2.5v11l7-5.5zM10.5 2.5h2.5v11h-2.5z"/></svg>
+    </button>
     <div class="spd">
-      <button data-spd="0.5" aria-pressed="false">½×</button>
-      <button data-spd="1" aria-pressed="true">1×</button>
-      <button data-spd="2" aria-pressed="false">2×</button>
-      <button data-spd="4" aria-pressed="false">4×</button>
+      <button data-spd="0.5" aria-pressed="false" aria-label="Half speed">½×</button>
+      <button data-spd="1" aria-pressed="true" aria-label="Normal speed">1×</button>
+      <button data-spd="2" aria-pressed="false" aria-label="Double speed">2×</button>
+      <button data-spd="4" aria-pressed="false" aria-label="Four times speed">4×</button>
     </div>
     <div class="scrub">
-      <input type="range" id="scrub" min="0" max="207" value="0" step="1" aria-label="Week">
+      <input type="range" id="scrub" min="0" max="208" value="0" step="1" aria-label="Week">
     </div>
     <div class="cells" role="status" aria-live="off">
       <div class="cell"><span class="k">Week</span><span class="v wk" id="b-wk">000</span></div>
-      <div class="cell"><span class="k">In prod</span><span class="v" id="b-prod">0</span></div>
+      <div class="cell" title="Commissioned, not yet delivered, and not yet resolved"><span class="k">In prod</span><span class="v" id="b-prod">0</span></div>
       <div class="cell"><span class="k">Used</span><span class="v good" id="b-used">0</span></div>
       <div class="cell"><span class="k">Unused</span><span class="v" id="b-un">0</span></div>
-      <div class="cell par" title="The same seeded run under the other rule set, kept in step as you play">
-        <span class="k">Other rules</span><span class="v" id="b-par">0</span></div>
+      <div class="cell par" title="Evaluations used by this week in the same seeded run under the other rule set, kept in step as you play">
+        <span class="k" id="b-par-k">Used, today's rules</span><span class="v" id="b-par">0</span></div>
     </div>
   </div>
 
   <div class="legend" id="legend">
     <span class="how"><kbd>space</kbd> play · <kbd>←</kbd><kbd>→</kbd> step ·
-      <kbd>g</kbd> guard · hover a row · ▼ delivery</span>
+      <kbd>g</kbd> guard · <kbd>end</kbd> skip · hover a row · ▼ delivery</span>
   </div>
 
   <div class="grid">
@@ -365,6 +405,8 @@
           <span>committed <b id="m-com">US$ 0.0m</b></span>
           <span class="won">informed a decision <b id="m-won">US$ 0.0m</b></span>
           <span class="lost">spent, unused <b id="m-lost">US$ 0.0m</b></span>
+          <span>still in production <b id="m-prod">US$ 0.0m</b></span>
+          <span class="note">Assumed, not data: US$350k per 80-week evaluation, scaled by length. A miss is costed when its window closes.</span>
         </div>
       </div>
 
@@ -375,17 +417,17 @@
       </div>
 
       <div class="card">
-        <h3>Why the rest went unused</h3>
+        <h3>Outcomes, by first gate failed</h3>
         <ul class="reasons" id="reasons"></ul>
         <div class="stacked" id="stacked"></div>
+        <p class="gate-note">Each evaluation counts under the first gate it fails, so a late report whose contact had left counts as relationship lost. Credibility is the last gate, and the only one λ and the guard touch.</p>
       </div>
     </aside>
   </div>
 
-  <p class="foot" title="One seeded run of eval_use_abm_v3 (coupled wiring), drawn one evaluation in two (26 of the 52 commissioned) so the rows and the interaction floor read clearly · the λ dial and guard re-score the credibility gate live, mirroring the model's gate-5 formula (ρ=0.60, penalty cap 0.60) · costs use a US$350k average per evaluation, scaled by length · the statistics that matter come from 300-seed averages, not this single trace.">One seeded run of eval_use_abm_v3 · one evaluation in two shown · the λ dial and guard
-    re-score the credibility gate live, mirroring the model's gate-5 formula (ρ=0.60,
-    penalty cap 0.60) · costs use a US$350k average per evaluation, scaled by length ·
-    the statistics that matter come from 300-seed averages, not this single trace.</p>
+  <p class="foot">One seeded run of eval_use_abm_v3 (coupled wiring) · counts cover all 52 evaluations, the timeline draws every second one ·
+    λ and the guard re-score only the credibility gate (ρ=0.60, penalty cap 0.60); earlier gates keep the exported run's outcomes ·
+    one trace illustrates; the statistics that matter come from 300-seed averages.</p>
 </div>
 
 <div id="tip" role="tooltip">
@@ -396,16 +438,17 @@
 <script>
 const DATA = {"horizon":208,"n_users":9,"rho":0.6,"validation_bonus":0.25,"cap":0.6,"scenarios":{"baseline":{"posture":0.15,"desk_load":[0.4599,0.4966,0.512,0.4909,0.659,0.6991,0.7893,0.8466,0.9607,0.9559,0.9475,1.0,0.9949,0.9231,0.9718,1.0,1.0,1.0,0.9875,1.0,1.0,1.0,1.0,0.9133,0.8863,0.8534,0.8309,0.8194,0.8488,0.8482,0.8781,0.8705,1.0,1.0,0.9269,0.9448,0.9633,0.9168,0.9801,0.9896,0.9745,1.0,0.919,0.9035,0.7856,0.8519,0.8489,0.9003,0.9608,0.98,0.92,0.8716,0.8411,0.9131,0.9795,0.9728,1.0,0.9784,0.8919,0.8998,0.8251,0.8592,0.7941,0.8064,0.71,0.7631,0.7923,0.8245,0.8803,0.959,0.9971,1.0,0.973,0.9151,0.9536,0.933,0.9792,0.781,0.7592,0.7053,0.7356,0.7914,0.7394,0.6849,0.7815,0.8796,0.8848,0.9237,0.9491,0.8351,0.7717,0.8465,0.8576,0.8577,0.9187,0.9396,0.9697,0.8537,0.8099,0.7946,0.801,0.8377,0.8458,0.7651,0.8089,0.775,0.8009,0.719,0.8043,0.7578,0.5941,0.4781,0.4796,0.5035,0.6581,0.6673,0.6716,0.6646,0.6678,0.6369,0.6584,0.6081,0.6146,0.6594,0.6196,0.5911,0.5855,0.6239,0.5715,0.7102,0.8004,0.8701,0.9024,0.8452,0.7622,0.7649,0.7771,0.6874,0.6422,0.7859,0.8158,0.7686,0.715,0.663,0.6865,0.6931,0.7519,0.6476,0.7304,0.8342,0.8463,0.7663,0.7815,0.8191,0.8243,0.8421,0.792,0.783,0.6942,0.7937,0.8512,0.8629,0.8624,0.9,0.9026,0.8688,1.0,0.9564,0.9418,0.9892,0.9805,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.9681,0.8399,0.9996,1.0,1.0,1.0,1.0,1.0,0.8417,0.8779,0.8408,0.8118,0.6804,0.7182,0.8051,0.7414,0.8591,0.8632,0.8537,0.8745,0.8219,0.9082,0.908,0.9351,1.0,1.0,1.0,0.9602,0.9723],"evals":[{"commission":4,"duration":80,"arrival":84,"user":-1,"win_open":64,"win_close":71,"resolve":71,"pre":"timing_miss","eng":0,"team":0.3344,"ucred":0.2732,"row":0},{"commission":8,"duration":75,"arrival":83,"user":-1,"win_open":82,"win_close":86,"resolve":86,"pre":"attention_lost","eng":0,"team":0.4793,"ucred":0.7907,"row":1},{"commission":12,"duration":87,"arrival":99,"user":7,"win_open":98,"win_close":102,"resolve":102,"pre":"relationship_severed","eng":0,"team":0.9007,"ucred":0.6436,"row":2},{"commission":16,"duration":81,"arrival":97,"user":-1,"win_open":84,"win_close":91,"resolve":91,"pre":"timing_miss","eng":0,"team":0.6466,"ucred":0.7756,"row":3},{"commission":20,"duration":99,"arrival":119,"user":-1,"win_open":101,"win_close":108,"resolve":108,"pre":"timing_miss","eng":0,"team":0.5012,"ucred":0.888,"row":4},{"commission":24,"duration":108,"arrival":132,"user":-1,"win_open":111,"win_close":118,"resolve":118,"pre":"timing_miss","eng":0,"team":0.486,"ucred":0.2246,"row":5},{"commission":28,"duration":65,"arrival":93,"user":-1,"win_open":85,"win_close":92,"resolve":92,"pre":"timing_miss","eng":0,"team":0.5093,"ucred":0.7965,"row":6},{"commission":32,"duration":74,"arrival":106,"user":-1,"win_open":96,"win_close":103,"resolve":103,"pre":"timing_miss","eng":0,"team":0.5353,"ucred":0.6776,"row":7},{"commission":36,"duration":67,"arrival":103,"user":-1,"win_open":101,"win_close":108,"resolve":108,"pre":"relevance_miss","eng":0,"team":0.1185,"ucred":0.0434,"row":8},{"commission":40,"duration":83,"arrival":123,"user":-1,"win_open":101,"win_close":108,"resolve":108,"pre":"timing_miss","eng":0,"team":0.3468,"ucred":0.503,"row":9},{"commission":44,"duration":105,"arrival":149,"user":-1,"win_open":143,"win_close":150,"resolve":150,"pre":"relationship_severed","eng":0,"team":0.4704,"ucred":0.6979,"row":10},{"commission":48,"duration":60,"arrival":108,"user":-1,"win_open":101,"win_close":108,"resolve":108,"pre":"timing_miss","eng":0,"team":0.8195,"ucred":0.3079,"row":11},{"commission":52,"duration":81,"arrival":133,"user":-1,"win_open":116,"win_close":123,"resolve":123,"pre":"timing_miss","eng":0,"team":0.4082,"ucred":0.492,"row":12},{"commission":56,"duration":82,"arrival":138,"user":2,"win_open":122,"win_close":129,"resolve":129,"pre":"timing_miss","eng":0,"team":0.4154,"ucred":0.4598,"row":13},{"commission":60,"duration":68,"arrival":128,"user":8,"win_open":117,"win_close":124,"resolve":124,"pre":"relationship_severed","eng":0,"team":0.5258,"ucred":0.4389,"row":14},{"commission":64,"duration":80,"arrival":144,"user":-1,"win_open":122,"win_close":129,"resolve":129,"pre":"timing_miss","eng":0,"team":0.2998,"ucred":0.4666,"row":15},{"commission":68,"duration":59,"arrival":127,"user":3,"win_open":126,"win_close":130,"resolve":130,"pre":null,"eng":0,"team":0.2613,"ucred":0.3934,"row":16},{"commission":72,"duration":58,"arrival":130,"user":-1,"win_open":129,"win_close":133,"resolve":133,"pre":"attention_lost","eng":0,"team":0.4779,"ucred":0.1953,"row":17},{"commission":76,"duration":81,"arrival":157,"user":-1,"win_open":147,"win_close":154,"resolve":154,"pre":"timing_miss","eng":0,"team":0.7473,"ucred":0.4601,"row":18},{"commission":80,"duration":94,"arrival":174,"user":-1,"win_open":153,"win_close":160,"resolve":160,"pre":"relationship_severed","eng":0,"team":0.5532,"ucred":0.714,"row":19},{"commission":84,"duration":62,"arrival":146,"user":-1,"win_open":122,"win_close":129,"resolve":129,"pre":"timing_miss","eng":0,"team":0.5612,"ucred":0.4961,"row":20},{"commission":88,"duration":78,"arrival":166,"user":-1,"win_open":153,"win_close":160,"resolve":160,"pre":"relationship_severed","eng":0,"team":0.5395,"ucred":0.8964,"row":21},{"commission":92,"duration":73,"arrival":165,"user":5,"win_open":162,"win_close":169,"resolve":169,"pre":null,"eng":0,"team":0.44,"ucred":0.066,"row":22},{"commission":96,"duration":61,"arrival":157,"user":1,"win_open":147,"win_close":154,"resolve":154,"pre":"timing_miss","eng":0,"team":0.5067,"ucred":0.4549,"row":23},{"commission":100,"duration":73,"arrival":173,"user":-1,"win_open":162,"win_close":169,"resolve":169,"pre":"relationship_severed","eng":0,"team":0.7533,"ucred":0.1846,"row":24},{"commission":104,"duration":71,"arrival":175,"user":-1,"win_open":173,"win_close":180,"resolve":180,"pre":"attention_lost","eng":0,"team":0.2858,"ucred":0.1678,"row":25},{"commission":108,"duration":80,"arrival":188,"user":-1,"win_open":172,"win_close":179,"resolve":179,"pre":"timing_miss","eng":0,"team":0.3886,"ucred":0.58,"row":26},{"commission":112,"duration":81,"arrival":193,"user":2,"win_open":192,"win_close":196,"resolve":196,"pre":"relationship_severed","eng":1,"team":0.612,"ucred":0.0618,"row":27},{"commission":116,"duration":72,"arrival":188,"user":-1,"win_open":173,"win_close":180,"resolve":180,"pre":"timing_miss","eng":0,"team":0.4898,"ucred":0.145,"row":28},{"commission":120,"duration":65,"arrival":185,"user":-1,"win_open":163,"win_close":170,"resolve":170,"pre":"timing_miss","eng":0,"team":0.4957,"ucred":0.9333,"row":29},{"commission":124,"duration":103,"arrival":227,"user":5,"win_open":226,"win_close":230,"resolve":null,"pre":"attention_lost","eng":1,"team":0.6407,"ucred":0.052,"row":30},{"commission":128,"duration":90,"arrival":218,"user":2,"win_open":217,"win_close":221,"resolve":null,"pre":"relationship_severed","eng":0,"team":0.483,"ucred":0.3708,"row":31},{"commission":132,"duration":82,"arrival":214,"user":2,"win_open":213,"win_close":217,"resolve":null,"pre":null,"eng":1,"team":0.7724,"ucred":0.143,"row":32},{"commission":136,"duration":73,"arrival":209,"user":-1,"win_open":188,"win_close":195,"resolve":null,"pre":"timing_miss","eng":0,"team":0.4701,"ucred":0.7724,"row":33},{"commission":140,"duration":58,"arrival":198,"user":-1,"win_open":174,"win_close":181,"resolve":181,"pre":"relationship_severed","eng":0,"team":0.6167,"ucred":0.2759,"row":34},{"commission":144,"duration":91,"arrival":235,"user":-1,"win_open":224,"win_close":231,"resolve":null,"pre":"timing_miss","eng":0,"team":0.4957,"ucred":0.9576,"row":35},{"commission":148,"duration":78,"arrival":226,"user":6,"win_open":225,"win_close":229,"resolve":null,"pre":"attention_lost","eng":0,"team":0.3817,"ucred":0.3844,"row":36},{"commission":152,"duration":90,"arrival":242,"user":-1,"win_open":241,"win_close":245,"resolve":null,"pre":"attention_lost","eng":0,"team":0.7662,"ucred":0.9017,"row":37},{"commission":156,"duration":76,"arrival":232,"user":5,"win_open":214,"win_close":221,"resolve":null,"pre":"timing_miss","eng":0,"team":0.5338,"ucred":0.5593,"row":38},{"commission":160,"duration":78,"arrival":238,"user":-1,"win_open":237,"win_close":241,"resolve":null,"pre":"relevance_miss","eng":0,"team":0.5849,"ucred":0.1651,"row":39},{"commission":164,"duration":80,"arrival":244,"user":-1,"win_open":221,"win_close":228,"resolve":null,"pre":"timing_miss","eng":0,"team":0.274,"ucred":0.3239,"row":40},{"commission":168,"duration":89,"arrival":257,"user":2,"win_open":252,"win_close":259,"resolve":null,"pre":"attention_lost","eng":0,"team":0.6933,"ucred":0.9278,"row":41},{"commission":172,"duration":81,"arrival":253,"user":-1,"win_open":250,"win_close":257,"resolve":null,"pre":"relationship_severed","eng":0,"team":0.304,"ucred":0.432,"row":42},{"commission":176,"duration":86,"arrival":262,"user":-1,"win_open":240,"win_close":247,"resolve":null,"pre":"timing_miss","eng":0,"team":0.2274,"ucred":0.5637,"row":43},{"commission":180,"duration":83,"arrival":263,"user":-1,"win_open":251,"win_close":258,"resolve":null,"pre":"timing_miss","eng":0,"team":0.4787,"ucred":0.5286,"row":44},{"commission":184,"duration":81,"arrival":265,"user":-1,"win_open":264,"win_close":268,"resolve":null,"pre":"attention_lost","eng":0,"team":0.3613,"ucred":0.2591,"row":45},{"commission":188,"duration":78,"arrival":266,"user":-1,"win_open":252,"win_close":259,"resolve":null,"pre":"timing_miss","eng":0,"team":0.5353,"ucred":0.7213,"row":46},{"commission":192,"duration":81,"arrival":273,"user":-1,"win_open":266,"win_close":273,"resolve":null,"pre":"timing_miss","eng":0,"team":0.4195,"ucred":0.3579,"row":47},{"commission":196,"duration":67,"arrival":263,"user":-1,"win_open":250,"win_close":257,"resolve":null,"pre":"timing_miss","eng":0,"team":0.7397,"ucred":0.8008,"row":48},{"commission":200,"duration":93,"arrival":293,"user":-1,"win_open":293,"win_close":300,"resolve":null,"pre":"attention_lost","eng":0,"team":0.3638,"ucred":0.6955,"row":49},{"commission":204,"duration":77,"arrival":281,"user":9,"win_open":276,"win_close":283,"resolve":null,"pre":"attention_lost","eng":0,"team":0.1587,"ucred":0.8107,"row":50},{"commission":208,"duration":72,"arrival":280,"user":-1,"win_open":257,"win_close":264,"resolve":null,"pre":"timing_miss","eng":0,"team":0.3697,"ucred":0.6074,"row":51}]},"redesign":{"posture":0.85,"desk_load":[0.4599,0.4966,0.512,0.4909,0.659,0.6991,0.7893,0.8466,0.9607,0.9559,0.9475,1.0,0.9949,0.9231,0.9718,1.0,1.0,1.0,0.9875,1.0,1.0,1.0,1.0,0.9133,0.8863,0.8534,0.8309,0.8194,0.8488,0.8482,0.8781,0.8705,1.0,1.0,0.9269,0.9448,0.9633,0.9168,0.9801,0.9896,0.9745,1.0,0.919,0.9035,0.7856,0.8519,0.8489,0.9003,0.9608,0.98,0.92,0.8716,0.8411,0.9131,0.9795,0.9728,1.0,0.9784,0.8919,0.8998,0.8251,0.8592,0.7941,0.8064,0.71,0.7631,0.7923,0.8245,0.8803,0.959,0.9971,1.0,0.973,0.9151,0.9536,0.933,0.9792,0.781,0.7592,0.7053,0.7356,0.7914,0.7394,0.6849,0.7815,0.8796,0.8848,0.9237,0.9491,0.8351,0.7717,0.8465,0.8576,0.8577,0.9187,0.9396,0.9697,0.8537,0.8099,0.7946,0.801,0.8377,0.8458,0.7651,0.8089,0.775,0.8009,0.719,0.8043,0.7578,0.5941,0.4781,0.4796,0.5035,0.6581,0.6673,0.6716,0.6646,0.6678,0.6369,0.6584,0.6081,0.6146,0.6594,0.6196,0.5911,0.5855,0.6239,0.5715,0.7102,0.8004,0.8701,0.9024,0.8452,0.7622,0.7649,0.7771,0.6874,0.6422,0.7859,0.8158,0.7686,0.715,0.663,0.6865,0.6931,0.7519,0.6476,0.7304,0.8342,0.8463,0.7663,0.7815,0.8191,0.8243,0.8421,0.792,0.783,0.6942,0.7937,0.8512,0.8629,0.8624,0.9,0.9026,0.8688,1.0,0.9564,0.9418,0.9892,0.9805,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.9681,0.8399,0.9996,1.0,1.0,1.0,1.0,1.0,0.8417,0.8779,0.8408,0.8118,0.6804,0.7182,0.8051,0.7414,0.8591,0.8632,0.8537,0.8745,0.8219,0.9082,0.908,0.9351,1.0,1.0,1.0,0.9602,0.9723],"evals":[{"commission":4,"duration":30,"arrival":34,"user":6,"win_open":33,"win_close":37,"resolve":37,"pre":null,"eng":1,"team":0.6675,"ucred":0.2732,"row":0},{"commission":8,"duration":27,"arrival":35,"user":4,"win_open":34,"win_close":38,"resolve":38,"pre":null,"eng":1,"team":0.7834,"ucred":0.7907,"row":1},{"commission":12,"duration":34,"arrival":46,"user":7,"win_open":45,"win_close":49,"resolve":49,"pre":null,"eng":1,"team":1.0,"ucred":0.6436,"row":2},{"commission":16,"duration":30,"arrival":46,"user":5,"win_open":45,"win_close":49,"resolve":49,"pre":null,"eng":1,"team":0.9173,"ucred":0.7756,"row":3},{"commission":20,"duration":40,"arrival":60,"user":7,"win_open":59,"win_close":63,"resolve":63,"pre":null,"eng":1,"team":0.801,"ucred":0.888,"row":4},{"commission":24,"duration":45,"arrival":69,"user":3,"win_open":68,"win_close":72,"resolve":72,"pre":"attention_lost","eng":1,"team":0.7888,"ucred":0.2246,"row":5},{"commission":28,"duration":22,"arrival":50,"user":3,"win_open":44,"win_close":48,"resolve":48,"pre":"timing_miss","eng":1,"team":0.8075,"ucred":0.7965,"row":6},{"commission":32,"duration":74,"arrival":106,"user":2,"win_open":105,"win_close":109,"resolve":109,"pre":"relevance_miss","eng":0,"team":0.8282,"ucred":0.6776,"row":7},{"commission":36,"duration":67,"arrival":103,"user":7,"win_open":102,"win_close":106,"resolve":106,"pre":null,"eng":1,"team":0.4948,"ucred":0.0434,"row":8},{"commission":40,"duration":31,"arrival":71,"user":7,"win_open":70,"win_close":74,"resolve":74,"pre":null,"eng":1,"team":0.6774,"ucred":0.503,"row":9},{"commission":44,"duration":43,"arrival":87,"user":8,"win_open":86,"win_close":90,"resolve":90,"pre":null,"eng":1,"team":0.7763,"ucred":0.6979,"row":10},{"commission":48,"duration":19,"arrival":67,"user":7,"win_open":66,"win_close":70,"resolve":70,"pre":null,"eng":1,"team":1.0,"ucred":0.3079,"row":11},{"commission":52,"duration":30,"arrival":82,"user":6,"win_open":81,"win_close":85,"resolve":85,"pre":null,"eng":1,"team":0.7265,"ucred":0.492,"row":12},{"commission":56,"duration":82,"arrival":138,"user":2,"win_open":137,"win_close":141,"resolve":141,"pre":null,"eng":1,"team":0.7323,"ucred":0.4598,"row":13},{"commission":60,"duration":68,"arrival":128,"user":8,"win_open":127,"win_close":131,"resolve":131,"pre":null,"eng":1,"team":0.8206,"ucred":0.4389,"row":14},{"commission":64,"duration":30,"arrival":94,"user":2,"win_open":93,"win_close":97,"resolve":97,"pre":null,"eng":1,"team":0.6398,"ucred":0.4666,"row":15},{"commission":68,"duration":19,"arrival":87,"user":3,"win_open":86,"win_close":90,"resolve":90,"pre":null,"eng":1,"team":0.6091,"ucred":0.3934,"row":16},{"commission":72,"duration":18,"arrival":90,"user":6,"win_open":89,"win_close":93,"resolve":93,"pre":null,"eng":1,"team":0.7823,"ucred":0.1953,"row":17},{"commission":76,"duration":30,"arrival":106,"user":1,"win_open":105,"win_close":109,"resolve":109,"pre":null,"eng":1,"team":0.9978,"ucred":0.4601,"row":18},{"commission":80,"duration":37,"arrival":117,"user":7,"win_open":116,"win_close":120,"resolve":120,"pre":null,"eng":1,"team":0.8425,"ucred":0.714,"row":19},{"commission":84,"duration":62,"arrival":146,"user":2,"win_open":145,"win_close":149,"resolve":149,"pre":"relevance_miss","eng":0,"team":0.849,"ucred":0.4961,"row":20},{"commission":88,"duration":29,"arrival":117,"user":7,"win_open":116,"win_close":120,"resolve":120,"pre":null,"eng":1,"team":0.8316,"ucred":0.8964,"row":21},{"commission":92,"duration":26,"arrival":118,"user":5,"win_open":117,"win_close":121,"resolve":121,"pre":null,"eng":1,"team":0.752,"ucred":0.066,"row":22},{"commission":96,"duration":19,"arrival":115,"user":1,"win_open":114,"win_close":118,"resolve":118,"pre":null,"eng":1,"team":0.8053,"ucred":0.4549,"row":23},{"commission":100,"duration":26,"arrival":126,"user":5,"win_open":125,"win_close":129,"resolve":129,"pre":null,"eng":1,"team":1.0,"ucred":0.1846,"row":24},{"commission":104,"duration":25,"arrival":129,"user":1,"win_open":128,"win_close":132,"resolve":132,"pre":"relevance_miss","eng":0,"team":0.6286,"ucred":0.1678,"row":25},{"commission":108,"duration":30,"arrival":138,"user":4,"win_open":132,"win_close":136,"resolve":136,"pre":"timing_miss","eng":1,"team":0.7109,"ucred":0.58,"row":26},{"commission":112,"duration":30,"arrival":142,"user":2,"win_open":141,"win_close":145,"resolve":145,"pre":"attention_lost","eng":1,"team":0.8896,"ucred":0.0618,"row":27},{"commission":116,"duration":26,"arrival":142,"user":1,"win_open":136,"win_close":140,"resolve":140,"pre":"timing_miss","eng":1,"team":0.7918,"ucred":0.145,"row":28},{"commission":120,"duration":21,"arrival":141,"user":3,"win_open":140,"win_close":144,"resolve":144,"pre":null,"eng":1,"team":0.7966,"ucred":0.9333,"row":29},{"commission":124,"duration":42,"arrival":166,"user":5,"win_open":165,"win_close":169,"resolve":169,"pre":null,"eng":1,"team":0.9126,"ucred":0.052,"row":30},{"commission":128,"duration":35,"arrival":163,"user":2,"win_open":162,"win_close":166,"resolve":166,"pre":null,"eng":1,"team":0.7864,"ucred":0.3708,"row":31},{"commission":132,"duration":31,"arrival":163,"user":2,"win_open":162,"win_close":166,"resolve":166,"pre":null,"eng":1,"team":1.0,"ucred":0.143,"row":32},{"commission":136,"duration":73,"arrival":209,"user":5,"win_open":208,"win_close":212,"resolve":null,"pre":null,"eng":1,"team":0.7761,"ucred":0.7724,"row":33},{"commission":140,"duration":18,"arrival":158,"user":2,"win_open":157,"win_close":161,"resolve":161,"pre":null,"eng":1,"team":0.8933,"ucred":0.2759,"row":34},{"commission":144,"duration":36,"arrival":180,"user":9,"win_open":179,"win_close":183,"resolve":183,"pre":null,"eng":1,"team":0.7966,"ucred":0.9576,"row":35},{"commission":148,"duration":29,"arrival":177,"user":6,"win_open":176,"win_close":180,"resolve":180,"pre":null,"eng":1,"team":0.7054,"ucred":0.3844,"row":36},{"commission":152,"duration":35,"arrival":187,"user":3,"win_open":186,"win_close":190,"resolve":190,"pre":null,"eng":1,"team":1.0,"ucred":0.9017,"row":37},{"commission":156,"duration":27,"arrival":183,"user":5,"win_open":182,"win_close":186,"resolve":186,"pre":null,"eng":1,"team":0.8271,"ucred":0.5593,"row":38},{"commission":160,"duration":29,"arrival":189,"user":2,"win_open":188,"win_close":192,"resolve":192,"pre":null,"eng":1,"team":0.8679,"ucred":0.1651,"row":39},{"commission":164,"duration":80,"arrival":244,"user":8,"win_open":243,"win_close":247,"resolve":null,"pre":null,"eng":1,"team":0.6192,"ucred":0.3239,"row":40},{"commission":168,"duration":89,"arrival":257,"user":2,"win_open":256,"win_close":260,"resolve":null,"pre":null,"eng":1,"team":0.9546,"ucred":0.9278,"row":41},{"commission":172,"duration":81,"arrival":253,"user":4,"win_open":252,"win_close":256,"resolve":null,"pre":null,"eng":0,"team":0.6432,"ucred":0.432,"row":42},{"commission":176,"duration":33,"arrival":209,"user":5,"win_open":208,"win_close":212,"resolve":null,"pre":null,"eng":1,"team":0.5819,"ucred":0.5637,"row":43},{"commission":180,"duration":31,"arrival":211,"user":1,"win_open":210,"win_close":214,"resolve":null,"pre":null,"eng":1,"team":0.783,"ucred":0.5286,"row":44},{"commission":184,"duration":30,"arrival":214,"user":5,"win_open":213,"win_close":217,"resolve":null,"pre":null,"eng":1,"team":0.689,"ucred":0.2591,"row":45},{"commission":188,"duration":29,"arrival":217,"user":2,"win_open":216,"win_close":220,"resolve":null,"pre":null,"eng":1,"team":0.8282,"ucred":0.7213,"row":46},{"commission":192,"duration":30,"arrival":222,"user":5,"win_open":221,"win_close":225,"resolve":null,"pre":null,"eng":1,"team":0.7356,"ucred":0.3579,"row":47},{"commission":196,"duration":23,"arrival":219,"user":9,"win_open":218,"win_close":222,"resolve":null,"pre":null,"eng":1,"team":0.9917,"ucred":0.8008,"row":48},{"commission":200,"duration":37,"arrival":237,"user":3,"win_open":236,"win_close":240,"resolve":null,"pre":null,"eng":1,"team":0.691,"ucred":0.6955,"row":49},{"commission":204,"duration":28,"arrival":232,"user":9,"win_open":231,"win_close":235,"resolve":null,"pre":null,"eng":1,"team":0.5269,"ucred":0.8107,"row":50},{"commission":208,"duration":25,"arrival":233,"user":7,"win_open":232,"win_close":236,"resolve":null,"pre":"relevance_miss","eng":0,"team":0.6957,"ucred":0.6074,"row":51}]}}};
 
-/* ---------- legibility: thin the drawn trace ----------
+/* ---------- legibility: thin the drawn rows, never the numbers ----------
    The seeded run commissions 52 evaluations, one every four weeks. Drawing all
-   52 leaves each timeline row only a few pixels tall and starves the agent
-   interaction floor. We draw every second evaluation (26 rows): this keeps the
-   full 208-week span and the outcome mix while giving both the floor and the
-   rows room to read. The live re-scoring, belief and cost series are all rebuilt
-   from this drawn subset. E-numbers renumber over the shown set. */
+   52 leaves each timeline row only a few pixels tall, so the timeline draws
+   every second evaluation (26 rows). Every count, the use rate, money, reasons,
+   the departure board and the interaction floor still cover all 52, and each
+   evaluation keeps the model's own number (E01 to E52) everywhere. */
 const SHOW_STRIDE = 2;
 Object.keys(DATA.scenarios).forEach(k=>{
-  DATA.scenarios[k].evals = DATA.scenarios[k].evals.filter((_,i)=> i % SHOW_STRIDE === 0);
+  const sc = DATA.scenarios[k];
+  sc.evals.forEach(e=>{ e.id = 'E'+String(e.row+1).padStart(2,'0'); });
+  sc.drawn = sc.evals.filter((_,i)=> i % SHOW_STRIDE === 0);
 });
 
 function getVar(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim();}
@@ -419,27 +462,48 @@ cachePalette();
 const COL = {
   used:getVar('--green'), timing_miss:getVar('--red'), attention_lost:getVar('--amber'),
   relevance_miss:getVar('--blue'), credibility_fail:getVar('--purple'),
-  relationship_severed:getVar('--slate'), pending:getVar('--slate-light')
+  relationship_severed:'#334155', pending:getVar('--slate-light')
 };
 const LABEL = {
   used:'Used', timing_miss:'Missed the window', attention_lost:'Lost to other priorities',
   relevance_miss:'Wrong questions', credibility_fail:'Not credible enough',
-  relationship_severed:'Contact had left'
+  relationship_severed:'Relationship lost'
 };
 const SHORT = {
   used:'used', timing_miss:'missed window', attention_lost:'attention lost',
   relevance_miss:'wrong questions', credibility_fail:'not credible',
-  relationship_severed:'contact left'
+  relationship_severed:'relationship lost'
 };
 const ORDER = ['used','timing_miss','attention_lost','relevance_miss','credibility_fail','relationship_severed'];
 const OTHER = {baseline:'redesign', redesign:'baseline'};
+const SCNAME = {baseline:"today's rules", redesign:'full redesign'};
 
 const NS='http://www.w3.org/2000/svg';
 const H = DATA.horizon;
 const RHO = DATA.rho, VBONUS = DATA.validation_bonus, CAP = DATA.cap;
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const state = {scenario:'baseline', t:0, playing:false, speed:1, everPlayed:false,
+const state = {scenario:'redesign', t:H, playing:false, speed:1, everPlayed:false,
                lam:0, guard:false};
+/* ?sc=baseline|redesign &lam=0..1 &guard=0|1 &t=0..208|end. With no t the
+   page opens on the finished run, so a visitor lands on a result. */
+(function readURL(){
+  let q; try{ q=new URLSearchParams(location.search); }catch(_){ return; }
+  if(q.get('sc')==='baseline'||q.get('sc')==='redesign') state.scenario=q.get('sc');
+  const l=parseFloat(q.get('lam'));
+  if(isFinite(l)) state.lam=Math.round(Math.max(0,Math.min(1,l))*20)/20;
+  if(q.get('guard')==='1') state.guard=true;
+  const t=q.get('t');
+  if(t!=null && t!=='end' && isFinite(parseFloat(t))) state.t=Math.max(0,Math.min(H,Math.round(parseFloat(t))));
+})();
+let urlT=null;
+function writeURL(){
+  clearTimeout(urlT);
+  urlT=setTimeout(()=>{
+    const q='?sc='+state.scenario+'&lam='+state.lam.toFixed(2)+'&guard='+(state.guard?1:0)+
+      '&t='+(state.t>=H?'end':Math.floor(state.t));
+    try{ history.replaceState(null,'',location.pathname+q); }catch(_){}
+  },150);
+}
 
 const cost = e => 0.35*(e.duration/80);
 const pad2 = n => String(n).padStart(2,'0');
@@ -474,17 +538,17 @@ function rebuildDerived(){
   Object.keys(DATA.scenarios).forEach(k=>{
     const sc = DATA.scenarios[k];
     sc.evals.forEach(e=>{ e.outcome = outcomeOf(e, sc.posture); });
-    const used = new Array(H).fill(0);
+    const used = new Array(H+1).fill(0);
     sc.evals.forEach(e=>{
       if(e.resolve==null || e.outcome!=='used') return;
-      for(let w=e.resolve; w<H; w++) used[w]++;
+      for(let w=e.resolve; w<=H; w++) used[w]++;
     });
     CUM[k] = {used};
-    const bel = new Array(H); let b = 0.65;
+    const bel = new Array(H+1); let b = 0.65;
     const byRes = sc.evals.filter(e=>e.resolve!=null)
       .sort((a,c)=>a.resolve-c.resolve);
     let j = 0;
-    for(let w=0; w<H; w++){
+    for(let w=0; w<=H; w++){
       while(j<byRes.length && byRes[j].resolve===w){
         b = Math.max(.05, Math.min(.98, b*(byRes[j].outcome==='used'?1.03:0.9735)));
         j++;
@@ -538,9 +602,9 @@ function txt(p,x,y,s,fill,size,anchor,mono){const t=mk('text',p);t.setAttribute(
 function triPath(cx,cy){const a=3.5*S,b=5*S;
   return `M ${cx-a} ${cy} L ${cx+a} ${cy} L ${cx} ${cy+b} Z`;}
 
-function buildTimeline(){
+function buildTimeline(animate){
   const sc = DATA.scenarios[state.scenario];
-  const n = sc.evals.length;
+  const n = sc.drawn.length;
 
   let vbH;
   if(FIT.matches){
@@ -569,15 +633,15 @@ function buildTimeline(){
   for(let y=0;y<=H;y+=52){
     const x=xW(y);
     line(svg,x,PADT-5,x,PADT+n*ROWH,getVar('--border'),1);
-    txt(svg,x,PADT+n*ROWH+AXIS*0.62,'YEAR '+(1+y/52),getVar('--text-tertiary'),fAx,'middle',true);
+    if(y<H) txt(svg,xW(y+26),PADT+n*ROWH+AXIS*0.62,'YEAR '+(1+y/52),getVar('--text-tertiary'),fAx,'middle',true);
   }
 
-  sc.evals.forEach((e,i)=>{
+  sc.drawn.forEach((e,i)=>{
     const y = PADT + i*ROWH + ROWH/2;
     const g = mk('g',svg); g.setAttribute('class','rowfade');
-    if(!reduce){ g.style.opacity='0'; }
+    if(!reduce && animate){ g.style.opacity='0'; }
 
-    txt(g,6,y+fE*0.34,'E'+pad2(i+1),getVar('--text-secondary'),fE,'start',true);
+    txt(g,6,y+fE*0.34,e.id,getVar('--text-secondary'),fE,'start',true);
     if(ROWH>=10){
       txt(g,44,y+fE*0.34, e.user>=0? '→ U'+e.user : 'no user',
         getVar('--text-tertiary'),fE,'start',true);
@@ -617,7 +681,7 @@ function buildTimeline(){
   flag.setAttribute('font-weight','600');
   playheadEls={ph,flag};
 
-  if(!reduce){
+  if(!reduce && animate){
     const step=Math.min(22, 900/n);
     rows.forEach((r,i)=>setTimeout(()=>{r.g.style.opacity='1';}, step*i));
   }
@@ -639,21 +703,26 @@ function fillTip(i){
   const key = resolved? e.outcome : 'pending';
   document.getElementById('tip-sw').style.background = COL[key]||COL.pending;
   document.getElementById('tip-title').textContent =
-    'E'+pad2(i+1) + (resolved? ' · '+ (LABEL[e.outcome]||'·')
+    e.id + (resolved? ' · '+ (LABEL[e.outcome]||'·') + (delivered? '' : ', still in production')
       : delivered? ' · delivered, awaiting decision' : ' · in production');
-  const win = `weeks ${e.win_open}–${e.win_close}`;
-  const who = e.user>=0? ('user U'+e.user+' named at inception') : 'no intended user named';
+  const win = `weeks ${e.win_open} to ${e.win_close-1}`;
+  let who = e.user>=0? ('user U'+e.user+' named at inception') : 'no intended user named';
+  if(resolved && e.outcome==='relationship_severed')
+    who += e.user>=0? '; U'+e.user+' had left post' : '; the model scored the relationship as severed';
+  const late = e.arrival-e.win_close;
   const fit = e.arrival<e.win_open
-    ? (delivered? `arrived ${e.win_open-e.arrival} weeks before a window opened`
-                : `on course to arrive ${e.win_open-e.arrival} weeks before a window opens`)
-    : e.arrival<=e.win_close
+    ? (delivered? `arrived ${e.win_open-e.arrival} weeks before its window opened`
+                : `on course to arrive ${e.win_open-e.arrival} weeks before its window opens`)
+    : late<0
     ? (delivered? 'arrived inside its window' : 'on course to arrive inside its window')
-    : (delivered? `arrived ${e.arrival-e.win_close} weeks after the window closed`
-                : `on course to miss the window by ${e.arrival-e.win_close} weeks`);
+    : late===0
+    ? (delivered? 'arrived the week its window closed, too late to inform it' : 'on course to arrive the week its window closes, too late')
+    : (delivered? `arrived ${late} weeks after its window closed`
+                : `on course to miss its window by ${late} weeks`);
   let cred='';
   if(!e.pre && e.resolve!=null){
     const eff=effCred(e, DATA.scenarios[state.scenario].posture);
-    cred=`<br>perceived credibility <b>${eff.toFixed(2)}</b> vs draw <b>${e.ucred.toFixed(2)}</b>`+
+    cred=`<br>perceived credibility <b>${eff.toFixed(2)}</b> vs the user's bar <b>${e.ucred.toFixed(2)}</b>`+
       (state.lam>0 ? (state.guard? ' · guard on':' · λ discount applied') : '');
   }
   document.getElementById('tip-body').innerHTML =
@@ -708,7 +777,7 @@ function render(){
     }
   });
 
-  const wk=Math.min(H-1,Math.max(0,Math.floor(t)));
+  const wk=Math.min(H,Math.max(0,Math.floor(t)));
   if(wk!==lastWk){ updateWeekly(wk,sc); lastWk=wk; }
 }
 
@@ -726,9 +795,12 @@ function pulse(r,c){
 function updateWeekly(wk,sc){
   const evs=sc.evals;
   const commissioned=evs.filter(e=>wk>=e.commission);
-  const inProd=commissioned.filter(e=>wk<e.arrival).length;
   const resolved=evs.filter(e=>e.resolve!=null && wk>=e.resolve);
+  const isRes=e=>e.resolve!=null && wk>=e.resolve;
+  const prodEvs=commissioned.filter(e=>wk<e.arrival && !isRes(e));
+  const inProd=prodEvs.length;
   const used=resolved.filter(e=>e.outcome==='used').length;
+  const open=commissioned.length-resolved.length;
 
   setT('b-wk',pad3(wk));
   setT('b-prod',inProd);
@@ -737,7 +809,7 @@ function updateWeekly(wk,sc){
 
   const ur = resolved.length ? used/resolved.length : 0;
   setT('rate',Math.round(ur*100));
-  setT('rate-note',`${used} of ${resolved.length} resolved so far`);
+  setT('rate-note',`${used} of ${resolved.length} resolved by week ${wk} · ${open} of ${commissioned.length} commissioned not yet resolved`);
 
   // money: US$350k average per evaluation, scaled by length (80wk reference)
   const com=commissioned.reduce((s,e)=>s+cost(e),0);
@@ -746,6 +818,7 @@ function updateWeekly(wk,sc){
   setT('m-com','US$ '+com.toFixed(1)+'m');
   setT('m-won','US$ '+won.toFixed(1)+'m');
   setT('m-lost','US$ '+lost.toFixed(1)+'m');
+  setT('m-prod','US$ '+prodEvs.reduce((s,e)=>s+cost(e),0).toFixed(1)+'m');
 
   setT('sp-a',CUM[state.scenario].used[wk]);
   setT('sp-b',CUM[OTHER[state.scenario]].used[wk]);
@@ -777,6 +850,8 @@ function statusOf(e,wk){
 }
 function renderBoard(wk,evs){
   const ul=document.getElementById('board');
+  /* a window that closed while the report was still being written resolves
+     as a miss at once: the decision went ahead without it */
   const live=evs.map((e,i)=>({e,i,s:statusOf(e,wk)})).filter(r=>wk>=r.e.commission);
   if(!live.length){
     ul.innerHTML='<li class="brow empty">board opens at W004 · press play</li>';
@@ -785,13 +860,13 @@ function renderBoard(wk,evs){
   live.sort((a,b)=> b.s.w-a.s.w || b.i-a.i);
   const next={}; ul.innerHTML='';
   live.slice(0,BOARD_ROWS).forEach(r=>{
-    const id='E'+pad2(r.i+1);
+    const id=r.e.id;
     const flip = state.playing && !reduce &&
       prevStatus[id]!==undefined && prevStatus[id]!==r.s.txt;
     const li=document.createElement('li'); li.className='brow';
     li.innerHTML=`<span class="id">${id}</span>`+
       `<span class="dk">${r.e.user>=0?'U'+r.e.user:'·'}</span>`+
-      `<span class="wn">W${pad3(r.e.win_open)}–${pad3(r.e.win_close)}</span>`+
+      `<span class="wn">W${pad3(r.e.win_open)}-${pad3(r.e.win_close-1)}</span>`+
       `<span class="st${flip?' flip':''}" style="color:${getVar(STCOL[r.s.k]||'--chrome-text')}">${r.s.txt}</span>`;
     ul.appendChild(li);
     next[id]=r.s.txt;
@@ -807,8 +882,8 @@ let sparkClip=null;
 const SPW=254, SPH=44, SPP=3;
 function sparkPath(arr,max){
   let d='';
-  for(let x=0;x<H;x++){
-    const X=SPP+(x/(H-1))*(SPW-2*SPP);
+  for(let x=0;x<=H;x++){
+    const X=SPP+(x/H)*(SPW-2*SPP);
     const Y=SPH-SPP-(arr[x]/max)*(SPH-2*SPP);
     d+=(x?'L ':'M ')+X.toFixed(1)+' '+Y.toFixed(1)+' ';
   }
@@ -817,7 +892,7 @@ function sparkPath(arr,max){
 function buildSpark(){
   const svgEl=document.getElementById('spark'); if(!svgEl) return;
   const a=CUM[state.scenario].used, b=CUM[OTHER[state.scenario]].used;
-  const max=Math.max(1,a[H-1],b[H-1]);
+  const max=Math.max(1,a[H],b[H]);
   svgEl.innerHTML='';
   const defs=mk('defs',svgEl);
   const cp=mk('clipPath',defs); cp.setAttribute('id','spark-clip');
@@ -838,24 +913,64 @@ function buildSpark(){
 }
 function updateSparkClip(){
   if(!sparkClip) return;
-  const w=SPP+(Math.min(H-1,Math.max(0,Math.floor(state.t)))/(H-1))*(SPW-2*SPP);
+  const w=SPP+(Math.min(H,Math.max(0,Math.floor(state.t)))/H)*(SPW-2*SPP);
   sparkClip.setAttribute('width',w.toFixed(1));
 }
 
 /* ---------- what the dial costs, in evaluations ----------
    tax: used at λ=0 minus used at the current λ with no guard, by this week.
    save: what switching the guard on recovers at the current λ. Hidden at λ=0. */
+/* penalty on an evaluation the unit engaged its user on: the case the dial
+   bites hardest, and the one that hits the cap first */
+function engagedPenalty(scKey, lam, guard){
+  const inv=.5+.5*DATA.scenarios[scKey].posture;
+  const raw=lam*inv*(1-(guard?RHO:0));
+  return {pen:Math.min(raw,CAP), capped:raw>=CAP, capLam:CAP/(inv*(1-(guard?RHO:0)))};
+}
 function updateDialFx(wk){
   const el=document.getElementById('dialfx');
-  if(state.lam<=0){ el.style.display='none'; return; }
-  const base=usedAt(state.scenario,wk,0,false);
-  const noGuard=usedAt(state.scenario,wk,state.lam,false);
-  const tax=base-noGuard;
+  const sc=DATA.scenarios[state.scenario];
+  const reach=sc.evals.filter(e=>e.resolve!=null && !e.pre).length;
+  let html=reach<=3
+    ? `Only <b>${reach}</b> of ${sc.evals.length} reach the credibility gate, so λ and the guard barely move ${SCNAME[state.scenario]}.`
+    : `<b>${reach}</b> of ${sc.evals.length} reach the credibility gate.`;
+  if(state.lam>0){
+    const base=usedAt(state.scenario,wk,0,false);
+    const noGuard=usedAt(state.scenario,wk,state.lam,false);
+    const tax=base-noGuard;
+    const ep=engagedPenalty(state.scenario,state.lam,state.guard);
+    html+=`<br><span class="tax">λ has cost <b>${tax}</b> ${tax===1?'use':'uses'}</span>`+
+      (state.guard
+        ? ` · <span class="save">guard wins back <b>${usedAt(state.scenario,wk,state.lam,true)-noGuard}</b></span>`
+        : '')+
+      `<br>penalty <b>${ep.pen.toFixed(2)}</b>${ep.capped?', at the cap':' of a 0.60 cap'}`;
+  }
   el.style.display='block';
-  el.innerHTML=`<span class="tax">λ tax <b>-${tax}</b> used</span>`+
-    (state.guard
-      ? ` · <span class="save">guard <b>+${usedAt(state.scenario,wk,state.lam,true)-noGuard}</b> back</span>`
-      : '');
+  el.innerHTML=html;
+}
+function updateCapTick(){
+  const ep=engagedPenalty(state.scenario,state.lam,state.guard);
+  const tk=document.getElementById('captick');
+  if(ep.capLam<=1){
+    /* the thumb travels the track minus its own 15px width */
+    tk.style.left=`calc(7.5px + (100% - 15px) * ${ep.capLam.toFixed(3)})`;
+    tk.style.display='block';
+    tk.title='Past λ '+ep.capLam.toFixed(2)+' the penalty on an engaged evaluation is capped at 0.60, so the dial changes nothing further';
+  }else tk.style.display='none';
+}
+/* the headline: the whole run, both rule sets, at the current dial */
+function renderFinding(){
+  const at=k=>{
+    const sc=DATA.scenarios[k];
+    const res=sc.evals.filter(e=>e.resolve!=null);
+    const u=res.filter(e=>outcomeAt(e,sc.posture,state.lam,state.guard)==='used').length;
+    return {u,r:res.length,open:sc.evals.length-res.length,pct:Math.round(100*u/Math.max(1,res.length))};
+  };
+  const b=at('baseline'), r=at('redesign');
+  document.getElementById('finding').innerHTML=
+    `<span class="grp"><span class="n base">${b.pct}%</span><span class="of">${b.u} of ${b.r} resolved used, today's rules</span></span>`+
+    `<span class="grp"><span class="n red">${r.pct}%</span><span class="of">${r.u} of ${r.r}, full redesign</span></span>`+
+    `<span class="ctx">whole run, λ ${state.lam.toFixed(2)}, guard ${state.guard?'on':'off'} · ${b.open} and ${r.open} of 52 still unresolved at week ${H}</span>`;
 }
 
 function renderReasons(resolved){
@@ -985,7 +1100,7 @@ function updateFloor(wk,sc,inProd){
 
   // open decision windows
   for(let u=1;u<=9;u++){
-    if(F.winIx[u].some(iv=>wk>=iv[0]&&wk<=iv[1])){
+    if(F.winIx[u].some(iv=>wk>=iv[0]&&wk<iv[1])){
       const d=deskGeo(u);
       const o=rect(dyn,d.x,d.y,d.w,d.h,'none');
       o.setAttribute('rx','7'); o.setAttribute('stroke',getVar('--teal-dark'));
@@ -994,7 +1109,7 @@ function updateFloor(wk,sc,inProd){
       halo(wt);
     }
   }
-  const gOpen=F.ghostWins.filter(iv=>wk>=iv[0]&&wk<=iv[1]).length;
+  const gOpen=F.ghostWins.filter(iv=>wk>=iv[0]&&wk<iv[1]).length;
   if(gOpen>0){
     const gh=FG.ghost;
     const o=rect(dyn,gh.x,gh.y,gh.w,gh.h,'none');
@@ -1009,8 +1124,8 @@ function updateFloor(wk,sc,inProd){
 
   // recent interactions, fading over a four week trail
   const perDst={};
-  sc.evals.forEach((e,i)=>{
-    const id='E'+pad2(i+1);
+  sc.evals.forEach(e=>{
+    const id=e.id;
     const tg=targetGeo(e.user);
     const key=e.user>=1?('u'+e.user):'ghost';
 
@@ -1060,7 +1175,7 @@ let last=null, rafId=null;
 function loop(now){
   if(!state.playing){ rafId=null; last=null; return; }
   if(last==null) last=now;
-  const dt=(now-last)/1000; last=now;
+  const dt=Math.min(0.1,(now-last)/1000); last=now;
   state.t += dt*state.speed*8;
   if(state.t>=H){state.t=H; setPlaying(false);}
   syncScrub(); render();
@@ -1074,40 +1189,51 @@ function setPlaying(p){
   document.getElementById('play-icon').innerHTML = p
     ? '<path d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/>'
     : '<path d="M4 2.5v11l9-5.5z"/>';
-  document.getElementById('play').setAttribute('aria-label',p?'Pause':'Play');
+  document.getElementById('play').setAttribute('aria-label',
+    p?'Pause':(state.t>=H?'Replay from week 0':'Play'));
   if(p && rafId==null){ last=null; rafId=requestAnimationFrame(loop); }
+  if(!p) writeURL();
 }
-function toggle(){ if(state.t>=H) state.t=0; setPlaying(!state.playing); }
+function toggle(){ if(state.t>=H){ state.t=0; syncScrub(); render(); } setPlaying(!state.playing); }
+function seek(t){ state.t=Math.max(0,Math.min(H,t)); syncScrub(); render();
+  if(!state.playing) setPlaying(false); else writeURL(); }
 function syncScrub(){ document.getElementById('scrub').value=Math.floor(state.t); }
 
 document.getElementById('play').onclick=toggle;
 document.getElementById('scrub').addEventListener('input',ev=>{
-  state.t=+ev.target.value; render();});
+  state.t=+ev.target.value; render(); writeURL();});
+document.getElementById('to-end').onclick=()=>{ setPlaying(false); seek(H); };
 document.querySelectorAll('.spd button').forEach(b=>b.onclick=()=>{
   state.speed=+b.dataset.spd;
   document.querySelectorAll('.spd button').forEach(x=>x.setAttribute('aria-pressed',x===b));
 });
 function pickScenario(name){
   state.scenario=name; lastWk=-1; prevStatus={};
-  document.getElementById('sc-baseline').setAttribute('aria-pressed',name==='baseline');
-  document.getElementById('sc-redesign').setAttribute('aria-pressed',name==='redesign');
-  buildTimeline(); buildFloor(); buildSpark(); render();
+  syncControls();
+  buildTimeline(true); buildFloor(); buildSpark(); render(); writeURL();
+}
+function syncControls(){
+  document.getElementById('sc-baseline').setAttribute('aria-pressed',state.scenario==='baseline');
+  document.getElementById('sc-redesign').setAttribute('aria-pressed',state.scenario==='redesign');
+  document.getElementById('lam').value=state.lam;
+  setT('lam-v',state.lam.toFixed(2));
+  setT('guard-v',state.guard?'on':'off');
+  document.getElementById('guard').setAttribute('aria-pressed',state.guard);
+  setT('b-par-k','Used, '+SCNAME[OTHER[state.scenario]]);
+  updateCapTick();
 }
 document.getElementById('sc-baseline').onclick=()=>pickScenario('baseline');
 document.getElementById('sc-redesign').onclick=()=>pickScenario('redesign');
 
 /* ---------- lambda dial + guard: re-score gate 5 live ---------- */
 function applyDial(){
-  const sc=DATA.scenarios[state.scenario];
-  const before=sc.evals.map(e=>e.outcome);
-  rebuildDerived(); buildSpark();
-  setT('lam-v',state.lam.toFixed(2));
-  setT('guard-v',state.guard?'on':'off');
-  document.getElementById('guard').setAttribute('aria-pressed',state.guard);
-  lastWk=-1; render();
-  sc.evals.forEach((e,i)=>{
+  const before=rows.map(r=>r.e.outcome);
+  rebuildDerived(); buildSpark(); syncControls(); renderFinding();
+  lastWk=-1; render(); writeURL();
+  rows.forEach((r,i)=>{
+    const e=r.e;
     if(e.outcome!==before[i] && e.resolve!=null && state.t>=e.resolve && !reduce){
-      pulse(rows[i], COL[e.outcome]||COL.pending);
+      pulse(r, COL[e.outcome]||COL.pending);
     }
   });
 }
@@ -1116,25 +1242,28 @@ document.getElementById('lam').addEventListener('input',ev=>{
 document.getElementById('guard').onclick=()=>{
   state.guard=!state.guard; applyDial();};
 
+/* shortcuts only act when focus is not on a control that owns the key:
+   Space presses a focused button, arrows move a focused slider */
 document.addEventListener('keydown',ev=>{
-  if(ev.code==='Space'){ev.preventDefault();toggle();}
-  else if(ev.code==='ArrowRight'){state.t=Math.min(H,state.t+1);syncScrub();render();}
-  else if(ev.code==='ArrowLeft'){state.t=Math.max(0,state.t-1);syncScrub();render();}
-  else if(ev.code==='KeyG'){state.guard=!state.guard; applyDial();}
+  if(ev.altKey||ev.ctrlKey||ev.metaKey) return;
+  const tg=ev.target, tag=tg&&tg.tagName;
+  const onInput=tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||(tg&&tg.isContentEditable);
+  const onButton=tag==='BUTTON'||tag==='A';
+  if(onInput) return;
+  if(ev.code==='Space'){ if(onButton) return; ev.preventDefault(); if(!ev.repeat) toggle(); }
+  else if(ev.code==='ArrowRight'){ ev.preventDefault(); seek(Math.floor(state.t)+1); }
+  else if(ev.code==='ArrowLeft'){ ev.preventDefault(); seek(Math.ceil(state.t)-1); }
+  else if(ev.code==='Home'){ ev.preventDefault(); setPlaying(false); seek(0); }
+  else if(ev.code==='End'){ ev.preventDefault(); setPlaying(false); seek(H); }
+  else if(ev.code==='KeyG' && !ev.repeat){ state.guard=!state.guard; applyDial(); }
 });
-
-window.__test={DATA,state,outcomeOf,effCred,rebuildDerived,applyDial,
-  outcomeAt,effCredAt,usedAt,render,
-  setLam:v=>{state.lam=v;applyDial();},
-  setGuard:g=>{state.guard=g;applyDial();},
-  setWeek:w=>{state.t=w;syncScrub();render();}};
 
 /* keep the drawing calibrated to the viewport: rebuild on any resize */
 let rsT=null;
 function recalibrate(){
   clearTimeout(rsT);
   rsT=setTimeout(()=>{
-    lastWk=-1; buildTimeline();
+    lastWk=-1; buildTimeline(false);
     rows.forEach(r=>{ if(r.e.resolve!=null && state.t>=r.e.resolve) r.pulsed=true; });
     render();
   },120);
@@ -1143,8 +1272,10 @@ if('ResizeObserver' in window){ new ResizeObserver(recalibrate).observe(stageEl)
 window.addEventListener('resize',recalibrate);
 if(FIT.addEventListener) FIT.addEventListener('change',recalibrate);
 
-document.getElementById('scrub').max=H-1;
-buildTimeline(); buildFloor(); buildSpark(); render();
+document.getElementById('scrub').max=H;
+syncControls(); syncScrub(); renderFinding();
+if(state.t>0) document.getElementById('play').classList.remove('breathe');
+buildTimeline(true); buildFloor(); buildSpark(); render(); setPlaying(false);
 </script>
 </body>
 </html>
