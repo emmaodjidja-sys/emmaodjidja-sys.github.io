@@ -55,7 +55,7 @@ test('comments and test names in tests and scripts obey the copy rules', () => {
 test('GCERF appears only as a cited source', () => {
   const D = JSON.parse(fs.readFileSync(path.join(APP, 'data.json'), 'utf8'));
   const strip = structuredClone(D); strip.sources.gcerf.org = '';
-  strip.records.forEach(r => { if (r.s === 'gcerf') r.t = ''; }); strip.movements.forEach(m => { if (m.s === 'gcerf') m.t = ''; });
+  for (const r of [...strip.records, ...(strip.withdrawn || []), ...strip.movements]) if (r.s === 'gcerf') r.t = '';
   assert.equal(JSON.stringify(strip).includes('GCERF'), false);
   for (const f of PAGE_FILES) assert.equal(/GCERF/.test(fs.readFileSync(path.join(APP, f), 'utf8')), false, f);
 });
@@ -66,13 +66,25 @@ const feedSources = () => ['src/feed/guide.md', 'src/feed/llms.txt', 'src/feed/s
 const feedBuilt = () => [...(exists('feed') ? walk(path.join(APP, 'feed')).map(f => path.relative(APP, f).split(path.sep).join('/')) : []), ...(exists('llms.txt') ? ['llms.txt'] : [])];
 function walk(dir) { return fs.readdirSync(dir, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)]); }
 
-test('the feed sources and built feed files obey the copy rules', () => {
+// The current state of the built feed: the history files keep what each version published, so only the files that
+// change with each version, and the newest change entry, are held to the rules of today.
+const CURRENT_FEED = ['feed/tracker.json', 'feed/manifest.json', 'feed/records.csv', 'feed/guide.md', 'llms.txt'];
+function currentFeedTexts() {
+  if (!exists('feed/changes.json')) return [];
+  const newest = JSON.parse(fs.readFileSync(path.join(APP, 'feed/changes.json'), 'utf8'))[0];
+  return [...CURRENT_FEED.filter(exists).map(f => [f, fs.readFileSync(path.join(APP, f), 'utf8')]), ['feed/changes.json[0]', JSON.stringify(newest)]];
+}
+
+test('the feed sources and the current built feed obey the copy rules', () => {
   assert.ok(feedSources().length >= 2);
   const bad = [];
-  for (const f of [...feedSources(), ...feedBuilt()]) {
+  for (const f of feedSources()) {
     const text = fs.readFileSync(path.join(APP, f), 'utf8');
     for (const h of hits(f.endsWith('.mjs') ? [...literals(text), ...comments(text)].join('\n') : text)) bad.push(`${f}: ${h}`);
   }
+  const current = currentFeedTexts();
+  if (exists('feed/changes.json')) assert.equal(current.length, CURRENT_FEED.length + 1);
+  for (const [f, text] of current) for (const h of hits(text)) bad.push(`${f}: ${h}`);
   assert.deepEqual(bad, []);
 });
 

@@ -65,6 +65,11 @@ export function validate(out) {
     for (const c of m.cells) if (!out.cells[c]) errs.push('movement cell ' + c);
   }
   for (const g of out.gaps) for (const c of g.cells) if (!out.cells[c]) errs.push('gap cell ' + c);
+  // a withdrawn record stays in the feed with its source, so the source must exist and counts as used
+  for (const r of out.withdrawn) {
+    if (!out.sources[r.s]) errs.push(r.id + ' bad source ' + r.s);
+    used.add(r.s);
+  }
 
   for (const [k, s] of Object.entries(out.sources)) {
     if (!/^https:\/\//.test(s.url)) errs.push('url ' + k);
@@ -100,11 +105,10 @@ export function validate(out) {
     for (const h of hits(JSON.stringify(out[k]))) errs.push('style in ' + k + ': ' + h);
   }
 
-  // GCERF guard: allowed only as publisher of source gcerf and in the t of records and movements that cite it
+  // GCERF guard: allowed only as publisher of source gcerf and in the t of records, withdrawn records and movements that cite it
   const strip = structuredClone(out);
   if (strip.sources.gcerf) strip.sources.gcerf.org = '';
-  for (const r of strip.records) if (r.s === 'gcerf') r.t = '';
-  for (const m of strip.movements) if (m.s === 'gcerf') m.t = '';
+  for (const r of [...strip.records, ...strip.withdrawn, ...strip.movements]) if (r.s === 'gcerf') r.t = '';
   if (JSON.stringify(strip).includes('GCERF')) errs.push('GCERF appears outside the source that cites it');
 
   if (errs.length) throw new Error(errs.join('\n'));
@@ -119,7 +123,7 @@ function checkIds(records) {
   const seen = new Set();
   records.forEach((r, i) => {
     if (r.id === undefined) throw new Error('record ' + (i + 1) + ' (' + [].concat(r.g)[0] + '/' + r.m + ') has no id; the next free id is ' + next);
-    if (typeof r.id !== 'string' || !ID_FORM.test(r.id)) throw new Error('record ' + (i + 1) + ' has a bad id ' + JSON.stringify(r.id));
+    if (typeof r.id !== 'string' || !ID_FORM.test(r.id)) throw new Error('record ' + (i + 1) + ' has a bad id ' + JSON.stringify(r.id) + '. The id comes first in R(...); the next free id is ' + next + '.');
     if (seen.has(r.id)) throw new Error('record id ' + r.id + ' is used twice');
     seen.add(r.id);
   });

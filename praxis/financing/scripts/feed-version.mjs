@@ -51,7 +51,7 @@ function makeVersion(data, base, V, notes) {
 function assertNoneMissing(data, base) {
   const have = new Set([...data.records, ...(data.withdrawn || [])].map(r => r.id));
   for (const r of [...base.tracker.records, ...base.tracker.withdrawn]) {
-    if (!have.has(r.id)) throw new Error(`${r.id} was published in ${base.tracker.about.version} and is missing. Withdraw it with withdrawn: "<reason>" in place of deleting it.`);
+    if (!have.has(r.id)) throw new Error(`${r.id} was published in ${base.tracker.about.version} and is missing. Withdraw it with withdrawn: "<reason>" in place of deleting it. If origin/main has records this branch lacks, pull origin/main first.`);
   }
 }
 
@@ -91,6 +91,8 @@ export function planFeed({ data, base, pending = null, today, release = false, v
 }
 
 const sha = text => createHash('sha256').update(text, 'utf8').digest('hex');
+// A text file as Pages serves it: git stores the feed sources with LF, so a CRLF an editor saved never reaches a hash.
+export const lf = text => text.replace(/\r\n/g, '\n');
 
 export function feedFiles({ plan, data, guide, schema }) {
   const { tracker, changes, version } = plan, a = tracker.about;
@@ -100,8 +102,8 @@ export function feedFiles({ plan, data, guide, schema }) {
     [`versions/${version}.json`]: trackerText,
     'changes.json': JSON.stringify(changes, null, 2) + '\n',
     'records.csv': toCSV(data.records, createModel(data)),
-    'schema.json': schema,
-    'guide.md': guide
+    'schema.json': lf(schema),
+    'guide.md': lf(guide)
   };
   const manifest = {
     version, previous: a.previous, published: a.published, edition: a.edition, format: a.format, licence: a.licence, licence_url: a.licence_url,

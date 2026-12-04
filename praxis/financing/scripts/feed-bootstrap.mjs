@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { planFeed, feedFiles } from './feed-version.mjs';
+import { planFeed, feedFiles, lf } from './feed-version.mjs';
 import { notes } from '../src/data/notes.mjs';
 
 // built is the GitHub Pages build time, kept as a record of fact. It is never written into a feed file.
@@ -44,7 +44,7 @@ export function bootstrap({ app = APP, ref = 'origin/main' } = {}) {
     fs.writeFileSync(p, text);
     written.push('feed/' + rel);
   }
-  fs.writeFileSync(path.join(app, 'llms.txt'), fs.readFileSync(path.join(app, 'src/feed/llms.txt'), 'utf8'));
+  fs.writeFileSync(path.join(app, 'llms.txt'), lf(fs.readFileSync(path.join(app, 'src/feed/llms.txt'), 'utf8')));
   written.push('llms.txt');
   return written.sort();
 }

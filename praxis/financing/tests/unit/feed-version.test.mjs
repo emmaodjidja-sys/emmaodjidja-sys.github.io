@@ -77,6 +77,14 @@ test('a pending version made against an older base is planned again', () => {
 test('deleting a published id stops the build', () => {
   const d = structuredClone(build()); d.records = d.records.filter(r => r.id !== 'R120');
   assert.throws(() => planFeed({ data: d, base, today: '2026-12-05' }), /R120 was published in 2026-12-04 and is missing\. Withdraw it/);
+  assert.throws(() => planFeed({ data: d, base, today: '2026-12-05' }), /in place of deleting it\. If origin\/main has records this branch lacks, pull origin\/main first\.$/);
+});
+test('the guide and the schema are written and hashed with LF line ends whatever the editor saved', () => {
+  const data = edited(), plan = planFeed({ data, base, today: '2026-12-05' });
+  const f = feedFiles({ plan, data, guide: '# G\r\n\r\nText.\r\n', schema: '{\r\n  "a": 1\r\n}\r\n' }), m = JSON.parse(f['manifest.json']);
+  assert.equal(f['guide.md'], '# G\n\nText.\n'); assert.equal(f['schema.json'], '{\n  "a": 1\n}\n');
+  assert.equal(m.files['guide.md'].sha256, createHash('sha256').update('# G\n\nText.\n', 'utf8').digest('hex'));
+  assert.equal(m.files['schema.json'].bytes, Buffer.byteLength('{\n  "a": 1\n}\n'));
 });
 test('a withdrawn record keeps its address and is logged', () => {
   const d = structuredClone(build()), r = d.records.find(x => x.id === 'R006');

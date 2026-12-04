@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import Ajv2020 from 'ajv/dist/2020.js';
 import { build } from '../../scripts/build-data.mjs';
 import { toTracker, contentHash } from '../../scripts/feed-shape.mjs';
@@ -15,9 +16,13 @@ const changes = json('changes.json');
 const tracker = json('tracker.json');
 const versionFiles = fs.readdirSync(path.join(FEED, 'versions')).map(f => f.replace(/\.json$/, '')).sort(compareVersions);
 const schema = JSON.parse(fs.readFileSync(path.join(APP, 'src/feed/schema.json'), 'utf8'));
+// the five versions the bootstrap wrote from the published states, newest first. Later versions go above them.
+const BOOTSTRAP = ['2026-12-04.2', '2026-12-04', '2026-12-03.3', '2026-12-03.2', '2026-12-03'];
+const sha = text => createHash('sha256').update(text).digest('hex');
 
-test('five versions, newest first, and no December 1 snapshot', () => {
-  assert.deepEqual(changes.map(c => c.version), ['2026-12-04.2', '2026-12-04', '2026-12-03.3', '2026-12-03.2', '2026-12-03']);
+test('the five bootstrap versions close the log, newest first, and no December 1 snapshot', () => {
+  assert.deepEqual(changes.slice(-5).map(c => c.version), BOOTSTRAP);
+  for (const v of BOOTSTRAP) assert.ok(versionFiles.includes(v), v + ' has no version file');
   assert.equal(fs.readdirSync(path.join(FEED, 'versions')).some(f => f.startsWith('2026-12-01')), false);
 });
 test('the log opens with the first publication on 3 December, 249 records', () => {
@@ -38,10 +43,20 @@ test('the later versions change what the published states changed', () => {
   assert.equal(by('2026-12-04').summary.records.added, 19); assert.equal(by('2026-12-04').records.changed.length, 0);
 });
 test('added and updated follow the version that first published or last changed each record', () => {
-  const by = id => tracker.records.find(r => r.id === id);
+  const v = json('versions/2026-12-04.2.json'), by = id => v.records.find(r => r.id === id);
   assert.deepEqual([by('R001').added, by('R250').added, by('R449').added], ['2026-12-03', '2026-12-03.3', '2026-12-04']);
   assert.equal(by('R108').updated, '2026-12-03.2');
-  assert.deepEqual(changes[0].records.changed.map(c => c.id), ['R238']); assert.equal(by('R238').updated, '2026-12-04.2');
+  assert.deepEqual(changes.find(c => c.version === '2026-12-04.2').records.changed.map(c => c.id), ['R238']); assert.equal(by('R238').updated, '2026-12-04.2');
+});
+test('other names the sections outside the six kinds that each bootstrap version changed', () => {
+  const by = v => changes.find(c => c.version === v).other;
+  assert.deepEqual(by('2026-12-03'), ['scales', 'groups', 'methods', 'mechanisms', 'mechanism_source', 'place_names', 'withdrawn', 'flows', 'limits']);
+  assert.deepEqual(by('2026-12-03.2'), []);
+  assert.deepEqual([by('2026-12-03.3'), by('2026-12-04')], [['groups', 'methods', 'limits'], ['groups', 'methods', 'limits']]);
+  assert.deepEqual(by('2026-12-04.2'), ['place_names']);
+});
+test('no version file publishes a method precedent', () => {
+  for (const v of versionFiles) assert.ok(json(`versions/${v}.json`).methods.every(m => m.precedent === null), v);
 });
 test('every version file validates against the schema', () => {
   const ajv = new Ajv2020({ allErrors: true, strict: true });
@@ -51,7 +66,7 @@ test('every version file validates against the schema', () => {
 });
 test('the newest version is the evidence as built now', () => assert.equal(contentHash(tracker), contentHash(toTracker(build(), { version: 'x', previous: null }))));
 test('no id published in one version is lost in the next', () => {
-  assert.equal(versionFiles.length, 5);
+  assert.ok(versionFiles.length >= BOOTSTRAP.length);
   const ids = t => new Set([...t.records, ...(t.withdrawn || [])].map(r => r.id));
   for (let i = 1; i < versionFiles.length; i++) {
     const prev = json(`versions/${versionFiles[i - 1]}.json`), now = ids(json(`versions/${versionFiles[i]}.json`));
@@ -62,8 +77,23 @@ test('the guide names the first version of the history', () => {
   const m = /history starts at version `([^`]+)`/.exec(read('guide.md'));
   assert.ok(m); assert.equal(m[1], changes.at(-1).version);
 });
+test('no record changes its groups or method between any two versions', () => {
+  const first = new Map();
+  for (const v of versionFiles) {
+    const t = json(`versions/${v}.json`);
+    for (const r of [...t.records, ...(t.withdrawn || [])]) {
+      const gm = JSON.stringify([r.groups, r.method]);
+      if (!first.has(r.id)) first.set(r.id, { v, gm });
+      else assert.equal(gm, first.get(r.id).gm, `${r.id} is ${first.get(r.id).gm} in ${first.get(r.id).v} and ${gm} in ${v}`);
+    }
+  }
+  assert.ok(first.size >= 467);
+});
 test('the manifest hashes match the files, and the newest version file is the tracker', () => {
   const man = json('manifest.json');
-  for (const [f, h] of Object.entries(man.files)) assert.equal(fs.statSync(path.join(FEED, f)).size, h.bytes, f);
+  for (const [f, h] of Object.entries(man.files)) {
+    const bytes = fs.readFileSync(path.join(FEED, f));
+    assert.equal(bytes.length, h.bytes, f); assert.equal(sha(bytes), h.sha256, f);
+  }
   assert.equal(read(`versions/${man.version}.json`), read('tracker.json'));
 });

@@ -55,7 +55,8 @@ test('a place not yet reviewed may not name a second country', () => {
   const second = h => named(h.n + '. ' + h.d).filter(p => p in COUNTRIES && !hubPlace(h).countries.includes(p));
   for (const h of D.hubs) if (!REVIEWED_HUBS.includes(h.id)) assert.deepEqual(second(h), [], h.id + ': add it to HUB_PLACES or REVIEWED_HUBS');
   assert.deepEqual(second({ id: 'newx', n: 'Kulungugu', cc: 'Ghana', d: 'Cattle cross into Togo here.' }), ['Togo']);
-  assert.deepEqual(REVIEWED_HUBS.slice().sort(), D.hubs.map(h => h.id).sort());
+  assert.deepEqual(REVIEWED_HUBS.slice().sort(), D.hubs.map(h => h.id).sort(),
+    'REVIEWED_HUBS in scripts/feed-places.mjs must list every hub id: read a new hub\'s description, add its id there, and add it to HUB_PLACES too when it is a region or a border place');
 });
 test('every country a statement names is on the list', () => {
   const all = fold(D.records.map(r => r.t).join(' \n '));

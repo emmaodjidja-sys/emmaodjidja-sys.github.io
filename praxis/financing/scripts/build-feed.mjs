@@ -5,7 +5,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { build } from './build-data.mjs';
-import { planFeed, feedFiles } from './feed-version.mjs';
+import { planFeed, feedFiles, lf } from './feed-version.mjs';
 import { notes as NOTES } from '../src/data/notes.mjs';
 
 const APP = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -24,18 +24,22 @@ export async function buildDataAndFeed({ app, out = app, today = utcToday(), rel
   const disk = rel => fs.readFileSync(path.join(app, rel), 'utf8');
   // ls-tree exits 0 with no output when the file is absent at the ref; any other failure is an error and stops the build
   const published = git(['ls-tree', '--name-only', REF, '--', 'feed/manifest.json'], app).trim() !== '';
+  // a feed file on disk that does not parse is most often a merge conflict: it is never merged by hand
+  const fix = published ? `Take origin/main's copy (git checkout origin/main -- feed), then run node scripts/build.mjs.`
+    : 'Run node scripts/feed-bootstrap.mjs to write the feed again, then run node scripts/build.mjs.';
+  const diskJSON = rel => { const text = disk(rel); try { return JSON.parse(text); } catch { throw new Error(`${rel} is not valid JSON, perhaps from a merge. ${fix}`); } };
 
   let base, pending = null, history;
   if (published) {
     base = { tracker: JSON.parse(show('feed/tracker.json')), changes: JSON.parse(show('feed/changes.json')) };
     if (fs.existsSync(path.join(app, 'feed/tracker.json'))) {
-      const onDisk = { tracker: JSON.parse(disk('feed/tracker.json')), changes: JSON.parse(disk('feed/changes.json')) };
+      const onDisk = { tracker: diskJSON('feed/tracker.json'), changes: diskJSON('feed/changes.json') };
       if (!base.changes.some(c => c.version === onDisk.tracker.about.version)) pending = onDisk;
     }
     history = v => show(`feed/versions/${v}.json`);
   } else {
     if (!fs.existsSync(path.join(app, 'feed/tracker.json'))) throw new Error('No feed is published yet and none is on disk. Run node scripts/feed-bootstrap.mjs.');
-    base = { tracker: JSON.parse(disk('feed/tracker.json')), changes: JSON.parse(disk('feed/changes.json')) };
+    base = { tracker: diskJSON('feed/tracker.json'), changes: diskJSON('feed/changes.json') };
     history = v => disk(`feed/versions/${v}.json`);
   }
 
@@ -55,7 +59,7 @@ export async function buildDataAndFeed({ app, out = app, today = utcToday(), rel
     const rel = `versions/${c.version}.json`;
     if (!(rel in files)) files[rel] = history(c.version);
   }
-  const llms = disk('src/feed/llms.txt');
+  const llms = lf(disk('src/feed/llms.txt'));
   const dataText = JSON.stringify({ ...data, version: plan.version });
 
   fs.mkdirSync(path.join(out, 'feed/versions'), { recursive: true });

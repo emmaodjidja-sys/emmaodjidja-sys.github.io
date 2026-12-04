@@ -136,9 +136,34 @@ test('every record has an id of the form R and three or more digits, used once',
   for (const id of ids) assert.match(id, /^R\d{3,}$/);
   assert.equal(new Set(ids).size, ids.length);
 });
+// the id after the highest in data.mjs, withdrawn records included
+const nextFree = () => 'R' + String(Math.max(...DM.records.map(r => Number(r.id.slice(1)))) + 1).padStart(3, '0');
 test('a record without an id stops the build and names the next free id', () => {
   const m = mods(); delete m.D.records[3].id;
-  assert.throws(() => assemble(m), /record 4 \(jnim\/kfr\) has no id; the next free id is R468/);
+  assert.throws(() => assemble(m), new RegExp('record 4 \\(jnim/kfr\\) has no id; the next free id is ' + nextFree() + '$'));
+});
+test('a record added the old way, with no id first, stops the build and names the next free id', () => {
+  // R("jnim", "kfr", "raise", "mt37", 2025, "A.") read by the helper that takes the id first
+  const m = mods(), n = m.D.records.length;
+  m.D.records.push({ id: 'jnim', g: ['kfr'], m: 'raise', st: 'mt37', s: 2025, y: 'A.', t: undefined });
+  assert.throws(() => assemble(m), e => e.message === `record ${n + 1} has a bad id "jnim". The id comes first in R(...); the next free id is ${nextFree()}.`);
+});
+test('a withdrawn record keeps its source checked, counted and allowed to cite GCERF', async () => {
+  const { validate } = await import('../../scripts/build-data.mjs');
+  // R016 cites gcerf; R020 is the one record that cites cling
+  const m = mods();
+  for (const id of ['R016', 'R020']) m.D.records.find(r => r.id === id).withdrawn = 'Superseded by a later reading.';
+  const out = assemble(m);
+  assert.deepEqual(out.withdrawn.map(r => [r.id, r.s]), [['R016', 'gcerf'], ['R020', 'cling']]);
+  assert.equal(out.records.some(r => r.s === 'cling') || out.movements.some(x => x.s === 'cling'), false);
+  const { warn, used } = validate(out);
+  assert.ok(used.has('cling')); assert.equal(warn.some(w => w.includes('cling')), false);
+  const bad = structuredClone(out); bad.withdrawn[0].s = 'nope';
+  assert.throws(() => validate(bad), /R016 bad source nope/);
+  const leak = structuredClone(out); leak.withdrawn[0].withdrawn = 'GCERF asked for it.';
+  assert.throws(() => validate(leak), /GCERF appears outside the source that cites it/);
+  const other = structuredClone(out); other.withdrawn[1].t = 'GCERF says so.';
+  assert.throws(() => validate(other), /GCERF appears outside the source that cites it/);
 });
 test('a withdrawn record leaves the page data and keeps its reason', () => {
   const m = mods(); m.D.records[5].withdrawn = 'Repeats R005.';
