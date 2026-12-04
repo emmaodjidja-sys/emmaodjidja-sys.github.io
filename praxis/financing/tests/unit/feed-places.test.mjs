@@ -42,12 +42,15 @@ test('IS Yemen never names Yemen, and the phrase matches whole words only', () =
   assert.deepEqual(named('IS Yemen leaders in Yemen'), ['Yemen']);
   assert.deepEqual(named('this Yemen office'), ['Yemen']);
 });
-test('a Saudi riyal never names Saudi Arabia, and the phrases match whole words only', () => {
+test('a Saudi riyal or a Syrian pound never names its country, and the phrases match whole words only', () => {
   assert.deepEqual(named('a payment of 250,000 Saudi riyals'), []);
   assert.deepEqual(named('one Saudi riyal'), []);
   assert.deepEqual(named('a Saudi riyal-denominated sum'), []);
   assert.deepEqual(named('Saudi riyals reached Saudi Arabia'), ['Saudi Arabia']);
   assert.deepEqual(named('toward the Saudi and Omani borders'), ['Saudi Arabia']);
+  assert.deepEqual(named('pipes sold for 5,000 Syrian pounds each'), []);
+  assert.deepEqual(named('one Syrian pound'), []);
+  assert.deepEqual(named('Syrian pounds paid in Syria'), ['Syria']);
 });
 test('accents, apostrophes and case fold to one place', () => {
   for (const t of ['Ménaka', 'Menaka', 'MENAKA']) assert.deepEqual(named(t), ['Mali'], t);

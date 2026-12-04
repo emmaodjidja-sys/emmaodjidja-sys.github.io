@@ -47,7 +47,7 @@ export const COUNTRIES = {
   'South Africa': C(['South Africa', 'South African']),
   Sudan: C(['Sudan', 'Sudanese'], ['South Sudan']),
   Sweden: C(['Sweden']),
-  Syria: C(['Syria', 'Syrian', 'al-Roj', 'Idlib', 'Raqqa']),
+  Syria: C(['Syria', 'Syrian', 'al-Roj', 'Idlib', 'Raqqa'], ['Syrian pound', 'Syrian pounds']),
   Tajikistan: C(['Tajikistan', 'Tajik', 'Dushanbe']),
   Tanzania: C(['Tanzania', 'Tanzanian']),
   Togo: C(['Togo', 'Togolese']),
