@@ -2,6 +2,7 @@
 import { $, esc, safeUrl, fmtDate, MONTHS, copyText } from './util.js';
 import { X, D, live, cellInfo, cellName } from './state.js';
 import { hrefFor } from './links.js';
+import { READING } from './strings.js';
 
 const HOME = 'https://www.emmanuelneneodjidja.org/praxis/financing/';
 // the line a reader pastes into a reference list, dated from the edition
@@ -15,12 +16,12 @@ export function renderLimits() {
     (weak.length ? `<li><b class="num">${weak.length} links lean on press or a single account.</b><span>${names(weak)}.</span></li>` : '') +
     (old.length ? `<li><b class="num">${old.length} links have no evidence newer than 2023.</b><span>${names(old)}.</span></li>` : '');
   const how = [
-    ['Scope', 'Groups the UN Monitoring Team reports on in Africa and Asia, with what FATF, UN panels and field researchers add. Each record is one statement from one source.'],
-    ['Dot size', 'Four weights: reported, regular, major, main. Each is this edition\'s reading of the sources and each file states its basis. None is a dollar amount.'],
-    ['Dot ink', 'Solid: an official or research source, 2024 or later. Screened: press or a single account. Ring: nothing newer than 2023.'],
-    ['Community reach', 'Four levels: out of reach, indirect, direct lever untested, working precedent. Reach is this edition\'s assessment, and each file writes out its caution.'],
-    ['Mechanisms', 'Every record is filed under one of six mechanisms, and some under a second. A mechanism with no record says so.'],
-    ['Source grades', 'A: UN bodies, FATF, governments. B: research organisations. C: press, or one unconfirmed account. Where a report was read through press coverage, its source line says so.'],
+    ['Scope', READING.scope],
+    ['Dot size', READING.weights],
+    ['Dot ink', READING.ink],
+    ['Community reach', READING.reach],
+    ['Mechanisms', READING.mechanisms],
+    ['Source grades', READING.grades],
     // the scene's mode is decided as the page starts, before the evidence is fetched; the stage itself comes later
     live() ? ['The globe', 'Rings mark where value is taken, squares where it is sold or cashed, diamonds where it moves. Dots swell around places the sources name and do not measure money. Lines of light are movements a record states. The globe draws no borders.']
       : ['The map', 'Dots swell around places the sources name. They show where evidence exists and do not measure money. Marks that would overlap are nudged apart, and the map draws no borders.'],

@@ -1,0 +1,125 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import Ajv2020 from 'ajv/dist/2020.js';
+import { build } from '../../scripts/build-data.mjs';
+import { createModel } from '../../src/app/model.js';
+import { HOME } from '../../src/app/cite.js';
+import { BANNED } from '../../scripts/copy-rules.mjs';
+import { FORMAT, toTracker, contentOf, contentHash, feedMethodId, sourceCite } from '../../scripts/feed-shape.mjs';
+
+const schema = JSON.parse(fs.readFileSync(new URL('../../src/feed/schema.json', import.meta.url), 'utf8'));
+const ajv = new Ajv2020({ allErrors: true, strict: true });
+const fresh = () => structuredClone(build());
+const data = fresh();
+const T = toTracker(data, { version: '2026-12-04', previous: '2026-12-03.3' });
+const rec = id => T.records.find(x => x.id === id);
+
+test('tracker.json validates against the schema', () => {
+  const ok = ajv.validate(schema, T);
+  assert.ok(ok, JSON.stringify(ajv.errors?.slice(0, 5)));
+});
+test('the schema names its own address and refuses stray fields where it matters', () => {
+  assert.equal(schema.$id, HOME + 'feed/schema.json');
+  assert.equal(FORMAT, 1);
+  const bad = structuredClone(T); bad.records[0].extra = 1;
+  assert.equal(ajv.validate(schema, bad), false);
+  const worse = structuredClone(T); worse.records[0].grade = 'D';
+  assert.equal(ajv.validate(schema, worse), false);
+  const ver = structuredClone(T); ver.about.version = 'tomorrow';
+  assert.equal(ajv.validate(schema, ver), false);
+});
+test('R001 reads as the spec shows it', () => {
+  const r = rec('R001');
+  assert.deepEqual({ ...r, statement: undefined, named: undefined }, { id: 'R001', url: HOME + 'ledger/#record/R001', statement: undefined,
+    groups: ['jnim'], method: 'kfr', mechanism: 'raise', second_mechanism: null, mechanism_for_group: null, step: 'take', figure: '22 cases',
+    period: 'May to Oct 2025', evidence_year: 2025, headline: null, caution: null,
+    place: { id: 'bamako', name: 'Bamako', countries: ['Mali'], region: null, border: false }, named: undefined,
+    source: 'mt37', grade: 'A', added: '2026-12-04', updated: '2026-12-04' });
+  assert.equal(r.statement, data.records[0].t);
+});
+test('every group-method agrees with the page model', () => {
+  const X = createModel(data);
+  assert.deepEqual(T.group_methods.map(x => x.id), Object.keys(data.cells));
+  for (const gm of T.group_methods) {
+    const c = X.cellInfo(gm.group, gm.method);
+    assert.equal(gm.weight, c.w, gm.id);
+    assert.equal(gm.weight_label, c.wLabel, gm.id);
+    assert.equal(gm.evidence, c.mode, gm.id);
+    assert.equal(gm.newest_evidence_year, c.newest, gm.id);
+    assert.equal(gm.reach, c.reach, gm.id);
+    assert.equal(gm.pays_out, c.out, gm.id);
+    assert.deepEqual(gm.records, c.recs.map(r => r.id), gm.id);
+    assert.equal(gm.url, HOME + 'sources/#file/' + gm.id);
+  }
+});
+test('counts', () => assert.deepEqual(T.about.counts, { records: 467, withdrawn: 0, sources: 182, sources_cited: 177, groups: 16, methods: 17,
+  group_methods: 127, places: 33, tied_to_place: 97, movements: 27, flows: 30, gaps: 13 }));
+test('the group-level kinds are scale and spending', () => {
+  assert.deepEqual(T.methods.slice(-2).map(m => [m.id, m.kind]), [['scale', 'group_level'], ['spending', 'group_level']]);
+  assert.equal(T.methods.length, 17);
+  assert.equal(T.methods.find(m => m.id === 'scale').default_reach, null);
+  assert.ok(T.records.every(r => !r.method.startsWith('_')));
+  assert.ok(T.records.some(r => r.method === 'spending') && T.records.some(r => r.method === 'scale'));
+  assert.equal(feedMethodId('_scale'), 'scale'); assert.equal(feedMethodId('_spend'), 'spending'); assert.equal(feedMethodId('tax'), 'tax');
+});
+test('the border places reach the records', () => {
+  assert.deepEqual(rec('R027').place.countries, ['Ghana', 'Burkina Faso']); assert.equal(rec('R027').place.border, true);
+  assert.deepEqual([rec('R038').place.region, rec('R038').place.countries], ['Lake Chad Basin', []]);
+  assert.equal(rec('R115').place.region, 'Gulf of Aden');
+});
+test('a partial source date keeps its precision', () => {
+  const year = T.sources.find(s => s.date.length === 4), month = T.sources.find(s => s.date.length === 7), day = T.sources.find(s => s.date.length === 10);
+  assert.equal(year.date_precision, 'year'); assert.ok(year.cite.includes('. ' + year.date + '. https'));
+  assert.equal(month.date_precision, 'month'); assert.equal(day.date_precision, 'day');
+  assert.equal(sourceCite({ org: 'UN Monitoring Team', title: '38th report (S/2026/651)', date: '2026-08-10', url: 'https://x.org/a.pdf' }),
+    'UN Monitoring Team. 38th report (S/2026/651). 10 August 2026. https://x.org/a.pdf');
+  assert.equal(sourceCite({ org: 'O', title: 'T', date: '2025-12', url: 'https://x.org' }), 'O. T. December 2025. https://x.org');
+  assert.deepEqual(T.sources.map(s => s.id), T.sources.map(s => s.id).slice().sort());
+});
+test('the content hash ignores the version fields and nothing else', () => {
+  const U = toTracker(fresh(), { version: '2030-01-01', previous: '2029-12-31', added: { R001: '2001-01-01' } });
+  assert.equal(contentHash(U), contentHash(T));
+  const d = fresh(); d.records[0].t += ' More.'; assert.notEqual(contentHash(toTracker(d, { version: '2026-12-04', previous: null })), contentHash(T));
+  assert.equal(contentOf(T).about.version, undefined);
+  assert.equal(contentOf(T).records[0].added, undefined);
+  assert.equal(T.records[0].added, '2026-12-04');
+});
+test('the same input gives the same bytes', () => {
+  assert.equal(JSON.stringify(toTracker(fresh(), { version: '2026-12-04', previous: '2026-12-03.3' })), JSON.stringify(T));
+});
+test('a data.json from before withdrawn and version still shapes', () => {
+  const old = fresh(); delete old.withdrawn; old.version = '2026-01-01';
+  const O = toTracker(old, { version: '2026-12-04', previous: null });
+  assert.equal(O.about.counts.withdrawn, 0); assert.deepEqual(O.withdrawn, []);
+  assert.equal(contentHash(O), contentHash(T));
+});
+test('a withdrawn record keeps its reason and the version that withdrew it', () => {
+  const d = fresh(); const r = { ...d.records[5], withdrawn: 'Repeats R005.' }; d.records = d.records.filter(x => x.id !== r.id); d.withdrawn = [r];
+  const W = toTracker(d, { version: '2026-12-04', previous: null, withdrawnIn: { [r.id]: '2026-12-02' } });
+  assert.deepEqual(W.withdrawn.map(x => [x.id, x.reason, x.withdrawn_in]), [[r.id, 'Repeats R005.', '2026-12-02']]);
+  assert.equal(W.about.counts.withdrawn, 1);
+  assert.ok(ajv.validate(schema, W), JSON.stringify(ajv.errors?.slice(0, 5)));
+});
+test('mechanisms, scales and limits read as the page does', () => {
+  assert.deepEqual(T.mechanisms.map(m => m.id), ['raise', 'use', 'move', 'store', 'manage', 'obscure', 'response']);
+  assert.deepEqual(T.mechanisms.at(-1), { id: 'response', name: 'Response', definition: "What states and others do against a group's money: listings, seizures, prosecutions." });
+  assert.deepEqual(T.mechanism_source, { text: data.frame.t, label: data.frame.label, url: data.frame.u });
+  assert.equal(T.scales.weights.length, 5); assert.equal(T.scales.reach.length, 4);
+  assert.deepEqual(T.scales.cautions.map(c => c.id), ['single', 'contested', 'old']);
+  assert.deepEqual(T.limits.how_to_read.map(x => x.term), ['Scope', 'Weights', 'Evidence ink', 'Community reach', 'Mechanisms', 'Source grades']);
+  const X = createModel(data), live = Object.keys(data.cells).map(k => X.cellInfo(...k.split(':'))).filter(c => c.w > 0);
+  assert.deepEqual(T.limits.press_or_single, live.filter(c => c.mode === 'screen').map(c => c.key));
+  assert.deepEqual(T.limits.nothing_newer_than_2023, live.filter(c => c.mode === 'ring').map(c => c.key));
+});
+test('flows and places keep their ends', () => {
+  assert.deepEqual(T.flows[0].from, { place: data.flows[0].a });
+  const coord = T.flows.find(f => f.to.lat !== undefined);
+  assert.deepEqual(Object.keys(coord.to), ['name', 'lat', 'lon']);
+  assert.equal(T.places.length, 33); assert.equal(T.places[0].url, HOME + 'places/#place/' + T.places[0].id);
+  assert.equal(T.places.reduce((n, p) => n + p.records, 0), 97);
+});
+test('every string the feed adds obeys the copy rules', () => {
+  const src = fs.readFileSync(new URL('../../scripts/feed-shape.mjs', import.meta.url), 'utf8') + fs.readFileSync(new URL('../../src/feed/schema.json', import.meta.url), 'utf8');
+  for (const re of BANNED) assert.ok(!re.test(src), String(re));
+});

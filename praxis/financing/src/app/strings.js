@@ -9,3 +9,12 @@ export const GRADE_LABEL = { A: 'Official source', B: 'Research source', C: 'Pre
 export const MODE_LABEL = { solid: 'Official or research, recent', screen: 'Press or single account', ring: '2023 or older' };
 export const VERB = { tax: 'collect taxes or zakat', toll: 'charge road or sea tolls', kfr: 'kidnap for ransom', gold: 'earn from gold or other mining', herd: 'take or tax livestock', trade: 'earn from contraband or trade', drug: 'earn from drugs', biz: 'run businesses or hold property', gift: 'collect donations', net: 'receive money from their wider network' };
 export const FLAG = { contested: 'Estimates differ.', single: 'Single account.' };
+// The six sentences the Limits page and the feed both give for how to read the tracker.
+export const READING = {
+  scope: 'Groups the UN Monitoring Team reports on in Africa and Asia, with what FATF, UN panels and field researchers add. Each record is one statement from one source.',
+  weights: 'Four weights: reported, regular, major, main. Each is this edition\'s reading of the sources and each file states its basis. None is a dollar amount.',
+  ink: 'Solid: an official or research source, 2024 or later. Screened: press or a single account. Ring: nothing newer than 2023.',
+  reach: 'Four levels: out of reach, indirect, direct lever untested, working precedent. Reach is this edition\'s assessment, and each file writes out its caution.',
+  mechanisms: 'Every record is filed under one of six mechanisms, and some under a second. A mechanism with no record says so.',
+  grades: 'A: UN bodies, FATF, governments. B: research organisations. C: press, or one unconfirmed account. Where a report was read through press coverage, its source line says so.'
+};
