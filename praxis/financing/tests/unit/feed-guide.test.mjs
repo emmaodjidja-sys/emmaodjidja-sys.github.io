@@ -1,0 +1,59 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { build } from '../../scripts/build-data.mjs';
+import { HOME } from '../../src/app/cite.js';
+import { hits } from '../../scripts/copy-rules.mjs';
+import { toTracker } from '../../scripts/feed-shape.mjs';
+import { diffTrackers } from '../../scripts/feed-diff.mjs';
+
+const read = f => fs.readFileSync(new URL('../../src/feed/' + f, import.meta.url), 'utf8');
+const guide = read('guide.md'), llms = read('llms.txt');
+const T = toTracker(build(), { version: '2026-12-04', previous: null });
+const change = diffTrackers(null, T);
+
+const keysOf = rows => rows.flatMap(r => Object.keys(r));
+test('the guide names every field of tracker.json', () => {
+  const fields = [...Object.keys(T), ...Object.keys(T.about), ...Object.keys(T.about.counts), ...Object.keys(T.records[0]),
+    ...Object.keys(T.group_methods[0]), ...Object.keys(T.sources[0]), ...Object.keys(T.places[0]), ...Object.keys(T.place_names[0]),
+    ...Object.keys(T.groups[0]), ...Object.keys(T.methods[0]), ...Object.keys(T.mechanisms[0]), ...Object.keys(T.mechanism_source),
+    ...Object.keys(T.scales), ...Object.keys(T.limits), ...Object.keys(T.movements[0]), ...Object.keys(T.flows[0]), ...Object.keys(T.gaps[0]),
+    ...Object.keys(T.scales.weights[0]), ...Object.keys(T.scales.reach[0]), ...Object.keys(T.scales.grades[0]), ...Object.keys(T.scales.evidence[0]),
+    ...Object.keys(T.limits.how_to_read[0]), ...keysOf(T.records.filter(r => r.headline).map(r => r.headline)), ...keysOf(T.records.map(r => r.place).filter(Boolean)),
+    ...keysOf(T.records.flatMap(r => r.named)),
+    'reason', 'withdrawn_in', 'place', 'word', 'old', 'new', 'summary', 'fields'];
+  for (const f of new Set(fields)) assert.ok(guide.includes('`' + f + '`'), f);
+});
+test('the guide names the fields of the change log', () => {
+  for (const f of ['version', 'previous', 'date', 'note', ...Object.keys(change)]) assert.ok(guide.includes('`' + f + '`'), f);
+});
+test('the guide names every file of the feed', () => {
+  for (const f of ['manifest.json', 'tracker.json', 'changes.json', 'records.csv', 'schema.json', 'guide.md', 'llms.txt', 'versions/']) assert.ok(guide.includes(f), f);
+});
+test('the guide states the rules that keep the evidence intact', () => {
+  for (const s of ['never a dollar amount', 'If-None-Match', 'ten minutes', 'query string', 'CC BY 4.0', '--release', 'tied_to_place', 'out of community reach',
+    'Republic of the Congo', 'Lake Chad Basin', 'Gulf of Aden', 'Paga and Pô', 'date_precision', 'mechanism_for_group', '2026-12-03', '<version>',
+    'never stands for', 'no address yet']) assert.ok(guide.includes(s), s);
+});
+test('neither file holds a count, a live version or the word GCERF', () => {
+  for (const [name, text] of [['guide', guide], ['llms', llms]]) {
+    assert.equal(/GCERF/i.test(text), false, name);
+    assert.deepEqual(hits(text), [], name);
+    assert.equal(/\b\d{4}-\d{2}-\d{2}\.\d\b/.test(text), false, name + ' names a live version');
+    for (const n of Object.values(T.about.counts)) if (n > 99) assert.equal(new RegExp('(?<![\d.])' + n + '(?![\d])').test(text), false, name + ' holds ' + n);
+  }
+});
+test('the guide cites R001 from its own source line', () => {
+  const r = T.records.find(x => x.id === 'R001'), s = T.sources.find(x => x.id === r.source);
+  assert.ok(guide.includes(s.cite));
+  assert.ok(guide.includes('version <version>. ' + HOME));
+});
+test('llms.txt opens with its title and links the guide and the manifest by full address', () => {
+  assert.equal(llms.split('\n')[0], '# Terrorism Financing Tracker');
+  assert.ok(llms.includes('\n> How armed groups in Africa and Asia raise and move money'));
+  for (const f of ['feed/guide.md', 'feed/manifest.json', 'feed/tracker.json', 'feed/changes.json', 'feed/records.csv']) assert.ok(llms.includes(HOME + f), f);
+  assert.ok(llms.includes('## Data') && llms.includes('## Pages'));
+  for (const p of ['', 'ledger/', 'limits/']) assert.ok(llms.includes('(' + HOME + p + ')'), p);
+  assert.ok(llms.includes('never dollar amounts'));
+  assert.ok(llms.endsWith('\n') && !llms.includes('\r'));
+});

@@ -59,3 +59,79 @@ test('GCERF appears only as a cited source', () => {
   assert.equal(JSON.stringify(strip).includes('GCERF'), false);
   for (const f of PAGE_FILES) assert.equal(/GCERF/.test(fs.readFileSync(path.join(APP, f), 'utf8')), false, f);
 });
+
+// The feed: its sources, and the files built from them once they exist (feed/*, llms.txt)
+const exists = f => fs.existsSync(path.join(APP, f));
+const feedSources = () => ['src/feed/guide.md', 'src/feed/llms.txt', 'src/feed/schema.json', 'src/data/notes.mjs'].filter(exists);
+const feedBuilt = () => [...(exists('feed') ? walk(path.join(APP, 'feed')).map(f => path.relative(APP, f).split(path.sep).join('/')) : []), ...(exists('llms.txt') ? ['llms.txt'] : [])];
+function walk(dir) { return fs.readdirSync(dir, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)]); }
+
+test('the feed sources and built feed files obey the copy rules', () => {
+  assert.ok(feedSources().length >= 2);
+  const bad = [];
+  for (const f of [...feedSources(), ...feedBuilt()]) {
+    const text = fs.readFileSync(path.join(APP, f), 'utf8');
+    for (const h of hits(f.endsWith('.mjs') ? [...literals(text), ...comments(text)].join('\n') : text)) bad.push(`${f}: ${h}`);
+  }
+  assert.deepEqual(bad, []);
+});
+
+// GCERF may stay in a feed JSON file only as the org of its source and in statements of what it cites. Everything
+// the source's own records, withdrawn entries and movements say, and the change entries for them, is blanked by structure.
+const blankFor = (list, gcerf) => (list || []).forEach(x => { if (gcerf(x)) for (const k of ['statement', 'cite', 'org', 'title']) if (k in x) x[k] = ''; });
+export function gcerfLeaks(json, citing = new Set()) {
+  const j = structuredClone(json);
+  const entries = Array.isArray(j) ? j : null;
+  if (entries) {
+    for (const e of entries) {
+      for (const k of ['added', 'removed']) for (const m of e.movements?.[k] || []) if (m.source === 'gcerf') m.statement = '';
+      for (const c of e.movements?.changed || []) if (String(c.key).endsWith('|gcerf')) c.fields = {};
+      for (const c of e.records?.changed || []) if (c.source === 'gcerf' || citing.has(c.id)) c.fields = {};
+      for (const w of e.records?.withdrawn || []) if (citing.has(w.id)) w.reason = '';
+      for (const s of e.sources?.changed || []) if (s.id === 'gcerf') s.fields = {};
+      for (const s of e.sources?.removed || []) if (s.id === 'gcerf') s.org = '';
+    }
+  } else if (j.sources) {
+    blankFor(j.sources, s => s.id === 'gcerf');
+    blankFor(j.records, r => r.source === 'gcerf');
+    blankFor(j.withdrawn, r => r.source === 'gcerf');
+    blankFor(j.movements, m => m.source === 'gcerf');
+  }
+  return JSON.stringify(j).includes('GCERF');
+}
+export function gcerfCitingIds(tracker) { return new Set([...tracker.records, ...tracker.withdrawn].filter(r => r.source === 'gcerf').map(r => r.id)); }
+export function csvLeaks(csv, citing) {
+  const rows = csv.split(/\r?\n(?="R\d+")/).filter(row => !citing.has((/^"?(R\d+)"?/.exec(row) || [])[1]));
+  return rows.join('\n').includes('GCERF');
+}
+
+test('the GCERF guard passes a feed built in memory and catches a leak', async () => {
+  const { build } = await import('../../scripts/build-data.mjs');
+  const { toTracker } = await import('../../scripts/feed-shape.mjs');
+  const { diffTrackers } = await import('../../scripts/feed-diff.mjs');
+  const { toCSV } = await import('../../src/app/csv.js');
+  const { createModel } = await import('../../src/app/model.js');
+  const data = build(), T = toTracker(data, { version: '2026-12-04', previous: null }), citing = gcerfCitingIds(T);
+  assert.ok(citing.size > 0 && JSON.stringify(T).includes('GCERF'));
+  assert.equal(gcerfLeaks(T), false);
+  assert.equal(gcerfLeaks([{ version: '2026-12-04', ...diffTrackers(null, T) }], citing), false);
+  assert.equal(csvLeaks(toCSV(data.records, createModel(data)), citing), false);
+  const leak = structuredClone(T); leak.places[0].description = 'GCERF says so';
+  assert.equal(gcerfLeaks(leak), true);
+  assert.equal(csvLeaks('"No","Source"\r\n"R999","GCERF"', citing), true);
+});
+test('GCERF stays out of the feed guide, llms.txt and every built feed file but as a cited source', () => {
+  for (const f of ['src/feed/guide.md', 'src/feed/llms.txt', 'src/feed/schema.json', 'src/data/notes.mjs'].filter(exists)) assert.equal(/GCERF/.test(fs.readFileSync(path.join(APP, f), 'utf8')), false, f);
+  const built = feedBuilt(); if (!built.length) return;
+  const read = f => fs.readFileSync(path.join(APP, f), 'utf8');
+  const latest = exists('feed/tracker.json') ? JSON.parse(read('feed/tracker.json')) : null;
+  const citing = new Set();
+  for (const f of built.filter(x => /^feed\/(tracker|versions\/.*)\.json$/.test(x))) for (const id of gcerfCitingIds(JSON.parse(read(f)))) citing.add(id);
+  for (const f of built) {
+    if (f === 'llms.txt' || f === 'feed/guide.md') assert.equal(/GCERF/.test(read(f)), false, f);
+    else if (f === 'feed/records.csv') assert.equal(csvLeaks(read(f), citing), false, f);
+    else if (f.endsWith('.json') && f !== 'feed/schema.json') assert.equal(gcerfLeaks(JSON.parse(read(f)), citing), false, f);
+    else assert.equal(/GCERF/.test(read(f)), false, f);
+  }
+  assert.ok(latest === null || latest.sources);
+});
