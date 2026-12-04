@@ -19,6 +19,9 @@ function fieldsChanged(a, b, names) {
   return out;
 }
 
+// True when two versions of one record differ in any compared field
+export const recordChanged = (a, b) => Object.keys(fieldsChanged(a, b, RECORD_FIELDS)).length > 0;
+
 // Rows matched by key. Returns the added rows, the changed pairs, and the removed rows, each in tracker order.
 function compare(prevRows, nextRows, keyOf, names) {
   const before = new Map((prevRows || []).map(r => [keyOf(r), r])), after = new Set(nextRows.map(keyOf));
