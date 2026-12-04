@@ -22,7 +22,7 @@ Group-method assessments are readings made for this edition. Where the evidence 
 
 | File | What it holds | Changes |
 | --- | --- | --- |
-| `manifest.json` | The current version, the previous version, counts, the sha256 and size of every other file, the licence, the citation line and links. It is small. This is the one file to poll. | Every version |
+| `manifest.json` | The current version, the previous version, counts, the sha256 and size of the six other files in `feed/`, the licence, the citation line, and links to all of them and to `llms.txt`. It is small. This is the one file to poll. | Every version |
 | `tracker.json` | The whole current dataset, in readable field names. | Every version |
 | `versions/<version>.json` | A copy of `tracker.json` as it was at that version. Never rewritten. | Added once per version |
 | `changes.json` | The change log, newest version first. | Every version |
