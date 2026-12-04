@@ -48,9 +48,17 @@ const movementKey = m => m.date + '|' + m.source;
 
 // The sections the change log lists row by row, and about, which changes with every version.
 const LISTED = ['about', 'records', 'sources', 'group_methods', 'places', 'movements', 'gaps'];
+// The content of a tracker without what follows the listed rows: the record counts of groups and methods, and the two
+// assessment lists in limits, which are read from group_methods. They never name a section on their own.
+function definitionsOf(t) {
+  const c = contentOf(t);
+  for (const x of [...(c.groups || []), ...(c.methods || [])]) delete x.records;
+  if (c.limits) { delete c.limits.press_or_single; delete c.limits.nothing_newer_than_2023; }
+  return c;
+}
 // The names of the other top-level sections whose content differs, in tracker order. Every one for a first version.
 function otherSections(prev, next) {
-  const a = prev ? contentOf(prev) : null, b = contentOf(next);
+  const a = prev ? definitionsOf(prev) : null, b = definitionsOf(next);
   const keys = [...Object.keys(b), ...Object.keys(a || {}).filter(k => !(k in b))];
   return keys.filter(k => !LISTED.includes(k) && (!a || !same(a[k], b[k])));
 }

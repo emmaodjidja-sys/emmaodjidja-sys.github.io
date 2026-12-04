@@ -107,6 +107,17 @@ test('other ignores the version that withdrew a record and names a withdrawn ent
   b.withdrawn[0].reason = 'Repeats a later record.';
   assert.deepEqual(diffTrackers(a, b).other, ['withdrawn']);
 });
+test('adding one record leaves other empty, since counts and the assessment lists follow the rows', () => {
+  const data = structuredClone(build()), r = data.records.find(x => x.id === 'R001');
+  data.records.push({ ...r, id: 'R' + String(data.records.length + 1).padStart(3, '0'), t: 'A further statement for the test.' });
+  const a = current(), b = toTracker(data, { version: '2026-12-04', previous: null });
+  const d = diffTrackers(a, b);
+  assert.equal(d.summary.records.added, 1);
+  assert.notDeepEqual(b.groups.find(g => g.id === 'jnim').records, a.groups.find(g => g.id === 'jnim').records);
+  assert.deepEqual(d.other, []);
+  const lists = structuredClone(a); lists.limits.press_or_single = []; lists.limits.nothing_newer_than_2023 = []; lists.methods[0].records += 1;
+  assert.deepEqual(diffTrackers(a, lists).other, []);
+});
 test('a first publication names every other section in other', () => {
   assert.deepEqual(diffTrackers(null, current()).other, ['scales', 'groups', 'methods', 'mechanisms', 'mechanism_source', 'place_names', 'withdrawn', 'flows', 'limits']);
 });

@@ -52,7 +52,7 @@ test('other names the sections outside the six kinds that each bootstrap version
   const by = v => changes.find(c => c.version === v).other;
   assert.deepEqual(by('2026-12-03'), ['scales', 'groups', 'methods', 'mechanisms', 'mechanism_source', 'place_names', 'withdrawn', 'flows', 'limits']);
   assert.deepEqual(by('2026-12-03.2'), []);
-  assert.deepEqual([by('2026-12-03.3'), by('2026-12-04')], [['groups', 'methods', 'limits'], ['groups', 'methods', 'limits']]);
+  assert.deepEqual([by('2026-12-03.3'), by('2026-12-04')], [[], []]);
   assert.deepEqual(by('2026-12-04.2'), ['place_names']);
 });
 test('no version file publishes a method precedent', () => {

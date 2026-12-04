@@ -383,7 +383,7 @@ An array, newest version first. One entry for each version.
 | `places` | object | `added`, `changed` and `removed`. |
 | `movements` | object | `added`, `changed` and `removed`. |
 | `gaps` | object | `added`, `changed` and `removed`. |
-| `other` | array | The names of the other top-level sections of `tracker.json` whose content changed, in tracker order: `scales`, `groups`, `methods`, `mechanisms`, `mechanism_source`, `place_names`, `withdrawn`, `flows` or `limits`. They have no row by row list, so compare the section in the two version files. `groups` and `methods` hold record counts, so they are named whenever a record is added or withdrawn. The first version names every one. |
+| `other` | array | The names of the other top-level sections of `tracker.json` whose content changed, in tracker order: `scales`, `groups`, `methods`, `mechanisms`, `mechanism_source`, `place_names`, `withdrawn`, `flows` or `limits`. They have no row by row list, so compare the section in the two version files. Record counts in `groups` and `methods` and the two assessment lists in `limits` follow the rows above, so they never name a section on their own. The first version names every one. |
 
 In `fields`, each changed field is an object with `old` (the value before) and `new` (the value now). A record's compared fields are `statement`, `groups`, `method`, `mechanism`, `second_mechanism`, `mechanism_for_group`, `step`, `figure`, `period`, `evidence_year`, `headline`, `caution`, `place` (its id), `named` and `source`. So a change to `place_names` that changes a record's matches lists the record as changed and moves its `updated`. A change in `added` or `updated` alone is never an entry. The first version lists every record as added.
 

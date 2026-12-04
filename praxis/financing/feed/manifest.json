@@ -32,8 +32,8 @@
       "bytes": 556861
     },
     "changes.json": {
-      "sha256": "5a31963253527191c244a00052c85b30e73f788a942c638f0c420a3064cc8f26",
-      "bytes": 99458
+      "sha256": "dc71b9ab66409b64c7c9056979236d20d5617f95e2ee13869fd2d5918edce6ae",
+      "bytes": 99352
     },
     "records.csv": {
       "sha256": "ebb9a61ce3f19c28fe90ccaba51c594904dfc11ae954497a604c3f911345c43f",
@@ -44,8 +44,8 @@
       "bytes": 30171
     },
     "guide.md": {
-      "sha256": "b712cf2dbad529907515f49e112bfbe72c08709866093470d98ae60643ec2952",
-      "bytes": 26211
+      "sha256": "4e6582e98065f7eaff02663b46865436609fc15ddc341652c3e258c37bde142f",
+      "bytes": 26256
     }
   },
   "links": {
