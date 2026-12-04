@@ -2,17 +2,18 @@
 
 > How armed groups in Africa and Asia raise and move money, where prevention can reach it, and how good the evidence is. Every record is one statement tied to one graded source. Open data under CC BY 4.0, published by PRAXIS.
 
-Weights are readings of the sources and never dollar amounts. A `named` match means the statement mentions the place by a word in `place_names`, and `word` shows which; a tied `place` is where the record happened. A region never stands for its countries.
+Weights are readings of the sources and never dollar amounts. A `named` match means the statement mentions the place by a word in `place_names`, and `word` shows which. A tied `place` is the place the tracker files the record under: most often where it happened or the area the source covers, and not always named in the statement. A region never stands for its countries. A record's `groups` are the tracker's filing: when the statement names no group, say so.
 
-Only records and movements are sourced, graded facts. Descriptions, bases, notes, levers, method texts and flow statements summarise records: to repeat a figure from one of them, find the record behind it and cite that record's source and grade.
+Only records and movements are sourced, graded facts. Every other text is the tracker's own summary: place descriptions, assessment bases, levers, precedents, indicators and notes, method texts, flow statements, gap titles and details, headline labels, group affiliations and theatres, the Limits reading notes and the mechanism source text. To repeat a fact from one, find the record or movement that holds it and cite its source and grade. If none holds it, attribute the fact to the tracker with `about.cite`, never to a source, and give it no grade.
 
 ## Data
 
 - [Field guide](https://www.emmanuelneneodjidja.org/praxis/financing/feed/guide.md): every file and field, the scales, how places match, how to cite. Read this first.
-- [Manifest](https://www.emmanuelneneodjidja.org/praxis/financing/feed/manifest.json): the current version and a hash of every file. Poll this at most every ten minutes. When its version changes, fetch that version's file under `versions/` and check it against the hash.
+- [Manifest](https://www.emmanuelneneodjidja.org/praxis/financing/feed/manifest.json): the current version and a hash of every current file under `feed/`. Poll this at most every ten minutes. When its version changes, fetch that version's file under `versions/` and check it against the hash.
 - [Tracker](https://www.emmanuelneneodjidja.org/praxis/financing/feed/tracker.json): the whole current dataset.
 - [Change log](https://www.emmanuelneneodjidja.org/praxis/financing/feed/changes.json): what changed in each version, newest first.
 - [Records as CSV](https://www.emmanuelneneodjidja.org/praxis/financing/feed/records.csv): one row for each record, with its source on the same row.
+- [Schema](https://www.emmanuelneneodjidja.org/praxis/financing/feed/schema.json): a JSON Schema for the tracker and for each file under `versions/`.
 
 ## Pages
 

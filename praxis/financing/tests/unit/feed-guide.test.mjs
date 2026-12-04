@@ -5,12 +5,16 @@ import { build } from '../../scripts/build-data.mjs';
 import { HOME } from '../../src/app/cite.js';
 import { hits } from '../../scripts/copy-rules.mjs';
 import { toTracker } from '../../scripts/feed-shape.mjs';
-import { diffTrackers } from '../../scripts/feed-diff.mjs';
+import { diffTrackers, RECORD_FIELDS } from '../../scripts/feed-diff.mjs';
 
 const read = f => fs.readFileSync(new URL('../../src/feed/' + f, import.meta.url), 'utf8');
 const guide = read('guide.md'), llms = read('llms.txt');
 const T = toTracker(build(), { version: '2026-12-04', previous: null });
 const change = diffTrackers(null, T);
+
+// the one past version the guide names, for the records it re-sourced in place before the feed went public
+const RESOURCED = '2026-12-03.3';
+const history = JSON.parse(fs.readFileSync(new URL('../../feed/changes.json', import.meta.url), 'utf8'));
 
 const keysOf = rows => rows.flatMap(r => Object.keys(r));
 test('the guide names every field of tracker.json', () => {
@@ -31,7 +35,7 @@ test('the guide names every file of the feed', () => {
   for (const f of ['manifest.json', 'tracker.json', 'changes.json', 'records.csv', 'schema.json', 'guide.md', 'llms.txt', 'versions/']) assert.ok(guide.includes(f), f);
 });
 test('the guide states the rules that keep the evidence intact', () => {
-  for (const s of ['never a dollar amount', 'If-None-Match', 'ten minutes', 'query string', 'CC BY 4.0', '--release', 'tied_to_place', 'out of community reach',
+  for (const s of ['never a dollar amount', 'If-None-Match', 'ten minutes', 'query string', 'CC BY 4.0', 'tied_to_place', 'out of community reach',
     'Republic of the Congo', 'Lake Chad Basin', 'Gulf of Aden', 'Paga and Pô', 'date_precision', 'mechanism_for_group', '2026-12-03', '<version>',
     'never stands for', 'no address yet']) assert.ok(guide.includes(s), s);
 });
@@ -39,9 +43,36 @@ test('neither file holds a count, a live version or the word GCERF', () => {
   for (const [name, text] of [['guide', guide], ['llms', llms]]) {
     assert.equal(/GCERF/i.test(text), false, name);
     assert.deepEqual(hits(text), [], name);
-    assert.equal(/\b\d{4}-\d{2}-\d{2}\.\d\b/.test(text), false, name + ' names a live version');
+    assert.equal(/\b\d{4}-\d{2}-\d{2}\.\d\b/.test(text.split(RESOURCED).join('')), false, name + ' names a live version');
     for (const n of Object.values(T.about.counts)) if (n > 99) assert.equal(new RegExp('(?<![\\d.])' + n + '(?![\\d])').test(text), false, name + ' holds ' + n);
   }
+});
+test('the guide leaves out the terms only the build knows', () => {
+  for (const s of ['--release', 'The build stops', 'pending version', 'calls it a cell']) assert.equal(guide.includes(s), false, s);
+  assert.equal(/\bcells?\b/i.test(guide), false, 'cell');
+});
+test('the guide names every summary text, and the reading notes and headline labels among them', () => {
+  for (const s of ['`description`', '`basis`', '`lever`', '`precedent`', '`indicator`', '`note`', '`take`', '`convert`', '`statement`', '`title`', '`detail`',
+    '`headline.label`', '`affiliation`', '`theatre`', '`limits.how_to_read`', '`mechanism_source.text`', 'attribute it to the tracker with `about.cite`']) assert.ok(guide.includes(s), s);
+  for (const s of ['tracker\'s own summary', 'headline labels', 'gap titles', '`about.cite`']) assert.ok(llms.includes(s), s);
+});
+test('the guide counts the headline amounts the page features', () => {
+  assert.equal(T.records.filter(r => r.headline).length, 7);
+  assert.ok(guide.includes('Set on seven records only'));
+});
+test('the guide names the records the past version re-sourced in place', () => {
+  const e = history.find(c => c.version === RESOURCED);
+  assert.ok(e && history[0].version !== RESOURCED, 'a past version, never the newest');
+  const moved = e.records.changed.filter(c => c.fields.source).map(c => c.id);
+  assert.deepEqual(moved, ['R130', 'R205', 'R241']);
+  assert.ok(guide.includes('version `' + RESOURCED + '` re-sourced three records in place: R130, R205 and R241.'));
+});
+test('the guide lists every column of records.csv and the fields the change log compares', () => {
+  const head = fs.readFileSync(new URL('../../feed/records.csv', import.meta.url), 'utf8').split('\r\n')[0].split(',').map(c => c.replace(/"/g, ''));
+  assert.equal(head.length, 16);
+  for (const c of head) assert.ok(guide.includes('| `' + c + '` |'), c);
+  for (const f of RECORD_FIELDS) assert.ok(guide.includes('`' + f + '`'), f);
+  for (const s of ['`date|source`', 'on or after that date', 'position in `changes.json`', '`sources.changed`', '`places.changed`']) assert.ok(guide.includes(s), s);
 });
 test('the guide cites R001 from its own source line', () => {
   const r = T.records.find(x => x.id === 'R001'), s = T.sources.find(x => x.id === r.source);
