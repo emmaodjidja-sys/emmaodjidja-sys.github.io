@@ -9,11 +9,12 @@ Address of the page: `https://www.emmanuelneneodjidja.org/praxis/financing/`
 
 The tracker shows how armed groups raise and move money, where prevention can reach it, and how good the evidence is. It covers the groups the UN Monitoring Team reports on in Africa and Asia. PRAXIS publishes it.
 
-Four rules hold for every answer you build from the feed. Keep them when you quote it.
+Five rules hold for every answer you build from the feed. Keep them when you quote it.
 
 - **One statement, one source.** Every record is one statement tied to one graded source. Never merge two records into one claim, and never attach a record to a source other than its own.
+- **Only records and movements are sourced facts.** A record or a movement is a fact with its own source and grade. Every other text in the feed summarises records and has no source or grade of its own: a place `description`, a group-method `basis`, `lever`, `precedent`, `indicator` or `note`, the texts of a method, a flow `statement` and a gap `detail`. To repeat a figure from one of them, find the record behind it and cite that record's source and grade.
 - **A weight is a reading.** A weight is this edition's reading of the sources. It is never a dollar amount, and it is never a share of a total.
-- **A place is the place it names.** A record that only names a place is about that place. Never restate it as a fact about a wider area.
+- **A place is the place it names.** A `named` match means the statement mentions the place by a word in `place_names`, and `word` shows which. A tied `place` is where the record happened. Never restate either as a fact about a wider area.
 - **A region never stands for its countries.** A record about the Sahel is about the Sahel. Never read it as a fact about each country in it.
 
 Group-method assessments are readings made for this edition. Where the evidence is thin, the record says so in `caution` and in `evidence`.
@@ -36,9 +37,9 @@ All addresses are under the feed address above, except `llms.txt`.
 ## 3. Staying current
 
 1. Poll `manifest.json` at most once every ten minutes. Send `If-None-Match` with the last ETag you saw. A `304` answer means nothing changed.
-2. The site caches every file for up to ten minutes and ignores the query string, so adding `?x=1` to an address does nothing. A new version reaches the manifest within about ten minutes of a push.
-3. When `version` in the manifest differs from the one you hold, fetch `tracker.json` or `versions/<version>.json`. Fetch `changes.json` to see what moved.
-4. Check the sha256 in the manifest against what you fetched.
+2. The site caches every file for up to ten minutes and ignores the query string, so adding `?x=1` to an address does nothing. A new version reaches the manifest within about ten minutes of a push. Each file is cached on its own, so just after a push the manifest can be new while `tracker.json` and `changes.json` are still old.
+3. When `version` in the manifest differs from the one you hold, fetch `versions/<version>.json` with that version. It is a new address, so no old copy of it is cached. Fetch `changes.json` to see what moved.
+4. Check both before you use them. The sha256 of the version file must equal its entry in the manifest's `files`, its `about.version` must equal the manifest's `version`, and so must the `version` of the first entry in `changes.json`. On any mismatch keep the data you hold and try again after ten minutes.
 
 The version an agent last saw is the exact way to ask what changed. Find that version in `changes.json` and read every entry above it. Keep the version with every answer you give, so the next question can start from it.
 
@@ -130,10 +131,10 @@ Ids are the ones the page uses (`jnim`, `kfr`, `mt37`, `bamako`), so feed and pa
 | `figure` | string or null | The figure as the source gives it. |
 | `period` | string or null | The period the figure covers. |
 | `evidence_year` | number | The year of the evidence, used to judge how recent it is. |
-| `headline` | object or null | A headline figure: `value` (a number), `figure` (the short text) and `label` (what it is). |
+| `headline` | object or null | A headline figure in US dollars: `value` (a number), `figure` (the short text) and `label` (what it is). |
 | `caution` | string or null | `single`, `contested` or `old`. Labels are in `scales`. |
 | `place` | object or null | The place the record is tied to: `id`, `name`, `countries` (array), `region` (string or null) and `border` (boolean). |
-| `named` | array | Every country or region the statement names, as `{ place, word }`: the entry in `place_names` and the word that matched. |
+| `named` | array | Every country or region the statement names by a word in `place_names`, as `{ place, word }`: the entry in `place_names` and the word that matched. |
 | `source` | string | The id of the one source. |
 | `grade` | string | `A`, `B` or `C`. The grade of the source. |
 | `added` | string | The version that first published the record. |
@@ -143,8 +144,8 @@ Objects inside a record:
 
 | Object | Field | Type | Meaning |
 | --- | --- | --- | --- |
-| `headline` | `value` | number | The figure as a number. |
-| `headline` | `figure` | string | The short text of the figure. |
+| `headline` | `value` | number | The figure in US dollars, approximate. When `figure` ends in `+` it is a lower bound. Never add values across records: each is its own estimate, of its own thing and period. |
+| `headline` | `figure` | string | The short text of the figure, in US dollars, as the page shows it. |
 | `headline` | `label` | string | What the figure is. |
 | `place` | `id` | string | Place id. |
 | `place` | `name` | string | Place name. |
@@ -182,6 +183,8 @@ One assessment of one method for one group. The page calls it a cell.
 | `records` | array | Ids of the records behind the assessment. |
 | `url` | string | The assessment on the page. |
 
+`basis`, `lever`, `precedent`, `indicator` and `note` summarise the records in `records` and have no source or grade of their own. Cite one of those records for any figure in them.
+
 ### 5.6 `sources`
 
 | Field | Type | Meaning |
@@ -215,6 +218,8 @@ One assessment of one method for one group. The page calls it a cell.
 | `group_methods` | array | Ids of the assessments tied to it. |
 | `records` | number | Records tied to it. |
 | `url` | string | The place on the page. |
+
+`description` summarises records and has no source or grade of its own. The records behind it are those whose `place.id` is the place's `id`.
 
 ### 5.8 `place_names`
 
@@ -255,10 +260,12 @@ The list a statement is matched against. It is published so you can see why a re
 | `take` | string or null | How the method takes money in. |
 | `convert` | string or null | How the money is turned into use. |
 | `lever` | string or null | The usual place prevention can act. |
-| `precedent` | string or null | The usual precedent. |
+| `precedent` | null | Always `null`. The page shows no precedent for a method on its own. A precedent shows only on an assessment in `group_methods`, from reach 1. |
 | `indicator` | string or null | The usual indicator. |
 | `aliases` | array | Other names a reader may search with. |
 | `records` | number | Records under it. |
+
+`take`, `convert`, `lever` and `indicator` describe the method in general and have no source of their own.
 
 **`mechanisms`**
 
@@ -295,7 +302,7 @@ The list a statement is matched against. It is published so you can see why a re
 | `from` | object | The start: `{ place }` for a place id, or `{ name, lat, lon }`. |
 | `to` | object | The end, in the same form. |
 | `group_method` | string | The assessment id. |
-| `statement` | string | What moves. |
+| `statement` | string | What moves. A summary with no source of its own: the records behind it are those of its `group_method`. |
 
 **`gaps`**
 
@@ -376,8 +383,11 @@ An array, newest version first. One entry for each version.
 | `places` | object | `added`, `changed` and `removed`. |
 | `movements` | object | `added`, `changed` and `removed`. |
 | `gaps` | object | `added`, `changed` and `removed`. |
+| `other` | array | The names of the other top-level sections of `tracker.json` whose content changed, in tracker order: `scales`, `groups`, `methods`, `mechanisms`, `mechanism_source`, `place_names`, `withdrawn`, `flows` or `limits`. They have no row by row list, so compare the section in the two version files. `groups` and `methods` hold record counts, so they are named whenever a record is added or withdrawn. The first version names every one. |
 
-In `fields`, each changed field is an object with `old` (the value before) and `new` (the value now). A record's compared fields are `statement`, `groups`, `method`, `mechanism`, `second_mechanism`, `mechanism_for_group`, `step`, `figure`, `period`, `evidence_year`, `headline`, `caution`, `place` (its id) and `source`. A change in `added` or `updated` alone is never an entry. The first version lists every record as added.
+In `fields`, each changed field is an object with `old` (the value before) and `new` (the value now). A record's compared fields are `statement`, `groups`, `method`, `mechanism`, `second_mechanism`, `mechanism_for_group`, `step`, `figure`, `period`, `evidence_year`, `headline`, `caution`, `place` (its id), `named` and `source`. So a change to `place_names` that changes a record's matches lists the record as changed and moves its `updated`. A change in `added` or `updated` alone is never an entry. The first version lists every record as added.
+
+A movement is matched by its `date` and `source`, and a gap by its `title`. So a corrected date or source shows as one movement removed and one added, and a corrected title as one gap removed and one added.
 
 ## 6. The scales
 
@@ -394,7 +404,7 @@ Cautions flag one record: `single` (a single account), `contested` (estimates di
 ## 7. Places
 
 - `place` on a record is the place it is tied to: `id`, `name`, `countries`, `region` and `border`. A record is tied to a place by hand. Many records are tied to none. Coverage is `about.counts.tied_to_place` of `about.counts.records`.
-- `named` lists `{ place, word }` for every country or region the statement names. It is matched by rule from `place_names`.
+- `named` lists `{ place, word }` for every country or region the statement names by a word in `place_names`. It is matched by rule. A match means the statement mentions the place, and `word` shows which word; where the record happened is its `place`.
 - The rule: the word must match as a whole word. Accents, curly apostrophes and case are folded, so `Cote d'Ivoire` and `Côte d’Ivoire` match the same entry. Each entry's `not` phrases are blanked first, so "Niger" does not match "Niger State" or "River Niger", and "Chad" does not match "Lake Chad".
 - A group's name never names a place. "Boko Haram" and "al-Shabaab" are not places.
 - A region never stands for its countries. A record that names the Sahel is not listed under Mali. If you need a country, ask for records whose `named` or `place` names it.

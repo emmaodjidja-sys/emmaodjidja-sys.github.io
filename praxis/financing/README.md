@@ -99,7 +99,16 @@ Until the feed is on `origin/main`, the build reads `feed/` on disk and stops if
 
 ### Adding and removing a record
 
-Add a record to `src/data/data.mjs` with the next free id. When one is missing the build names it. A record is never deleted once published. To remove one, set `withdrawn: "<reason>"` on it; it leaves the ledger and stays in the feed under `withdrawn`, and the build stops if a published id has gone.
+Add a record to `src/data/data.mjs` with the next free id, which comes first in `R(...)`, before the groups. When an id is missing or out of place the build names the next free one. A record is never deleted once published. To remove one, set `withdrawn: "<reason>"` on it; it leaves the ledger and stays in the feed under `withdrawn`, and the build stops if a published id has gone.
+
+### Places, groups and methods
+
+The feed matches statements to places, and names to groups and methods, from two lists. A unit test fails until a new entry is on them:
+
+- A new hub: add its id to `REVIEWED_HUBS` in `scripts/feed-places.mjs`, and to `HUB_PLACES` as well when it is a region or a border place. `tests/unit/feed-places.test.mjs` fails on "a place not yet reviewed may not name a second country", with a message naming `REVIEWED_HUBS`, or naming the hub when its description names a second country.
+- A new group or method: add an entry under its id to `GROUP_ALIASES` or `METHOD_ALIASES` in `scripts/feed-aliases.mjs`, an empty list when it has no other name. `tests/unit/feed-aliases.test.mjs` fails on "every group and method has an entry", naming the id.
+- A country a statement names for the first time: add it to `COUNTRIES` in `scripts/feed-places.mjs` with the words that name it. `tests/unit/feed-places.test.mjs` fails on "every country a statement names is on the list", naming the country. The test knows the countries in `tests/fixtures/countries.json`, so add one missing from that file there too.
+- A region has no test. Add it to `REGIONS` in `scripts/feed-places.mjs` when a statement names one the list lacks.
 
 ### Notes
 
@@ -107,12 +116,21 @@ A note for a version is a line in `src/data/notes.mjs`, keyed by the version id,
 
 ### Pushing
 
-1. `git fetch origin`.
-2. The owner approves the batch.
-3. `npm run build`, `npm test` and the browser suites (`npm run test:browser`).
-4. `node scripts/build-feed.mjs --release` as the last build step. It prints `feed released <version>`, or `feed unchanged <version>` when nothing is pending. `feed kept <version>` means the pending version already has today's id, so go on. `feed new <version>` means the evidence changed since the last build or the base moved, so check that the change log entry is what the owner approved before committing.
-5. `npm test`, commit with the message "Release version <version>", and push.
-6. `curl -s https://www.emmanuelneneodjidja.org/praxis/financing/feed/manifest.json` shows the new version.
+1. `git fetch origin`, then `git rebase origin/main`, so the release builds on what is live.
+2. If the rebase stops on a conflict in a built file (anything in `feed/`, `data.json`, `llms.txt`, `app.js`, `app.css`, `stage.js` or a built page), never merge it by hand. Take origin/main's copy of each one (`git checkout origin/main -- feed data.json llms.txt`, adding any other built file in conflict), `git add` them and `git rebase --continue`. Resolve a conflict in `src/` as usual. When the rebase is done, `npm run build` writes every built file again from the sources; commit what it changed. A build that finds a feed file it cannot parse stops and says the same.
+3. The owner approves the batch.
+4. `npm run build`, `npm test` and the browser suites (`npm run test:browser`).
+5. `node scripts/build-feed.mjs --release` as the last build step. It prints `feed released <version>`, or `feed unchanged <version>` when nothing is pending. `feed kept <version>` means the pending version already has today's id, so go on. `feed new <version>` means the evidence changed since the last build or the base moved, so check that the change log entry is what the owner approved before committing.
+6. `npm test`, commit with the message "Release version <version>", and push.
+7. Check every file live against the manifest, in Git Bash, with `<version>` the released one:
+
+   ```
+   feed=https://www.emmanuelneneodjidja.org/praxis/financing/feed
+   curl -s $feed/manifest.json
+   for f in tracker.json changes.json records.csv schema.json guide.md versions/<version>.json; do echo "$(curl -s $feed/$f | sha256sum | cut -c1-64)  $f"; done
+   ```
+
+   The manifest must show the released version, and each hash printed must equal that file's `sha256` under `files` in the manifest. The site caches each file for up to ten minutes, so when one differs, wait ten minutes and run the check again.
 
 ## Recasting a plate
 
