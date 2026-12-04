@@ -42,7 +42,7 @@ export const COUNTRIES = {
   Pakistan: C(['Pakistan', 'Pakistani', 'Khyber', 'Peshawar', 'Karachi', 'Waziristan', 'Balochistan']),
   Philippines: C(['Philippines', 'Philippine', 'Filipino', 'Sulu', 'Basilan', 'Marawi']),
   Qatar: C(['Qatar', 'Qatari']),
-  'Saudi Arabia': C(['Saudi Arabia', 'Saudi']),
+  'Saudi Arabia': C(['Saudi Arabia', 'Saudi'], ['Saudi riyal', 'Saudi riyals']),
   Somalia: C(['Somalia', 'Somali', 'Kismayo', 'Puntland', 'Jubaland']),
   'South Africa': C(['South Africa', 'South African']),
   Sudan: C(['Sudan', 'Sudanese'], ['South Sudan']),
@@ -56,7 +56,7 @@ export const COUNTRIES = {
   'United Arab Emirates': C(['United Arab Emirates', 'UAE', 'Emirati', 'Dubai', 'Abu Dhabi']),
   'United Kingdom': C(['United Kingdom']),
   'United States': C(['United States']),
-  Yemen: C(['Yemen', 'Yemeni', 'Aden', 'Marib', 'Hadramawt', 'Mukalla'], ['Gulf of Aden']),
+  Yemen: C(['Yemen', 'Yemeni', 'Aden', 'Marib', 'Hadramawt', 'Mukalla'], ['Gulf of Aden', 'IS Yemen']),
   Zambia: C(['Zambia', 'Zambian']),
 };
 

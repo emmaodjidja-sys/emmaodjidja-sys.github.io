@@ -130,7 +130,7 @@
       "group_methods": {
         "total": 127,
         "added": 2,
-        "changed": 1,
+        "changed": 0,
         "removed": 0
       },
       "places": {
@@ -201,17 +201,7 @@
         "ttp:ch_hawala",
         "isil:toll"
       ],
-      "changed": [
-        {
-          "id": "etim:gift",
-          "fields": {
-            "evidence": {
-              "old": "screen",
-              "new": "solid"
-            }
-          }
-        }
-      ],
+      "changed": [],
       "removed": []
     },
     "places": {
@@ -989,6 +979,10 @@
         {
           "id": "ttp:net",
           "fields": {
+            "evidence": {
+              "old": "screen",
+              "new": "solid"
+            },
             "newest_evidence_year": {
               "old": 2024,
               "new": 2025

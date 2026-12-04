@@ -11,6 +11,21 @@ test('cell info matches the handoff rules', () => {
   assert.equal(X.cellInfo('ji', 'ch_bank').mode, 'ring');
   assert.equal(X.cellInfo('ttp', 'toll'), null);
 });
+test('ink is solid only when one official or research record is unflagged and from 2024 or later', () => {
+  const src = { a: { org: 'O', title: 'T', date: '2025', grade: 'A', url: '' }, c: { org: 'P', title: 'T', date: '2025', grade: 'C', url: '' } };
+  const rec = (id, y, s, flag) => ({ id, g: ['g'], m: 'gift', st: 'raise', t: id, y, s, ...(flag ? { flag } : {}) });
+  const mode = recs => createModel({ groups: [{ id: 'g', n: 'G' }], methods: [{ id: 'gift', n: 'Donations', kind: 'source' }], sources: src,
+    records: recs, cells: { 'g:gift': { w: 1 } }, movements: [] }).cellInfo('g', 'gift').mode;
+  // the recent official record is a single account and the unflagged one is from 2009: screened
+  assert.equal(mode([rec('R1', 2025, 'a', 'single'), rec('R2', 2009, 'a')]), 'screen');
+  assert.equal(X.mechSquare([rec('R1', 2025, 'mt38', 'single'), rec('R2', 2009, 'mt38')]).mode, 'screen');
+  assert.equal(mode([rec('R1', 2025, 'a', 'contested'), rec('R2', 2023, 'a')]), 'screen');
+  assert.equal(mode([rec('R1', 2025, 'c'), rec('R2', 2009, 'a')]), 'screen');
+  assert.equal(mode([rec('R1', 2024, 'a'), rec('R2', 2009, 'c')]), 'solid');
+  assert.equal(mode([rec('R1', 2023, 'a')]), 'ring');
+  // the live case: ETIM's donations hold a 2025 single account and a 2009 listing
+  assert.equal(X.cellInfo('etim', 'gift').mode, 'screen');
+});
 test('mechanism grid counts main and second mechanisms once each', () => {
   const g = X.mechGrid();
   assert.ok(g.jnim.raise.length >= 20);

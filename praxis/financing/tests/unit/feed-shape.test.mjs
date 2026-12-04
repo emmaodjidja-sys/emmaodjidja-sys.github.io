@@ -29,6 +29,16 @@ test('the schema names its own address and refuses stray fields where it matters
   const ver = structuredClone(T); ver.about.version = 'tomorrow';
   assert.equal(ajv.validate(schema, ver), false);
 });
+test('the schema holds a group region to the two in use and a method precedent to null', () => {
+  assert.deepEqual([...new Set(T.groups.map(g => g.region))].sort(), ['africa', 'asia']);
+  for (const region of ['europe', null]) {
+    const t = structuredClone(T); t.groups[0].region = region;
+    assert.equal(ajv.validate(schema, t), false, String(region));
+  }
+  const p = structuredClone(T); p.methods[0].precedent = 'A precedent.';
+  assert.equal(ajv.validate(schema, p), false);
+  assert.ok(T.group_methods.every(c => Number.isInteger(c.newest_evidence_year) && c.records.length > 0));
+});
 test('R001 reads as the spec shows it', () => {
   const r = rec('R001');
   assert.deepEqual({ ...r, statement: undefined, named: undefined }, { id: 'R001', url: HOME + 'ledger/#record/R001', statement: undefined,

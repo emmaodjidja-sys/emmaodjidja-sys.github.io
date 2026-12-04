@@ -170,7 +170,7 @@ One assessment of one method for one group. The page calls it a cell.
 | `weight_label` | string | The weight in words. |
 | `evidence` | string | The evidence ink: `solid`, `screen` or `ring`. |
 | `evidence_label` | string | The ink in words. |
-| `newest_evidence_year` | number or null | The year of the newest record. |
+| `newest_evidence_year` | number | The year of the newest record. Every assessment holds at least one record, so it is never null. |
 | `reach` | number | 0 to 3, community reach. See section 6. |
 | `reach_label` | string | The reach in words. |
 | `reach_from` | string | `assessed` when the reach was set for this group and method, `method default` when it comes from the method. |
@@ -243,7 +243,7 @@ The list a statement is matched against. It is published so you can see why a re
 | `full_name` | string or null | Full name. |
 | `affiliation` | string or null | The network it belongs to. |
 | `theatre` | string or null | Where it operates. |
-| `region` | string or null | `africa` or `asia`. |
+| `region` | string | `africa` or `asia`. |
 | `aliases` | array | Other names a reader may search with. |
 | `records` | number | Records about it. |
 | `url` | string | The group on the page. |

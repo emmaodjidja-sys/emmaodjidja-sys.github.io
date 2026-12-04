@@ -55,6 +55,27 @@ test('other names the sections outside the six kinds that each bootstrap version
   assert.deepEqual([by('2026-12-03.3'), by('2026-12-04')], [[], []]);
   assert.deepEqual(by('2026-12-04.2'), ['place_names']);
 });
+// the rule as the guide and scales.evidence state it, read from the published fields alone
+const inkOf = recs => {
+  const newest = Math.max(...recs.map(r => r.evidence_year));
+  const strong = recs.some(r => r.grade !== 'C' && r.caution !== 'single' && r.caution !== 'contested' && r.evidence_year >= 2024);
+  return { newest, ink: newest <= 2023 ? 'ring' : strong ? 'solid' : 'screen' };
+};
+test('every version file inks each assessment by the documented rule', () => {
+  for (const v of versionFiles) {
+    const t = json(`versions/${v}.json`), byId = new Map(t.records.map(r => [r.id, r]));
+    for (const c of t.group_methods) {
+      const { newest, ink } = inkOf(c.records.map(id => byId.get(id)));
+      assert.equal(c.evidence, ink, `${v} ${c.id}`); assert.equal(c.newest_evidence_year, newest, `${v} ${c.id}`);
+    }
+    assert.deepEqual(t.limits.press_or_single, t.group_methods.filter(c => c.weight > 0 && c.evidence === 'screen').map(c => c.id), v);
+  }
+  // ETIM's donations rest on a 2025 single account and a 2009 listing, so they stay screened when the 2009 record arrives
+  const by = v => changes.find(c => c.version === v);
+  assert.deepEqual(by('2026-12-04').group_methods.changed, []);
+  assert.ok(json('versions/2026-12-04.2.json').limits.press_or_single.includes('etim:gift'));
+  assert.equal(by('2026-12-03.3').group_methods.changed.find(c => c.id === 'ttp:net').fields.evidence.old, 'screen');
+});
 test('no version file publishes a method precedent', () => {
   for (const v of versionFiles) assert.ok(json(`versions/${v}.json`).methods.every(m => m.precedent === null), v);
 });

@@ -2,7 +2,7 @@
 import { fold } from './feed-places.mjs';
 
 export const GROUP_ALIASES = {
-  jnim: ["Jama'at Nusrat al-Islam wal-Muslimin"],
+  jnim: ["Jama'at Nusrat al-Islam wal-Muslimin", 'GSIM'],
   issahel: ['ISGS', 'ISSP', 'Islamic State Sahel', 'Islamic State Sahel Province'],
   iswap: ['ISWA', 'IS West Africa', 'Islamic State West Africa'],
   jas: ['Boko Haram', 'JAS', "Jama'atu Ahlis Sunna"],
@@ -10,7 +10,7 @@ export const GROUP_ALIASES = {
   shabaab: ['Al Shabaab', 'Al-Shabab', 'Shabaab', 'Harakat al-Shabaab'],
   issom: ['Islamic State Somalia'],
   adf: ['Allied Democratic Forces', 'ISIL Central Africa', 'IS Central Africa'],
-  ism: ['ASWJ', 'Ansar al-Sunna', "Ahlu Sunna wal Jama'a"],
+  ism: ['ASWJ', 'Ansar al-Sunna', "Ahlu Sunna wal Jama'a", 'Ahlu Sunna wa Jamaah', 'ISIL in Mozambique', 'ISIS-Mozambique'],
   aqap: ['Al-Qaeda in the Arabian Peninsula'],
   isil: ['ISIL', 'ISIS', 'Islamic State', 'Daesh', 'IS core'],
   iskp: ['ISKP', 'ISIS-K', 'IS-K', 'Islamic State Khorasan', 'Islamic State Khorasan Province'],

@@ -25,3 +25,8 @@ test('the names the spec gives resolve', () => {
   assert.equal(g('ISGS'), 'issahel'); assert.equal(g('ISWA'), 'iswap'); assert.equal(g('isis-k'), 'iskp');
   assert.equal(m('gold'), 'gold'); assert.equal(m('Kidnap for ransom'), 'kfr'); assert.equal(m('Scale of income'), 'scale');
 });
+test('the names the statements use for a group resolve to it', () => {
+  // R082 and R085, R415, R346
+  for (const s of ['ISIL in Mozambique', 'ISIS-Mozambique', 'Ahlu Sunna wa Jamaah']) assert.equal(g(s), 'ism', s);
+  assert.equal(g('GSIM'), 'jnim');
+});

@@ -33,10 +33,11 @@ export function createModel(D) {
   const gradeOf = r => (srcOf(r).grade || 'C');
   const mechOf = (r, g) => (own(r.stg, g) && r.stg[g]) || r.st;
   const recordsOf = (g, m) => allRecs().filter(r => r.g.includes(g) && r.m === m);
-  // the cell rule: nothing newer than 2023 is a ring; one unflagged official or research record makes it solid; else screened
+  // the ink rule: nothing newer than 2023 is a ring; solid needs one record that is official or research, flagged neither
+  // single nor contested, and from 2024 or later, all three in the same record; else screened
   const modeOf = recs => {
     const newest = recs.length ? Math.max(...recs.map(r => +r.y || 0)) : 0;
-    const strong = recs.some(r => gradeOf(r) !== 'C' && r.flag !== 'single' && r.flag !== 'contested');
+    const strong = recs.some(r => gradeOf(r) !== 'C' && r.flag !== 'single' && r.flag !== 'contested' && +r.y >= 2024);
     return { newest, mode: newest <= 2023 ? 'ring' : (strong ? 'solid' : 'screen') };
   };
 

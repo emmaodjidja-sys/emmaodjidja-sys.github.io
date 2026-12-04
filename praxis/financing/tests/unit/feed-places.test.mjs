@@ -29,6 +29,26 @@ test('a group name never names a place, and a region never stands for its countr
   assert.deepEqual(named('Islamic State West Africa Province taxes fishers'), []);
   assert.deepEqual(named('drones used in the Sahel'), ['Sahel']);
 });
+test('the other names of IS Mozambique never name Mozambique, as whole phrases only', () => {
+  assert.deepEqual(named('among them ISIL in Mozambique and elements in DR Congo'), ['DR Congo']);
+  assert.deepEqual(named('ISIL in Mozambique'), []);
+  assert.deepEqual(named('ISIL in Mozambique, then Mozambique itself'), ['Mozambique']);
+  assert.deepEqual(named('listed as ISIS-Mozambique'), []);
+  assert.deepEqual(named('ISIS-Mozambique fighters left Mozambique'), ['Mozambique']);
+  assert.deepEqual(named('also known as Ahlu Sunna wa Jamaah'), []);
+});
+test('IS Yemen never names Yemen, and the phrase matches whole words only', () => {
+  assert.deepEqual(named('designating AQAP and IS Yemen leaders'), []);
+  assert.deepEqual(named('IS Yemen leaders in Yemen'), ['Yemen']);
+  assert.deepEqual(named('this Yemen office'), ['Yemen']);
+});
+test('a Saudi riyal never names Saudi Arabia, and the phrases match whole words only', () => {
+  assert.deepEqual(named('a payment of 250,000 Saudi riyals'), []);
+  assert.deepEqual(named('one Saudi riyal'), []);
+  assert.deepEqual(named('a Saudi riyal-denominated sum'), []);
+  assert.deepEqual(named('Saudi riyals reached Saudi Arabia'), ['Saudi Arabia']);
+  assert.deepEqual(named('toward the Saudi and Omani borders'), ['Saudi Arabia']);
+});
 test('accents, apostrophes and case fold to one place', () => {
   for (const t of ['Ménaka', 'Menaka', 'MENAKA']) assert.deepEqual(named(t), ['Mali'], t);
   for (const t of ["Côte d'Ivoire", "Cote d'Ivoire", 'Côte d’Ivoire', 'Ivory Coast']) assert.deepEqual(named(t), ["Côte d'Ivoire"], t);
@@ -44,6 +64,12 @@ test('the live statements', () => {
   assert.deepEqual(named(rec('R358').t).filter(p => p === 'Mali' || p === 'Nigeria'), ['Mali']);
   assert.equal(named(rec('R037').t).includes('Chad'), false);
   assert.deepEqual(named(rec('R014').t), ['Burkina Faso', 'Mali', 'Niger']);
+  // a group's name and a currency's name name no place
+  assert.deepEqual(named(rec('R082').t), ['DR Congo']);
+  for (const id of ['R085', 'R415', 'R120']) assert.deepEqual(named(rec(id).t), [], id);
+  assert.deepEqual(named(rec('R308').t), ['Gulf states']);
+  assert.equal(named(rec('R317').t).includes('Saudi Arabia'), false);
+  assert.deepEqual(named(rec('R346').t), ['Mali']);
 });
 test('the three border places', () => {
   assert.deepEqual(hubPlace(hub('lakechad')), { countries: [], region: 'Lake Chad Basin', border: false });

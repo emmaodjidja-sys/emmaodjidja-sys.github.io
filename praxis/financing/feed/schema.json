@@ -367,13 +367,10 @@
             ]
           },
           "region": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
+            "type": "string",
+            "enum": [
+              "africa",
+              "asia"
             ]
           },
           "aliases": {
@@ -475,14 +472,8 @@
             ]
           },
           "precedent": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ]
+            "type": "null",
+            "const": null
           },
           "indicator": {
             "anyOf": [
