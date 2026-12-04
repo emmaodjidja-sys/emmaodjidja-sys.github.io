@@ -1,4 +1,4 @@
-﻿// Validates the evidence and writes data.json.
+// Validates the evidence and writes data.json.
 // Run as a script it validates and prints counts; data.json is written by npm run build.
 // Other code calls build().
 import { pathToFileURL } from 'node:url';
@@ -145,9 +145,11 @@ export function build() {
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
-    const out = build();
+    const out = assemble({ D, N, chapters, pages });
+    const { warn } = validate(out);
     console.log('records', out.records.length, 'withdrawn', out.withdrawn.length, 'sources', Object.keys(out.sources).length, 'cells', Object.keys(out.cells).length, 'hubs', out.hubs.length,
       'flows', out.flows.length, 'movements', out.movements.length, 'gaps', out.gaps.length);
+    if (warn.length) console.log(warn.join('\n'));
     console.log('data.json is written by npm run build');
   } catch (e) { console.error(e.message); process.exit(1); }
 }

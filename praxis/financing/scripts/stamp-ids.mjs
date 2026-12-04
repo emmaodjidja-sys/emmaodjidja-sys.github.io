@@ -1,4 +1,4 @@
-﻿// Writes an explicit id into every record of src/data/data.mjs, once.
+// Writes an explicit id into every record of src/data/data.mjs, once.
 // node scripts/stamp-ids.mjs [ref]   ref defaults to origin/main; its data.json fixes the ids already published.
 import fs from 'node:fs';
 import os from 'node:os';

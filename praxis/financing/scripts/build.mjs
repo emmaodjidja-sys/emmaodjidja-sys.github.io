@@ -1,4 +1,4 @@
-﻿// Builds data.json, app.js, stage.js, app.css and the eight pages.
+// Builds data.json, app.js, stage.js, app.css and the eight pages.
 // A part is skipped, with a note, when its input does not exist yet.
 // --out <dir> writes everything to another folder, which the build freshness test uses.
 import fs from 'node:fs';
