@@ -24,16 +24,16 @@
   },
   "files": {
     "tracker.json": {
-      "sha256": "a20daaad5de2c79741a0e584a7d15d060a1b21bdfcbd488b927dfeb56646c9ce",
-      "bytes": 557163
+      "sha256": "f85f0a1d725bba2a383e26fcd0a70aeab8f4af4cf5f026dcb032776e5b23ab89",
+      "bytes": 556861
     },
     "versions/2026-12-04.2.json": {
-      "sha256": "a20daaad5de2c79741a0e584a7d15d060a1b21bdfcbd488b927dfeb56646c9ce",
-      "bytes": 557163
+      "sha256": "f85f0a1d725bba2a383e26fcd0a70aeab8f4af4cf5f026dcb032776e5b23ab89",
+      "bytes": 556861
     },
     "changes.json": {
-      "sha256": "d69ae1fd8688e87f802dd06e5a9becde6d7308b71a3091754aace0bb0eede556",
-      "bytes": 96649
+      "sha256": "5a31963253527191c244a00052c85b30e73f788a942c638f0c420a3064cc8f26",
+      "bytes": 99458
     },
     "records.csv": {
       "sha256": "ebb9a61ce3f19c28fe90ccaba51c594904dfc11ae954497a604c3f911345c43f",
@@ -44,8 +44,8 @@
       "bytes": 30171
     },
     "guide.md": {
-      "sha256": "7eb1b2f68a63a9583f1d73408cba83bcc1493b7e230215e5eebe0f36ca4a19af",
-      "bytes": 23443
+      "sha256": "b712cf2dbad529907515f49e112bfbe72c08709866093470d98ae60643ec2952",
+      "bytes": 26211
     }
   },
   "links": {

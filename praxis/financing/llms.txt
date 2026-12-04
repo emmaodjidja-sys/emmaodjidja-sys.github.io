@@ -2,12 +2,14 @@
 
 > How armed groups in Africa and Asia raise and move money, where prevention can reach it, and how good the evidence is. Every record is one statement tied to one graded source. Open data under CC BY 4.0, published by PRAXIS.
 
-Weights are readings of the sources and never dollar amounts. A record that names a place is about that place, and a region never stands for its countries.
+Weights are readings of the sources and never dollar amounts. A `named` match means the statement mentions the place by a word in `place_names`, and `word` shows which; a tied `place` is where the record happened. A region never stands for its countries.
+
+Only records and movements are sourced, graded facts. Descriptions, bases, notes, levers, method texts and flow statements summarise records: to repeat a figure from one of them, find the record behind it and cite that record's source and grade.
 
 ## Data
 
 - [Field guide](https://www.emmanuelneneodjidja.org/praxis/financing/feed/guide.md): every file and field, the scales, how places match, how to cite. Read this first.
-- [Manifest](https://www.emmanuelneneodjidja.org/praxis/financing/feed/manifest.json): the current version and a hash of every file. Poll this at most every ten minutes.
+- [Manifest](https://www.emmanuelneneodjidja.org/praxis/financing/feed/manifest.json): the current version and a hash of every file. Poll this at most every ten minutes. When its version changes, fetch that version's file under `versions/` and check it against the hash.
 - [Tracker](https://www.emmanuelneneodjidja.org/praxis/financing/feed/tracker.json): the whole current dataset.
 - [Change log](https://www.emmanuelneneodjidja.org/praxis/financing/feed/changes.json): what changed in each version, newest first.
 - [Records as CSV](https://www.emmanuelneneodjidja.org/praxis/financing/feed/records.csv): one row for each record, with its source on the same row.

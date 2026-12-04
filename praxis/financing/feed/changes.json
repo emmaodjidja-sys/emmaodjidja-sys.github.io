@@ -104,7 +104,10 @@
       "added": [],
       "changed": [],
       "removed": []
-    }
+    },
+    "other": [
+      "place_names"
+    ]
   },
   {
     "version": "2026-12-04",
@@ -225,7 +228,12 @@
       "added": [],
       "changed": [],
       "removed": []
-    }
+    },
+    "other": [
+      "groups",
+      "methods",
+      "limits"
+    ]
   },
   {
     "version": "2026-12-03.3",
@@ -496,6 +504,15 @@
             "period": {
               "old": "2023 to Jul 2026",
               "new": "Jul 2026"
+            },
+            "named": {
+              "old": [
+                {
+                  "place": "United States",
+                  "word": "United States"
+                }
+              ],
+              "new": []
             },
             "source": {
               "old": "chain",
@@ -1154,7 +1171,12 @@
         }
       ],
       "removed": []
-    }
+    },
+    "other": [
+      "groups",
+      "methods",
+      "limits"
+    ]
   },
   {
     "version": "2026-12-03.2",
@@ -1225,6 +1247,15 @@
                 "figure": "$191M+",
                 "label": "ISWAP's yearly tax take, by a press estimate"
               }
+            },
+            "named": {
+              "old": [],
+              "new": [
+                {
+                  "place": "Lake Chad Basin",
+                  "word": "Lake Chad"
+                }
+              ]
             }
           }
         },
@@ -1247,6 +1278,15 @@
                 "figure": "$30M",
                 "label": "IS Mozambique's ruby income, an estimate FATF gives without a source"
               }
+            },
+            "named": {
+              "old": [
+                {
+                  "place": "Mozambique",
+                  "word": "Mozambican"
+                }
+              ],
+              "new": []
             }
           }
         },
@@ -1269,6 +1309,20 @@
             "caution": {
               "old": null,
               "new": "old"
+            },
+            "named": {
+              "old": [
+                {
+                  "place": "Syria",
+                  "word": "al-Hol and al-Roj camps"
+                }
+              ],
+              "new": [
+                {
+                  "place": "Syria",
+                  "word": "Syrian"
+                }
+              ]
             }
           }
         },
@@ -1283,6 +1337,15 @@
             "period": {
               "old": "to 2026",
               "new": "to 2025"
+            },
+            "named": {
+              "old": [],
+              "new": [
+                {
+                  "place": "Pakistan",
+                  "word": "Pakistan"
+                }
+              ]
             }
           }
         },
@@ -1301,6 +1364,15 @@
             "evidence_year": {
               "old": 2026,
               "new": 2025
+            },
+            "named": {
+              "old": [],
+              "new": [
+                {
+                  "place": "Somalia",
+                  "word": "Somalia"
+                }
+              ]
             }
           }
         },
@@ -1383,6 +1455,15 @@
             "statement": {
               "old": "Collects zakat of 4 to 5 cows in every 120 and charges herders ₦5,000 to 30,000 a herd for grazing land, adjusted to its need for funds. Stolen livestock is sold in local markets.",
               "new": "Is reported to collect zakat of 4 to 5 cows in every 120 and to charge herders ₦5,000 to 30,000 a herd of cattle for grazing land, adjusted to its need for funds. In the Lake Chad Basin some stolen livestock is sold in local markets."
+            },
+            "named": {
+              "old": [],
+              "new": [
+                {
+                  "place": "Lake Chad Basin",
+                  "word": "Lake Chad"
+                }
+              ]
             }
           }
         },
@@ -1483,6 +1564,15 @@
             "statement": {
               "old": "Often lets villages collect zakat themselves and retrieves it later. Fighters from each ethnic group collect from their own communities.",
               "new": "Often lets villages collect zakat themselves and retrieves it later. After tensions in mixed areas of Mopti and Timbuktu, it decided that fighters from each ethnic group collect from their own communities."
+            },
+            "named": {
+              "old": [],
+              "new": [
+                {
+                  "place": "Mali",
+                  "word": "Mopti"
+                }
+              ]
             }
           }
         },
@@ -1549,6 +1639,28 @@
             "statement": {
               "old": "A US man raised money online for women held in Syrian camps, turned it into digital assets and sent over $185,000 through Türkiye, partly to pay for escapes. He was sentenced in May 2025.",
               "new": "A US man raised money online and sent over $185,000 in digital assets through Türkiye to female ISIL members in Syria, to pay for escapes from camps and to support fighters. He was sentenced in May 2025."
+            },
+            "named": {
+              "old": [
+                {
+                  "place": "Syria",
+                  "word": "Syrian"
+                },
+                {
+                  "place": "Türkiye",
+                  "word": "Türkiye"
+                }
+              ],
+              "new": [
+                {
+                  "place": "Syria",
+                  "word": "Syria"
+                },
+                {
+                  "place": "Türkiye",
+                  "word": "Türkiye"
+                }
+              ]
             }
           }
         },
@@ -2011,7 +2123,8 @@
           ]
         }
       ]
-    }
+    },
+    "other": []
   },
   {
     "version": "2026-12-03",
@@ -2880,6 +2993,17 @@
       ],
       "changed": [],
       "removed": []
-    }
+    },
+    "other": [
+      "scales",
+      "groups",
+      "methods",
+      "mechanisms",
+      "mechanism_source",
+      "place_names",
+      "withdrawn",
+      "flows",
+      "limits"
+    ]
   }
 ]
