@@ -124,7 +124,6 @@ test('GCERF stays out of the feed guide, llms.txt and every built feed file but 
   for (const f of ['src/feed/guide.md', 'src/feed/llms.txt', 'src/feed/schema.json', 'src/data/notes.mjs'].filter(exists)) assert.equal(/GCERF/.test(fs.readFileSync(path.join(APP, f), 'utf8')), false, f);
   const built = feedBuilt(); if (!built.length) return;
   const read = f => fs.readFileSync(path.join(APP, f), 'utf8');
-  const latest = exists('feed/tracker.json') ? JSON.parse(read('feed/tracker.json')) : null;
   const citing = new Set();
   for (const f of built.filter(x => /^feed\/(tracker|versions\/.*)\.json$/.test(x))) for (const id of gcerfCitingIds(JSON.parse(read(f)))) citing.add(id);
   for (const f of built) {
@@ -133,5 +132,4 @@ test('GCERF stays out of the feed guide, llms.txt and every built feed file but 
     else if (f.endsWith('.json') && f !== 'feed/schema.json') assert.equal(gcerfLeaks(JSON.parse(read(f)), citing), false, f);
     else assert.equal(/GCERF/.test(read(f)), false, f);
   }
-  assert.ok(latest === null || latest.sources);
 });

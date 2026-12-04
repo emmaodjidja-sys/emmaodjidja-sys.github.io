@@ -22,7 +22,7 @@ Group-method assessments are readings made for this edition. Where the evidence 
 
 | File | What it holds | Changes |
 | --- | --- | --- |
-| `manifest.json` | The current version, the previous version, counts, the sha256 and size of every other file, the licence, the citation line and links. A few hundred bytes. This is the one file to poll. | Every version |
+| `manifest.json` | The current version, the previous version, counts, the sha256 and size of every other file, the licence, the citation line and links. It is small. This is the one file to poll. | Every version |
 | `tracker.json` | The whole current dataset, in readable field names. | Every version |
 | `versions/<version>.json` | A copy of `tracker.json` as it was at that version. Never rewritten. | Added once per version |
 | `changes.json` | The change log, newest version first. | Every version |
@@ -50,7 +50,7 @@ The version an agent last saw is the exact way to ask what changed. Find that ve
 - Content in a version file never changes once it is pushed.
 - `added` is the version that first published a record. `updated` is the last version that changed one of its compared fields. `withdrawn_in` is the version that withdrew it.
 - `edition` is the named edition of the data, set by hand. `version` says when the feed last changed. Both are reported.
-- Source dates can be partial. `date` is `YYYY-MM-DD`, `YYYY-MM` or `YYYY`, and `date_precision` says which: `day`, `month` or `year`. Never read a month or a year as its first day.
+- Source dates can be partial. `date` is `YYYY-MM-DD`, `YYYY-MM` or `YYYY`, and `date_precision` says which: `day`, `month` or `year`. Never read a month or a year as its first day. A movement `date` can be partial in the same way, so `2025-03` is March 2025 and never 1 March.
 
 ## 5. Fields
 
@@ -282,7 +282,7 @@ The list a statement is matched against. It is published so you can see why a re
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `date` | string | Date of the event. |
+| `date` | string | Date of the event: `YYYY-MM-DD`, `YYYY-MM` or `YYYY`. Never read a partial date as its first day. |
 | `statement` | string | What happened. |
 | `source` | string | Source id. |
 | `grade` | string | Grade of the source. |
@@ -310,8 +310,8 @@ The list a statement is matched against. It is published so you can see why a re
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `how_to_read` | array | The reading notes: `term` and `text`. |
-| `press_or_single` | array | Assessments whose evidence ink is `screen`. |
-| `nothing_newer_than_2023` | array | Assessments whose evidence ink is `ring`. |
+| `press_or_single` | array | Assessments with a weight above 0 whose evidence ink is `screen`. |
+| `nothing_newer_than_2023` | array | Assessments with a weight above 0 whose evidence ink is `ring`. |
 
 ### 5.11 `scales`
 
@@ -383,7 +383,7 @@ In `fields`, each changed field is an object with `old` (the value before) and `
 
 A weight is a reading of the sources. It is never a dollar amount. The five weights, in `scales.weights`, run from 0 (No income recorded) to 4 (Main source). Never turn a weight into money, and never add weights across rows.
 
-Reach says whether prevention can reach the money in the community. In `scales.reach` the four levels run from 0 to 3. Reach 0 is "out of community reach": the group takes the money inside territory it holds, and no programme can stop it there. For an assessment with reach 0, `lever` holds the page's "Why" text, and `precedent` and `indicator` are `null`. Say so when you answer. Never suggest a lever for it.
+Reach says whether prevention can reach the money in the community. In `scales.reach` the four levels run from 0 to 3. Reach 0 means out of community reach (the label is "Out of community reach"). For an assessment with reach 0, `lever` holds the page's "Why" text, which says why prevention cannot reach it there and may name a response that does act, and `precedent` and `indicator` are `null`. Say so when you answer. Never suggest a lever for it.
 
 Grades grade the source, never the claim. `A` is official (UN bodies, FATF, governments). `B` is research. `C` is press or a single account.
 

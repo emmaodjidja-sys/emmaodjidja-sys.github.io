@@ -40,7 +40,7 @@ test('neither file holds a count, a live version or the word GCERF', () => {
     assert.equal(/GCERF/i.test(text), false, name);
     assert.deepEqual(hits(text), [], name);
     assert.equal(/\b\d{4}-\d{2}-\d{2}\.\d\b/.test(text), false, name + ' names a live version');
-    for (const n of Object.values(T.about.counts)) if (n > 99) assert.equal(new RegExp('(?<![\d.])' + n + '(?![\d])').test(text), false, name + ' holds ' + n);
+    for (const n of Object.values(T.about.counts)) if (n > 99) assert.equal(new RegExp('(?<![\\d.])' + n + '(?![\\d])').test(text), false, name + ' holds ' + n);
   }
 });
 test('the guide cites R001 from its own source line', () => {
