@@ -30,14 +30,14 @@ const CORRECTED_SOURCE = { R130: 'ofacra260701' };
 
 test('counts', () => {
   assert.equal(IMPORTED, 155);
-  assert.equal(D.records.length, 448);
-  assert.equal(Object.keys(D.sources).length, 169);
-  assert.equal(Object.keys(D.cells).length, 125);
+  assert.equal(D.records.length, 467);
+  assert.equal(Object.keys(D.sources).length, 182);
+  assert.equal(Object.keys(D.cells).length, 127);
   assert.equal(D.hubs.length, 33);
   assert.equal(D.flows.length, 30);
   assert.equal(D.movements.length, 27);
   assert.equal(D.gaps.length, 13);
-  assert.equal(new Set(D.records.map(r => r.s)).size, 164);
+  assert.equal(new Set(D.records.map(r => r.s)).size, 177);
 });
 
 test('every imported statement, group, method, source and year is unchanged, bar the listed corrections', () => {
