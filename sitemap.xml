@@ -96,4 +96,16 @@
 <changefreq>yearly</changefreq>
 <priority>0.6</priority>
 </url>
+<url>
+<loc>https://www.emmanuelneneodjidja.org/praxis/evaluation/</loc>
+<lastmod>2026-10-05T00:00:00.000Z</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>https://www.emmanuelneneodjidja.org/praxis/evaluation/use/</loc>
+<lastmod>2026-10-05T00:00:00.000Z</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.7</priority>
+</url>
 </urlset>
