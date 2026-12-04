@@ -1,12 +1,12 @@
 /* ---------- limits, how to cite, and the footer of every page ---------- */
-import { $, esc, safeUrl, fmtDate, MONTHS, copyText } from './util.js';
+import { $, esc, safeUrl, copyText } from './util.js';
 import { X, D, live, cellInfo, cellName } from './state.js';
 import { hrefFor } from './links.js';
 import { READING } from './strings.js';
+import { citeText, editionLine } from './cite.js';
 
-const HOME = 'https://www.emmanuelneneodjidja.org/praxis/financing/';
-// the line a reader pastes into a reference list, dated from the edition
-export const citeLine = () => { const ed = D.edition.split('-'); return `PRAXIS. Terrorism Financing Tracker, edition of ${+ed[2]} ${MONTHS[+ed[1] - 1]} ${ed[0]}. ${HOME}`; };
+// the line a reader pastes into a reference list, with the edition and the version of the data
+export const citeLine = () => citeText(D);
 
 export function renderLimits() {
   const cells = Object.keys(D.cells).map(k => cellInfo(...k.split(':'))).filter(c => c && c.w > 0);
@@ -35,7 +35,7 @@ export function renderFoot() {
   // each source is cited by a link to its publisher's own page
   const link = id => { if (!X.hasSource(id)) return ''; const sr = D.sources[id], u = safeUrl(sr.url); return u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(sr.org)}</a>` : ''; };
   $('#footSources').insertAdjacentHTML('beforeend', ['mt38', 'fatf', 'poe25', 'bow', 'acled', 'unicri'].map(link).join(''));
-  $('#footEdition').textContent = `Edition of ${fmtDate(D.edition)}`;
+  $('#footEdition').textContent = editionLine(D);
 }
 
 export const limitsPart = {

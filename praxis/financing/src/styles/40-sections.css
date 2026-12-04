@@ -219,5 +219,5 @@ td.so{min-width:190px}
 .how dt{font-weight:600;margin-top:14px}
 .how dd{color:var(--paper-soft);font-size:14.5px;max-width:56ch}
 .how dt:first-child{margin-top:0}
-.cite{margin-top:clamp(28px,4vw,44px);padding-top:clamp(22px,3vw,30px);border-top:1px solid var(--rule)}
+.cite,.usedata{margin-top:clamp(28px,4vw,44px);padding-top:clamp(22px,3vw,30px);border-top:1px solid var(--rule)}
 .citeline{margin:12px 0 14px;max-width:56ch;overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}

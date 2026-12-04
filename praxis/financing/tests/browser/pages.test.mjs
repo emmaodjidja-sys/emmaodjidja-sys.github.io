@@ -11,6 +11,8 @@ import { PAGES, SLUG } from '../../src/app/nav.js';
 const read = f => JSON.parse(fs.readFileSync(new URL('../../' + f, import.meta.url), 'utf8'));
 const D = read('data.json'), PLATES = read('plates.json');
 const X = createModel(D);
+// the day the version names, written out from the version string
+const UPDATED = (([y, m, d]) => `${+d} ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+m - 1]} ${y}`)(D.version.slice(0, 10).split('-'));
 const CH = D.chapters, FOOT = CH.find(c => c.id === 'foot');
 const SECTIONS = PAGES.filter(p => p !== 'overview');
 const chapterOf = id => CH.find(c => c.id === D.pages.find(p => p.id === id).chapter);
@@ -618,7 +620,7 @@ test('the footer has the statement, three link columns and the licence', async (
       assert.equal(tidy(await text(p, '.foot .brand')), 'PRAXIS.');
       assert.equal(new URL(await p.$eval('.foot .brand', a => a.href)).pathname, '/praxis/');
       assert.equal(tidy(await text(p, '.foot .say')), 'Tracks how armed groups are financed and where prevention can reach the money.');
-      assert.equal(tidy(await p.$eval('#footEdition', e => e.textContent)), 'Edition of 1 Dec 2026');
+      assert.equal(tidy(await p.$eval('#footEdition', e => e.textContent)), `Edition of 1 Dec 2026, updated ${UPDATED}`);
       // at 1440 by 900 the words stay clear of the frieze, which starts 59 per cent down the plate
       const box = await p.evaluate(() => { const f = document.querySelector('.foot').getBoundingClientRect(), t = document.querySelector('.foot .host-text').getBoundingClientRect(); return { h: f.height, w: f.width, bottom: t.bottom - f.top }; });
       const plateH = Math.max(box.h, box.w * PLATES.h / PLATES.w);
@@ -788,7 +790,7 @@ test('ledger: a source address or a filter change clears the mark a record addre
 test('limits: a line to cite and a button that copies it', async () => {
   const B = await open({ page: 'limits' });
   try {
-    const p = B.page, line = 'PRAXIS. Terrorism Financing Tracker, edition of 1 December 2026. https://www.emmanuelneneodjidja.org/praxis/financing/';
+    const p = B.page, line = `PRAXIS. Terrorism Financing Tracker, edition of 1 December 2026, version ${D.version}. https://www.emmanuelneneodjidja.org/praxis/financing/`;
     assert.equal(tidy(await text(p, '#citeLine')), line);
     await p.context().grantPermissions(['clipboard-read', 'clipboard-write'], { origin: B.origin });
     await p.click('#citeBtn');
@@ -799,7 +801,7 @@ test('limits: a line to cite and a button that copies it', async () => {
     assert.ok(terms.includes('Mechanisms'));
     // the static page shows the 2D map, so How to read it explains the map alone
     assert.ok(terms.includes('The map') && !terms.includes('The globe') && !terms.includes('The columns'), terms.join('|'));
-    assert.deepEqual(await p.$$eval('main .body h2.sec', hs => hs.map(h => h.textContent.trim())), ['What this edition cannot see', 'How to read it', 'How to cite']);
+    assert.deepEqual(await p.$$eval('main .body h2.sec', hs => hs.map(h => h.textContent.trim())), ['What this edition cannot see', 'How to read it', 'How to cite', 'Use the data']);
     // the links in the gaps list lead to their files on Sources
     const gl = await p.$$eval('#gaps a', as => as.map(a => a.href));
     assert.ok(gl.length > 0 && gl.every(u => u.startsWith(B.url + 'sources/#file/')), gl.join(' '));

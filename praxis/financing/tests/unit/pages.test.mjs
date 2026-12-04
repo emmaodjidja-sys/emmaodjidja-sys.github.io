@@ -178,3 +178,13 @@ test('the builder names a token it cannot fill', () => {
   assert.throws(() => fillTokens('<p>{{a}} and {{nope}}</p>', { a: 'x' }, 't'), /nope/);
   assert.throws(() => fillTokens('<p>{{a}}</p>', { a: undefined }, 't'), /\ba\b/);
 });
+
+test('every page names the feed manifest in its head', () => {
+  for (const p of pages) assert.ok(html[p.id].includes(`<link rel="alternate" type="application/json" href="${p.id === 'overview' ? './' : '../'}feed/manifest.json">`), p.id);
+});
+test('the limits page offers the data, its licence and its guide, and every link resolves', () => {
+  for (const rel of ['feed/guide.md', 'feed/manifest.json', 'feed/tracker.json', 'feed/changes.json', 'feed/records.csv', 'llms.txt']) {
+    assert.ok(html.limits.includes(`href="../${rel}"`), rel); assert.ok(fs.existsSync(path.join(APP, rel)), rel);
+  }
+  assert.ok(html.limits.includes('https://creativecommons.org/licenses/by/4.0/'));
+});
