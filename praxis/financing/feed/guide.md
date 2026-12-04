@@ -13,7 +13,7 @@ These rules hold for every answer you build from the feed. Keep them when you qu
 
 - **One statement, one source.** Every record is one statement tied to one graded source. Never merge two records into one claim, and never attach a record to a source other than its own.
 - **Only records and movements are sourced facts.** A record or a movement is a fact with its own source and grade. These texts are the tracker's own summaries, with no source or grade of their own: a place `description`; a group-method `basis`, `lever`, `precedent`, `indicator` and `note`; a method's `take`, `convert`, `lever` and `indicator`; a flow `statement`; a gap `title` and `detail`; a record's `headline.label`; a group's `affiliation` and `theatre`; the texts of `limits.how_to_read`; and `mechanism_source.text`. To repeat a fact from one of them, find the record or movement that holds it and cite that record's or movement's source and grade. If no record or movement holds it, the fact is the tracker's own summary: attribute it to the tracker with `about.cite`, never to a source, and give it no grade.
-- **A group filing is the tracker's.** `groups` lists the groups the tracker files a record under. Usually the source names the group. Where the statement says no group is named, or the amount is not split between groups, the filing is the tracker's reading. Never state the filing as the source's claim, and when the statement names no group, say so.
+- **A group filing is the tracker's.** `groups` lists the groups the tracker files a record under. Where the statement says no group is named, or the amount is not split between groups, the filing is the tracker's reading. Never state the filing as the source's claim, and when the statement names no group, say so.
 - **A weight is a reading.** A weight is this edition's reading of the sources. It is never a dollar amount, and it is never a share of a total.
 - **`named` is what the statement mentions; `place` is the tracker's filing.** A `named` match means the statement mentions the place by a word in `place_names`, and `word` shows which. A tied `place` is the place the tracker files the record under: most often where it happened or the area the source covers, and not always named in the statement. Never restate either as a fact about a wider area.
 - **A region never stands for its countries.** A record about the Sahel is about the Sahel. Never read it as a fact about each country in it.
@@ -26,7 +26,7 @@ Group-method assessments are readings made for this edition. Where the evidence 
 | --- | --- | --- |
 | `manifest.json` | The current version, the previous version, counts, the sha256 and size of the current files (`tracker.json`, the current version's file under `versions/`, `changes.json`, `records.csv`, `schema.json` and `guide.md`), the licence, the citation line, and links to all of them and to `llms.txt`. It is small. This is the one file to poll. | Every version |
 | `tracker.json` | The whole current dataset, in readable field names. | Every version |
-| `versions/<version>.json` | A copy of `tracker.json` as it was at that version. It never changes once published. The manifest hashes only the current one, so keep the hash of an older one from when you first fetched it. | Added once per version |
+| `versions/<version>.json` | A copy of `tracker.json` as it was at that version. It never changes once the feed has served it. The manifest hashes only the current one, so keep the hash of an older one from when you first fetched it. | Added once per version |
 | `changes.json` | The change log, newest version first. | Every version |
 | `records.csv` | One row per record with its source on the same row, for spreadsheets and notebooks. Its columns are in section 5.15. | Every version |
 | `schema.json` | A JSON Schema (draft 2020-12) for `tracker.json`. | When the format changes |
@@ -49,7 +49,7 @@ The version an agent last saw is the exact way to ask what changed. Find that ve
 - A version is named by the day it was published: `YYYY-MM-DD`. A second version on the same day is `YYYY-MM-DD.2`, a third is `YYYY-MM-DD.3`. The history starts at version `2026-12-03`, the first publication.
 - Order versions by their position in `changes.json`. Never sort the ids as strings: `.10` would sort before `.2`.
 - Every change to the published content makes a new version. A rebuild with no change makes none.
-- Content in a version file never changes once it is published.
+- Content in a version file never changes once the feed has served it.
 - `added` is the version that first published a record. `updated` is the last version that changed one of its compared fields (section 5.14). `withdrawn_in` is the version that withdrew it.
 - `edition` is the named edition of the data, set by hand. `version` says when the feed last changed. Both are reported.
 - Source dates can be partial. `date` is `YYYY-MM-DD`, `YYYY-MM` or `YYYY`, and `date_precision` says which: `day`, `month` or `year`. Never read a month or a year as its first day. A movement `date` can be partial in the same way, so `2025-03` is March 2025 and never 1 March.
@@ -120,10 +120,10 @@ Ids are the ones the page uses (`jnim`, `kfr`, `mt37`, `bamako`), so feed and pa
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `id` | string | `R` and three or more digits. An id always names the same record. A correction can change its wording, figure, source and grade, and the change log lists each change with its old and new values. |
+| `id` | string | `R` and three or more digits. An id always names the same record. A correction can change its wording, its figure and its source, and a new source can bring a new grade. The change log lists each changed field of section 5.14 with its old and new values; `grade` is not one of them, so read it from the version file. |
 | `url` | string | The record on the page. |
 | `statement` | string | The one statement. |
-| `groups` | array | The ids of the groups the tracker files the record under. Usually the source names the group. Where the statement says no group is named, or the amount is not split between groups, the filing is the tracker's reading: never state it as the source's claim (section 1). |
+| `groups` | array | The ids of the groups the tracker files the record under. Where the statement says no group is named, or the amount is not split between groups, the filing is the tracker's reading: never state it as the source's claim (section 1). |
 | `method` | string | Method id. `scale` and `spending` are the group-level kinds. |
 | `mechanism` | string | A mechanism id, from `mechanisms`. |
 | `second_mechanism` | string or null | A second mechanism the same act also serves. |
@@ -158,7 +158,7 @@ Objects inside a record:
 
 `place` is a tie made by hand. `named` is a match made by rule. They can differ, and both are stated. See section 7.
 
-Before the feed went public, version `2026-12-03.3` re-sourced three records in place: R130, R205 and R241.
+Before the feed went public, six records were re-sourced in place: R203, R221 and R226 in version `2026-12-03.2`, and R130, R205 and R241 in version `2026-12-03.3`.
 
 ### 5.5 `group_methods`
 
@@ -325,7 +325,7 @@ Movements come in the order the Signals page lists them: newest first, as the ed
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `how_to_read` | array | The reading notes of the Limits page: `term` and `text`. Summary texts (section 1). |
+| `how_to_read` | array | Six reading notes, as the Limits page words them: `term` and `text`. The page shows two of them under other labels (`Weights` as "Dot size", `Evidence ink` as "Dot ink") and adds others. Summary texts (section 1). |
 | `press_or_single` | array | Assessments with a weight above 0 whose evidence ink is `screen`. |
 | `nothing_newer_than_2023` | array | Assessments with a weight above 0 whose evidence ink is `ring`. |
 
@@ -372,7 +372,7 @@ Do not quote a withdrawn statement as current evidence.
 | `cite` | string | The citation line. |
 | `home` | string | Address of the page. |
 | `counts` | object | The same as `about.counts`. |
-| `files` | object | For each current file (`tracker.json`, the current version's file, `changes.json`, `records.csv`, `schema.json` and `guide.md`): `sha256` and `bytes`. Older version files are not listed. They never change once published. |
+| `files` | object | For each current file (`tracker.json`, the current version's file, `changes.json`, `records.csv`, `schema.json` and `guide.md`): `sha256` and `bytes`. Older version files are not listed. They never change once the feed has served them. |
 | `links` | object | Full addresses of the files and the page. |
 
 ### 5.14 `changes.json`
@@ -432,7 +432,7 @@ One row for each record, in the order of `records` in `tracker.json`, with a hea
 | `Flag` | `caution`, or empty. |
 | `Origin` | `edition` on every row of the feed. The page's own ledger export writes `yours` for a record added in that browser. |
 
-The CSV uses display names, never ids, and has no place, `named`, `mechanism_for_group`, `added` or `updated`. A value that would start with `=`, `+`, `-` or `@` starts with an apostrophe, so a spreadsheet never reads it as a formula: `'+1/3` in the CSV is `+1/3` in `tracker.json`. For ids, places, dates and citations, use `tracker.json`.
+The CSV gives groups, methods and mechanisms by their display names, never by id; `No` holds the record id and `Flag` the caution id. It has no place, `named`, `mechanism_for_group`, `added` or `updated`. A value that would start with `=`, `+`, `-`, `@`, a tab or a carriage return starts with an apostrophe, so a spreadsheet never reads it as a formula: `'+1/3` in the CSV is `+1/3` in `tracker.json`. For ids, places, dates and citations, use `tracker.json`.
 
 ## 6. The scales
 

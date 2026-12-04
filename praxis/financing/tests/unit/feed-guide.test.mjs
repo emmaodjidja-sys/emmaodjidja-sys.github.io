@@ -13,7 +13,7 @@ const T = toTracker(build(), { version: '2026-12-04', previous: null });
 const change = diffTrackers(null, T);
 
 // the one past version the guide names, for the records it re-sourced in place before the feed went public
-const RESOURCED = '2026-12-03.3';
+const RESOURCED = ['2026-12-03.2', '2026-12-03.3'];
 const history = JSON.parse(fs.readFileSync(new URL('../../feed/changes.json', import.meta.url), 'utf8'));
 
 const keysOf = rows => rows.flatMap(r => Object.keys(r));
@@ -43,7 +43,7 @@ test('neither file holds a count, a live version or the word GCERF', () => {
   for (const [name, text] of [['guide', guide], ['llms', llms]]) {
     assert.equal(/GCERF/i.test(text), false, name);
     assert.deepEqual(hits(text), [], name);
-    assert.equal(/\b\d{4}-\d{2}-\d{2}\.\d\b/.test(text.split(RESOURCED).join('')), false, name + ' names a live version');
+    assert.equal(/\b\d{4}-\d{2}-\d{2}\.\d\b/.test(RESOURCED.reduce((t, v) => t.split(v).join(''), text)), false, name + ' names a live version');
     for (const n of Object.values(T.about.counts)) if (n > 99) assert.equal(new RegExp('(?<![\\d.])' + n + '(?![\\d])').test(text), false, name + ' holds ' + n);
   }
 });
@@ -54,18 +54,22 @@ test('the guide leaves out the terms only the build knows', () => {
 test('the guide names every summary text, and the reading notes and headline labels among them', () => {
   for (const s of ['`description`', '`basis`', '`lever`', '`precedent`', '`indicator`', '`note`', '`take`', '`convert`', '`statement`', '`title`', '`detail`',
     '`headline.label`', '`affiliation`', '`theatre`', '`limits.how_to_read`', '`mechanism_source.text`', 'attribute it to the tracker with `about.cite`']) assert.ok(guide.includes(s), s);
-  for (const s of ['tracker\'s own summary', 'headline labels', 'gap titles', '`about.cite`']) assert.ok(llms.includes(s), s);
+  for (const s of ['tracker\'s own summaries', 'headline labels', 'gap titles', '`about.cite`']) assert.ok(llms.includes(s), s);
 });
 test('the guide counts the headline amounts the page features', () => {
   assert.equal(T.records.filter(r => r.headline).length, 7);
   assert.ok(guide.includes('Set on seven records only'));
 });
-test('the guide names the records the past version re-sourced in place', () => {
-  const e = history.find(c => c.version === RESOURCED);
-  assert.ok(e && history[0].version !== RESOURCED, 'a past version, never the newest');
-  const moved = e.records.changed.filter(c => c.fields.source).map(c => c.id);
-  assert.deepEqual(moved, ['R130', 'R205', 'R241']);
-  assert.ok(guide.includes('version `' + RESOURCED + '` re-sourced three records in place: R130, R205 and R241.'));
+test('the guide names the records the past versions re-sourced in place', () => {
+  const entry = v => {
+    const e = history.find(c => c.version === v);
+    assert.ok(e && history[0].version !== v, 'a past version, never the newest');
+    return e.records.changed.filter(c => c.fields.source);
+  };
+  assert.deepEqual(entry(RESOURCED[0]).map(c => c.id), ['R203', 'R221', 'R226']);
+  assert.deepEqual(entry(RESOURCED[0]).map(c => c.fields.source.old + ' to ' + c.fields.source.new), ['fincen to ofacisil22', 'mt1988 to mt35', 'ntfra26 to mt35']);
+  assert.deepEqual(entry(RESOURCED[1]).map(c => c.id), ['R130', 'R205', 'R241']);
+  assert.ok(guide.includes('six records were re-sourced in place: R203, R221 and R226 in version `' + RESOURCED[0] + '`, and R130, R205 and R241 in version `' + RESOURCED[1] + '`.'));
 });
 test('the guide lists every column of records.csv and the fields the change log compares', () => {
   const head = fs.readFileSync(new URL('../../feed/records.csv', import.meta.url), 'utf8').split('\r\n')[0].split(',').map(c => c.replace(/"/g, ''));

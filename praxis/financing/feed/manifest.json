@@ -24,12 +24,12 @@
   },
   "files": {
     "tracker.json": {
-      "sha256": "260b60ce22939e442784b7edb57e3cc9934c1e42603cfe69211713fdaef54da6",
-      "bytes": 556809
+      "sha256": "839873761ad833c5a52a7c6a2b93f134706802c6281de6d6291d70faaa0ca881",
+      "bytes": 557304
     },
     "versions/2026-12-04.2.json": {
-      "sha256": "260b60ce22939e442784b7edb57e3cc9934c1e42603cfe69211713fdaef54da6",
-      "bytes": 556809
+      "sha256": "839873761ad833c5a52a7c6a2b93f134706802c6281de6d6291d70faaa0ca881",
+      "bytes": 557304
     },
     "changes.json": {
       "sha256": "f12693f7386c00017f3cc112f6e03aead00cadcd5427badb4c86abd7754c754f",
@@ -44,8 +44,8 @@
       "bytes": 30004
     },
     "guide.md": {
-      "sha256": "66125c9a9aab13a7840669d906980dce2f2f0ed379305d6f4d66412855f16e5f",
-      "bytes": 35797
+      "sha256": "f3d6c358e776300a12b647b553494ecb19fbea8bb5b543ce8ce0945248236204",
+      "bytes": 36189
     }
   },
   "links": {

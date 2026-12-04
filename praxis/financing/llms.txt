@@ -4,7 +4,7 @@
 
 Weights are readings of the sources and never dollar amounts. A `named` match means the statement mentions the place by a word in `place_names`, and `word` shows which. A tied `place` is the place the tracker files the record under: most often where it happened or the area the source covers, and not always named in the statement. A region never stands for its countries. A record's `groups` are the tracker's filing: when the statement names no group, say so.
 
-Only records and movements are sourced, graded facts. Every other text is the tracker's own summary: place descriptions, assessment bases, levers, precedents, indicators and notes, method texts, flow statements, gap titles and details, headline labels, group affiliations and theatres, the Limits reading notes and the mechanism source text. To repeat a fact from one, find the record or movement that holds it and cite its source and grade. If none holds it, attribute the fact to the tracker with `about.cite`, never to a source, and give it no grade.
+Only records and movements are sourced, graded facts. These texts are the tracker's own summaries: place descriptions, assessment bases, levers, precedents, indicators and notes, method texts, flow statements, gap titles and details, headline labels, group affiliations and theatres, the Limits reading notes and the mechanism source text. To repeat a fact from one, find the record or movement that holds it and cite its source and grade. If none holds it, attribute the fact to the tracker with `about.cite`, never to a source, and give it no grade.
 
 ## Data
 
