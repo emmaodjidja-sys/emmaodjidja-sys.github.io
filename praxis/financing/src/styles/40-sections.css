@@ -114,11 +114,19 @@
 .mapbox.wide .hub i{width:8px;height:8px;border-width:1.5px}
 .mapbox.wide .hub.convert i{width:8px;height:8px;box-shadow:0 0 0 1.5px var(--ink-4)}
 .mapbox.wide .hub.move i{width:7px;height:7px}
+.mapbox.wide .hub b{left:21px}
+.mapbox.wide .hub.left b{left:auto;right:21px}
+.mapbox.wide .hub.up b{left:50%;bottom:21px}
+.mapbox.wide .hub.dn b{left:50%;top:21px}
 .hub:hover i,.hub:focus-visible i,.hub.on i{box-shadow:0 0 0 2px var(--ink-4),0 0 0 4px var(--paper)}
 .hub b{position:absolute;left:27px;top:50%;transform:translateY(-50%);font:600 12.5px/20px var(--text);white-space:nowrap;background:var(--ink-4);color:var(--paper);padding:0 7px;border-radius:2px;display:none;pointer-events:none}
 .hub.left b{left:auto;right:27px}
 .hub.up b{left:50%;top:auto;bottom:27px;transform:translateX(-50%)}
 .hub.dn b{left:50%;top:27px;transform:translateX(-50%)}
+.hub.upr b,.hub.upl b{top:auto;bottom:27px;transform:none}
+.hub.dnr b,.hub.dnl b{top:27px;transform:none}
+.hub.upr b,.hub.dnr b{left:19px}
+.hub.upl b,.hub.dnl b{left:auto;right:19px}
 .hub.lab b,.hub:hover b,.hub:focus-visible b{display:block}
 .hub:hover,.hub:focus-visible{z-index:5}
 .clabel{position:absolute;font:500 12px/18px var(--text);padding:0 6px;background:var(--ink-4);color:var(--paper-soft);pointer-events:none;white-space:nowrap;border-radius:2px}
