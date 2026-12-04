@@ -9,7 +9,8 @@ import { fileURLToPath } from 'node:url';
 
 const APP = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const PAGES = ['index.html', ...['sources', 'places', 'mechanisms', 'signals', 'ledger', 'limits', 'elsewhere'].map(p => p + '/index.html')];
-const BUILT = ['data.json', 'app.js', 'app.css', 'stage.js', ...PAGES];
+const FEED = fs.readdirSync(path.join(APP, 'feed'), { recursive: true }).map(f => f.split(path.sep).join('/')).filter(f => fs.statSync(path.join(APP, 'feed', f)).isFile()).map(f => 'feed/' + f);
+const BUILT = ['data.json', 'llms.txt', ...FEED, 'app.js', 'app.css', 'stage.js', ...PAGES];
 
 let tmp;
 before(() => {
@@ -26,3 +27,8 @@ for (const file of BUILT) {
     assert.ok(fs.readFileSync(fresh).equals(fs.readFileSync(committed)), `${file} differs from a fresh build; run node scripts/build.mjs`);
   });
 }
+
+test('the feed folder holds exactly the files the build writes', () => {
+  const built = fs.readdirSync(path.join(tmp, 'feed'), { recursive: true }).map(f => f.split(path.sep).join('/')).filter(f => fs.statSync(path.join(tmp, 'feed', f)).isFile()).map(f => 'feed/' + f).sort();
+  assert.deepEqual(built, [...FEED].sort());
+});

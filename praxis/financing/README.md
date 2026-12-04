@@ -45,8 +45,8 @@ npm install
 
 | Command | What it does |
 | --- | --- |
-| `npm run build` | Builds `data.json`, `app.js`, `stage.js`, `app.css` and the eight pages from `src/`. |
-| `npm run build:data` | Validates the evidence and writes `data.json`. |
+| `npm run build` | Builds `data.json`, the feed in `feed/`, `llms.txt`, `app.js`, `stage.js`, `app.css` and the eight pages from `src/`. |
+| `npm run build:data` | Validates the evidence. |
 | `npm run build:plates` | Turns the ten source plates into `plates/NN.bin`, `plates.json` and `src/styles/05-palettes.css`. |
 | `npm run build:world` | Rebuilds `world.json` from world-atlas. |
 | `npm run serve` | Serves the repository root on port 8765. The tracker is at `http://localhost:8765/praxis/financing/`. |
@@ -72,7 +72,47 @@ npm run build:data
 npm run build
 ```
 
-`scripts/build-data.mjs` checks every id, the vocabularies, the step and mechanism rules, the dates, that links start with `https://`, and the copy rules in `scripts/copy-rules.mjs`. It stops with a list of what is wrong, so a bad edit never reaches `data.json`. The five neighbouring resources are in `src/data/neighbours.mjs`.
+`scripts/build-data.mjs` checks every id, the vocabularies, the step and mechanism rules, the dates, that links start with `https://`, and the copy rules in `scripts/copy-rules.mjs`. It stops with a list of what is wrong, so a bad edit never reaches `data.json` or the feed. `npm run build:data` validates; `npm run build` writes `data.json` and the feed. The five neighbouring resources are in `src/data/neighbours.mjs`.
+
+## Feed
+
+The feed is the evidence as open data for people and agents: static files under `feed/`, and `llms.txt` at the root of the site. It is built with the site and published with it. Data licence CC BY 4.0; code stays AGPL-3.0-only.
+
+| File | What it holds |
+| --- | --- |
+| `feed/manifest.json` | The current version, its counts, the licence and a SHA-256 and size for each file. Read this first. |
+| `feed/tracker.json` | The whole tracker at the current version. |
+| `feed/versions/<version>.json` | The tracker as each version published it. |
+| `feed/changes.json` | The change log, newest first: what each version added, changed, withdrew and why. |
+| `feed/records.csv` | The records as a spreadsheet. Its rows end in CRLF, and `.gitattributes` marks it `-text` so git leaves them. |
+| `feed/schema.json` | The JSON Schema of `tracker.json`. |
+| `feed/guide.md` | The field guide. |
+| `llms.txt` | A short entry note for agents, copied from `src/feed/llms.txt`. |
+
+The sources of the guide, the schema and `llms.txt` are in `src/feed/`. Edit those, never the copies.
+
+### Versions
+
+A version id is the UTC day, `YYYY-MM-DD`, then `YYYY-MM-DD.2` and `.3` for a second or third version on the same day. The base of every build is the feed published on `origin/main`, read with `git show`, never the working folder. A build with the same evidence as the base is `unchanged` and writes the same files. A build with different evidence is `new`: a pending version. Rebuilding the same evidence keeps the pending version byte for byte (`kept`), whatever the day. `node scripts/build-feed.mjs --release` is the one step that gives the pending version the push day's id (`released`). `data.json` holds the version, and the page footer shows it.
+
+Until the feed is on `origin/main`, the build reads `feed/` on disk and stops if the evidence differs from it.
+
+### Adding and removing a record
+
+Add a record to `src/data/data.mjs` with the next free id. When one is missing the build names it. A record is never deleted once published. To remove one, set `withdrawn: "<reason>"` on it; it leaves the ledger and stays in the feed under `withdrawn`, and the build stops if a published id has gone.
+
+### Notes
+
+A note for a version is a line in `src/data/notes.mjs`, keyed by the version id, and shows in `changes.json`. The release stops if a note is under the pending id and none is under the new id; move it to the new one and run the release again.
+
+### Pushing
+
+1. `git fetch origin`.
+2. The owner approves the batch.
+3. `npm run build`, `npm test` and the browser suites (`npm run test:browser`).
+4. `node scripts/build-feed.mjs --release` as the last build step. It prints `feed released <version>`, or `feed unchanged <version>` when nothing is pending.
+5. `npm test`, commit with the message "Release version <version>", and push.
+6. `curl -s https://www.emmanuelneneodjidja.org/praxis/financing/feed/manifest.json` shows the new version.
 
 ## Recasting a plate
 

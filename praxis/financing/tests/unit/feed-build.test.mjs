@@ -1,0 +1,109 @@
+// The build writes data.json and the feed against the feed published on origin/main, which these tests answer from an injected git.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { build } from '../../scripts/build-data.mjs';
+import { buildDataAndFeed } from '../../scripts/build-feed.mjs';
+
+const APP = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'financing-feed-'));
+const read = (...p) => fs.readFileSync(path.join(...p), 'utf8');
+const json = (...p) => JSON.parse(read(...p));
+
+// a git that answers like a remote: with `feedDir` it publishes that folder as origin/main:feed, without it no feed exists there
+const remote = (feedDir, calls = []) => (args) => {
+  calls.push(args.join(' '));
+  if (args[0] === 'fetch' || args[0] === 'rev-parse') return '';
+  const m = /^origin\/main:\.\/feed\/(.+)$/.exec(args[1] || '');
+  if (args[0] === 'show' && m && feedDir && fs.existsSync(path.join(feedDir, m[1]))) return read(feedDir, m[1]);
+  throw new Error('fatal: path does not exist');
+};
+// a working copy of the app: the sources the build reads, and the committed feed
+function workingCopy() {
+  const dir = tmp();
+  fs.cpSync(path.join(APP, 'src/feed'), path.join(dir, 'src/feed'), { recursive: true });
+  fs.cpSync(path.join(APP, 'feed'), path.join(dir, 'feed'), { recursive: true });
+  return dir;
+}
+const edited = (text = 'An edited statement for the test.') => { const d = structuredClone(build()); d.records[0].t = text; return d; };
+const versionFiles = dir => fs.readdirSync(path.join(dir, 'feed/versions')).map(f => f.replace(/\.json$/, '')).sort();
+
+test('origin/main that cannot be read stops the build with how to fetch', async () => {
+  await assert.rejects(buildDataAndFeed({ app: APP, out: tmp(), git: () => { throw new Error('fatal'); } }), /Run git fetch origin, then build again/);
+});
+test('a release fetches origin first and stops if it cannot', async () => {
+  const calls = [];
+  await assert.rejects(buildDataAndFeed({ app: APP, out: tmp(), release: true, git: a => { calls.push(a.join(' ')); throw new Error('offline'); } }), /Could not fetch origin/);
+  assert.equal(calls[0], 'fetch origin main');
+});
+test('in disk mode a change to the evidence stops the build', async () => {
+  await assert.rejects(buildDataAndFeed({ app: APP, out: tmp(), data: edited(), today: '2026-12-05', git: remote(null) }), /origin\/main has no feed yet/);
+});
+test('with no feed on origin or on disk the build says to run the bootstrap', async () => {
+  const dir = tmp();
+  fs.cpSync(path.join(APP, 'src/feed'), path.join(dir, 'src/feed'), { recursive: true });
+  await assert.rejects(buildDataAndFeed({ app: dir, git: remote(null) }), /No feed is published yet and none is on disk\. Run node scripts\/feed-bootstrap\.mjs\./);
+});
+test('in disk mode unchanged evidence writes the committed feed, llms.txt and data.json with the version', async () => {
+  const out = tmp();
+  const r = await buildDataAndFeed({ app: APP, out, git: remote(null) });
+  assert.deepEqual(r, { status: 'unchanged', version: '2026-12-04.2' });
+  for (const f of fs.readdirSync(path.join(APP, 'feed'), { recursive: true })) {
+    if (fs.statSync(path.join(APP, 'feed', f)).isFile()) assert.ok(fs.readFileSync(path.join(out, 'feed', f)).equals(fs.readFileSync(path.join(APP, 'feed', f))), f);
+  }
+  assert.equal(read(out, 'llms.txt'), read(APP, 'src/feed/llms.txt'));
+  assert.equal(json(out, 'data.json').version, '2026-12-04.2');
+});
+test('in published mode an edit makes a pending version and data.json names it', async () => {
+  const dir = workingCopy();
+  const r = await buildDataAndFeed({ app: dir, data: edited(), today: '2026-12-05', git: remote(path.join(APP, 'feed')) });
+  assert.deepEqual(r, { status: 'new', version: '2026-12-05' });
+  assert.equal(json(dir, 'data.json').version, json(dir, 'feed/manifest.json').version);
+  assert.equal(json(dir, 'feed/changes.json')[0].previous, '2026-12-04.2');
+  assert.ok(fs.existsSync(path.join(dir, 'feed/versions/2026-12-05.json')));
+});
+test('a pending version is kept byte for byte on a later day until the release', async () => {
+  const dir = workingCopy(), git = remote(path.join(APP, 'feed'));
+  await buildDataAndFeed({ app: dir, data: edited(), today: '2026-12-05', git });
+  const snap = () => Object.fromEntries(fs.readdirSync(path.join(dir, 'feed'), { recursive: true }).filter(f => fs.statSync(path.join(dir, 'feed', f)).isFile()).map(f => [f, read(dir, 'feed', f)]));
+  const first = snap();
+  const r = await buildDataAndFeed({ app: dir, data: edited(), today: '2026-12-07', git });
+  assert.deepEqual(r, { status: 'kept', version: '2026-12-05' });
+  assert.deepEqual(snap(), first);
+});
+test('a release gives the pending version the push day and removes its old version file', async () => {
+  const dir = workingCopy(), git = remote(path.join(APP, 'feed'));
+  await buildDataAndFeed({ app: dir, data: edited(), today: '2026-12-05', git });
+  const r = await buildDataAndFeed({ app: dir, data: edited(), today: '2026-12-07', release: true, git });
+  assert.deepEqual(r, { status: 'released', version: '2026-12-07' });
+  const log = json(dir, 'feed/changes.json').map(c => c.version).sort();
+  assert.deepEqual(versionFiles(dir), log);
+  assert.ok(!fs.existsSync(path.join(dir, 'feed/versions/2026-12-05.json')));
+  assert.equal(json(dir, 'data.json').version, '2026-12-07');
+  assert.equal(json(dir, 'feed/tracker.json').about.version, '2026-12-07');
+});
+test('a release fetches before it reads and says unchanged when nothing is pending', async () => {
+  const calls = [], dir = workingCopy();
+  const r = await buildDataAndFeed({ app: dir, release: true, git: remote(path.join(APP, 'feed'), calls) });
+  assert.equal(calls[0], 'fetch origin main');
+  assert.deepEqual(r, { status: 'unchanged', version: '2026-12-04.2' });
+});
+test('a release stops when a note is under the old id and none under the new one', async () => {
+  const dir = workingCopy(), git = remote(path.join(APP, 'feed'));
+  await buildDataAndFeed({ app: dir, data: edited(), today: '2026-12-05', git, notes: { '2026-12-05': 'A note.' } });
+  await assert.rejects(
+    buildDataAndFeed({ app: dir, data: edited(), today: '2026-12-07', release: true, git, notes: { '2026-12-05': 'A note.' } }),
+    /notes\.mjs has a note under 2026-12-05\. Move it to 2026-12-07, then run the release again\./
+  );
+  const r = await buildDataAndFeed({ app: dir, data: edited(), today: '2026-12-07', release: true, git, notes: { '2026-12-07': 'A note.' } });
+  assert.equal(r.status, 'released');
+  assert.equal(json(dir, 'feed/changes.json')[0].note, 'A note.');
+});
+test('records.csv keeps its CRLF rows through git', () => {
+  assert.equal(execFileSync('git', ['check-attr', 'text', 'feed/records.csv'], { cwd: APP, encoding: 'utf8' }).trim(), 'feed/records.csv: text: unset');
+  assert.ok(fs.readFileSync(path.join(APP, 'feed/records.csv'), 'latin1').includes('\r\n'));
+});

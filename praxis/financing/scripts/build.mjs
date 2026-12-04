@@ -1,4 +1,4 @@
-// Builds data.json, app.js, stage.js, app.css and the eight pages.
+// Builds data.json, the feed, llms.txt, app.js, stage.js, app.css and the eight pages.
 // A part is skipped, with a note, when its input does not exist yet.
 // --out <dir> writes everything to another folder, which the build freshness test uses.
 import fs from 'node:fs';
@@ -15,14 +15,12 @@ fs.mkdirSync(OUT, { recursive: true });
 const has = rel => fs.existsSync(path.join(APP, rel));
 const size = f => (fs.statSync(path.join(OUT, f)).size / 1024).toFixed(0) + ' KB';
 
-if (has('scripts/build-data.mjs')) {
-  const mod = await import(pathToFileURL(path.join(APP, 'scripts/build-data.mjs')).href);
-  if (typeof mod.build === 'function') {
-    const out = mod.build();
-    fs.writeFileSync(path.join(OUT, 'data.json'), JSON.stringify(out));
-    console.log('data.json ' + out.records.length + ' records, ' + size('data.json'));
-  } else console.log('skip data.json: scripts/build-data.mjs has no build export');
-} else console.log('skip data.json: no scripts/build-data.mjs');
+if (has('scripts/build-feed.mjs')) {
+  const { buildDataAndFeed } = await import(pathToFileURL(path.join(APP, 'scripts/build-feed.mjs')).href);
+  const { status, version } = await buildDataAndFeed({ app: APP, out: OUT });
+  console.log('data.json ' + size('data.json'));
+  console.log('feed ' + status + ' ' + version);
+} else console.log('skip data.json and feed: no scripts/build-feed.mjs');
 
 const common = { bundle: true, format: 'iife', minify: true, target: 'es2020', legalComments: 'eof', logLevel: 'warning' };
 for (const [entry, outfile] of [['src/app/main.js', 'app.js'], ['src/stage/entry.js', 'stage.js']]) {
