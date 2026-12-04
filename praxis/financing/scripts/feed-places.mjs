@@ -18,8 +18,9 @@ export const COUNTRIES = {
   Chad: C(['Chad', 'Chadian', "N'Djamena"], ['Lake Chad']),
   China: C(['China', 'Chinese', 'Xinjiang']),
   "Côte d'Ivoire": C(["Côte d'Ivoire", 'Ivory Coast', 'Ivorian']),
-  'DR Congo': C(['DR Congo', 'DRC', 'Democratic Republic of the Congo', 'Congolese', 'Ituri', 'North Kivu', 'Kivu', 'Beni']),
-  Congo: C(['Congo', 'Brazzaville'], ['DR Congo', 'Democratic Republic of the Congo', 'Congo-Kinshasa']),
+  'DR Congo': C(['DR Congo', 'DRC', 'Democratic Republic of the Congo', 'Congolese', 'Ituri', 'North Kivu', 'Kivu', 'Beni', 'Congo'], ['Congo-Brazzaville']),
+  // Known limit: the text 'Republic of the Congo' also names DR Congo, through the bare word Congo.
+  'Republic of the Congo': C(['Republic of the Congo', 'Congo-Brazzaville', 'Brazzaville'], ['Democratic Republic of the Congo']),
   Cyprus: C(['Cyprus']),
   Egypt: C(['Egypt', 'Egyptian']),
   Ghana: C(['Ghana', 'Ghanaian', 'Hamile', 'Bawku', 'Paga']),

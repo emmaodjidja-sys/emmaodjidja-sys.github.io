@@ -64,3 +64,8 @@ test('every country a statement names is on the list', () => {
     if (new RegExp('(?<![\\p{L}\\p{N}])' + fold(c).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![\\p{L}\\p{N}])', 'u').test(all)) assert.ok(listed.has(fold(c)), c);
   }
 });
+test('bare Congo names DR Congo and the Republic has its own entry', () => {
+  assert.deepEqual(named('eastern Congo and Ituri'), ['DR Congo']);
+  assert.deepEqual(named('the Democratic Republic of the Congo'), ['DR Congo']);
+  assert.deepEqual(named('Congo-Brazzaville'), ['Republic of the Congo']);
+});
