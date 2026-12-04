@@ -1,4 +1,4 @@
-// Builds data.json, app.js, stage.js, app.css and the eight pages.
+﻿// Builds data.json, app.js, stage.js, app.css and the eight pages.
 // A part is skipped, with a note, when its input does not exist yet.
 // --out <dir> writes everything to another folder, which the build freshness test uses.
 import fs from 'node:fs';
@@ -18,7 +18,7 @@ const size = f => (fs.statSync(path.join(OUT, f)).size / 1024).toFixed(0) + ' KB
 if (has('scripts/build-data.mjs')) {
   const mod = await import(pathToFileURL(path.join(APP, 'scripts/build-data.mjs')).href);
   if (typeof mod.build === 'function') {
-    const out = mod.build({ write: false });
+    const out = mod.build();
     fs.writeFileSync(path.join(OUT, 'data.json'), JSON.stringify(out));
     console.log('data.json ' + out.records.length + ' records, ' + size('data.json'));
   } else console.log('skip data.json: scripts/build-data.mjs has no build export');

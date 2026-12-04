@@ -1,10 +1,14 @@
-import test from 'node:test';
+﻿import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { build } from '../../scripts/build-data.mjs';
+import { build, assemble } from '../../scripts/build-data.mjs';
+import * as DM from '../../src/data/data.mjs';
+import * as NM from '../../src/data/neighbours.mjs';
+import { chapters, pages } from '../../src/data/chapters.mjs';
 
 const fx = JSON.parse(fs.readFileSync(new URL('../fixtures/statements.json', import.meta.url), 'utf8'));
-const D = build({ write: false });
+const D = build();
+const mods = () => structuredClone({ D: { ...DM }, N: { ...NM }, chapters, pages });
 const SIX = ['raise', 'use', 'move', 'store', 'manage', 'obscure'];
 
 // The first 155 records are the handoff's, recoded. Records added since are appended after them.
@@ -41,9 +45,9 @@ test('counts', () => {
 });
 
 test('every imported statement, group, method, source and year is unchanged, bar the listed corrections', () => {
-  D.records.slice(0, IMPORTED).forEach((r, i) => {
-    const f = fx[i];
-    assert.equal(r.id, f.id);
+  fx.forEach(f => {
+    const r = D.records.find(x => x.id === f.id);
+    assert.ok(r, f.id + ' is missing');
     assert.equal(r.t, CORRECTED[r.id] ?? f.t, r.id + ' text changed');
     assert.deepEqual(r.g, f.g); assert.equal(r.m, f.m); assert.equal(r.s, CORRECTED_SOURCE[r.id] ?? f.s, r.id + ' source changed'); assert.equal(r.y, CORRECTED_YEAR[r.id] ?? f.y, r.id + ' year changed');
   });
@@ -125,4 +129,24 @@ test('data.json lists the eight pages beside the chapters, and each chapter stan
   const { validate } = await import('../../scripts/build-data.mjs');
   const bad = structuredClone(D); bad.pages[1].chapter = 'nope';
   assert.throws(() => validate(bad), /page sources names no chapter nope/);
+});
+
+test('every record has an id of the form R and three or more digits, used once', () => {
+  const ids = [...D.records, ...D.withdrawn].map(r => r.id);
+  for (const id of ids) assert.match(id, /^R\d{3,}$/);
+  assert.equal(new Set(ids).size, ids.length);
+});
+test('a record without an id stops the build and names the next free id', () => {
+  const m = mods(); delete m.D.records[3].id;
+  assert.throws(() => assemble(m), /record 4 \(jnim\/kfr\) has no id; the next free id is R468/);
+});
+test('a withdrawn record leaves the page data and keeps its reason', () => {
+  const m = mods(); m.D.records[5].withdrawn = 'Repeats R005.';
+  const out = assemble(m);
+  assert.equal(out.records.some(r => r.id === 'R006'), false);
+  assert.deepEqual(out.withdrawn.map(r => [r.id, r.withdrawn]), [['R006', 'Repeats R005.']]);
+});
+test('a withdrawn record needs its reason in words', () => {
+  const m = mods(); m.D.records[5].withdrawn = '';
+  assert.throws(() => assemble(m), /R006 withdrawn needs a reason/);
 });

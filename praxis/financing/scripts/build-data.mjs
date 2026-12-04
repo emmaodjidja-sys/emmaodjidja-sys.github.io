@@ -1,22 +1,19 @@
-// Validates the evidence and writes data.json.
-// Run as a script it writes data.json and prints counts. Other code calls build({ write: false }).
-import fs from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+﻿// Validates the evidence and writes data.json.
+// Run as a script it validates and prints counts; data.json is written by npm run build.
+// Other code calls build().
+import { pathToFileURL } from 'node:url';
 import * as D from '../src/data/data.mjs';
 import * as N from '../src/data/neighbours.mjs';
 import { chapters, pages } from '../src/data/chapters.mjs';
 import { hits } from './copy-rules.mjs';
 import { isOtherMethod } from '../src/app/model.js';
 
-const APP = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const OUT_FILE = path.join(APP, 'data.json');
 
 const SIX = ['raise', 'use', 'move', 'store', 'manage', 'obscure'];
 const STAGES = [...SIX, 'response'];
 const STEPS = ['take', 'convert'];
 
-const KEYS = ['edition', 'groups', 'methods', 'sources', 'records', 'cells', 'hubs', 'flows', 'movements', 'gaps', 'mechanisms', 'neighbours', 'neighboursChecked', 'frame', 'chapters', 'pages'];
+const KEYS = ['edition', 'groups', 'methods', 'sources', 'records', 'cells', 'hubs', 'flows', 'movements', 'gaps', 'mechanisms', 'neighbours', 'neighboursChecked', 'frame', 'chapters', 'pages', 'withdrawn'];
 
 export function validate(out) {
   const errs = [], warn = [];
@@ -99,7 +96,7 @@ export function validate(out) {
   for (const c of out.chapters) if (c.page !== null && !pids.has(c.page)) errs.push('chapter ' + c.id + ' names no page ' + c.page);
 
   // copy scan
-  for (const k of ['groups', 'methods', 'records', 'cells', 'hubs', 'flows', 'movements', 'gaps', 'mechanisms', 'neighbours', 'frame', 'chapters', 'pages']) {
+  for (const k of ['groups', 'methods', 'records', 'cells', 'hubs', 'flows', 'movements', 'gaps', 'mechanisms', 'neighbours', 'frame', 'chapters', 'pages', 'withdrawn']) {
     for (const h of hits(JSON.stringify(out[k]))) errs.push('style in ' + k + ': ' + h);
   }
 
@@ -114,23 +111,43 @@ export function validate(out) {
   return { warn, used };
 }
 
-export function build({ write = true } = {}) {
-  const records = D.records.map((r, i) => ({ id: 'R' + String(i + 1).padStart(3, '0'), ...r }));
-  const out = {
-    edition: D.edition, groups: D.groups, methods: D.methods, sources: D.sources, records, cells: D.cells,
-    hubs: D.hubs, flows: D.flows, movements: D.movements, gaps: D.gaps,
-    mechanisms: N.mechanisms, neighbours: N.neighbours, neighboursChecked: N.neighboursChecked, frame: N.frame, chapters, pages
-  };
-  const { warn, used } = validate(out);
-  if (write) {
-    fs.writeFileSync(OUT_FILE, JSON.stringify(out));
-    console.log('records', records.length, 'sources used', used.size, 'cells', Object.keys(D.cells).length, 'hubs', D.hubs.length,
-      'flows', D.flows.length, 'movements', D.movements.length, 'gaps', D.gaps.length, (fs.statSync(OUT_FILE).size / 1024).toFixed(0) + 'KB');
-    if (warn.length) console.log(warn.join('\n'));
-  }
-  return out;
+const ID_FORM = /^R\d{3,}$/;
+
+function checkIds(records) {
+  const nums = records.map(r => (typeof r.id === 'string' && ID_FORM.test(r.id) ? Number(r.id.slice(1)) : 0));
+  const next = 'R' + String(Math.max(0, ...nums) + 1).padStart(3, '0');
+  const seen = new Set();
+  records.forEach((r, i) => {
+    if (r.id === undefined) throw new Error('record ' + (i + 1) + ' (' + [].concat(r.g)[0] + '/' + r.m + ') has no id; the next free id is ' + next);
+    if (typeof r.id !== 'string' || !ID_FORM.test(r.id)) throw new Error('record ' + (i + 1) + ' has a bad id ' + JSON.stringify(r.id));
+    if (seen.has(r.id)) throw new Error('record id ' + r.id + ' is used twice');
+    seen.add(r.id);
+  });
 }
 
+export function assemble({ D, N, chapters, pages }) {
+  checkIds(D.records);
+  const withdrawn = D.records.filter(r => r.withdrawn !== undefined);
+  for (const r of withdrawn) {
+    if (typeof r.withdrawn !== 'string' || !r.withdrawn.trim() || hits(r.withdrawn).length) throw new Error(r.id + ' withdrawn needs a reason');
+  }
+  return {
+    edition: D.edition, groups: D.groups, methods: D.methods, sources: D.sources, records: D.records.filter(r => r.withdrawn === undefined), cells: D.cells,
+    hubs: D.hubs, flows: D.flows, movements: D.movements, gaps: D.gaps,
+    mechanisms: N.mechanisms, neighbours: N.neighbours, neighboursChecked: N.neighboursChecked, frame: N.frame, chapters, pages, withdrawn
+  };
+}
+
+export function build() {
+  const out = assemble({ D, N, chapters, pages });
+  validate(out);
+  return out;
+}
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  try { build(); } catch (e) { console.error(e.message); process.exit(1); }
+  try {
+    const out = build();
+    console.log('records', out.records.length, 'withdrawn', out.withdrawn.length, 'sources', Object.keys(out.sources).length, 'cells', Object.keys(out.cells).length, 'hubs', out.hubs.length,
+      'flows', out.flows.length, 'movements', out.movements.length, 'gaps', out.gaps.length);
+    console.log('data.json is written by npm run build');
+  } catch (e) { console.error(e.message); process.exit(1); }
 }
