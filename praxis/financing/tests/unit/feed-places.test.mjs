@@ -99,3 +99,29 @@ test('bare Congo names DR Congo and the Republic has its own entry', () => {
   assert.deepEqual(named('the Democratic Republic of the Congo'), ['DR Congo']);
   assert.deepEqual(named('Congo-Brazzaville'), ['Republic of the Congo']);
 });
+test('the plural of a nationality word names the country, and never matches inside a longer word', () => {
+  const plurals = { Nigerians: 'Nigeria', Somalis: 'Somalia', Yemenis: 'Yemen', Mozambicans: 'Mozambique', Syrians: 'Syria', Iranians: 'Iran',
+    Pakistanis: 'Pakistan', Filipinos: 'Philippines', Malians: 'Mali', Afghans: 'Afghanistan', Iraqis: 'Iraq', Kenyans: 'Kenya',
+    Ugandans: 'Uganda', Saudis: 'Saudi Arabia', 'South Africans': 'South Africa', Nigeriens: 'Niger', Emiratis: 'United Arab Emirates',
+    Ghanaians: 'Ghana', Tajiks: 'Tajikistan', Qataris: 'Qatar' };
+  for (const [w, place] of Object.entries(plurals)) {
+    assert.deepEqual(named('the ' + w + ' were paid'), [place], w);
+    assert.deepEqual(named('a ' + w + 'x list'), [], w + 'x');
+    assert.deepEqual(named('a pre' + w), [], 'pre' + w);
+  }
+  assert.deepEqual(named('Saudi riyals paid to Saudis'), ['Saudi Arabia']);
+  assert.deepEqual(named('Congolese and Chinese traders'), ['China', 'DR Congo']);
+});
+test('Syrians for Truth and Justice names no place, and Quezon City, Shabwa and the Philippine branch of ISIL are placed', () => {
+  assert.deepEqual(named('reported by Syrians for Truth and Justice'), []);
+  assert.deepEqual(named('Syrians for Truth and Justice in northern Syria'), ['Syria']);
+  assert.deepEqual(named('Syrians in Raqqa'), ['Syria']);
+  assert.deepEqual(named('a raid in Shabwa'), ['Yemen']);
+  assert.deepEqual(named('Shabwani'), []);
+  assert.deepEqual(named('a flat in Quezon City'), ['Philippines']);
+  assert.deepEqual(named('Quezon Cityscape'), []);
+  assert.deepEqual(named("ISIL's Philippine branch"), []);
+  assert.deepEqual(named('ISIL’s Philippine branch'), []);
+  assert.deepEqual(named("ISIL's Philippine branch and a Philippines-based cell"), ['Philippines']);
+  assert.deepEqual(named('a Philippine bank'), ['Philippines']);
+});

@@ -40,14 +40,14 @@ export const COUNTRIES = {
   Nigeria: C(['Nigeria', 'Nigerian', 'Borno', 'Yobe', 'Adamawa', 'Zamfara', 'Katsina', 'Kebbi', 'Kaduna', 'Lagos', 'Abuja', 'Maiduguri', 'Niger State', 'Niger states', 'Niger Delta'], ['inner Niger delta']),
   Norway: C(['Norway']),
   Pakistan: C(['Pakistan', 'Pakistani', 'Khyber', 'Peshawar', 'Karachi', 'Waziristan', 'Balochistan']),
-  Philippines: C(['Philippines', 'Philippine', 'Filipino', 'Sulu', 'Basilan', 'Marawi']),
+  Philippines: C(['Philippines', 'Philippine', 'Filipino', 'Sulu', 'Basilan', 'Marawi', 'Quezon City'], ["ISIL's Philippine branch"]),
   Qatar: C(['Qatar', 'Qatari']),
   'Saudi Arabia': C(['Saudi Arabia', 'Saudi'], ['Saudi riyal', 'Saudi riyals']),
   Somalia: C(['Somalia', 'Somali', 'Kismayo', 'Puntland', 'Jubaland']),
   'South Africa': C(['South Africa', 'South African']),
   Sudan: C(['Sudan', 'Sudanese'], ['South Sudan']),
   Sweden: C(['Sweden']),
-  Syria: C(['Syria', 'Syrian', 'al-Roj', 'Idlib', 'Raqqa'], ['Syrian pound', 'Syrian pounds']),
+  Syria: C(['Syria', 'Syrian', 'al-Roj', 'Idlib', 'Raqqa'], ['Syrian pound', 'Syrian pounds', 'Syrians for Truth and Justice']),
   Tajikistan: C(['Tajikistan', 'Tajik', 'Dushanbe']),
   Tanzania: C(['Tanzania', 'Tanzanian']),
   Togo: C(['Togo', 'Togolese']),
@@ -56,9 +56,18 @@ export const COUNTRIES = {
   'United Arab Emirates': C(['United Arab Emirates', 'UAE', 'Emirati', 'Dubai', 'Abu Dhabi']),
   'United Kingdom': C(['United Kingdom']),
   'United States': C(['United States']),
-  Yemen: C(['Yemen', 'Yemeni', 'Aden', 'Marib', 'Hadramawt', 'Mukalla'], ['Gulf of Aden', 'IS Yemen']),
+  Yemen: C(['Yemen', 'Yemeni', 'Aden', 'Marib', 'Hadramawt', 'Mukalla', 'Shabwa'], ['Gulf of Aden', 'IS Yemen']),
   Zambia: C(['Zambia', 'Zambian']),
 };
+
+// Nationality words get a plural too ('Nigerians'). Names of countries and places, and words whose plural is the
+// same word (Chinese, Congolese, Sudanese, Togolese, Beninese, Burkinabe, Turkish), are left out.
+const NATIONALITY_WORDS = ['Afghan', 'Cameroonian', 'Chadian', 'Ivorian', 'Egyptian', 'Ghanaian', 'Indonesian', 'Iranian', 'Iraqi', 'Kenyan', 'Libyan',
+  'Malaysian', 'Maldivian', 'Malian', 'Mozambican', 'Nigerien', 'Nigerian', 'Pakistani', 'Filipino', 'Qatari', 'Saudi', 'Somali', 'South African',
+  'Syrian', 'Tajik', 'Tanzanian', 'Ugandan', 'Emirati', 'Yemeni', 'Zambian'];
+for (const v of Object.values(COUNTRIES)) {
+  for (const w of v.words.slice()) if (NATIONALITY_WORDS.includes(w)) v.words.push(w + 's');
+}
 
 export const REGIONS = {
   Sahel: C(['Sahel', 'Sahelian']),
