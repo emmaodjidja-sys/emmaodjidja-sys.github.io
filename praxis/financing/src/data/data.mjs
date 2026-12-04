@@ -584,7 +584,7 @@ export const records = [
   R("ism", "ch_cash", "move", "bancomoc", 2023, "Moves its resources mostly as cash, as found at dismantled positions and from deserters and captives. It also uses mobile money, and keeps away from banks.", { per: "to 2023" }),
   R("ism", "ch_momo", "response", "bancomoc", 2023, "The financial intelligence unit warned mobile money providers about large sums moving in areas under active threat. The government then told the providers to file regular suspicious transaction reports.", { per: "to 2023" }),
   R("ism", "net", "raise", "bancomoc", 2023, "As it joined Islamic State's network, it began to receive money and logistics from South Africa, Tanzania, Kenya, DR Congo and further afield.", { per: "to 2023", step: "take", also: "move" }),
-  R("issea", "ch_momo", "move", "rsis26", 2025, "Members of the Malaysian cell paid RM500 a year. Touch 'n Go and bKash were used to collect its funds, which were reportedly sent on to IS networks in Syria and Bangladesh.", { fig: "RM500 a year", per: "2025", hub: "kl" }),
+  R("issea", "ch_momo", "move", "rsis26", 2025, "Members of the Malaysian cell paid RM500 a year. Touch 'n Go and bKash were used to collect its funds, which were reportedly sent on to IS networks in Syria and Bangladesh. The 36 arrests of June 2025 were made across Selangor and Johor.", { fig: "RM500 a year", per: "2025", hub: "kl" }),
   R("adf", "ch_cash", "move", "ofacadf24", 2024, "A US-listed operative based in South Africa and Zambia moved funds in person from South Africa to DR Congo for a commander there. He also took part in robberies and kidnappings for ransom in South Africa.", { per: "to 2024" }),
   R("adf", "net", "move", "ofacadf24", 2024, "A US-listed intermediary based in DR Congo handles Islamic State money in central Africa. She is accused of funding the October 2021 bombing in Kampala.", { per: "2021 to 2024", also: "use" }),
   R("isil", "_scale", "manage", "un_qdi437_438", 2026, "In March 2026 the UN listed two senior finance officials. One oversaw the group's finances, material affairs and sources of revenue, was a member of its Delegated Committee and took part in smuggling oil products. The other served as its financial management officer.", { per: "undated (listed Mar 2026)" }),
@@ -1003,7 +1003,7 @@ export const hubs = [
   { id: "dushanbe", n: "Tajikistan", lat: 38.56, lon: 68.77, cc: "Tajikistan", kind: "take", cells: ["iskp:gift"], d: "A recruitment campaign tied to about $2 million in USDT." },
   { id: "badakh", n: "Badakhshan", lat: 37.1, lon: 70.9, cc: "Afghanistan", kind: "take", cells: ["etim:drug", "etim:gold"], d: "One state reports poppy and mining income." },
   { id: "java", n: "Java", lat: -7.57, lon: 110.82, cc: "Indonesia", kind: "take", cells: ["ji:gift", "issea:gift"], d: "Charity boxes in shops and restaurants, 2019 to 2021." },
-  { id: "kl", n: "Malaysia", lat: 3.14, lon: 101.69, cc: "Malaysia", kind: "take", cells: ["issea:gift"], d: "A cell funded by membership fees; 36 arrests in June 2025." },
+  { id: "kl", n: "Selangor and Johor", lat: 2.7, lon: 102.4, cc: "Malaysia", kind: "take", cells: ["issea:gift"], d: "A cell funded by membership fees; 36 arrests across the two states in June 2025." },
   { id: "mindanao", n: "Mindanao", lat: 7.4, lon: 124.3, cc: "Philippines", kind: "take", cells: ["issea:gift", "iskp:ch_cash"], d: "Named in the Philippines' risk assessment for abuse of non-profits. ISIL-K couriers are reported to reach the Philippines." }
 ];
 

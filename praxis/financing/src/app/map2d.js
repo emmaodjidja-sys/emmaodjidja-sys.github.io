@@ -10,7 +10,6 @@ export const VIEWS = [
 ];
 const maskCache = {};
 export function prepWorld() {
-  WORLD.byName = {};
   for (const c of WORLD.c) {
     c.rings = c.r.map(a => {
       const n = a.length / 2, xs = new Float32Array(n), ys = new Float32Array(n); let x0 = 999, y0 = 999, x1 = -999, y1 = -999;
@@ -18,8 +17,6 @@ export function prepWorld() {
       return { xs, ys, n, b: [x0, y0, x1, y1] };
     });
     delete c.r;
-    const area = (c.b[2] - c.b[0]) * (c.b[3] - c.b[1]), was = WORLD.byName[c.n];
-    if (!was || area > was.area) WORLD.byName[c.n] = { c: c.c, area };
   }
 }
 function landAt(lon, lat) {
@@ -45,6 +42,7 @@ export const selLabel = () => { const s = S.sel; return s.type === 'cell' ? cell
 let meas;
 const textW = (t, f) => { meas = meas || document.createElement('canvas').getContext('2d'); meas.font = f; return meas.measureText(t).width; };
 const hit = (a, b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
+const near = (p, r) => Math.hypot(Math.max(r[0] - p.x, 0, p.x - r[2]), Math.max(r[1] - p.y, 0, p.y - r[3]));
 export function drawMap() {
   const box = $('#mapBox'); if (!box || !WORLD) return;
   const Wd = box.clientWidth, Hd = box.clientHeight; if (!Wd || !Hd) return;
@@ -83,16 +81,19 @@ export function drawMap() {
   buckets.forEach((b, bi) => { if (!b.length) return; ctx.globalAlpha = .46 + .54 * (bi / 8); ctx.beginPath(); for (let i = 0; i < b.length; i += 3) { ctx.moveTo(b[i] + b[i + 2], b[i + 1]); ctx.arc(b[i], b[i + 1], b[i + 2], 0, 6.2832); } ctx.fill(); });
   ctx.globalAlpha = 1;
 
-  // place names: lit places first, then flow ends, then countries, each only where it fits
-  const vis = hubs.filter(h => h.x > 4 && h.x < Wd - 4 && h.y > 4 && h.y < Hd - 4), placed = [], notes = [];
+  // place names: every place is named by its own name where the name fits, lit places first, then the busiest; a lit place
+  // keeps its name in a zoomed view even when nothing fits. Flow ends come after. A place left unnamed shows it on hover.
+  const vis = hubs.filter(h => h.x > 4 && h.x < Wd - 4 && h.y > 4 && h.y < Hd - 4), placed = [], notes = [], off = zoomed ? 14 : 12;
   const free = (r, me) => r[0] > 2 && r[2] < Wd - 2 && r[1] > 2 && r[3] < Hd - 2 && !placed.some(q => hit(q, r)) && !vis.some(o => o !== me && (o.on || !anySel) && hit([o.x - 10, o.y - 10, o.x + 10, o.y + 10], r));
-  for (const h of vis) {
-    h.pos = h.x > Wd * .72 ? ' left' : ''; h.lab = zoomed && anySel && h.on && Wd >= 560;
-    if (!h.lab) continue;
+  for (const h of vis.slice().sort((a, b) => (b.on - a.on) || (b.w - a.w) || (b.h.cells.length - a.h.cells.length))) {
     const w = textW(h.h.n, '600 12.5px Archivo') + 15;
-    const cands = [['', [h.x + 14, h.y - 10, h.x + 14 + w, h.y + 10]], [' left', [h.x - 14 - w, h.y - 10, h.x - 14, h.y + 10]], [' up', [h.x - w / 2, h.y - 34, h.x + w / 2, h.y - 14]], [' dn', [h.x - w / 2, h.y + 14, h.x + w / 2, h.y + 34]]];
-    const pick = cands.find(c => free(c[1], h)) || cands[0];
-    h.pos = pick[0]; placed.push(pick[1]);
+    const cands = [['', [h.x + off, h.y - 10, h.x + off + w, h.y + 10]], [' left', [h.x - off - w, h.y - 10, h.x - off, h.y + 10]], [' up', [h.x - w / 2, h.y - off - 20, h.x + w / 2, h.y - off]], [' dn', [h.x - w / 2, h.y + off, h.x + w / 2, h.y + off + 20]],
+      [' upr', [h.x + 6, h.y - off - 20, h.x + 6 + w, h.y - off]], [' upl', [h.x - 6 - w, h.y - off - 20, h.x - 6, h.y - off]], [' dnr', [h.x + 6, h.y + off, h.x + 6 + w, h.y + off + 20]], [' dnl', [h.x - 6 - w, h.y + off, h.x - 6, h.y + off + 20]]];
+    // a name goes beside its own place: no other place may lie nearer to it, and the corners are tried only when zoomed in
+    const beside = r => { const d = near(h, r); return !vis.some(o => o !== h && near(o, r) < d); };
+    const pick = cands.slice(0, zoomed ? 8 : 4).find(c => free(c[1], h) && beside(c[1])) || (zoomed && anySel && h.on && Wd >= 560 ? cands[0] : null);
+    h.lab = !!pick; h.pos = pick ? pick[0] : h.x > Wd * .72 ? ' left' : '';
+    if (pick) placed.push(pick[1]);
   }
   const pt = v => { if (typeof v !== 'string') return P.xy(v[1], v[0]); const h = hubs.find(x => x.h.id === v); return h ? [h.x, h.y] : [0, 0]; };
   const note = (text, x, y, cls) => {
@@ -103,10 +104,7 @@ export function drawMap() {
       placed.push(r); notes.push(`<span class="clabel${cls}" style="left:${r[0].toFixed(0)}px;top:${r[1].toFixed(0)}px">${esc(text)}</span>`); return;
     }
   };
-  if (zoomed) {
-    for (const f of D.flows) if (f.end && (!anySel || inSel(f.cell))) { const b = pt(f.b); note(f.end, b[0], b[1], ' end'); }
-    for (const n of new Set(vis.map(h => h.h.cc))) { const c = WORLD.byName[n]; if (c) { const p = P.xy(c.c[0], c.c[1]); note(n, p[0], p[1], ''); } }
-  }
+  if (zoomed) for (const f of D.flows) if (f.end && (!anySel || inSel(f.cell))) { const b = pt(f.b); note(f.end, b[0], b[1], ' end'); }
   $('#mapLabels').innerHTML = notes.join('');
 
   // flows
@@ -121,7 +119,7 @@ export function drawMap() {
   // held the focus has it again afterwards.
   const had = document.activeElement, mine = had && $('#mapHubs').contains(had) ? (had.dataset.hub ? `[data-hub="${CSS.escape(had.dataset.hub)}"]` : had.matches('.hubcard .x') ? '.hubcard .x' : null) : null;
   $('#mapHubs').innerHTML =vis.slice().sort((a, b) => a.on - b.on).map(h =>
-    `<button type="button" class="hub ${h.h.kind}${anySel ? (h.on ? ' on' : ' off') : ''}${h.lab ? ' lab' : ''}${h.pos}" style="left:${h.x.toFixed(1)}px;top:${h.y.toFixed(1)}px" data-hub="${h.h.id}" aria-label="${esc(h.h.n + ', ' + h.h.cc)}"><i></i><b>${esc(h.h.n)}</b></button>`).join('') + hubCardHTML(hubs, Wd, Hd);
+    `<button type="button" class="hub ${h.h.kind}${anySel ? (h.on ? ' on' : ' off') : ''}${h.lab ? ' lab' : ''}${h.pos}" style="left:${h.x.toFixed(1)}px;top:${h.y.toFixed(1)}px" data-hub="${h.h.id}" aria-label="${esc(h.h.n === h.h.cc ? h.h.n : h.h.n + ', ' + h.h.cc)}"><i></i><b>${esc(h.h.n)}</b></button>`).join('') + hubCardHTML(hubs, Wd, Hd);
   if (mine) { const b = $('#mapHubs ' + mine); if (b) b.focus(); }
   const label = esc(selLabel());
   $('#mapScope').innerHTML = S.sel.type === 'none' ? 'Every place on record is lit.' : !anySel ? `No place is on record for <b>${label}</b>. All places are lit.`
