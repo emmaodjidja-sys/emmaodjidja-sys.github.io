@@ -390,7 +390,7 @@ An array, newest version first. One entry for each version. Order versions by th
 | `sources` | object | `added` (ids), `changed` (each with `id` and `fields`; a grade change comes first) and `removed` (each with `id` and `org`). |
 | `group_methods` | object | `added` (ids), `changed` (each with `id` and `fields`) and `removed` (ids). |
 | `places` | object | `added` (ids), `changed` (each with `id` and `fields`) and `removed` (ids). |
-| `movements` | object | `added` and `removed` (whole movements, as in `tracker.json`), and `changed` (each with `key` and `fields`). `key` is the movement's `date` and `source` joined by a bar: `date|source`. |
+| `movements` | object | `added` and `removed` (whole movements, as in `tracker.json`), and `changed` (each with `key` and `fields`). |
 | `gaps` | object | `added` and `removed` (whole gaps), and `changed` (each with `title` and `fields`). |
 | `other` | array | The names of the other top-level sections of `tracker.json` whose content changed, in tracker order: `scales`, `groups`, `methods`, `mechanisms`, `mechanism_source`, `place_names`, `withdrawn`, `flows` or `limits`. They have no row by row list, so compare the section in the two version files. Record counts in `groups` and `methods` and the two assessment lists in `limits` follow the rows above, so they never name a section on their own. The first version names every one. |
 
@@ -403,11 +403,11 @@ In `fields`, each changed field is an object with `old` (the value before) and `
 - Movements: `statement`, `grade` and `group_methods`.
 - Gaps: `detail` and `group_methods`.
 
-So a change to `place_names` that changes a record's matches lists the record as changed and moves its `updated`. A record's copy of its `place` and its `grade` follow `places` and `sources`: a renamed place is listed under `places.changed` and a regraded source under `sources.changed`, and neither moves the record's `updated`. Read a record's `place` and `grade` from the version file you hold. A change in `added` or `updated` alone is never an entry. The first version lists every record as added.
+Because `named` is compared, a change to `place_names` that changes a record's matches lists the record as changed and moves its `updated`. A record's copy of its `place` and its `grade` follow `places` and `sources`: a renamed place is listed under `places.changed` and a regraded source under `sources.changed`, and neither moves the record's `updated`. Read a record's `place` and `grade` from the version file you hold. A change in `added` or `updated` alone is never an entry. The first version lists every record as added.
 
 What follows from other rows is not logged: the `records` counts of groups, methods, sources and places, a source's `movements` count, an assessment's `records` list and `evidence_label`, `about.counts`, and the two lists in `limits`. Read them from the version file.
 
-A movement is matched by its `date` and `source`, and a gap by its `title`. So a corrected date or source shows as one movement removed and one added, and a corrected title as one gap removed and one added.
+A movement is matched by its `date` and `source`, and a gap by its `title`. The `key` of a changed movement is its `date` and `source` joined by a bar, as in `date|source`. So a corrected date or source shows as one movement removed and one added, and a corrected title as one gap removed and one added.
 
 ### 5.15 `records.csv`
 
@@ -464,7 +464,7 @@ To answer "how does group X raise money, and how good is the evidence":
 2. For each row, read its `records`: the statement, the source's `cite`, the `grade`, any `caution` and the `evidence_year`. Give the weight in words and the ink with the answer.
 3. Records filed under X with method `scale` or `spending` belong to no assessment. Use them as context on the group's income as a whole or on its spending, never as one more method.
 4. Read each record's mechanism for X: `mechanism_for_group[X]` where that is set, and `mechanism` otherwise. `raise` is money coming in. `response` is an action taken against the group's money (a listing, a seizure, a prosecution), never income. The other mechanisms are defined in `mechanisms`.
-5. Keep the rules of section 1: the filing under X is the tracker's, and a statement that names no group says so.
+5. Keep the rules of section 1: the filing under X is the tracker's, and when a statement names no group, say so.
 
 ## 9. Licence and citing
 
