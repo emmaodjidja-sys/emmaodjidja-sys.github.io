@@ -1,0 +1,66 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { build } from '../../scripts/build-data.mjs';
+import { fold, COUNTRIES, REVIEWED_HUBS, hubPlace, placeNames, namedIn } from '../../scripts/feed-places.mjs';
+
+const D = build();
+const N = placeNames(D.hubs, D.groups);
+const named = t => namedIn(t, N).map(x => x.place);
+const hub = id => D.hubs.find(h => h.id === id);
+const rec = id => D.records.find(r => r.id === id);
+
+test('the Niger traps never name Niger', () => {
+  assert.deepEqual(named('two mass abductions in Borno and Niger states'), ['Nigeria']);
+  assert.deepEqual(named('moved from Sokoto to Niger State'), ['Nigeria']);
+  assert.deepEqual(named('oil theft in the Niger Delta'), ['Nigeria']);
+  assert.deepEqual(named('the bourgou pastures of the inner Niger delta'), ['Mali']);
+  assert.deepEqual(named('boats on the River Niger'), []);
+  assert.deepEqual(named('fuel from the Niger-Benin pipelines'), ['Benin', 'Niger']);
+});
+test('Lake Chad and the Gulf of Aden name their regions only', () => {
+  assert.deepEqual(named('fishing permits in the Lake Chad Basin'), ['Lake Chad Basin']);
+  assert.deepEqual(named('Diffa in Niger and Lac in Chad'), ['Chad', 'Niger']);
+  assert.deepEqual(named('smuggled across the Gulf of Aden'), ['Gulf of Aden']);
+  assert.deepEqual(named('a member of a Gulf royal family'), ['Gulf states']);
+});
+test('a group name never names a place, and a region never stands for its countries', () => {
+  assert.deepEqual(named('JNIM and IS Sahel tax miners in Mali'), ['Mali']);
+  assert.deepEqual(named('Islamic State West Africa Province taxes fishers'), []);
+  assert.deepEqual(named('drones used in the Sahel'), ['Sahel']);
+});
+test('accents, apostrophes and case fold to one place', () => {
+  for (const t of ['Ménaka', 'Menaka', 'MENAKA']) assert.deepEqual(named(t), ['Mali'], t);
+  for (const t of ["Côte d'Ivoire", "Cote d'Ivoire", 'Côte d’Ivoire', 'Ivory Coast']) assert.deepEqual(named(t), ["Côte d'Ivoire"], t);
+});
+test('whole words only', () => {
+  assert.deepEqual(named('Somalia'), ['Somalia']);
+  assert.deepEqual(named('South Sudan'), []);
+  assert.deepEqual(named('Central African Republic'), []);
+});
+test('the live statements', () => {
+  for (const id of ['R050', 'R188', 'R325']) assert.equal(named(rec(id).t).includes('Niger'), false, id);
+  assert.ok(named(rec('R050').t).includes('Nigeria'));
+  assert.deepEqual(named(rec('R358').t).filter(p => p === 'Mali' || p === 'Nigeria'), ['Mali']);
+  assert.equal(named(rec('R037').t).includes('Chad'), false);
+  assert.deepEqual(named(rec('R014').t), ['Burkina Faso', 'Mali', 'Niger']);
+});
+test('the three border places', () => {
+  assert.deepEqual(hubPlace(hub('lakechad')), { countries: [], region: 'Lake Chad Basin', border: false });
+  assert.deepEqual(hubPlace(hub('aden')), { countries: [], region: 'Gulf of Aden', border: false });
+  assert.deepEqual(hubPlace(hub('paga')), { countries: ['Ghana', 'Burkina Faso'], region: null, border: true });
+  assert.deepEqual(hubPlace(hub('bamako')), { countries: ['Mali'], region: null, border: false });
+});
+test('a place not yet reviewed may not name a second country', () => {
+  const second = h => named(h.n + '. ' + h.d).filter(p => p in COUNTRIES && !hubPlace(h).countries.includes(p));
+  for (const h of D.hubs) if (!REVIEWED_HUBS.includes(h.id)) assert.deepEqual(second(h), [], h.id + ': add it to HUB_PLACES or REVIEWED_HUBS');
+  assert.deepEqual(second({ id: 'newx', n: 'Kulungugu', cc: 'Ghana', d: 'Cattle cross into Togo here.' }), ['Togo']);
+  assert.deepEqual(REVIEWED_HUBS.slice().sort(), D.hubs.map(h => h.id).sort());
+});
+test('every country a statement names is on the list', () => {
+  const all = fold(D.records.map(r => r.t).join(' \n '));
+  const listed = new Set(N.flatMap(e => [e.place, ...e.words]).map(fold));
+  for (const c of JSON.parse(fs.readFileSync(new URL('../fixtures/countries.json', import.meta.url)))) {
+    if (new RegExp('(?<![\\p{L}\\p{N}])' + fold(c).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![\\p{L}\\p{N}])', 'u').test(all)) assert.ok(listed.has(fold(c)), c);
+  }
+});
