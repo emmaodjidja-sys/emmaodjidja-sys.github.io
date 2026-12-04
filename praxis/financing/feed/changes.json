@@ -1,0 +1,2885 @@
+[
+  {
+    "version": "2026-12-04.2",
+    "previous": "2026-12-04",
+    "date": "2026-12-04",
+    "note": null,
+    "summary": {
+      "records": {
+        "total": 467,
+        "added": 0,
+        "changed": 1,
+        "withdrawn": 0
+      },
+      "sources": {
+        "total": 182,
+        "added": 0,
+        "changed": 0,
+        "removed": 0
+      },
+      "group_methods": {
+        "total": 127,
+        "added": 0,
+        "changed": 0,
+        "removed": 0
+      },
+      "places": {
+        "total": 33,
+        "added": 0,
+        "changed": 1,
+        "removed": 0
+      },
+      "movements": {
+        "total": 27,
+        "added": 0,
+        "changed": 0,
+        "removed": 0
+      },
+      "gaps": {
+        "total": 13,
+        "added": 0,
+        "changed": 0,
+        "removed": 0
+      }
+    },
+    "records": {
+      "added": [],
+      "changed": [
+        {
+          "id": "R238",
+          "source": "rsis26",
+          "fields": {
+            "statement": {
+              "old": "Members of the Malaysian cell paid RM500 a year. Touch 'n Go and bKash were used to collect its funds, which were reportedly sent on to IS networks in Syria and Bangladesh.",
+              "new": "Members of the Malaysian cell paid RM500 a year. Touch 'n Go and bKash were used to collect its funds, which were reportedly sent on to IS networks in Syria and Bangladesh. The 36 arrests of June 2025 were made across Selangor and Johor."
+            }
+          }
+        }
+      ],
+      "withdrawn": []
+    },
+    "sources": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    },
+    "group_methods": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    },
+    "places": {
+      "added": [],
+      "changed": [
+        {
+          "id": "kl",
+          "fields": {
+            "name": {
+              "old": "Malaysia",
+              "new": "Selangor and Johor"
+            },
+            "lat": {
+              "old": 3.14,
+              "new": 2.7
+            },
+            "lon": {
+              "old": 101.69,
+              "new": 102.4
+            },
+            "description": {
+              "old": "A cell funded by membership fees; 36 arrests in June 2025.",
+              "new": "A cell funded by membership fees; 36 arrests across the two states in June 2025."
+            }
+          }
+        }
+      ],
+      "removed": []
+    },
+    "movements": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    },
+    "gaps": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    }
+  },
+  {
+    "version": "2026-12-04",
+    "previous": "2026-12-03.3",
+    "date": "2026-12-04",
+    "note": null,
+    "summary": {
+      "records": {
+        "total": 467,
+        "added": 19,
+        "changed": 0,
+        "withdrawn": 0
+      },
+      "sources": {
+        "total": 182,
+        "added": 13,
+        "changed": 0,
+        "removed": 0
+      },
+      "group_methods": {
+        "total": 127,
+        "added": 2,
+        "changed": 1,
+        "removed": 0
+      },
+      "places": {
+        "total": 33,
+        "added": 0,
+        "changed": 0,
+        "removed": 0
+      },
+      "movements": {
+        "total": 27,
+        "added": 0,
+        "changed": 0,
+        "removed": 0
+      },
+      "gaps": {
+        "total": 13,
+        "added": 0,
+        "changed": 0,
+        "removed": 0
+      }
+    },
+    "records": {
+      "added": [
+        "R449",
+        "R450",
+        "R451",
+        "R452",
+        "R453",
+        "R454",
+        "R455",
+        "R456",
+        "R457",
+        "R458",
+        "R459",
+        "R460",
+        "R461",
+        "R462",
+        "R463",
+        "R464",
+        "R465",
+        "R466",
+        "R467"
+      ],
+      "changed": [],
+      "withdrawn": []
+    },
+    "sources": {
+      "added": [
+        "doj_awlaki18",
+        "doj_babafemi15",
+        "doj_pham25",
+        "doj_younis11",
+        "scio02",
+        "tjparis26",
+        "tsy_jl2249",
+        "tsy_tg1739",
+        "un_qde088",
+        "un_qde147",
+        "un_qdi268",
+        "un_qdi292",
+        "un_qdi294_295"
+      ],
+      "changed": [],
+      "removed": []
+    },
+    "group_methods": {
+      "added": [
+        "ttp:ch_hawala",
+        "isil:toll"
+      ],
+      "changed": [
+        {
+          "id": "etim:gift",
+          "fields": {
+            "evidence": {
+              "old": "screen",
+              "new": "solid"
+            }
+          }
+        }
+      ],
+      "removed": []
+    },
+    "places": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    },
+    "movements": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    },
+    "gaps": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    }
+  },
+  {
+    "version": "2026-12-03.3",
+    "previous": "2026-12-03.2",
+    "date": "2026-12-03",
+    "note": null,
+    "summary": {
+      "records": {
+        "total": 448,
+        "added": 199,
+        "changed": 8,
+        "withdrawn": 0
+      },
+      "sources": {
+        "total": 169,
+        "added": 96,
+        "changed": 3,
+        "removed": 1
+      },
+      "group_methods": {
+        "total": 125,
+        "added": 20,
+        "changed": 25,
+        "removed": 0
+      },
+      "places": {
+        "total": 33,
+        "added": 0,
+        "changed": 0,
+        "removed": 0
+      },
+      "movements": {
+        "total": 27,
+        "added": 1,
+        "changed": 1,
+        "removed": 1
+      },
+      "gaps": {
+        "total": 13,
+        "added": 3,
+        "changed": 2,
+        "removed": 0
+      }
+    },
+    "records": {
+      "added": [
+        "R250",
+        "R251",
+        "R252",
+        "R253",
+        "R254",
+        "R255",
+        "R256",
+        "R257",
+        "R258",
+        "R259",
+        "R260",
+        "R261",
+        "R262",
+        "R263",
+        "R264",
+        "R265",
+        "R266",
+        "R267",
+        "R268",
+        "R269",
+        "R270",
+        "R271",
+        "R272",
+        "R273",
+        "R274",
+        "R275",
+        "R276",
+        "R277",
+        "R278",
+        "R279",
+        "R280",
+        "R281",
+        "R282",
+        "R283",
+        "R284",
+        "R285",
+        "R286",
+        "R287",
+        "R288",
+        "R289",
+        "R290",
+        "R291",
+        "R292",
+        "R293",
+        "R294",
+        "R295",
+        "R296",
+        "R297",
+        "R298",
+        "R299",
+        "R300",
+        "R301",
+        "R302",
+        "R303",
+        "R304",
+        "R305",
+        "R306",
+        "R307",
+        "R308",
+        "R309",
+        "R310",
+        "R311",
+        "R312",
+        "R313",
+        "R314",
+        "R315",
+        "R316",
+        "R317",
+        "R318",
+        "R319",
+        "R320",
+        "R321",
+        "R322",
+        "R323",
+        "R324",
+        "R325",
+        "R326",
+        "R327",
+        "R328",
+        "R329",
+        "R330",
+        "R331",
+        "R332",
+        "R333",
+        "R334",
+        "R335",
+        "R336",
+        "R337",
+        "R338",
+        "R339",
+        "R340",
+        "R341",
+        "R342",
+        "R343",
+        "R344",
+        "R345",
+        "R346",
+        "R347",
+        "R348",
+        "R349",
+        "R350",
+        "R351",
+        "R352",
+        "R353",
+        "R354",
+        "R355",
+        "R356",
+        "R357",
+        "R358",
+        "R359",
+        "R360",
+        "R361",
+        "R362",
+        "R363",
+        "R364",
+        "R365",
+        "R366",
+        "R367",
+        "R368",
+        "R369",
+        "R370",
+        "R371",
+        "R372",
+        "R373",
+        "R374",
+        "R375",
+        "R376",
+        "R377",
+        "R378",
+        "R379",
+        "R380",
+        "R381",
+        "R382",
+        "R383",
+        "R384",
+        "R385",
+        "R386",
+        "R387",
+        "R388",
+        "R389",
+        "R390",
+        "R391",
+        "R392",
+        "R393",
+        "R394",
+        "R395",
+        "R396",
+        "R397",
+        "R398",
+        "R399",
+        "R400",
+        "R401",
+        "R402",
+        "R403",
+        "R404",
+        "R405",
+        "R406",
+        "R407",
+        "R408",
+        "R409",
+        "R410",
+        "R411",
+        "R412",
+        "R413",
+        "R414",
+        "R415",
+        "R416",
+        "R417",
+        "R418",
+        "R419",
+        "R420",
+        "R421",
+        "R422",
+        "R423",
+        "R424",
+        "R425",
+        "R426",
+        "R427",
+        "R428",
+        "R429",
+        "R430",
+        "R431",
+        "R432",
+        "R433",
+        "R434",
+        "R435",
+        "R436",
+        "R437",
+        "R438",
+        "R439",
+        "R440",
+        "R441",
+        "R442",
+        "R443",
+        "R444",
+        "R445",
+        "R446",
+        "R447",
+        "R448"
+      ],
+      "changed": [
+        {
+          "id": "R130",
+          "source": "ofacra260701",
+          "fields": {
+            "statement": {
+              "old": "The United States listed 134 of its wallet addresses on 1 July 2026: 131 on TRON and 3 on Monero. They had received more than $1.4 million since 2023 and sent on more than $880,000.",
+              "new": "On 1 July 2026 the US Treasury added 134 crypto wallet addresses to the group's sanctions entry: 131 on TRON and 3 on Monero. It added no Bitcoin address."
+            },
+            "mechanism": {
+              "old": "raise",
+              "new": "response"
+            },
+            "step": {
+              "old": "take",
+              "new": null
+            },
+            "figure": {
+              "old": "$1.4M",
+              "new": "134 addresses"
+            },
+            "period": {
+              "old": "2023 to Jul 2026",
+              "new": "Jul 2026"
+            },
+            "source": {
+              "old": "chain",
+              "new": "ofacra260701"
+            }
+          }
+        },
+        {
+          "id": "R131",
+          "source": "chain",
+          "fields": {
+            "statement": {
+              "old": "Tether froze the 131 TRON wallets after the listing. Monero addresses cannot be frozen by an issuer.",
+              "new": "Chainalysis says Tether froze the balances on all 131 TRON addresses after the listing."
+            }
+          }
+        },
+        {
+          "id": "R137",
+          "source": "chain",
+          "fields": {
+            "statement": {
+              "old": "Donation addresses run on TRON, Monero and Bitcoin. Several listed wallets sent funds to crypto exchangers based in Syria.",
+              "new": "Chainalysis has collected historical donation addresses for the group on TRON, Monero and Bitcoin. It says several of the listed wallets sent funds to crypto exchangers based in Syria."
+            }
+          }
+        },
+        {
+          "id": "R140",
+          "source": "fatf",
+          "fields": {
+            "statement": {
+              "old": "A 2021 bombing it claimed was paid for with small cash withdrawals and remittances from abroad of 150,000 and 100,000 rupees, about $900 in all.",
+              "new": "A 2021 car bombing claimed on its behalf was allegedly paid for with cash withdrawn from a reactivated dormant account. The key suspect, who owned the vehicle, had also received about $900 in two remittances from abroad and about $3,590 in cash from an associate."
+            },
+            "figure": {
+              "old": "$900",
+              "new": "$900 and $3,590"
+            }
+          }
+        },
+        {
+          "id": "R145",
+          "source": "mt38",
+          "fields": {
+            "statement": {
+              "old": "Its leader ordered purchases of weapons and equipment, with weight on drones.",
+              "new": "Regional states report that its leader ordered purchases of weapons and military equipment, and that the group stressed investing in and developing drones. One state judged it small, militarily inactive and without access to advanced drones."
+            },
+            "caution": {
+              "old": null,
+              "new": "contested"
+            }
+          }
+        },
+        {
+          "id": "R203",
+          "source": "ofacisil22",
+          "fields": {
+            "statement": {
+              "old": "In 2022 the US Treasury said supporters in al-Hol alone had received up to $20,000 a month by hawala, most of it sent from outside Syria or through neighbouring countries such as Türkiye. FinCEN repeated the figure in 2025.",
+              "new": "In 2022 the US Treasury said supporters in al-Hol alone had received up to $20,000 a month by hawala, most of those transfers sent from outside Syria or through neighbouring countries such as Türkiye. FinCEN repeated the figure in 2025."
+            }
+          }
+        },
+        {
+          "id": "R205",
+          "source": "doj_chhipa25",
+          "fields": {
+            "statement": {
+              "old": "A US man raised money online and sent over $185,000 in digital assets through Türkiye to female ISIL members in Syria, to pay for escapes from camps and to support fighters. He was sentenced in May 2025.",
+              "new": "A US man raised money online and collected more by hand, turned it into crypto and sent over $185,000 through Türkiye to female ISIL members in Syria, to pay for escapes from camps and to support fighters. A jury convicted him in December 2024 and he was sentenced in May 2025."
+            },
+            "period": {
+              "old": "2019 to 2022",
+              "new": "Oct 2019 to Oct 2022"
+            },
+            "source": {
+              "old": "ntfra26",
+              "new": "doj_chhipa25"
+            }
+          }
+        },
+        {
+          "id": "R241",
+          "source": "un_qdi437_438",
+          "fields": {
+            "source": {
+              "old": "uk26",
+              "new": "un_qdi437_438"
+            }
+          }
+        }
+      ],
+      "withdrawn": []
+    },
+    "sources": {
+      "added": [
+        "acledttp",
+        "aim24",
+        "ap23",
+        "apgpak19",
+        "benar20",
+        "bfgel24",
+        "billital21",
+        "bpkebbi26",
+        "citizen25",
+        "crss26",
+        "crt24",
+        "ctchorton24",
+        "dalsan23",
+        "dawan26",
+        "dawn1778072",
+        "dawn1797097",
+        "dawn1845482",
+        "doj_attaqi25",
+        "doj_chhipa25",
+        "eastleigh25",
+        "eu_2023_845",
+        "eu_2024_954",
+        "europol26",
+        "fatfchn19",
+        "fmino23",
+        "ghr24",
+        "giababf19",
+        "giabaci23",
+        "giabaml19",
+        "giabane21",
+        "gitocbet",
+        "hiiraan21",
+        "hiiraan23",
+        "ice20",
+        "icg321",
+        "icir24",
+        "irsem138",
+        "iss47",
+        "isslak26",
+        "isswar42",
+        "isswar44",
+        "ldrapr26",
+        "ldraug26",
+        "lefaso21",
+        "lwj25",
+        "malijo26a",
+        "malijo26b",
+        "monitor25",
+        "mt1988_14",
+        "mt1988_15",
+        "mt32",
+        "mt33",
+        "mt34",
+        "news1013900",
+        "nsc_nllkw",
+        "ofacra260701",
+        "olgd25feb",
+        "olgd25mar",
+        "olgd26aug",
+        "olgm25",
+        "pakobs21",
+        "pna25",
+        "rbrot22",
+        "sanaa24",
+        "sapo26",
+        "sipriwp5",
+        "sonna_ag25",
+        "sonna_aml25",
+        "sonna_frc25",
+        "state_jnim24",
+        "stj19",
+        "trib2439334",
+        "tsy_jl0462",
+        "tsy_jl0601",
+        "tsy_jl0673",
+        "tsy_jy0616",
+        "tsy_jy0806",
+        "tsy_jy1066",
+        "tsy_jy1181",
+        "tsy_jy1499",
+        "tsy_jy1659",
+        "tsy_jy2056",
+        "tsy_jy2293",
+        "tsy_sb0084",
+        "tsy_sm0091",
+        "tsy_sm0187",
+        "tsy_sm0373",
+        "tsy_sm1057",
+        "un_qde153_154_157",
+        "un_qdi401",
+        "un_qdi411",
+        "un_qdi436",
+        "un_qdi437_438",
+        "un_qdi439",
+        "unidir25",
+        "wea13"
+      ],
+      "changed": [
+        {
+          "id": "poe24",
+          "fields": {
+            "org": {
+              "old": "UN Panel of Experts on Somalia",
+              "new": "UN Panel of Experts pursuant to resolution 2713 (2023)"
+            }
+          }
+        },
+        {
+          "id": "poe25",
+          "fields": {
+            "org": {
+              "old": "UN Panel of Experts on Somalia",
+              "new": "UN Panel of Experts pursuant to resolution 2713 (2023)"
+            },
+            "date": {
+              "old": "2025-11-20",
+              "new": "2025-11-28"
+            }
+          }
+        },
+        {
+          "id": "poe26",
+          "fields": {
+            "org": {
+              "old": "UN Panel of Experts on Al-Shabaab (resolution 2713)",
+              "new": "UN Panel of Experts pursuant to resolution 2713 (2023)"
+            }
+          }
+        }
+      ],
+      "removed": [
+        {
+          "id": "uk26",
+          "org": "UK Foreign, Commonwealth and Development Office"
+        }
+      ]
+    },
+    "group_methods": {
+      "added": [
+        "ttp:kfr",
+        "ttp:gift",
+        "ttp:drug",
+        "ttp:trade",
+        "etim:net",
+        "etim:tax",
+        "etim:kfr",
+        "etim:biz",
+        "etim:gift",
+        "etim:ch_hawala",
+        "etim:ch_cash",
+        "aqap:drug",
+        "lakurawa:trade",
+        "issom:trade",
+        "jnim:ch_momo",
+        "issahel:ch_cash",
+        "iswap:kfr",
+        "isil:gold",
+        "iskp:net",
+        "issea:net"
+      ],
+      "changed": [
+        {
+          "id": "jnim:tax",
+          "fields": {
+            "newest_evidence_year": {
+              "old": 2025,
+              "new": 2026
+            }
+          }
+        },
+        {
+          "id": "jnim:toll",
+          "fields": {
+            "newest_evidence_year": {
+              "old": 2025,
+              "new": 2026
+            }
+          }
+        },
+        {
+          "id": "jnim:herd",
+          "fields": {
+            "basis": {
+              "old": "UN lists rustling; Clingendael traces the sale into Ghana's markets.",
+              "new": "UN lists rustling; Clingendael and GI-TOC trace the sale into markets in Ghana and Côte d'Ivoire."
+            }
+          }
+        },
+        {
+          "id": "jnim:trade",
+          "fields": {
+            "newest_evidence_year": {
+              "old": 2025,
+              "new": 2026
+            }
+          }
+        },
+        {
+          "id": "jnim:biz",
+          "fields": {
+            "weight": {
+              "old": 1,
+              "new": 2
+            },
+            "weight_label": {
+              "old": "Reported",
+              "new": "Regular source"
+            },
+            "evidence": {
+              "old": "ring",
+              "new": "solid"
+            },
+            "newest_evidence_year": {
+              "old": 2023,
+              "new": 2025
+            },
+            "basis": {
+              "old": "GI-TOC and ACLED, 2023: lends to merchants and invests with banks.",
+              "new": "GI-TOC and ACLED, 2023: lends to merchants and invests with banks. ISS, 2023: capital for cattle traders in northern Côte d'Ivoire. IRSEM, 2026: backs shops, pirogues and money-transfer services in northern Benin."
+            }
+          }
+        },
+        {
+          "id": "jas:net",
+          "fields": {
+            "newest_evidence_year": {
+              "old": 2021,
+              "new": 2022
+            }
+          }
+        },
+        {
+          "id": "lakurawa:herd",
+          "fields": {
+            "weight": {
+              "old": 3,
+              "new": 4
+            },
+            "weight_label": {
+              "old": "Major source",
+              "new": "Main source"
+            },
+            "basis": {
+              "old": "GGA: cattle rustling is its major source of revenue. UN lists rustling.",
+              "new": "GGA: cattle rustling is its major source of revenue; GI-TOC: its most lucrative activity. The UN lists rustling, and police, army and prosecutors' accounts from 2026 describe sales of its cattle."
+            }
+          }
+        },
+        {
+          "id": "lakurawa:kfr",
+          "fields": {
+            "weight": {
+              "old": 2,
+              "new": 3
+            },
+            "weight_label": {
+              "old": "Regular source",
+              "new": "Major source"
+            },
+            "basis": {
+              "old": "GGA: abduction is the penalty for refusing zakat.",
+              "new": "ISS: kidnapping for ransom is now a core revenue stream. GGA: abduction is the penalty for refusing zakat. Nigeria's Sanctions Committee lists ransom."
+            }
+          }
+        },
+        {
+          "id": "shabaab:trade",
+          "fields": {
+            "evidence": {
+              "old": "ring",
+              "new": "solid"
+            },
+            "newest_evidence_year": {
+              "old": 2022,
+              "new": 2025
+            },
+            "basis": {
+              "old": "Older charcoal evidence. The 2025 UN Panel report does not link charcoal to current revenue.",
+              "new": "Charcoal: US Treasury said in 2023 that a supplier was still passing charcoal revenue to the group in 2022, and State's 2024 report still lists charcoal among its sources, but the 2025 UN Panel report does not link charcoal to current revenue. UN, 2025: about a quarter of its operational funds buys arms in Yemen."
+            }
+          }
+        },
+        {
+          "id": "shabaab:gift",
+          "fields": {
+            "basis": {
+              "old": "South Africa's revenue service: one charity case, part of the donations sent by hawala to Somalia and Kenya.",
+              "new": "South Africa's risk assessment of non-profits, by its financial intelligence centre, revenue service and social development department: one suspected case, with no arrest or prosecution, in which part of a charity's donations went by hawala to Somalia and Kenya."
+            }
+          }
+        },
+        {
+          "id": "shabaab:ch_bank",
+          "fields": {
+            "weight": {
+              "old": 2,
+              "new": 3
+            },
+            "weight_label": {
+              "old": "In use",
+              "new": "Main channel"
+            },
+            "basis": {
+              "old": "UN: third-party accounts and accounts opened with bought identities, often emptied before a freeze.",
+              "new": "UN: third-party accounts and accounts opened with bought identities, often emptied before a freeze. Court cases in Mogadishu from 2024 to 2026 put $0.76 million to over $12 million through accounts; Somalia froze more than 3,500 accounts by August 2025."
+            }
+          }
+        },
+        {
+          "id": "aqap:kfr",
+          "fields": {
+            "weight": {
+              "old": 2,
+              "new": 3
+            },
+            "weight_label": {
+              "old": "Regular source",
+              "new": "Major source"
+            },
+            "basis": {
+              "old": "UN.",
+              "new": "UN: its main source of income in 2024. An abduction cell stepped up kidnapping of foreign staff in 2023, and a hostage was killed in 2025 after a ransom was refused."
+            }
+          }
+        },
+        {
+          "id": "aqap:net",
+          "fields": {
+            "basis": {
+              "old": "UN: funded partly by Al-Shabaab and likely AQIM.",
+              "new": "UN: funded partly by Al-Shabaab, whose support states said in late 2025 may have declined, and likely by AQIM."
+            }
+          }
+        },
+        {
+          "id": "aqap:ch_hawala",
+          "fields": {
+            "basis": {
+              "old": "UN: past practice.",
+              "new": "UN: past practice. US Treasury: AQAP held accounts at a Yemeni money exchange from 2013 to 2016."
+            }
+          }
+        },
+        {
+          "id": "isil:gift",
+          "fields": {
+            "basis": {
+              "old": "FATF and US Treasury: camp fundraising; up to $20,000 a month reached al-Hol by hawala in 2022. Al-Hol closed in February 2026.",
+              "new": "FATF and US Treasury: camp fundraising; up to $20,000 a month reached al-Hol by hawala in 2022. Courts in the US, Germany and Sweden convicted online fundraisers in 2025 and 2026; one German couple sent over €120,000. Al-Hol closed in February 2026."
+            }
+          }
+        },
+        {
+          "id": "isil:net",
+          "fields": {
+            "newest_evidence_year": {
+              "old": 2025,
+              "new": 2026
+            }
+          }
+        },
+        {
+          "id": "isil:ch_hawala",
+          "fields": {
+            "basis": {
+              "old": "FATF. US Treasury listed a Türkiye money service that began as a Syrian hawala.",
+              "new": "FATF. US Treasury: hawala offices and money services in Türkiye and Syria moved ISIL funds from 2016 to 2021, and a Türkiye money service that began as a Syrian hawala was listed. A Dutch court: camp money sent by hawala, 2018 to 2020."
+            }
+          }
+        },
+        {
+          "id": "iskp:gift",
+          "fields": {
+            "basis": {
+              "old": "Over $1.4 million received in crypto donations since 2023. UN, early 2025, repeated by US Treasury in 2026: a shift to donations, mostly in crypto.",
+              "new": "Chainalysis: wallets the US listed in July 2026 received over $1.4 million since 2023. UN, early 2025, repeated by US Treasury in 2026: a shift to donations, mostly in crypto."
+            }
+          }
+        },
+        {
+          "id": "ttp:net",
+          "fields": {
+            "newest_evidence_year": {
+              "old": 2024,
+              "new": 2025
+            },
+            "basis": {
+              "old": "UN Monitoring Team, early 2025, repeated by the 1988 team: Taliban support, with one state reporting about $43,000 a month to the leader's family. One FATF case from 2021.",
+              "new": "UN Monitoring Team: Taliban support, with one state reporting payments to the leader of about $50,500 a month in 2023 and to his family of about $43,000 a month in 2024. One state says Al-Qaida pays for its weapons; some say ETIM/TIP helps finance it. One FATF case from 2021, whose financier was convicted."
+            }
+          }
+        },
+        {
+          "id": "ttp:tax",
+          "fields": {
+            "weight": {
+              "old": 3,
+              "new": 4
+            },
+            "weight_label": {
+              "old": "Major source",
+              "new": "Main source"
+            },
+            "basis": {
+              "old": "XCEPT: extortion is its most prominent source; one study.",
+              "new": "XCEPT: extortion is its most prominent source. Pakistan told the APG that most financing cases in Sindh and Khyber Pakhtunkhwa involve extortion and kidnapping; police report rackets run by phone from Afghanistan."
+            }
+          }
+        },
+        {
+          "id": "etim:drug",
+          "fields": {
+            "basis": {
+              "old": "One state's report.",
+              "new": "One state's report in 2025 and one in 2023, possibly the same state. The UN Monitoring Team also lists drug trafficking among its funding sources in Afghanistan."
+            }
+          }
+        },
+        {
+          "id": "etim:trade",
+          "fields": {
+            "basis": {
+              "old": "UN 1988 team: members run businesses in trade, mining and farming.",
+              "new": "UN 1988 team: members run businesses in trade, mining and farming. A 2019 NGO report: it sold equipment stripped from public property in Syria. FATF, 2019: phones exported to an overseas member in a Chinese case."
+            }
+          }
+        },
+        {
+          "id": "etim:gold",
+          "fields": {
+            "evidence": {
+              "old": "screen",
+              "new": "solid"
+            },
+            "basis": {
+              "old": "One state's report. The 1988 team also names mining among its businesses.",
+              "new": "One state's report in 2023 and one in 2025, possibly the same state. The 1988 team says it took up mining in 2024 and names mining among its businesses in 2025."
+            }
+          }
+        },
+        {
+          "id": "ji:gift",
+          "fields": {
+            "evidence": {
+              "old": "ring",
+              "new": "solid"
+            },
+            "newest_evidence_year": {
+              "old": 2021,
+              "new": 2024
+            }
+          }
+        },
+        {
+          "id": "ji:biz",
+          "fields": {
+            "basis": {
+              "old": "Court records: a members' courier firm paid for firearms. Schools are its biggest assets.",
+              "new": "Court records: a members' courier firm handed over company cash to buy firearms. Schools are its biggest assets."
+            }
+          }
+        }
+      ],
+      "removed": []
+    },
+    "places": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    },
+    "movements": {
+      "added": [
+        {
+          "date": "2025-11-28",
+          "statement": "UN Panel of Experts (resolution 2713): IS Somalia makes about $4 million a year. The Panel could not examine how Al-Shabaab raises, moves or stores money this period.",
+          "source": "poe25",
+          "grade": "A",
+          "group_methods": [
+            "issom:tax",
+            "shabaab:tax"
+          ]
+        }
+      ],
+      "changed": [
+        {
+          "key": "2026-10-23|poe26",
+          "fields": {
+            "statement": {
+              "old": "UN Panel on Somalia: Al-Shabaab's revenue is falling and it has raised collection targets by about 30%. No mobile money transaction had been reported as suspicious.",
+              "new": "UN Panel of Experts (resolution 2713): Al-Shabaab's revenue is falling and it has raised collection targets by about 30%. No mobile money transaction had been reported as suspicious."
+            }
+          }
+        }
+      ],
+      "removed": [
+        {
+          "date": "2025-11-20",
+          "statement": "UN Panel on Somalia: IS Somalia makes about $4 million a year. The Panel could not examine how Al-Shabaab raises, moves or stores money this period.",
+          "source": "poe25",
+          "grade": "A",
+          "group_methods": [
+            "issom:tax",
+            "shabaab:tax"
+          ]
+        }
+      ]
+    },
+    "gaps": {
+      "added": [
+        {
+          "title": "The UN and the US government disagree on whether ETIM/TIP is still active.",
+          "detail": "Reports by the UN's two monitoring teams from 2023 to 2026, mostly on the word of one or a few states, describe its activity and money in Afghanistan and Syria. The US State Department's Country Reports on Terrorism 2024 say there is no credible evidence that ETIM is an active organisation, and that the United States has not seen clear and convincing evidence that it still exists. Even so, it stays on the US Treasury's sanctions list.",
+          "group_methods": [
+            "etim:drug",
+            "etim:gold",
+            "etim:trade",
+            "etim:net",
+            "etim:tax",
+            "etim:kfr",
+            "etim:biz",
+            "etim:gift",
+            "etim:ch_hawala",
+            "etim:ch_cash"
+          ]
+        },
+        {
+          "title": "Courts and financial intelligence units in the Sahel and coastal states record very few terrorist-financing cases, and the units name no group.",
+          "detail": "Côte d'Ivoire's unit received 3 terrorist-financing reports in 2024 and 1 in 2025. Togo's received 2 in 2025, worth 65.2 million CFA, and its 2024 report has no terrorist-financing line. Senegal's received 24 of 928 in 2024. Mali had no terrorist-financing conviction by 2019 and could not trace the origin of 24.1 million CFA it seized; Burkina Faso had none at GIABA's 2018 visit. Niger's 17 related convictions from 2016 to 2019 are the exception.",
+          "group_methods": [
+            "jnim:ch_cash",
+            "jnim:ch_momo"
+          ]
+        },
+        {
+          "title": "A name on a Sahel freeze list is not evidence of money.",
+          "detail": "Mali's orders listing JNIM's leaders give no grounds and identify no assets. In May and June 2026 Mali added 14 people to its list, among them a doctor, a university professor, a journalist and an activist, on grounds such as 'open support to JNIM and the FLA' and 'apology for terrorism'. None of the published grounds alleges financing, and FIDH calls this a grave misuse of a tool designed for terrorist-financing flows. Burkina Faso's November 2024 list of 113 people includes, the state daily Sidwaya reports, a former head of state, former ministers and journalists.",
+          "group_methods": []
+        }
+      ],
+      "changed": [
+        {
+          "title": "Abu Sayyaf and Ansaru have no financing statement in the last two UN Monitoring Team reports.",
+          "fields": {
+            "detail": {
+              "old": "TTP's money is now described by the UN's Taliban sanctions team and one field study. Asia is still the thin half of this edition.",
+              "new": "TTP's money is now described by both UN monitoring teams, FATF and its Asia/Pacific body, the US State Department, three research bodies and police cases reported in Pakistan's press. Asia is still the thin half of this edition."
+            }
+          }
+        },
+        {
+          "title": "Lakurawa's allegiance is disputed.",
+          "fields": {
+            "detail": {
+              "old": "The UN Monitoring Team describes it as a group within IS Sahel that reportedly pledged allegiance. A 2026 field study finds no credible evidence of that, links it to Al-Qaida and JNIM, and records cash and cattle sent to its founder in Mali.",
+              "new": "The UN Monitoring Team describes it as a group within IS Sahel that reportedly pledged allegiance. A 2026 field study finds no credible evidence of that, links it to Al-Qaida and JNIM, and records cash and cattle sent to its founder in Mali. The US State Department calls it possibly associated with IS Sahel. Nigeria's own agencies differ: the Sanctions Committee's 2025 listing calls it a faction of JNIM, while 2026 charges brought by the Department of State Services, as reported by the press, call it Islamic State Sahel Province. ISS finds it independent of JNIM, though in contact with jihadists in Mali, and sees no evidence of an IS link. One source told ISS its fighters had pledged allegiance to the overall commander of Boko Haram (JAS); the unverified video that source shared shows only armed fighters travelling by boat toward Lakurawa's stronghold."
+            }
+          }
+        }
+      ],
+      "removed": []
+    }
+  },
+  {
+    "version": "2026-12-03.2",
+    "previous": "2026-12-03",
+    "date": "2026-12-03",
+    "note": null,
+    "summary": {
+      "records": {
+        "total": 249,
+        "added": 0,
+        "changed": 41,
+        "withdrawn": 0
+      },
+      "sources": {
+        "total": 74,
+        "added": 1,
+        "changed": 3,
+        "removed": 0
+      },
+      "group_methods": {
+        "total": 105,
+        "added": 0,
+        "changed": 12,
+        "removed": 0
+      },
+      "places": {
+        "total": 33,
+        "added": 0,
+        "changed": 3,
+        "removed": 0
+      },
+      "movements": {
+        "total": 27,
+        "added": 0,
+        "changed": 4,
+        "removed": 0
+      },
+      "gaps": {
+        "total": 10,
+        "added": 1,
+        "changed": 3,
+        "removed": 1
+      }
+    },
+    "records": {
+      "added": [],
+      "changed": [
+        {
+          "id": "R036",
+          "source": "tnh",
+          "fields": {
+            "statement": {
+              "old": "A press investigation, drawn from interviews with fishers, traders and former members, puts ISWAP's tax take at about $191 million a year from levies on fishers, farmers, traders and migrant workers.",
+              "new": "A press investigation, drawn from interviews with fishers, traders and former members, conservatively puts ISWAP's tax take at more than $191 million a year, largely from fishers and livestock owners on the Lake Chad islands."
+            },
+            "figure": {
+              "old": "$191M a year",
+              "new": "$191M+ a year"
+            },
+            "headline": {
+              "old": {
+                "value": 191000000,
+                "figure": "$191M",
+                "label": "ISWAP's yearly tax take, by a press estimate"
+              },
+              "new": {
+                "value": 191000000,
+                "figure": "$191M+",
+                "label": "ISWAP's yearly tax take, by a press estimate"
+              }
+            }
+          }
+        },
+        {
+          "id": "R108",
+          "source": "fatf",
+          "fields": {
+            "statement": {
+              "old": "Mozambican authorities put its income from ruby mining at about $30 million, a figure FATF repeats. ACLED calls it likely significantly exaggerated.",
+              "new": "FATF gives an estimate, naming no source, that it made about $30 million from ruby mining alone. ACLED calls the figure likely significantly exaggerated."
+            },
+            "headline": {
+              "old": {
+                "value": 30000000,
+                "figure": "$30M",
+                "label": "IS Mozambique's ruby income, as claimed by Mozambican authorities"
+              },
+              "new": {
+                "value": 30000000,
+                "figure": "$30M",
+                "label": "IS Mozambique's ruby income, an estimate FATF gives without a source"
+              }
+            }
+          }
+        },
+        {
+          "id": "R124",
+          "source": "fatf",
+          "fields": {
+            "statement": {
+              "old": "Up to 2025, online campaigns for families in al-Hol and al-Roj camps raised from twenty to tens of thousands of dollars each, moved by hawala.",
+              "new": "FATF, relaying a 2022 TRM Labs study cited by the UN, says online campaigns for ISIL families in Syrian camps raised from twenty to tens of thousands of dollars each, taking many kinds of crypto. Some networks sent funds to al-Hol by hawala."
+            },
+            "period": {
+              "old": "to 2025",
+              "new": "2019 to 2022"
+            },
+            "evidence_year": {
+              "old": 2025,
+              "new": 2022
+            },
+            "caution": {
+              "old": null,
+              "new": "old"
+            }
+          }
+        },
+        {
+          "id": "R141",
+          "source": "fatf",
+          "fields": {
+            "statement": {
+              "old": "Its finances run through a central financial manager.",
+              "new": "Pakistan told FATF that the group has a central financial manager."
+            },
+            "period": {
+              "old": "to 2026",
+              "new": "to 2025"
+            }
+          }
+        },
+        {
+          "id": "R156",
+          "source": "ntfra26",
+          "fields": {
+            "statement": {
+              "old": "US Treasury puts its income at over $100 million a year, from extortion of citizens and businesses and from affiliated businesspeople. No year or method is given.",
+              "new": "US Treasury puts its income at over $100 million a year, from extortion of citizens and businesses and from contributions by affiliated businesspeople in Somalia. No method is given, and Treasury has given about the same figure since 2022."
+            },
+            "period": {
+              "old": "to 2026",
+              "new": "2024 to 2025"
+            },
+            "evidence_year": {
+              "old": 2026,
+              "new": 2025
+            }
+          }
+        },
+        {
+          "id": "R163",
+          "source": "poe26",
+          "fields": {
+            "statement": {
+              "old": "Money in accounts linked to the group buys land. In November 2025 a Mogadishu court convicted a woman whose five accounts and five phone numbers had moved $2.17 million, and confiscated eight plots.",
+              "new": "Money from accounts linked to the group has bought land. In November 2025 a Mogadishu court convicted a woman and confiscated eight plots; the Attorney General's office said $2.17 million had passed through five accounts and five phone numbers linked to the group."
+            }
+          }
+        },
+        {
+          "id": "R165",
+          "source": "poe26",
+          "fields": {
+            "statement": {
+              "old": "Somalia's financial intelligence unit had received no suspicious transaction report on mobile money, despite its wide use in the country.",
+              "new": "The UN Panel was told that Somalia's financial intelligence unit had received no suspicious transaction report on mobile money, despite its wide use in the country."
+            }
+          }
+        },
+        {
+          "id": "R167",
+          "source": "ofacas24",
+          "fields": {
+            "statement": {
+              "old": "The United States listed a Dubai trading group with branches in Kenya, Uganda and Cyprus that raised and laundered millions of dollars for the group, partly through investment projects and a Kenyan bus company.",
+              "new": "The United States listed a network of 16 people and firms, built around a Dubai trading group with branches in Kenya, Uganda and Cyprus, that raised and laundered millions of dollars for the group, partly through investment projects and a Kenyan bus company."
+            }
+          }
+        },
+        {
+          "id": "R173",
+          "source": "ntfra26",
+          "fields": {
+            "statement": {
+              "old": "US Treasury: the Somalia, DR Congo and West Africa branches each raise hundreds of thousands of dollars a month through extortion.",
+              "new": "US Treasury says African branches such as those in Somalia, DR Congo and West Africa raise hundreds of thousands of dollars a month through extortion. The 2024 fact sheet it cites gives no monthly rate; a 2023 Treasury release gave one for IS Somalia alone."
+            },
+            "period": {
+              "old": "to 2026",
+              "new": "2024 to 2025"
+            },
+            "evidence_year": {
+              "old": 2026,
+              "new": 2025
+            },
+            "caution": {
+              "old": null,
+              "new": "contested"
+            }
+          }
+        },
+        {
+          "id": "R174",
+          "source": "iss26",
+          "fields": {
+            "statement": {
+              "old": "A finance department accounts for spoils. The group keeps one third and the fighters in the attack share the rest. The department has outlasted the loss of leaders.",
+              "new": "Sources with knowledge of its finances, ex-fighters among them, told ISS that a finance department accounts for spoils: the group keeps one third and those in the attack share the rest. ISS says the department helps it withstand the loss of leaders."
+            }
+          }
+        },
+        {
+          "id": "R176",
+          "source": "iss26",
+          "fields": {
+            "statement": {
+              "old": "Islamic State money reaches it through Dubai to Kano or N'Djamena by currency exchange networks. Local couriers take the cash on to island hideouts in Lake Chad.",
+              "new": "Ex-fighters told ISS that Islamic State money reaches it through Dubai to Kano or N'Djamena by currency exchange networks, and local couriers take the cash on to island hideouts in Lake Chad."
+            }
+          }
+        },
+        {
+          "id": "R178",
+          "source": "mt35",
+          "fields": {
+            "statement": {
+              "old": "Collects zakat of 4 to 5 cows in every 120 and charges herders ₦5,000 to 30,000 a herd for grazing land, adjusted to its need for funds. Stolen livestock is sold in local markets.",
+              "new": "Is reported to collect zakat of 4 to 5 cows in every 120 and to charge herders ₦5,000 to 30,000 a herd of cattle for grazing land, adjusted to its need for funds. In the Lake Chad Basin some stolen livestock is sold in local markets."
+            }
+          }
+        },
+        {
+          "id": "R179",
+          "source": "mt35",
+          "fields": {
+            "statement": {
+              "old": "Sells scrap metal: about ₦450,000 a ton for iron and ₦650,000 for aluminium.",
+              "new": "Is reported to have started selling scrap metal: about ₦450,000 a ton for iron and ₦650,000 for aluminium."
+            }
+          }
+        },
+        {
+          "id": "R184",
+          "source": "gga",
+          "fields": {
+            "statement": {
+              "old": "In February 2026 it demanded ₦100 million from communities in Kebbi and Sokoto before clerics could hold Ramadan tafsir. They paid ₦50 million, about $36,000, in March.",
+              "new": "In February 2026 it demanded ₦100 million from communities in Ngaski, Kebbi State, before clerics could hold Ramadan tafsir, and sent a similar demand to Sokoto. After talks, communities in the two states paid ₦50 million in all, about $36,000, on 12 March."
+            }
+          }
+        },
+        {
+          "id": "R185",
+          "source": "gga",
+          "fields": {
+            "statement": {
+              "old": "Cattle rustling is its major source of revenue. It keeps about 1,000 head in Sokoto State, a herd small enough to flee with.",
+              "new": "Cattle rustling is its major source of revenue. It reportedly holds about 1,000 head in Sokoto State, a limit insiders say it keeps so that a large herd does not slow an escape."
+            }
+          }
+        },
+        {
+          "id": "R187",
+          "source": "gga",
+          "fields": {
+            "statement": {
+              "old": "Before Ramadan 2026 its north-west leader sent ₦112 million, about $83,000, and 1,351 cattle to the founder in Mali.",
+              "new": "Before Ramadan 2026 its north-west leader reportedly sent ₦112 million, about $83,000, and 1,351 cattle to Mali, from that region alone."
+            }
+          }
+        },
+        {
+          "id": "R188",
+          "source": "gga",
+          "fields": {
+            "statement": {
+              "old": "A commander was moved from Sokoto to Niger State for under-reporting revenue to the leadership in Mali, and remittances rose after. It has so far kept out of gold mining in Kebbe, returning gold its fighters seized.",
+              "new": "People familiar with the group say a commander was forced to move from Sokoto to Niger State after being accused of under-reporting revenue to the leadership in Mali, and that remittances have risen markedly since. It has so far kept out of gold mining in Kebbe; in February 2026 fighters were ordered to hand back gold they had seized."
+            }
+          }
+        },
+        {
+          "id": "R190",
+          "source": "wea11",
+          "fields": {
+            "statement": {
+              "old": "Bus companies on the Niamey to Gao road pay it about 500,000 CFA francs a month, or 1.2 million a quarter, to use the road.",
+              "new": "Sources told GI-TOC that bus companies on the Niamey to Gao road typically pay it about 500,000 CFA francs a month, or 1.2 million a quarter, to use the road."
+            }
+          }
+        },
+        {
+          "id": "R192",
+          "source": "wea11",
+          "fields": {
+            "statement": {
+              "old": "Taxes communities for access to Benin's W National Park and collects zakat there.",
+              "new": "Taxes communities for access to Benin's W National Park and collects zakat there, though GI-TOC calls the evidence from Benin largely anecdotal."
+            }
+          }
+        },
+        {
+          "id": "R195",
+          "source": "mali23",
+          "fields": {
+            "statement": {
+              "old": "Moved from zakat to contributions for the war against IS Sahel, scaled to each community's size and wealth. Local leaders are made personally liable for collection; some who refused fled.",
+              "new": "Multiple sources told the UN Panel it now presents its collections as contributions to the war against IS Sahel, where before it spoke of zakat. Amounts are scaled to each community's size and wealth, and local leaders are made personally liable; some who refused the role were forced to flee."
+            }
+          }
+        },
+        {
+          "id": "R196",
+          "source": "mali23",
+          "fields": {
+            "statement": {
+              "old": "The UN Panel put the income of armed groups, peace-deal signatories among them, from guarding artisanal gold sites in Mali at $36 million to $41.5 million a year. It could not split the sum between groups.",
+              "new": "The UN Panel estimated, from the value of the gold produced, that peace-deal signatory groups and terrorist groups together could earn $36 million to $41.5 million a year from guarding artisanal gold sites in northern Mali. It could not split the sum between groups."
+            }
+          }
+        },
+        {
+          "id": "R199",
+          "source": "gitocjnim",
+          "fields": {
+            "statement": {
+              "old": "Often lets villages collect zakat themselves and retrieves it later. Fighters from each ethnic group collect from their own communities.",
+              "new": "Often lets villages collect zakat themselves and retrieves it later. After tensions in mixed areas of Mopti and Timbuktu, it decided that fighters from each ethnic group collect from their own communities."
+            }
+          }
+        },
+        {
+          "id": "R200",
+          "source": "unodcdrug",
+          "fields": {
+            "statement": {
+              "old": "UNODC finds limited evidence that violent extremist groups take part in drug trafficking. They gain indirectly, through zakat imposed on traffickers and taxes on convoys.",
+              "new": "UNODC finds limited evidence that violent extremist groups take part in drug trafficking, which does not rule it out. They are likely to gain indirectly, through zakat paid by traffickers and taxes on convoys crossing their areas."
+            }
+          }
+        },
+        {
+          "id": "R201",
+          "source": "mt35",
+          "fields": {
+            "statement": {
+              "old": "Its cash reserves in Iraq and Syria fell to about $10 million. Regional offices held about $2 million, and affiliates were told to fund themselves.",
+              "new": "Its cash reserves in Iraq and Syria were estimated to have fallen to about $10 million. Some regional offices reportedly held about $2 million, and affiliates were told to fund themselves."
+            }
+          }
+        },
+        {
+          "id": "R203",
+          "source": "ofacisil22",
+          "fields": {
+            "statement": {
+              "old": "Supporters in al-Hol alone received up to $20,000 a month by hawala, most of it sent from outside Syria or through Türkiye.",
+              "new": "In 2022 the US Treasury said supporters in al-Hol alone had received up to $20,000 a month by hawala, most of it sent from outside Syria or through neighbouring countries such as Türkiye. FinCEN repeated the figure in 2025."
+            },
+            "period": {
+              "old": "to 2025",
+              "new": "to May 2022"
+            },
+            "evidence_year": {
+              "old": 2025,
+              "new": 2022
+            },
+            "caution": {
+              "old": null,
+              "new": "old"
+            },
+            "source": {
+              "old": "fincen",
+              "new": "ofacisil22"
+            }
+          }
+        },
+        {
+          "id": "R204",
+          "source": "leadig",
+          "fields": {
+            "statement": {
+              "old": "Al-Hol closed in February 2026 after the Syrian government took over the north-east. Up to 20,000 residents left; where most went is unknown.",
+              "new": "Al-Hol closed in February 2026 after the Syrian government took over the north-east. Up to 20,000 residents left; where most went is unknown, though the US Defense Intelligence Agency says most stayed in Syria."
+            }
+          }
+        },
+        {
+          "id": "R205",
+          "source": "ntfra26",
+          "fields": {
+            "statement": {
+              "old": "A US man raised money online for women held in Syrian camps, turned it into digital assets and sent over $185,000 through Türkiye, partly to pay for escapes. He was sentenced in May 2025.",
+              "new": "A US man raised money online and sent over $185,000 in digital assets through Türkiye to female ISIL members in Syria, to pay for escapes from camps and to support fighters. He was sentenced in May 2025."
+            }
+          }
+        },
+        {
+          "id": "R212",
+          "source": "sentry",
+          "fields": {
+            "statement": {
+              "old": "The Sentry estimates it could make $1 million to $1.6 million a year from gold sites around Manguredjipa alone, from the revenue shares other armed groups take.",
+              "new": "The Sentry estimates, by analogy with the revenue shares other armed groups take from gold, that it could make $1 million to $1.6 million a year from gold sites around Manguredjipa alone."
+            }
+          }
+        },
+        {
+          "id": "R214",
+          "source": "acledism",
+          "fields": {
+            "statement": {
+              "old": "Received over $50,000 in October 2026 for a South African man taken from a hunting camp in Niassa. Much of it was paid in crypto, the sum being too large for mobile money.",
+              "new": "Received over $50,000 in October 2026 for a South African man taken from a hunting camp in Niassa. Local sources say much of it was paid in crypto, the sum being too large for mobile money."
+            }
+          }
+        },
+        {
+          "id": "R216",
+          "source": "acledism",
+          "fields": {
+            "statement": {
+              "old": "Leans more on artisanal mining, kidnapping and road extortion as outside money falls. It holds gold and gemstone areas in Meluco and Ancuabe.",
+              "new": "Leans more on artisanal mining, kidnapping and road extortion as outside money falls. In the six months to October 2026 it took control of gold and gemstone areas in Meluco and Ancuabe on raids to extort miners and buyers, though it is not established there."
+            }
+          }
+        },
+        {
+          "id": "R218",
+          "source": "yemen25",
+          "fields": {
+            "statement": {
+              "old": "Runs funding campaigns on social media and collects donations through digital wallets and cryptocurrency.",
+              "new": "Uses social media for appeals. A confidential source told the UN Panel it has started funding campaigns; donations are collected in digital wallets and cryptocurrency."
+            }
+          }
+        },
+        {
+          "id": "R220",
+          "source": "yemen25",
+          "fields": {
+            "statement": {
+              "old": "Arms trafficking and smuggling grew, with the Houthis as the main suppliers and in control of smuggling with Al-Shabaab and AQAP.",
+              "new": "Arms trafficking and smuggling grew, with the Houthis as the main suppliers and in control of smuggling with Al-Shabaab and AQAP. The Panel does not say what AQAP earns from it."
+            },
+            "mechanism": {
+              "old": "raise",
+              "new": "move"
+            },
+            "step": {
+              "old": "take",
+              "new": null
+            }
+          }
+        },
+        {
+          "id": "R221",
+          "source": "mt35",
+          "fields": {
+            "statement": {
+              "old": "The Taliban give it space and financial support. One state reports the leader's family receives 3 million afghanis, about $43,000, a month.",
+              "new": "The Taliban gave it logistical and operational space and financial support. One state reported that its leader's family received 3 million afghanis, about $43,000, a month."
+            },
+            "period": {
+              "old": "2025",
+              "new": "2024"
+            },
+            "evidence_year": {
+              "old": 2025,
+              "new": 2024
+            },
+            "source": {
+              "old": "mt1988",
+              "new": "mt35"
+            }
+          }
+        },
+        {
+          "id": "R223",
+          "source": "xttp",
+          "fields": {
+            "statement": {
+              "old": "A Central Finance Committee administers half of all revenue, receives daily reports and monthly audits from regional committees and reports to the emir each quarter. Regions request the rest.",
+              "new": "Under its 2018 financial code, a Central Finance Committee administers half of all revenue and regions must request the rest. Regional finance teams report daily to regional committees, which send monthly audits to the central committee; it reports to the emir each quarter."
+            }
+          }
+        },
+        {
+          "id": "R226",
+          "source": "mt35",
+          "fields": {
+            "statement": {
+              "old": "Reports suggest it leans more and more on international donations, overseen by the al-Siddiq office.",
+              "new": "Shifted from kidnapping and extortion to fundraising through donations, mostly in cryptocurrency, and received funding through the al-Siddiq office. US Treasury repeated the finding in 2026."
+            },
+            "period": {
+              "old": "to 2026",
+              "new": "2024"
+            },
+            "evidence_year": {
+              "old": 2026,
+              "new": 2024
+            },
+            "source": {
+              "old": "ntfra26",
+              "new": "mt35"
+            }
+          }
+        },
+        {
+          "id": "R229",
+          "source": "ppatk23",
+          "fields": {
+            "statement": {
+              "old": "A courier company owned by members was run as a financial pillar. Five payments of company cash, Rp260 million in all, bought firearms.",
+              "new": "A courier company owned by members was run as a financial pillar. Five payments of company cash, Rp260 million in all, were handed over to buy firearms."
+            }
+          }
+        },
+        {
+          "id": "R232",
+          "source": "rsis26",
+          "fields": {
+            "statement": {
+              "old": "Since the disbandment, police have traced its assets and funding. Charities and schools linked to it in Palu have been shut without evidence of illegal activity.",
+              "new": "A police roadmap launched in 2025 for the reintegration of former members includes tracking the group's assets. Charities and schools linked to it in Palu have reportedly been shut since the disbandment, without evidence of illegal activity."
+            }
+          }
+        },
+        {
+          "id": "R233",
+          "source": "rsis26",
+          "fields": {
+            "statement": {
+              "old": "Pro-IS charities in Indonesia still raise money online for supporters' families. The Anfiqu Centre raised IDR 211 million, about SGD 16,500, from January to September 2025.",
+              "new": "Pro-IS charities in Indonesia still raise money online, most of it for supporters' families. The Anfiqu Centre raised IDR 211 million, about SGD 16,500, from January to September 2025; by its own account 73.5% went to a mosque and boarding school and 15% to families of pro-IS individuals."
+            }
+          }
+        },
+        {
+          "id": "R238",
+          "source": "rsis26",
+          "fields": {
+            "statement": {
+              "old": "The Malaysian cell collected its RM500 yearly fees through Touch 'n Go and bKash, then sent money on to IS networks in Syria and Bangladesh.",
+              "new": "Members of the Malaysian cell paid RM500 a year. Touch 'n Go and bKash were used to collect its funds, which were reportedly sent on to IS networks in Syria and Bangladesh."
+            }
+          }
+        },
+        {
+          "id": "R241",
+          "source": "uk26",
+          "fields": {
+            "period": {
+              "old": "to 2026",
+              "new": "undated (listed Mar 2026)"
+            }
+          }
+        },
+        {
+          "id": "R244",
+          "source": "sars24",
+          "fields": {
+            "statement": {
+              "old": "South Africa's revenue service records a local charity infiltrated by a sympathiser of the group who collected its donations. Part of the money was kept from the charity's leaders and sent by hawala to like-minded people in Somalia and Kenya.",
+              "new": "South Africa's risk assessment of non-profits describes a suspected case, with no arrest or prosecution: a local charity infiltrated by a sympathiser of the group who collected its donations. Part of the money was kept from the charity's leaders and sent by hawala to like-minded people in Somalia and Kenya."
+            }
+          }
+        }
+      ],
+      "withdrawn": []
+    },
+    "sources": {
+      "added": [
+        "ofacisil22"
+      ],
+      "changed": [
+        {
+          "id": "ofacbh",
+          "fields": {
+            "title": {
+              "old": "Treasury Sanctions Six Individuals for Raising Funds in the United Arab Emirates to Support Boko Haram",
+              "new": "Treasury Sanctions Six Individuals for Raising funds in the United Arab Emirates to Support Nigeria's Boko Haram Terrorist Group"
+            }
+          }
+        },
+        {
+          "id": "poe26",
+          "fields": {
+            "org": {
+              "old": "UN Panel of Experts on Somalia",
+              "new": "UN Panel of Experts on Al-Shabaab (resolution 2713)"
+            }
+          }
+        },
+        {
+          "id": "sars24",
+          "fields": {
+            "org": {
+              "old": "South African Revenue Service",
+              "new": "South Africa's Financial Intelligence Centre, SARS and Department of Social Development (published by SARS)"
+            }
+          }
+        }
+      ],
+      "removed": []
+    },
+    "group_methods": {
+      "added": [],
+      "changed": [
+        {
+          "id": "issahel:tax",
+          "fields": {
+            "basis": {
+              "old": "GI-TOC: yearly levies on Ménaka's villages and herders, and zakat for access to W National Park.",
+              "new": "GI-TOC: yearly levies on Ménaka's villages and herders; levies for access to Benin's W National Park, and zakat there."
+            }
+          }
+        },
+        {
+          "id": "issahel:gold",
+          "fields": {
+            "basis": {
+              "old": "FATF and GI-TOC: taxes miners and holds mines around Talataye and Ansongo.",
+              "new": "FATF and GI-TOC: taxes miners and controls access to mines around Talataye and Ansongo."
+            }
+          }
+        },
+        {
+          "id": "issahel:trade",
+          "fields": {
+            "basis": {
+              "old": "Conflict Armament Research: sells some captured weapons, mostly for gold.",
+              "new": "Conflict Armament Research: field work suggests that jihadist groups in Liptako-Gourma, which it does not name, sometimes sell captured weapons, mostly for gold."
+            }
+          }
+        },
+        {
+          "id": "jas:net",
+          "fields": {
+            "basis": {
+              "old": "One UAE case: $782,000 sent from Dubai, convicted in 2021.",
+              "new": "One UAE case: $782,000 sent from Dubai to Boko Haram, with no faction named. ISS links the network to ISWAP."
+            }
+          }
+        },
+        {
+          "id": "adf:net",
+          "fields": {
+            "basis": {
+              "old": "UN: Islamic State support declined; some cash through South Africa. The Sentry: channels shrank from late 2024.",
+              "new": "UN: Islamic State support declined. FATF: some cash through South Africa. The Sentry: channels shrank from late 2024."
+            }
+          }
+        },
+        {
+          "id": "ism:gold",
+          "fields": {
+            "basis": {
+              "old": "ACLED: mining is now one of its main sources as outside money falls; it holds gold and gem areas in Meluco and Ancuabe.",
+              "new": "ACLED: it leans more on mining as outside money falls, and on raids in 2026 took control of gold and gem areas in Meluco and Ancuabe, though it is not established there."
+            }
+          }
+        },
+        {
+          "id": "ism:ch_momo",
+          "fields": {
+            "precedent": {
+              "old": "None measured. Mozambique told mobile money providers in 2023 to file regular suspicious transaction reports. ACLED notes that tighter controls would cost liquidity, remittances and aid delivery.",
+              "new": "None measured. Mozambique told mobile money providers by late 2023 to file regular suspicious transaction reports. ACLED notes that tighter controls would cost liquidity, remittances and aid delivery."
+            }
+          }
+        },
+        {
+          "id": "ism:ch_crypto",
+          "fields": {
+            "weight": {
+              "old": 2,
+              "new": 1
+            },
+            "weight_label": {
+              "old": "In use",
+              "new": "Reported"
+            },
+            "basis": {
+              "old": "ACLED: a ransom of over $50,000 paid largely in crypto in October 2026.",
+              "new": "ACLED, on local sources: one ransom of over $50,000 paid largely in crypto in October 2026. Roadblock extortion and ransoms for Mozambicans still go by mobile money."
+            }
+          }
+        },
+        {
+          "id": "isil:gift",
+          "fields": {
+            "basis": {
+              "old": "FATF and FinCEN: camp fundraising, up to $20,000 a month into al-Hol before it closed.",
+              "new": "FATF and US Treasury: camp fundraising; up to $20,000 a month reached al-Hol by hawala in 2022. Al-Hol closed in February 2026."
+            }
+          }
+        },
+        {
+          "id": "isil:ch_crypto",
+          "fields": {
+            "basis": {
+              "old": "US Treasury: a Syria-based crypto money service and a $185,000 case through Türkiye.",
+              "new": "US Treasury: a Syria-based money service, Bitcoin Xchange, which APG names as a crypto exchange in Idlib; and a $185,000 case through Türkiye."
+            }
+          }
+        },
+        {
+          "id": "iskp:gift",
+          "fields": {
+            "basis": {
+              "old": "Over $1.4 million received in crypto donations since 2023. US Treasury: growing reliance on donations.",
+              "new": "Over $1.4 million received in crypto donations since 2023. UN, early 2025, repeated by US Treasury in 2026: a shift to donations, mostly in crypto."
+            }
+          }
+        },
+        {
+          "id": "ttp:net",
+          "fields": {
+            "newest_evidence_year": {
+              "old": 2025,
+              "new": 2024
+            },
+            "basis": {
+              "old": "UN 1988 team: Taliban support, with one state reporting about $43,000 a month to the leader's family. One FATF case from 2021.",
+              "new": "UN Monitoring Team, early 2025, repeated by the 1988 team: Taliban support, with one state reporting about $43,000 a month to the leader's family. One FATF case from 2021."
+            }
+          }
+        }
+      ],
+      "removed": []
+    },
+    "places": {
+      "added": [],
+      "changed": [
+        {
+          "id": "gao",
+          "fields": {
+            "description": {
+              "old": "Cocaine transit; passage is taxed. IS Sahel charges buses on the Niamey road and holds gold mines around Talataye and Ansongo.",
+              "new": "Cocaine transit; passage is taxed. IS Sahel charges buses on the Niamey road and controls access to gold mines around Talataye and Ansongo."
+            }
+          }
+        },
+        {
+          "id": "mog",
+          "fields": {
+            "description": {
+              "old": "Bakara, Suuq Bacaad and Xamar Weyne markets. Monthly take fell to $5 to 9 million in 2026. Its courts convict holders of accounts that move the group's money.",
+              "new": "Bakara, Suuq Bacaad and Xamar Weyne markets. Monthly take fell to $5 to 9 million in 2026. In 2025 a court there convicted a woman over accounts that moved the group's money."
+            }
+          }
+        },
+        {
+          "id": "meluco",
+          "fields": {
+            "description": {
+              "old": "Forced payments from gold and gem miners. By late 2026 it holds gold and gem areas in Meluco and Ancuabe.",
+              "new": "Forced payments from gold and gem miners. In mid 2026 it took control of gold and gem areas in Meluco and Ancuabe on raids, though it is not established there."
+            }
+          }
+        }
+      ],
+      "removed": []
+    },
+    "movements": {
+      "added": [],
+      "changed": [
+        {
+          "key": "2026-11-26|acledism",
+          "fields": {
+            "statement": {
+              "old": "ACLED: IS Mozambique leans on mining, ransom and road extortion as outside money falls. One ransom of over $50,000 was paid largely in crypto.",
+              "new": "ACLED: IS Mozambique leans on mining, ransom and road extortion as outside money falls. One ransom of over $50,000 was, local sources say, paid largely in crypto."
+            }
+          }
+        },
+        {
+          "key": "2026-11-12|iss26",
+          "fields": {
+            "statement": {
+              "old": "ISS: ISWAP's finance department keeps a third of all spoils and pays some fighters salaries. Islamic State money arrives through Dubai and Kano.",
+              "new": "ISS: sources including ex-fighters say ISWAP keeps a third of all spoils and Islamic State money arrives through Dubai and Kano or N'Djamena. The group pays some fighters salaries."
+            }
+          }
+        },
+        {
+          "key": "2026-03|ntfra26",
+          "fields": {
+            "statement": {
+              "old": "US Treasury's 2026 risk assessment: Al-Shabaab makes over $100 million a year, and Islamic State's African branches each raise hundreds of thousands of dollars a month.",
+              "new": "US Treasury's 2026 risk assessment: Al-Shabaab makes over $100 million a year, and African branches such as those in Somalia, DR Congo and West Africa raise hundreds of thousands of dollars a month."
+            }
+          }
+        },
+        {
+          "key": "2025-12-08|mt1988",
+          "fields": {
+            "statement": {
+              "old": "UN 1988 Monitoring Team, 16th report: the Taliban give TTP financial support, and ETIM runs businesses to raise funds.",
+              "new": "UN 1988 Monitoring Team, 16th report: repeats that the Taliban give TTP financial support, and says ETIM members reportedly run businesses to raise funds."
+            }
+          }
+        }
+      ],
+      "removed": []
+    },
+    "gaps": {
+      "added": [
+        {
+          "title": "IS Sahel's only estimate of total income cannot be traced.",
+          "detail": "FinCEN writes that it could make up to $6 million a year from spoils of war and cites a Treasury fact sheet that gives no figure. The 37th and 38th UN Monitoring Team reports say nothing on its money beyond the taxes and cattle rustling of Lakurawa, which the 37th counts as part of it.",
+          "group_methods": [
+            "issahel:tax"
+          ]
+        }
+      ],
+      "changed": [
+        {
+          "title": "Al-Shabaab's income has no firm figure after 2023.",
+          "fields": {
+            "detail": {
+              "old": "Estimates since run from over $100 million a year (US Treasury, 2026) to more than $200 million (one state, to the UN in 2025). The UN Panel's 2026 report finds revenue falling and targets raised by about 30%, and gives no total.",
+              "new": "Estimates since run from over $100 million a year (a US Treasury line used since 2022 and repeated in 2026) to possibly more than $200 million (one state, to the UN in 2025). The UN Panel's 2026 report finds revenue falling and targets raised by about 30%, and gives no total."
+            }
+          }
+        },
+        {
+          "title": "Somalia's financial intelligence unit has no report of suspicious mobile money.",
+          "fields": {
+            "detail": {
+              "old": "The UN Panel found none filed in 2026, despite mobile money's wide use in Somalia. Frozen accounts were often already empty.",
+              "new": "The UN Panel was told in 2026 that none had been filed, despite mobile money's wide use in Somalia. Frozen accounts were often already empty."
+            }
+          }
+        },
+        {
+          "title": "The $30 million from rubies in Mozambique is disputed.",
+          "fields": {
+            "detail": {
+              "old": "The figure comes from Mozambican authorities and is repeated by FATF. ACLED calls it likely significantly exaggerated; by late 2026 it reports the group holding gold and gem areas, with no income figure.",
+              "new": "FATF gives it as an estimate and names no source. ACLED, whose only source for it is that FATF page, calls it likely significantly exaggerated. By late 2026 ACLED reports the group raiding gold and gem areas in Meluco and Ancuabe to extort miners and buyers, with no income figure."
+            }
+          }
+        }
+      ],
+      "removed": [
+        {
+          "title": "IS Sahel's only income figure cannot be traced.",
+          "detail": "FinCEN writes that it could make up to $6 million a year from spoils of war and cites a Treasury fact sheet that gives no figure. The last two UN Monitoring Team reports say nothing on its money beyond the taxes and cattle rustling of Lakurawa, which the UN counts as part of it.",
+          "group_methods": [
+            "issahel:tax"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "version": "2026-12-03",
+    "previous": null,
+    "date": "2026-12-03",
+    "note": null,
+    "summary": {
+      "records": {
+        "total": 249,
+        "added": 249,
+        "changed": 0,
+        "withdrawn": 0
+      },
+      "sources": {
+        "total": 73,
+        "added": 73,
+        "changed": 0,
+        "removed": 0
+      },
+      "group_methods": {
+        "total": 105,
+        "added": 105,
+        "changed": 0,
+        "removed": 0
+      },
+      "places": {
+        "total": 33,
+        "added": 33,
+        "changed": 0,
+        "removed": 0
+      },
+      "movements": {
+        "total": 27,
+        "added": 27,
+        "changed": 0,
+        "removed": 0
+      },
+      "gaps": {
+        "total": 10,
+        "added": 10,
+        "changed": 0,
+        "removed": 0
+      }
+    },
+    "records": {
+      "added": [
+        "R001",
+        "R002",
+        "R003",
+        "R004",
+        "R005",
+        "R006",
+        "R007",
+        "R008",
+        "R009",
+        "R010",
+        "R011",
+        "R012",
+        "R013",
+        "R014",
+        "R015",
+        "R016",
+        "R017",
+        "R018",
+        "R019",
+        "R020",
+        "R021",
+        "R022",
+        "R023",
+        "R024",
+        "R025",
+        "R026",
+        "R027",
+        "R028",
+        "R029",
+        "R030",
+        "R031",
+        "R032",
+        "R033",
+        "R034",
+        "R035",
+        "R036",
+        "R037",
+        "R038",
+        "R039",
+        "R040",
+        "R041",
+        "R042",
+        "R043",
+        "R044",
+        "R045",
+        "R046",
+        "R047",
+        "R048",
+        "R049",
+        "R050",
+        "R051",
+        "R052",
+        "R053",
+        "R054",
+        "R055",
+        "R056",
+        "R057",
+        "R058",
+        "R059",
+        "R060",
+        "R061",
+        "R062",
+        "R063",
+        "R064",
+        "R065",
+        "R066",
+        "R067",
+        "R068",
+        "R069",
+        "R070",
+        "R071",
+        "R072",
+        "R073",
+        "R074",
+        "R075",
+        "R076",
+        "R077",
+        "R078",
+        "R079",
+        "R080",
+        "R081",
+        "R082",
+        "R083",
+        "R084",
+        "R085",
+        "R086",
+        "R087",
+        "R088",
+        "R089",
+        "R090",
+        "R091",
+        "R092",
+        "R093",
+        "R094",
+        "R095",
+        "R096",
+        "R097",
+        "R098",
+        "R099",
+        "R100",
+        "R101",
+        "R102",
+        "R103",
+        "R104",
+        "R105",
+        "R106",
+        "R107",
+        "R108",
+        "R109",
+        "R110",
+        "R111",
+        "R112",
+        "R113",
+        "R114",
+        "R115",
+        "R116",
+        "R117",
+        "R118",
+        "R119",
+        "R120",
+        "R121",
+        "R122",
+        "R123",
+        "R124",
+        "R125",
+        "R126",
+        "R127",
+        "R128",
+        "R129",
+        "R130",
+        "R131",
+        "R132",
+        "R133",
+        "R134",
+        "R135",
+        "R136",
+        "R137",
+        "R138",
+        "R139",
+        "R140",
+        "R141",
+        "R142",
+        "R143",
+        "R144",
+        "R145",
+        "R146",
+        "R147",
+        "R148",
+        "R149",
+        "R150",
+        "R151",
+        "R152",
+        "R153",
+        "R154",
+        "R155",
+        "R156",
+        "R157",
+        "R158",
+        "R159",
+        "R160",
+        "R161",
+        "R162",
+        "R163",
+        "R164",
+        "R165",
+        "R166",
+        "R167",
+        "R168",
+        "R169",
+        "R170",
+        "R171",
+        "R172",
+        "R173",
+        "R174",
+        "R175",
+        "R176",
+        "R177",
+        "R178",
+        "R179",
+        "R180",
+        "R181",
+        "R182",
+        "R183",
+        "R184",
+        "R185",
+        "R186",
+        "R187",
+        "R188",
+        "R189",
+        "R190",
+        "R191",
+        "R192",
+        "R193",
+        "R194",
+        "R195",
+        "R196",
+        "R197",
+        "R198",
+        "R199",
+        "R200",
+        "R201",
+        "R202",
+        "R203",
+        "R204",
+        "R205",
+        "R206",
+        "R207",
+        "R208",
+        "R209",
+        "R210",
+        "R211",
+        "R212",
+        "R213",
+        "R214",
+        "R215",
+        "R216",
+        "R217",
+        "R218",
+        "R219",
+        "R220",
+        "R221",
+        "R222",
+        "R223",
+        "R224",
+        "R225",
+        "R226",
+        "R227",
+        "R228",
+        "R229",
+        "R230",
+        "R231",
+        "R232",
+        "R233",
+        "R234",
+        "R235",
+        "R236",
+        "R237",
+        "R238",
+        "R239",
+        "R240",
+        "R241",
+        "R242",
+        "R243",
+        "R244",
+        "R245",
+        "R246",
+        "R247",
+        "R248",
+        "R249"
+      ],
+      "changed": [],
+      "withdrawn": []
+    },
+    "sources": {
+      "added": [
+        "acled",
+        "acledism",
+        "adfm1",
+        "adfm2",
+        "adfm3",
+        "adfm4",
+        "adfm5",
+        "amlc",
+        "apg25",
+        "av",
+        "bancomoc",
+        "bfban",
+        "bow",
+        "car25",
+        "chain",
+        "cink",
+        "cling",
+        "coke",
+        "ctcdavis",
+        "fatf",
+        "fincen",
+        "frc25",
+        "gcerf",
+        "gga",
+        "ghgold",
+        "gitocjnim",
+        "gmog",
+        "goe26",
+        "goldbod",
+        "hiraal18",
+        "icg201",
+        "ipac96",
+        "isisfs",
+        "iss",
+        "iss26",
+        "issiswap24",
+        "jp",
+        "leadig",
+        "mali23",
+        "mt1988",
+        "mt35",
+        "mt36",
+        "mt37",
+        "mt38",
+        "nmft",
+        "ntfra26",
+        "ofac26",
+        "ofacadf24",
+        "ofacas22",
+        "ofacas24",
+        "ofacbh",
+        "ofacsom",
+        "poe24",
+        "poe25",
+        "poe26",
+        "ppatk22",
+        "ppatk23",
+        "rsis26",
+        "rusi",
+        "sars24",
+        "sbm",
+        "sbmn",
+        "sentry",
+        "tnh",
+        "uca",
+        "uguide",
+        "uk26",
+        "unicri",
+        "unodcdrug",
+        "wea11",
+        "xcept",
+        "xttp",
+        "yemen25"
+      ],
+      "changed": [],
+      "removed": []
+    },
+    "group_methods": {
+      "added": [
+        "jnim:tax",
+        "jnim:toll",
+        "jnim:kfr",
+        "jnim:gold",
+        "jnim:herd",
+        "jnim:trade",
+        "jnim:net",
+        "jnim:drug",
+        "jnim:ch_cash",
+        "jnim:biz",
+        "issahel:tax",
+        "issahel:toll",
+        "issahel:kfr",
+        "issahel:gold",
+        "issahel:herd",
+        "issahel:drug",
+        "issahel:trade",
+        "iswap:tax",
+        "iswap:herd",
+        "iswap:gift",
+        "iswap:net",
+        "iswap:ch_hawala",
+        "iswap:ch_bank",
+        "iswap:ch_crypto",
+        "jas:kfr",
+        "jas:herd",
+        "jas:trade",
+        "jas:net",
+        "jas:tax",
+        "jas:ch_hawala",
+        "lakurawa:tax",
+        "lakurawa:herd",
+        "lakurawa:kfr",
+        "lakurawa:net",
+        "shabaab:tax",
+        "shabaab:toll",
+        "shabaab:herd",
+        "shabaab:trade",
+        "shabaab:biz",
+        "shabaab:gift",
+        "shabaab:net",
+        "shabaab:ch_momo",
+        "shabaab:ch_bank",
+        "issom:tax",
+        "issom:gold",
+        "issom:kfr",
+        "issom:biz",
+        "issom:net",
+        "issom:ch_hawala",
+        "issom:ch_crypto",
+        "issom:ch_cash",
+        "adf:tax",
+        "adf:trade",
+        "adf:gold",
+        "adf:kfr",
+        "adf:net",
+        "adf:ch_momo",
+        "adf:ch_crypto",
+        "adf:ch_cash",
+        "adf:ch_bank",
+        "ism:kfr",
+        "ism:toll",
+        "ism:gold",
+        "ism:biz",
+        "ism:net",
+        "ism:ch_momo",
+        "ism:ch_hawala",
+        "ism:ch_cash",
+        "ism:ch_crypto",
+        "aqap:trade",
+        "aqap:kfr",
+        "aqap:tax",
+        "aqap:toll",
+        "aqap:biz",
+        "aqap:net",
+        "aqap:gift",
+        "aqap:ch_crypto",
+        "aqap:ch_hawala",
+        "isil:tax",
+        "isil:gift",
+        "isil:biz",
+        "isil:net",
+        "isil:trade",
+        "isil:ch_cash",
+        "isil:ch_hawala",
+        "isil:ch_crypto",
+        "iskp:gift",
+        "iskp:kfr",
+        "iskp:tax",
+        "iskp:ch_crypto",
+        "iskp:ch_hawala",
+        "iskp:ch_cash",
+        "ttp:net",
+        "ttp:ch_cash",
+        "ttp:tax",
+        "etim:drug",
+        "etim:trade",
+        "etim:gold",
+        "ji:gift",
+        "ji:biz",
+        "ji:ch_bank",
+        "issea:gift",
+        "issea:ch_bank",
+        "issea:ch_crypto",
+        "issea:ch_momo"
+      ],
+      "changed": [],
+      "removed": []
+    },
+    "places": {
+      "added": [
+        "bamako",
+        "kayes",
+        "gao",
+        "menaka",
+        "swbf",
+        "hamile",
+        "bawku",
+        "cink",
+        "ngold",
+        "paga",
+        "lakechad",
+        "kano",
+        "diffa",
+        "ngoshe",
+        "sokoto",
+        "mog",
+        "lshab",
+        "bosaso",
+        "aden",
+        "yemen",
+        "irumu",
+        "n380",
+        "meluco",
+        "jnb",
+        "iraq",
+        "alhol",
+        "nafg",
+        "kabul",
+        "dushanbe",
+        "badakh",
+        "java",
+        "kl",
+        "mindanao"
+      ],
+      "changed": [],
+      "removed": []
+    },
+    "movements": {
+      "added": [
+        {
+          "date": "2026-11-26",
+          "statement": "ACLED: IS Mozambique leans on mining, ransom and road extortion as outside money falls. One ransom of over $50,000 was paid largely in crypto.",
+          "source": "acledism",
+          "grade": "B",
+          "group_methods": [
+            "ism:gold",
+            "ism:ch_crypto"
+          ]
+        },
+        {
+          "date": "2026-11-13",
+          "statement": "GI-TOC publishes The business of war. Gold, kidnapping and protection rackets are named as the centre of armed-group income in the central Sahel.",
+          "source": "bow",
+          "grade": "B",
+          "group_methods": [
+            "jnim:gold",
+            "jnim:kfr",
+            "issahel:tax"
+          ]
+        },
+        {
+          "date": "2026-11-12",
+          "statement": "ISS: ISWAP's finance department keeps a third of all spoils and pays some fighters salaries. Islamic State money arrives through Dubai and Kano.",
+          "source": "iss26",
+          "grade": "B",
+          "group_methods": [
+            "iswap:ch_hawala"
+          ]
+        },
+        {
+          "date": "2026-10-31",
+          "statement": "Ghana's GoldBod announces a programme to move informal small-scale miners into licensed cooperatives within six months.",
+          "source": "goldbod",
+          "grade": "C",
+          "group_methods": [
+            "jnim:gold"
+          ]
+        },
+        {
+          "date": "2026-10-27",
+          "statement": "The Sentry estimates ADF's gold income around Manguredjipa at $1 million to $1.6 million a year.",
+          "source": "sentry",
+          "grade": "B",
+          "group_methods": [
+            "adf:gold"
+          ]
+        },
+        {
+          "date": "2026-10-23",
+          "statement": "UN Panel on Somalia: Al-Shabaab's revenue is falling and it has raised collection targets by about 30%. No mobile money transaction had been reported as suspicious.",
+          "source": "poe26",
+          "grade": "A",
+          "group_methods": [
+            "shabaab:tax",
+            "shabaab:ch_momo",
+            "shabaab:ch_bank"
+          ]
+        },
+        {
+          "date": "2026-10",
+          "statement": "UNICRI issues guidelines for civil society on terrorism and criminal economies in West Africa. They are silent on drugs and on informants.",
+          "source": "uguide",
+          "grade": "A",
+          "group_methods": [
+            "jnim:herd",
+            "jas:kfr"
+          ]
+        },
+        {
+          "date": "2026-08-27",
+          "statement": "SBM Intelligence: 7,825 people abducted in Nigeria in a year. One Boko Haram faction took about 90% of the ransom recorded.",
+          "source": "sbmn",
+          "grade": "B",
+          "group_methods": [
+            "jas:kfr"
+          ]
+        },
+        {
+          "date": "2026-08",
+          "statement": "GI-TOC: IS Sahel holds the Ménaka cocaine corridors alone since late 2023.",
+          "source": "coke",
+          "grade": "B",
+          "group_methods": [
+            "issahel:drug"
+          ]
+        },
+        {
+          "date": "2026-08-10",
+          "statement": "UN Monitoring Team, 38th report. The $50 million ransom financed JNIM's April offensive and was shared across the Al-Qaida network. Al-Shabaab's take in Mogadishu fell by about half.",
+          "source": "mt38",
+          "grade": "A",
+          "group_methods": [
+            "jnim:kfr",
+            "aqap:net",
+            "shabaab:tax"
+          ]
+        },
+        {
+          "date": "2026-07-01",
+          "statement": "The United States lists 134 ISIL-K wallet addresses. Tether freezes the 131 on TRON.",
+          "source": "chain",
+          "grade": "B",
+          "group_methods": [
+            "iskp:gift",
+            "iskp:ch_crypto"
+          ]
+        },
+        {
+          "date": "2026-06-22",
+          "statement": "The United States lists a Nigeria-based facilitator who moved money for ISWAP, with three bureaux de change, and a Syria-based crypto money service used by ISIL.",
+          "source": "ofac26",
+          "grade": "A",
+          "group_methods": [
+            "iswap:ch_hawala",
+            "isil:ch_crypto"
+          ]
+        },
+        {
+          "date": "2026-06-11",
+          "statement": "UN Group of Experts on DR Congo: Islamic State money to ADF declined and it widened taxation, with tokens as receipts.",
+          "source": "goe26",
+          "grade": "A",
+          "group_methods": [
+            "adf:tax",
+            "adf:net"
+          ]
+        },
+        {
+          "date": "2026-05-26",
+          "statement": "Burkina Faso's suspension of all livestock exports, in force since 8 May, stops legal sales to Ghana and Côte d'Ivoire.",
+          "source": "bfban",
+          "grade": "C",
+          "group_methods": [
+            "jnim:herd"
+          ]
+        },
+        {
+          "date": "2026-05-19",
+          "statement": "No Money for Terror, Paris. Ministers name financing from territorial control as a major risk and ask for regulated finance to return to affected areas. The statement gives communities and civil society no role.",
+          "source": "nmft",
+          "grade": "A",
+          "group_methods": [
+            "jnim:tax",
+            "ism:ch_momo"
+          ]
+        },
+        {
+          "date": "2026-05",
+          "statement": "GCERF publishes The Shadow of Galamsey, with the gold price finding for Mali.",
+          "source": "gcerf",
+          "grade": "B",
+          "group_methods": [
+            "jnim:gold"
+          ]
+        },
+        {
+          "date": "2026-05",
+          "statement": "Good Governance Africa's field study of Lakurawa: cattle rustling is its major revenue, and cash and cattle go to its founder in Mali.",
+          "source": "gga",
+          "grade": "B",
+          "group_methods": [
+            "lakurawa:herd",
+            "lakurawa:net"
+          ]
+        },
+        {
+          "date": "2026-04",
+          "statement": "UNICRI, Dangerous Liaisons: terrorist groups in West Africa lean less on drug and human trafficking than is assumed.",
+          "source": "unicri",
+          "grade": "A",
+          "group_methods": [
+            "jnim:drug"
+          ]
+        },
+        {
+          "date": "2026-02-04",
+          "statement": "UN Monitoring Team, 37th report. Kidnapping of foreigners by JNIM nearly doubled; a single ransom of about $50 million is reported.",
+          "source": "mt37",
+          "grade": "A",
+          "group_methods": [
+            "jnim:kfr"
+          ]
+        },
+        {
+          "date": "2026-03",
+          "statement": "US Treasury's 2026 risk assessment: Al-Shabaab makes over $100 million a year, and Islamic State's African branches each raise hundreds of thousands of dollars a month.",
+          "source": "ntfra26",
+          "grade": "A",
+          "group_methods": [
+            "shabaab:tax",
+            "issom:tax"
+          ]
+        },
+        {
+          "date": "2026-02",
+          "statement": "Al-Hol camp in Syria closes.",
+          "source": "leadig",
+          "grade": "A",
+          "group_methods": [
+            "isil:gift"
+          ]
+        },
+        {
+          "date": "2026-01-22",
+          "statement": "ACLED: IS Mozambique's kidnappings for ransom quadrupled in 2025, paid by mobile money.",
+          "source": "acled",
+          "grade": "B",
+          "group_methods": [
+            "ism:kfr",
+            "ism:ch_momo"
+          ]
+        },
+        {
+          "date": "2025-12-08",
+          "statement": "UN 1988 Monitoring Team, 16th report: the Taliban give TTP financial support, and ETIM runs businesses to raise funds.",
+          "source": "mt1988",
+          "grade": "A",
+          "group_methods": [
+            "ttp:net",
+            "etim:trade"
+          ]
+        },
+        {
+          "date": "2025-12",
+          "statement": "GI-TOC: 60 to 70% of northern Ghana's gold goes to Burkinabe traders.",
+          "source": "ghgold",
+          "grade": "B",
+          "group_methods": [
+            "jnim:gold"
+          ]
+        },
+        {
+          "date": "2025-11-20",
+          "statement": "UN Panel on Somalia: IS Somalia makes about $4 million a year. The Panel could not examine how Al-Shabaab raises, moves or stores money this period.",
+          "source": "poe25",
+          "grade": "A",
+          "group_methods": [
+            "issom:tax",
+            "shabaab:tax"
+          ]
+        },
+        {
+          "date": "2025-09",
+          "statement": "Iraq breaks up an ISIL financial network reaching Côte d'Ivoire, Madagascar and Togo.",
+          "source": "mt37",
+          "grade": "A",
+          "group_methods": [
+            "isil:net"
+          ]
+        },
+        {
+          "date": "2025-07-08",
+          "statement": "FATF publishes its first comprehensive update on terrorist financing risks in ten years.",
+          "source": "fatf",
+          "grade": "A",
+          "group_methods": [
+            "adf:trade",
+            "iskp:gift"
+          ]
+        }
+      ],
+      "changed": [],
+      "removed": []
+    },
+    "gaps": {
+      "added": [
+        {
+          "title": "No programme has measured its effect on an armed group's income.",
+          "detail": "Every lever in this tracker is a design to test. The nearest case is Cinkassé, where sales rose after reform and no revenue estimate exists.",
+          "group_methods": [
+            "jnim:herd"
+          ]
+        },
+        {
+          "title": "IS Sahel's only income figure cannot be traced.",
+          "detail": "FinCEN writes that it could make up to $6 million a year from spoils of war and cites a Treasury fact sheet that gives no figure. The last two UN Monitoring Team reports say nothing on its money beyond the taxes and cattle rustling of Lakurawa, which the UN counts as part of it.",
+          "group_methods": [
+            "issahel:tax"
+          ]
+        },
+        {
+          "title": "Al-Shabaab's income has no firm figure after 2023.",
+          "detail": "Estimates since run from over $100 million a year (US Treasury, 2026) to more than $200 million (one state, to the UN in 2025). The UN Panel's 2026 report finds revenue falling and targets raised by about 30%, and gives no total.",
+          "group_methods": [
+            "shabaab:tax"
+          ]
+        },
+        {
+          "title": "Somalia's financial intelligence unit has no report of suspicious mobile money.",
+          "detail": "The UN Panel found none filed in 2026, despite mobile money's wide use in Somalia. Frozen accounts were often already empty.",
+          "group_methods": [
+            "shabaab:ch_momo"
+          ]
+        },
+        {
+          "title": "ISWAP's income is estimated at anything from $42 million to $191 million a year.",
+          "detail": "The low figure annualises a 2022 UN estimate of permit income that FATF repeats; the high one is a press estimate drawn from interviews with fishers, traders and former members.",
+          "group_methods": [
+            "iswap:tax"
+          ]
+        },
+        {
+          "title": "The $30 million from rubies in Mozambique is disputed.",
+          "detail": "The figure comes from Mozambican authorities and is repeated by FATF. ACLED calls it likely significantly exaggerated; by late 2026 it reports the group holding gold and gem areas, with no income figure.",
+          "group_methods": [
+            "ism:gold"
+          ]
+        },
+        {
+          "title": "Nobody has traced northern Ghana's gold to an armed group.",
+          "detail": "GI-TOC found the trading networks opaque. A baseline in the border districts would be the first measurement.",
+          "group_methods": [
+            "jnim:gold"
+          ]
+        },
+        {
+          "title": "Abu Sayyaf and Ansaru have no financing statement in the last two UN Monitoring Team reports.",
+          "detail": "TTP's money is now described by the UN's Taliban sanctions team and one field study. Asia is still the thin half of this edition.",
+          "group_methods": [
+            "ttp:tax"
+          ]
+        },
+        {
+          "title": "Lakurawa's allegiance is disputed.",
+          "detail": "The UN Monitoring Team describes it as a group within IS Sahel that reportedly pledged allegiance. A 2026 field study finds no credible evidence of that, links it to Al-Qaida and JNIM, and records cash and cattle sent to its founder in Mali.",
+          "group_methods": [
+            "lakurawa:net"
+          ]
+        },
+        {
+          "title": "States gave the UN no information on aid diversion or trafficking in persons.",
+          "detail": "Noted in the 38th report.",
+          "group_methods": []
+        }
+      ],
+      "changed": [],
+      "removed": []
+    }
+  }
+]

@@ -1,0 +1,61 @@
+{
+  "version": "2026-12-04.2",
+  "previous": "2026-12-04",
+  "published": "2026-12-04",
+  "edition": "2026-12-01",
+  "format": 1,
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "cite": "PRAXIS. Terrorism Financing Tracker, edition of 1 December 2026, version 2026-12-04.2. https://www.emmanuelneneodjidja.org/praxis/financing/",
+  "home": "https://www.emmanuelneneodjidja.org/praxis/financing/",
+  "counts": {
+    "records": 467,
+    "withdrawn": 0,
+    "sources": 182,
+    "sources_cited": 177,
+    "groups": 16,
+    "methods": 17,
+    "group_methods": 127,
+    "places": 33,
+    "tied_to_place": 97,
+    "movements": 27,
+    "flows": 30,
+    "gaps": 13
+  },
+  "files": {
+    "tracker.json": {
+      "sha256": "a20daaad5de2c79741a0e584a7d15d060a1b21bdfcbd488b927dfeb56646c9ce",
+      "bytes": 557163
+    },
+    "versions/2026-12-04.2.json": {
+      "sha256": "a20daaad5de2c79741a0e584a7d15d060a1b21bdfcbd488b927dfeb56646c9ce",
+      "bytes": 557163
+    },
+    "changes.json": {
+      "sha256": "d69ae1fd8688e87f802dd06e5a9becde6d7308b71a3091754aace0bb0eede556",
+      "bytes": 96649
+    },
+    "records.csv": {
+      "sha256": "ebb9a61ce3f19c28fe90ccaba51c594904dfc11ae954497a604c3f911345c43f",
+      "bytes": 208204
+    },
+    "schema.json": {
+      "sha256": "0a2b4b255d826ad166897e88a8f3a2878bfb87729f24dcdf06af49ffd9ee00a1",
+      "bytes": 30171
+    },
+    "guide.md": {
+      "sha256": "7eb1b2f68a63a9583f1d73408cba83bcc1493b7e230215e5eebe0f36ca4a19af",
+      "bytes": 23443
+    }
+  },
+  "links": {
+    "tracker": "https://www.emmanuelneneodjidja.org/praxis/financing/feed/tracker.json",
+    "version_file": "https://www.emmanuelneneodjidja.org/praxis/financing/feed/versions/2026-12-04.2.json",
+    "changes": "https://www.emmanuelneneodjidja.org/praxis/financing/feed/changes.json",
+    "csv": "https://www.emmanuelneneodjidja.org/praxis/financing/feed/records.csv",
+    "schema": "https://www.emmanuelneneodjidja.org/praxis/financing/feed/schema.json",
+    "guide": "https://www.emmanuelneneodjidja.org/praxis/financing/feed/guide.md",
+    "llms": "https://www.emmanuelneneodjidja.org/praxis/financing/llms.txt",
+    "page": "https://www.emmanuelneneodjidja.org/praxis/financing/"
+  }
+}
