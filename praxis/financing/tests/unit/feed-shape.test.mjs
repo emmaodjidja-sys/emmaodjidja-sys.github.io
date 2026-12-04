@@ -53,6 +53,15 @@ test('every group-method agrees with the page model', () => {
     assert.equal(gm.url, HOME + 'sources/#file/' + gm.id);
   }
 });
+test('precedent and indicator show only from reach 1, as the page does', () => {
+  const X = createModel(data), gm = id => T.group_methods.find(x => x.id === id);
+  assert.equal(gm('jnim:toll').reach, 0);
+  assert.equal(gm('jnim:toll').precedent, null); assert.equal(gm('jnim:toll').indicator, null);
+  const shown = T.group_methods.filter(x => x.reach >= 1 && (X.cellInfo(x.group, x.method).precedent || X.cellInfo(x.group, x.method).indicator));
+  assert.ok(shown.length > 0);
+  for (const x of shown) { const c = X.cellInfo(x.group, x.method); assert.equal(x.precedent, c.precedent || null, x.id); assert.equal(x.indicator, c.indicator || null, x.id); }
+  assert.ok(T.group_methods.filter(x => x.reach < 1).every(x => x.precedent === null && x.indicator === null));
+});
 test('counts', () => assert.deepEqual(T.about.counts, { records: 467, withdrawn: 0, sources: 182, sources_cited: 177, groups: 16, methods: 17,
   group_methods: 127, places: 33, tied_to_place: 97, movements: 27, flows: 30, gaps: 13 }));
 test('the group-level kinds are scale and spending', () => {

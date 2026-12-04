@@ -67,12 +67,13 @@ const placesOf = (data) => data.hubs.map(h => ({
   records: data.records.filter(r => r.hub === h.id).length, url: HOME + 'places/#place/' + h.id
 }));
 
+// the page shows a precedent and an indicator only from reach 1 up, so the feed does the same
 const groupMethodsOf = (data, X) => Object.keys(data.cells).map(key => {
   const [g, m] = key.split(':'), c = X.cellInfo(g, m), meta = data.cells[key];
   return {
     id: key, group: g, method: m, weight: c.w, weight_label: c.wLabel, evidence: c.mode, evidence_label: MODE_LABEL[c.mode], newest_evidence_year: c.newest,
     reach: c.reach, reach_label: R_LABEL[c.reach], reach_from: meta.reach != null ? 'assessed' : 'method default', basis: c.basis,
-    lever: orNull(c.lever), precedent: orNull(c.precedent), indicator: orNull(c.indicator), note: orNull(c.note), pays_out: c.out,
+    lever: orNull(c.lever), precedent: c.reach >= 1 ? orNull(c.precedent) : null, indicator: c.reach >= 1 ? orNull(c.indicator) : null, note: orNull(c.note), pays_out: c.out,
     records: c.recs.map(r => r.id), url: HOME + 'sources/#file/' + key
   };
 });
