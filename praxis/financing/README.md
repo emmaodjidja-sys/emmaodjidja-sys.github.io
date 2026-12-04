@@ -103,7 +103,7 @@ Add a record to `src/data/data.mjs` with the next free id, which comes first in 
 
 ### Places, groups and methods
 
-The feed matches statements to places, and names to groups and methods, from two lists. A unit test fails until a new entry is on them:
+The feed matches statements to places from four lists in `scripts/feed-places.mjs` (`COUNTRIES`, `REGIONS`, `HUB_PLACES` and `REVIEWED_HUBS`), and names to groups and methods from two in `scripts/feed-aliases.mjs` (`GROUP_ALIASES` and `METHOD_ALIASES`). For a new hub, group, method or country a unit test fails until its entry is there; for a new region none does:
 
 - A new hub: add its id to `REVIEWED_HUBS` in `scripts/feed-places.mjs`, and to `HUB_PLACES` as well when it is a region or a border place. `tests/unit/feed-places.test.mjs` fails on "a place not yet reviewed may not name a second country", with a message naming `REVIEWED_HUBS`, or naming the hub when its description names a second country.
 - A new group or method: add an entry under its id to `GROUP_ALIASES` or `METHOD_ALIASES` in `scripts/feed-aliases.mjs`, an empty list when it has no other name. `tests/unit/feed-aliases.test.mjs` fails on "every group and method has an entry", naming the id.
@@ -115,6 +115,8 @@ The feed matches statements to places, and names to groups and methods, from two
 A note for a version is a line in `src/data/notes.mjs`, keyed by the version id, and shows in `changes.json`. The release stops if a note is under the pending id and none is under the new id; move it to the new one and run the release again.
 
 ### Pushing
+
+Run every command from `praxis/financing`.
 
 1. `git fetch origin`, then `git rebase origin/main`, so the release builds on what is live.
 2. If the rebase stops on a conflict in a built file (anything in `feed/`, `data.json`, `llms.txt`, `app.js`, `app.css`, `stage.js` or a built page), never merge it by hand. Take origin/main's copy of each one (`git checkout origin/main -- feed data.json llms.txt`, adding any other built file in conflict), `git add` them and `git rebase --continue`. Resolve a conflict in `src/` as usual. When the rebase is done, `npm run build` writes every built file again from the sources; commit what it changed. A build that finds a feed file it cannot parse stops and says the same.
