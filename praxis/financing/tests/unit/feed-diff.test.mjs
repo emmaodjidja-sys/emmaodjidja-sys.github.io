@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { build } from '../../scripts/build-data.mjs';
 import { toTracker } from '../../scripts/feed-shape.mjs';
-import { diffTrackers, RECORD_FIELDS } from '../../scripts/feed-diff.mjs';
+import { diffTrackers, recordChanged, RECORD_FIELDS } from '../../scripts/feed-diff.mjs';
 
 const APP = fileURLToPath(new URL('../../', import.meta.url));
 const show = c => JSON.parse(execFileSync('git', ['show', c + ':./data.json'], { cwd: APP, encoding: 'utf8', maxBuffer: 1 << 26 }));
@@ -81,5 +81,40 @@ test('diffTrackers leaves both inputs untouched and lists the compared record fi
   const before = JSON.stringify([a, b]);
   diffTrackers(a, b);
   assert.equal(JSON.stringify([a, b]), before);
-  assert.ok(RECORD_FIELDS.includes('place') && RECORD_FIELDS.includes('source') && RECORD_FIELDS.length === 14);
+  assert.ok(RECORD_FIELDS.includes('place') && RECORD_FIELDS.includes('source') && RECORD_FIELDS.includes('named') && RECORD_FIELDS.length === 15);
+});
+test('a record whose place matches change is listed as changed', () => {
+  const a = current(), b = structuredClone(a), r = b.records.find(x => x.named.length);
+  r.named = [...r.named, { place: 'Sahel', word: 'Sahel' }];
+  const d = diffTrackers(a, b);
+  assert.deepEqual(d.records.changed.map(c => [c.id, Object.keys(c.fields)]), [[r.id, ['named']]]);
+  assert.equal(recordChanged(a.records.find(x => x.id === r.id), r), true);
+});
+test('a change to a section outside the six kinds and about is named in other, in tracker order', () => {
+  const a = current(), b = structuredClone(a);
+  b.limits.how_to_read[0].text += ' More.'; b.groups[0].name += ' (renamed)'; b.place_names[0].words.push('Extra');
+  b.about.counts.records += 1;
+  const d = diffTrackers(a, b);
+  assert.deepEqual(d.other, ['groups', 'place_names', 'limits']);
+  assert.deepEqual([d.summary.records.changed, d.summary.places.changed], [0, 0]);
+  assert.deepEqual(diffTrackers(a, structuredClone(a)).other, []);
+});
+test('other ignores the version that withdrew a record and names a withdrawn entry whose text changed', () => {
+  const a = current(), gone = a.records.shift();
+  a.withdrawn.push({ id: gone.id, reason: 'Superseded by a later report.', withdrawn_in: '2026-12-05', statement: gone.statement, groups: gone.groups, method: gone.method, source: gone.source });
+  const b = structuredClone(a); b.withdrawn[0].withdrawn_in = '2026-12-06';
+  assert.deepEqual(diffTrackers(a, b).other, []);
+  b.withdrawn[0].reason = 'Repeats a later record.';
+  assert.deepEqual(diffTrackers(a, b).other, ['withdrawn']);
+});
+test('a first publication names every other section in other', () => {
+  assert.deepEqual(diffTrackers(null, current()).other, ['scales', 'groups', 'methods', 'mechanisms', 'mechanism_source', 'place_names', 'withdrawn', 'flows', 'limits']);
+});
+test('a key used twice in either list stops the comparison and names the key', () => {
+  const a = current(), m = a.movements[0], g = a.gaps[0];
+  const twiceMv = structuredClone(a); twiceMv.movements.push(structuredClone(m));
+  assert.throws(() => diffTrackers(a, twiceMv), e => e.message.includes(m.date + '|' + m.source) && /movements/.test(e.message));
+  assert.throws(() => diffTrackers(twiceMv, a), e => e.message.includes(m.date + '|' + m.source));
+  const twiceGap = structuredClone(a); twiceGap.gaps.push(structuredClone(g));
+  assert.throws(() => diffTrackers(twiceGap, a), e => e.message.includes(g.title) && /gaps/.test(e.message));
 });

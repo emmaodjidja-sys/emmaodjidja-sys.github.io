@@ -15,11 +15,13 @@ const RESPONSE = { id: 'response', name: MECH_LABEL.response, definition: "What 
 export const feedMethodId = m => m === '_scale' ? 'scale' : m === '_spend' ? 'spending' : m;
 const orNull = v => (v === undefined || v === null || v === '') ? null : v;
 
-// "Org. Title. 10 August 2026. URL", with the month or the bare year for a partial date
+// "Org. Title. 10 August 2026. URL", with the month or the bare year for a partial date. A part that already ends
+// in a stop, a question mark, an exclamation mark, a colon or a semicolon takes no full stop after it.
 export function sourceCite(s) {
   const p = String(s.date).split('-');
   const when = p.length === 1 ? p[0] : p.length === 2 ? `${MONTHS[+p[1] - 1]} ${p[0]}` : `${+p[2]} ${MONTHS[+p[1] - 1]} ${p[0]}`;
-  return [s.org, s.title, when, s.url].filter(Boolean).join('. ').replace(/\.\. /g, '. ');
+  const parts = [s.org, s.title, when, s.url].filter(Boolean);
+  return parts.map((x, i) => i === parts.length - 1 ? x : x + (/[.?!:;]$/.test(x) ? ' ' : '. ')).join('');
 }
 const precision = d => String(d).length === 10 ? 'day' : String(d).length === 7 ? 'month' : 'year';
 
@@ -42,10 +44,12 @@ const groupsOf = (data, counts) => data.groups.map(g => ({
   aliases: GROUP_ALIASES[g.id] || [], records: counts.group[g.id] || 0, url: HOME + 'sources/#group/' + g.id
 }));
 
+// The page's method panel shows the lever and the indicator and never a precedent, so a method's precedent is null.
+// A precedent reaches readers only through a group-method at reach 1 or above.
 const methodsOf = (data, counts) => [
   ...data.methods.map(m => ({
     id: m.id, name: m.n, short: orNull(m.short), kind: m.kind, default_reach: orNull(m.level), take: orNull(m.take), convert: orNull(m.convert),
-    lever: orNull(m.lever), precedent: orNull(m.precedent), indicator: orNull(m.indicator), aliases: METHOD_ALIASES[m.id] || [], records: counts.method[m.id] || 0
+    lever: orNull(m.lever), precedent: null, indicator: orNull(m.indicator), aliases: METHOD_ALIASES[m.id] || [], records: counts.method[m.id] || 0
   })),
   ...[['scale', 'Scale of income'], ['spending', 'Spending']].map(([id, name]) => ({
     id, name, short: null, kind: 'group_level', default_reach: null, take: null, convert: null, lever: null, precedent: null, indicator: null,

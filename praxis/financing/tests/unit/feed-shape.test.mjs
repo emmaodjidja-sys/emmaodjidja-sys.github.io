@@ -86,6 +86,16 @@ test('a partial source date keeps its precision', () => {
   assert.equal(sourceCite({ org: 'O', title: 'T', date: '2025-12', url: 'https://x.org' }), 'O. T. December 2025. https://x.org');
   assert.deepEqual(T.sources.map(s => s.id), T.sources.map(s => s.id).slice().sort());
 });
+test('a cite line adds no full stop after a title or org that already ends in one, or in ? ! : or ;', () => {
+  assert.equal(sourceCite({ org: 'Org Inc.', title: 'Who pays?', date: '2025', url: 'https://x.org' }), 'Org Inc. Who pays? 2025. https://x.org');
+  assert.equal(sourceCite({ org: 'O', title: 'Money:', date: '2025-12', url: 'https://x.org' }), 'O. Money: December 2025. https://x.org');
+  for (const end of ['!', ';', '.']) assert.equal(sourceCite({ org: 'O', title: 'T' + end, date: '2025', url: 'https://x.org' }), `O. T${end} 2025. https://x.org`, end);
+});
+test('a method publishes no precedent, since the page shows none for a method on its own', () => {
+  assert.ok(data.methods.some(m => m.precedent), 'the data holds method precedents');
+  assert.ok(T.methods.every(m => m.precedent === null));
+  assert.ok(ajv.validate(schema, T));
+});
 test('the content hash ignores the version fields and nothing else', () => {
   const U = toTracker(fresh(), { version: '2030-01-01', previous: '2029-12-31', added: { R001: '2001-01-01' } });
   assert.equal(contentHash(U), contentHash(T));
