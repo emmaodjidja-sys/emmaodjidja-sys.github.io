@@ -22,8 +22,8 @@ export async function buildDataAndFeed({ app, out = app, today = utcToday(), rel
 
   const show = rel => git(['show', `${REF}:./${rel}`], app);
   const disk = rel => fs.readFileSync(path.join(app, rel), 'utf8');
-  let published = true;
-  try { show('feed/manifest.json'); } catch { published = false; }
+  // ls-tree exits 0 with no output when the file is absent at the ref; any other failure is an error and stops the build
+  const published = git(['ls-tree', '--name-only', REF, '--', 'feed/manifest.json'], app).trim() !== '';
 
   let base, pending = null, history;
   if (published) {
@@ -43,7 +43,7 @@ export async function buildDataAndFeed({ app, out = app, today = utcToday(), rel
   if (!published && plan.status !== 'unchanged') {
     throw new Error(`${REF} has no feed yet, and the evidence differs from the last version in feed/. Fetch origin and run node scripts/feed-bootstrap.mjs again.`);
   }
-  if (release && plan.status === 'released') {
+  if (release && pending && plan.status !== 'unchanged' && plan.version !== pending.tracker.about.version) {
     const old = pending.tracker.about.version;
     if (notes[old] !== undefined && notes[plan.version] === undefined) {
       throw new Error(`notes.mjs has a note under ${old}. Move it to ${plan.version}, then run the release again.`);

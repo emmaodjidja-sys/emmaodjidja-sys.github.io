@@ -110,7 +110,7 @@ A note for a version is a line in `src/data/notes.mjs`, keyed by the version id,
 1. `git fetch origin`.
 2. The owner approves the batch.
 3. `npm run build`, `npm test` and the browser suites (`npm run test:browser`).
-4. `node scripts/build-feed.mjs --release` as the last build step. It prints `feed released <version>`, or `feed unchanged <version>` when nothing is pending.
+4. `node scripts/build-feed.mjs --release` as the last build step. It prints `feed released <version>`, or `feed unchanged <version>` when nothing is pending. `feed kept <version>` means the pending version already has today's id, so go on. `feed new <version>` means the evidence changed since the last build or the base moved, so check that the change log entry is what the owner approved before committing.
 5. `npm test`, commit with the message "Release version <version>", and push.
 6. `curl -s https://www.emmanuelneneodjidja.org/praxis/financing/feed/manifest.json` shows the new version.
 

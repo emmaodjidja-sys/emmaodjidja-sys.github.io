@@ -18,6 +18,7 @@ const json = (...p) => JSON.parse(read(...p));
 const remote = (feedDir, calls = []) => (args) => {
   calls.push(args.join(' '));
   if (args[0] === 'fetch' || args[0] === 'rev-parse') return '';
+  if (args[0] === 'ls-tree') return feedDir && fs.existsSync(path.join(feedDir, 'manifest.json')) ? 'feed/manifest.json' : '';
   const m = /^origin\/main:\.\/feed\/(.+)$/.exec(args[1] || '');
   if (args[0] === 'show' && m && feedDir && fs.existsSync(path.join(feedDir, m[1]))) return read(feedDir, m[1]);
   throw new Error('fatal: path does not exist');
@@ -102,6 +103,34 @@ test('a release stops when a note is under the old id and none under the new one
   const r = await buildDataAndFeed({ app: dir, data: edited(), today: '2026-12-07', release: true, git, notes: { '2026-12-07': 'A note.' } });
   assert.equal(r.status, 'released');
   assert.equal(json(dir, 'feed/changes.json')[0].note, 'A note.');
+});
+test('a git error other than a missing feed stops the build', async () => {
+  const dir = workingCopy(), ok = remote(path.join(APP, 'feed'));
+  const git = (args, cwd) => { if (args[0] === 'show' && args[1].endsWith('feed/tracker.json')) throw new Error('fatal: unable to read 1234abcd'); return ok(args, cwd); };
+  await assert.rejects(buildDataAndFeed({ app: dir, data: edited(), today: '2026-12-05', git }), /unable to read/);
+  await assert.rejects(buildDataAndFeed({ app: dir, release: true, today: '2026-12-07', git: (a, c) => { if (a[0] === 'ls-tree') throw new Error('fatal: bad object'); return ok(a, c); } }), /bad object/);
+});
+// origin moved to 2026-12-05 (evidence x) while the working copy holds a pending 2026-12-06 (evidence y)
+async function movedBase(notes = {}) {
+  const origin = workingCopy(), dir = workingCopy();
+  await buildDataAndFeed({ app: origin, data: edited('Evidence x.'), today: '2026-12-05', git: remote(path.join(APP, 'feed')) });
+  await buildDataAndFeed({ app: dir, data: edited('Evidence y.'), today: '2026-12-06', git: remote(path.join(APP, 'feed')), notes });
+  return { dir, git: remote(path.join(origin, 'feed')) };
+}
+test('a base that moved under a pending version gives a new version after the new base', async () => {
+  const { dir, git } = await movedBase();
+  const r = await buildDataAndFeed({ app: dir, data: edited('Evidence y.'), today: '2026-12-07', git });
+  assert.deepEqual(r, { status: 'new', version: '2026-12-07' });
+  assert.equal(json(dir, 'feed/changes.json')[0].previous, '2026-12-05');
+  assert.ok(!fs.existsSync(path.join(dir, 'feed/versions/2026-12-06.json')));
+  assert.deepEqual(versionFiles(dir), json(dir, 'feed/changes.json').map(c => c.version).sort());
+});
+test('a release stops on a note under the old pending id even when the base moved', async () => {
+  const { dir, git } = await movedBase({ '2026-12-06': 'Owner note.' });
+  await assert.rejects(
+    buildDataAndFeed({ app: dir, data: edited('Evidence y.'), today: '2026-12-07', release: true, git, notes: { '2026-12-06': 'Owner note.' } }),
+    /notes.mjs has a note under 2026-12-06. Move it to 2026-12-07/
+  );
 });
 test('records.csv keeps its CRLF rows through git', () => {
   assert.equal(execFileSync('git', ['check-attr', 'text', 'feed/records.csv'], { cwd: APP, encoding: 'utf8' }).trim(), 'feed/records.csv: text: unset');
