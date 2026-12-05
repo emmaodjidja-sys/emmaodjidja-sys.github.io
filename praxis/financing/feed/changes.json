@@ -450,7 +450,7 @@
           "fields": {
             "description": {
               "old": "Charity boxes in shops and restaurants, 2019 to 2021.",
-              "new": "Collection boxes in shops and restaurants. Police found 20,068 in 12 regions in December 2020."
+              "new": "Collection boxes in shops and restaurants. In December 2020 police found 20,068 of one charity foundation's boxes across 12 regions of Indonesia."
             }
           }
         }
@@ -473,7 +473,7 @@
         },
         {
           "title": "Courts and financial intelligence units in the Sahel and coastal states record very few terrorist-financing cases.",
-          "detail": "Côte d'Ivoire's unit received 3 terrorist-financing reports in 2024 and 1 in 2025. Togo's received 2 in 2025, worth 65.2 million CFA, and its 2024 table has no terrorist-financing line. Senegal's received 24 of 928 in 2024. At GIABA's March 2019 visit Mali had no terrorist-financing conviction, and its investigations had not found where the 24.1 million CFA it provisionally seized came from. At its visit in July and August 2018 Burkina Faso had no conviction either. Niger's 17 related convictions from 2016 to 2019 are the exception. The tables name no group.",
+          "detail": "Côte d'Ivoire's unit received 3 terrorist-financing reports in 2024 and 1 in 2025. Togo's received 2 in 2025, worth 65.2 million CFA, and its 2024 table has no terrorist-financing line. Senegal's received 24 of 928 in 2024. At GIABA's March 2019 visit Mali had no terrorist-financing conviction, and its investigations had not found where the 24.1 million CFA it provisionally seized came from. At GIABA's visit in July and August 2018 Burkina Faso had no conviction either. Niger's 17 related convictions from 2016 to 2019 are the exception. The tables name no group.",
           "group_methods": [
             "jnim:ch_cash",
             "jnim:ch_momo"
@@ -486,7 +486,7 @@
           "fields": {
             "detail": {
               "old": "Mali's orders listing JNIM's leaders give no grounds and identify no assets. In May and June 2026 Mali added 14 people to its list, among them a doctor, a university professor, a journalist and an activist, on grounds such as 'open support to JNIM and the FLA' and 'apology for terrorism'. None of the published grounds alleges financing, and FIDH calls this a grave misuse of a tool designed for terrorist-financing flows. Burkina Faso's November 2024 list of 113 people includes, the state daily Sidwaya reports, a former head of state, former ministers and journalists.",
-              "new": "Mali's orders listing JNIM's leaders give no grounds and identify no assets. In May and June 2026 Mali added 14 people to its list, among them a doctor and a university professor and, by FIDH's account, a journalist and an activist, on grounds such as 'open support to JNIM and the FLA' and 'promotion and apology of terrorism'. None of the published grounds mentions financing, and FIDH calls this use of a tool designed for terrorist-financing flows a grave misuse. Burkina Faso's November 2024 order froze the property of 113 people and two entities, with grounds that range from fighting or informing for the groups to 'participation in terrorist acts and/or terrorist financing'."
+              "new": "Mali's orders listing JNIM's leaders give no grounds and identify no assets. In May and June 2026 Mali added 14 people to its list, among them a doctor and a university professor and, by FIDH's account, a journalist and an activist, on grounds such as 'open support to JNIM and the FLA' and 'promotion and apology of terrorism'. None of the published grounds mentions financing, and FIDH calls the list's use against journalists and activists a grave misuse of a tool designed for terrorist-financing flows. Burkina Faso's November 2024 order froze the property of 113 people and two entities, with grounds that range from fighting or informing for the groups to 'participation in terrorist acts and/or terrorist financing'."
             }
           }
         }

@@ -2,7 +2,7 @@
 import { $, esc, safeUrl, copyText } from './util.js';
 import { X, D, live, cellInfo, cellName } from './state.js';
 import { hrefFor } from './links.js';
-import { READING } from './strings.js';
+import { READING, COLUMNS } from './strings.js';
 import { citeText, editionLine } from './cite.js';
 
 // the line a reader pastes into a reference list, with the edition and the version of the data
@@ -25,7 +25,7 @@ export function renderLimits() {
     // the scene's mode is decided as the page starts, before the evidence is fetched; the stage itself comes later
     live() ? ['The globe', 'Rings mark where value is taken, squares where it is sold or cashed, diamonds where it moves. Dots swell around places the sources name and do not measure money. Lines of light are movements a record states. The globe draws no borders.']
       : ['The map', 'Dots swell around places the sources name. They show where evidence exists and do not measure money. Marks that would overlap are nudged apart, and the map draws no borders.'],
-    ...(live() ? [['The columns', 'The table, stood up. Height is weight. Sparse columns stand on recent evidence that is all press, single accounts or contested; hollow ones have nothing newer than 2023. A lit base marks money within reach.']] : []),
+    ...(live() ? [['The columns', COLUMNS]] : []),
     ['Your records', 'Anyone can add a record in the ledger. It is saved in this browser only, is marked as yours, and leaves the weights unchanged.']
   ];
   $('#how').innerHTML = how.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('');

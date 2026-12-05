@@ -150,6 +150,13 @@ test('the reading notes are true of the data', () => {
   // a channel reads its weight from channel_label, and both 3 and 4 read main channel
   for (const w of T.scales.weights) assert.ok(note('Weights').toLowerCase().includes(w.channel_label.toLowerCase()), w.channel_label);
   assert.deepEqual(T.scales.weights.slice(3).map(w => w.channel_label), ['Main channel', 'Main channel']);
+  // the rows that pay out are network transfers at 0, they read the pays-out label, and the note names it
+  assert.match(note('Weights'), /Where a group's network transfers go out, the row reads pays out to other groups, at 0\./);
+  assert.ok(note('Weights').toLowerCase().includes(T.scales.pays_out_label.toLowerCase()));
+  const out = T.group_methods.filter(c => c.pays_out);
+  assert.ok(out.length >= 1);
+  for (const c of out) assert.deepEqual([c.method, c.weight, c.weight_label], ['net', 0, T.scales.pays_out_label], c.id);
+  assert.equal(data.methods.find(m => m.id === 'net').n, 'Network transfers');
   assert.ok(T.records.some(r => r.mechanism === 'response'));
   assert.match(note('Mechanisms'), /one of six mechanisms, or under a seventh, response,/);
   assert.match(note('Evidence ink'), /^Solid: at least one official or research record from 2024 or later, flagged neither single nor contested\. Screened: evidence from 2024 or later, all of it press, a single account or contested; an older official or research record leaves it screened\. Ring: nothing newer than 2023\.$/);

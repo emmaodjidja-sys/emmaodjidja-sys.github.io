@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { createModel, inMech } from '../../src/app/model.js';
+import { COLUMNS } from '../../src/app/strings.js';
 const D = JSON.parse(fs.readFileSync(new URL('../../data.json', import.meta.url), 'utf8'));
 const X = createModel(D);
 
@@ -11,11 +12,12 @@ test('cell info matches the handoff rules', () => {
   assert.equal(X.cellInfo('ji', 'ch_bank').mode, 'ring');
   assert.equal(X.cellInfo('ttp', 'toll'), null);
 });
+// one cell's ink from the records given: source a is official, source c is press
+const src = { a: { org: 'O', title: 'T', date: '2025', grade: 'A', url: '' }, c: { org: 'P', title: 'T', date: '2025', grade: 'C', url: '' } };
+const rec = (id, y, s, flag) => ({ id, g: ['g'], m: 'gift', st: 'raise', t: id, y, s, ...(flag ? { flag } : {}) });
+const mode = recs => createModel({ groups: [{ id: 'g', n: 'G' }], methods: [{ id: 'gift', n: 'Donations', kind: 'source' }], sources: src,
+  records: recs, cells: { 'g:gift': { w: 1 } }, movements: [] }).cellInfo('g', 'gift').mode;
 test('ink is solid only when one official or research record is unflagged and from 2024 or later', () => {
-  const src = { a: { org: 'O', title: 'T', date: '2025', grade: 'A', url: '' }, c: { org: 'P', title: 'T', date: '2025', grade: 'C', url: '' } };
-  const rec = (id, y, s, flag) => ({ id, g: ['g'], m: 'gift', st: 'raise', t: id, y, s, ...(flag ? { flag } : {}) });
-  const mode = recs => createModel({ groups: [{ id: 'g', n: 'G' }], methods: [{ id: 'gift', n: 'Donations', kind: 'source' }], sources: src,
-    records: recs, cells: { 'g:gift': { w: 1 } }, movements: [] }).cellInfo('g', 'gift').mode;
   // the recent official record is a single account and the unflagged one is from 2009: screened
   assert.equal(mode([rec('R1', 2025, 'a', 'single'), rec('R2', 2009, 'a')]), 'screen');
   assert.equal(X.mechSquare([rec('R1', 2025, 'mt38', 'single'), rec('R2', 2009, 'mt38')]).mode, 'screen');
@@ -25,6 +27,24 @@ test('ink is solid only when one official or research record is unflagged and fr
   assert.equal(mode([rec('R1', 2023, 'a')]), 'ring');
   // the live case: ETIM's donations hold a 2025 single account and a 2009 listing
   assert.equal(X.cellInfo('etim', 'gift').mode, 'screen');
+});
+// the live stage draws the screened ink as sparse columns and the ring as hollow ones; its note says when, as modeOf decides
+test('the columns note names the three inks as modeOf decides them', () => {
+  assert.match(COLUMNS, /Sparse columns stand on recent evidence that is all press, single accounts or contested; hollow ones have nothing newer than \d{4}\./);
+  const yr = +/nothing newer than (\d{4})/.exec(COLUMNS)[1], recent = yr + 1;
+  // full: one recent official or research record, unflagged, whatever else the cell holds
+  assert.equal(mode([rec('R1', recent, 'a')]), 'solid');
+  assert.equal(mode([rec('R1', recent, 'c'), rec('R2', recent, 'a', 'single'), rec('R3', recent, 'a')]), 'solid');
+  // sparse: every recent record is press, a single account or contested, and an older official record leaves it so
+  for (const r of [rec('R1', recent, 'c'), rec('R1', recent, 'a', 'single'), rec('R1', recent, 'a', 'contested')]) assert.equal(mode([r, rec('R2', yr, 'a')]), 'screen');
+  assert.equal(mode([rec('R1', recent, 'c'), rec('R2', recent, 'a', 'single'), rec('R3', recent, 'a', 'contested')]), 'screen');
+  // hollow: nothing newer than the year the note names, whatever the grade
+  assert.equal(mode([rec('R1', yr, 'a')]), 'ring');
+  assert.equal(mode([rec('R1', yr, 'c'), rec('R2', 2009, 'a', 'single')]), 'ring');
+  // and the stage draws them so: a screened column skips alternate dots, a ring keeps every third band and its top
+  const stage = fs.readFileSync(new URL('../../src/stage/stage.js', import.meta.url), 'utf8');
+  assert.match(stage, /if \(ci\.mode === 'screen' && \(i \+ j\) % 2\) continue;/);
+  assert.match(stage, /if \(ci\.mode === 'ring' && i % 3 && i !== nr\) continue;/);
 });
 test('mechanism grid counts main and second mechanisms once each', () => {
   const g = X.mechGrid();

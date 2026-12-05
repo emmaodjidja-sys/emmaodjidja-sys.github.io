@@ -111,6 +111,17 @@ test('every phrase a gap quotes is held by a record', () => {
   assert.ok(quoted.length >= 3);
   for (const q of quoted) assert.ok(all.includes(q), q);
 });
+// cut on 5 December 2026 because no saved source holds them; none may come back in a summary text
+test('the cut claims stay out of the summary texts', () => {
+  const walk = (o, acc = []) => { if (typeof o === 'string') acc.push(o); else if (o && typeof o === 'object') for (const v of Object.values(o)) walk(v, acc); return acc; };
+  const texts = ['groups', 'methods', 'cells', 'hubs', 'flows', 'movements', 'gaps', 'mechanisms'].flatMap(k => walk(D[k]));
+  assert.ok(texts.length > 300);
+  const CUT = [/UNICRI's 2026 guide/i, /copies to police/i, /Sidwaya/i, /former head of state/i, /move upstream/i, /upstream into Burkinabe markets/i, /arrives informally/i];
+  for (const cut of CUT) assert.deepEqual(texts.filter(t => cut.test(t)), [], String(cut));
+  // what the cuts left: the kidnapping precedent and the Cinkassé precedent
+  assert.equal(D.methods.find(m => m.id === 'kfr').precedent, 'No measured effect on ransom income.');
+  assert.match(D.cells['jnim:herd'].precedent, /^Cinkassé, Togo: brokers cut from more than 40 to 21 and a receipt for every sale\./);
+});
 // counts from financial intelligence units and evaluations that name no group are filed under JNIM, as R339 to R342 are, and say so
 test('the groupless counts filed under JNIM say that no group is named', () => {
   for (const id of ['R469', 'R470', 'R471', 'R472', 'R473', 'R474']) {

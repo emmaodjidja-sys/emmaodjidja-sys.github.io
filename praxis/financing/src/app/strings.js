@@ -12,9 +12,11 @@ export const FLAG = { contested: 'Estimates differ.', single: 'Single account.' 
 // The six sentences the Limits page and the feed both give for how to read the tracker.
 export const READING = {
   scope: 'Groups the UN Monitoring Team reports on in Africa and Asia, with what FATF, UN panels and field researchers add. Each record is one statement from one source.',
-  weights: 'Five weights, from 0 to 4. For raising money: no income recorded, reported, regular, major, main. For moving it: not recorded, reported, in use, and main channel at both 3 and 4. Each is this edition\'s reading of the sources and each file states its basis. None is a dollar amount.',
+  weights: 'Five weights, from 0 to 4. For raising money: no income recorded, reported, regular, major, main. For moving it: not recorded, reported, in use, and main channel at both 3 and 4. Where a group\'s network transfers go out, the row reads pays out to other groups, at 0. Each weight is this edition\'s reading of the sources and each file states its basis. None is a dollar amount.',
   ink: 'Solid: at least one official or research record from 2024 or later, flagged neither single nor contested. Screened: evidence from 2024 or later, all of it press, a single account or contested; an older official or research record leaves it screened. Ring: nothing newer than 2023.',
   reach: 'Four levels: out of reach, indirect, direct lever untested, working precedent. Reach is this edition\'s assessment, and each file writes out its caution.',
   mechanisms: 'Every record is filed under one of six mechanisms, or under a seventh, response, for what states and others do against a group\'s money. Some are filed under a second mechanism too. A mechanism with no record says so.',
   grades: 'A: UN bodies, FATF, governments. B: research organisations. C: press, or one unconfirmed account. Where a report was read through press coverage, its source line says so.'
 };
+// The live stage's note on its columns: sparse is the screened ink, hollow the ring, as modeOf decides them.
+export const COLUMNS = 'The table, stood up. Height is weight. Sparse columns stand on recent evidence that is all press, single accounts or contested; hollow ones have nothing newer than 2023. A lit base marks money within reach.';
