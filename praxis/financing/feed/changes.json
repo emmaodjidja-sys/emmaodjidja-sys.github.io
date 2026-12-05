@@ -1,5 +1,255 @@
 [
   {
+    "version": "2026-12-05",
+    "previous": "2026-12-04.2",
+    "date": "2026-12-05",
+    "note": null,
+    "summary": {
+      "records": {
+        "total": 467,
+        "added": 0,
+        "changed": 13,
+        "withdrawn": 0
+      },
+      "sources": {
+        "total": 181,
+        "added": 0,
+        "changed": 0,
+        "removed": 1
+      },
+      "group_methods": {
+        "total": 127,
+        "added": 0,
+        "changed": 0,
+        "removed": 0
+      },
+      "places": {
+        "total": 33,
+        "added": 0,
+        "changed": 0,
+        "removed": 0
+      },
+      "movements": {
+        "total": 27,
+        "added": 0,
+        "changed": 0,
+        "removed": 0
+      },
+      "gaps": {
+        "total": 13,
+        "added": 1,
+        "changed": 0,
+        "removed": 1
+      }
+    },
+    "records": {
+      "added": [],
+      "changed": [
+        {
+          "id": "R002",
+          "source": "mt37",
+          "fields": {
+            "headline": {
+              "old": {
+                "value": 50000000,
+                "figure": "$50M",
+                "label": "One ransom paid to JNIM in 2025"
+              },
+              "new": {
+                "value": 50000000,
+                "figure": "$50M",
+                "label": "One ransom reported in 2025"
+              }
+            }
+          }
+        },
+        {
+          "id": "R006",
+          "source": "bow",
+          "fields": {
+            "figure": {
+              "old": "97% local",
+              "new": "1,776 of 1,835"
+            }
+          }
+        },
+        {
+          "id": "R009",
+          "source": "bow",
+          "fields": {
+            "figure": {
+              "old": "90%",
+              "new": "over 90%"
+            }
+          }
+        },
+        {
+          "id": "R037",
+          "source": "fatf",
+          "fields": {
+            "statement": {
+              "old": "FATF repeats a 2022 UN estimate of income from fishing permits of up to $116,000 a day in the Lake Chad Basin. Sustained for a year, that would be about $42 million.",
+              "new": "FATF repeats a 2022 UN estimate of income from fishing permits of up to $116,000 a day in the Lake Chad Basin."
+            },
+            "figure": {
+              "old": "$116k a day",
+              "new": "up to $116k a day"
+            }
+          }
+        },
+        {
+          "id": "R041",
+          "source": "fatf",
+          "fields": {
+            "caution": {
+              "old": null,
+              "new": "old"
+            }
+          }
+        },
+        {
+          "id": "R049",
+          "source": "sbm",
+          "fields": {
+            "headline": {
+              "old": {
+                "value": 5800000,
+                "figure": "$5.8M",
+                "label": "Ransom confirmed paid in Nigeria in a year, nine tenths of it to one Boko Haram faction"
+              },
+              "new": {
+                "value": 5800000,
+                "figure": "$5.8M",
+                "label": "Ransom confirmed paid in Nigeria in a year"
+              }
+            }
+          }
+        },
+        {
+          "id": "R052",
+          "source": "mt38",
+          "fields": {
+            "figure": {
+              "old": "416",
+              "new": "over 416"
+            }
+          }
+        },
+        {
+          "id": "R098",
+          "source": "fatf",
+          "fields": {
+            "caution": {
+              "old": null,
+              "new": "old"
+            }
+          }
+        },
+        {
+          "id": "R102",
+          "source": "acled",
+          "fields": {
+            "caution": {
+              "old": null,
+              "new": "single"
+            }
+          }
+        },
+        {
+          "id": "R158",
+          "source": "mt36",
+          "fields": {
+            "caution": {
+              "old": null,
+              "new": "single"
+            }
+          }
+        },
+        {
+          "id": "R205",
+          "source": "doj_chhipa25",
+          "fields": {
+            "figure": {
+              "old": "$185k",
+              "new": "over $185k"
+            }
+          }
+        },
+        {
+          "id": "R410",
+          "source": "monitor25",
+          "fields": {
+            "figure": {
+              "old": "24,000 USDT",
+              "new": "over 24,000 USDT"
+            }
+          }
+        },
+        {
+          "id": "R437",
+          "source": "chain",
+          "fields": {
+            "figure": {
+              "old": "$1.4M",
+              "new": "over $1.4M"
+            }
+          }
+        }
+      ],
+      "withdrawn": []
+    },
+    "sources": {
+      "added": [],
+      "changed": [],
+      "removed": [
+        {
+          "id": "av",
+          "org": "Alpha Vantage"
+        }
+      ]
+    },
+    "group_methods": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    },
+    "places": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    },
+    "movements": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    },
+    "gaps": {
+      "added": [
+        {
+          "title": "Estimates of ISWAP's income run from up to $116,000 a day in fishing permits to more than $191 million a year.",
+          "detail": "The daily figure is a 2022 UN estimate of permit income that FATF repeats. Sustained for a year it would come to about $42 million, a sum this tracker works out and no source states. The yearly figure is a press estimate of the group's tax take, drawn from interviews with fishers, traders and former members.",
+          "group_methods": [
+            "iswap:tax"
+          ]
+        }
+      ],
+      "changed": [],
+      "removed": [
+        {
+          "title": "ISWAP's income is estimated at anything from $42 million to $191 million a year.",
+          "detail": "The low figure annualises a 2022 UN estimate of permit income that FATF repeats; the high one is a press estimate drawn from interviews with fishers, traders and former members.",
+          "group_methods": [
+            "iswap:tax"
+          ]
+        }
+      ]
+    },
+    "other": [
+      "scales",
+      "limits"
+    ]
+  },
+  {
     "version": "2026-12-04.2",
     "previous": "2026-12-04",
     "date": "2026-12-04",

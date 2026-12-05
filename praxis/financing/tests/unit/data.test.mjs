@@ -14,9 +14,10 @@ const SIX = ['raise', 'use', 'move', 'store', 'manage', 'obscure'];
 // The first 155 records are the handoff's, recoded. Records added since are appended after them.
 const IMPORTED = fx.length;
 // Statements corrected on 2026-12-03 after two sources reviews and an independent check of that update, then after a source sweep whose second readers checked five more against their sources; every other imported statement is unchanged.
+// On 2026-12-05 R037 lost its last sentence, a yearly sum the tracker worked out; the gap on ISWAP's income now holds it as the tracker's own.
 const CORRECTED = {
   R036: 'A press investigation, drawn from interviews with fishers, traders and former members, conservatively puts ISWAP\'s tax take at more than $191 million a year, largely from fishers and livestock owners on the Lake Chad islands.',
-  R037: 'FATF repeats a 2022 UN estimate of income from fishing permits of up to $116,000 a day in the Lake Chad Basin. Sustained for a year, that would be about $42 million.',
+  R037: 'FATF repeats a 2022 UN estimate of income from fishing permits of up to $116,000 a day in the Lake Chad Basin.',
   R108: 'FATF gives an estimate, naming no source, that it made about $30 million from ruby mining alone. ACLED calls the figure likely significantly exaggerated.',
   R124: 'FATF, relaying a 2022 TRM Labs study cited by the UN, says online campaigns for ISIL families in Syrian camps raised from twenty to tens of thousands of dollars each, taking many kinds of crypto. Some networks sent funds to al-Hol by hawala.',
   R141: 'Pakistan told FATF that the group has a central financial manager.',
@@ -31,11 +32,28 @@ const CORRECTED = {
 const CORRECTED_YEAR = { R124: 2022 };
 // Sources corrected on purpose: R130's listing is OFAC's own notice; its flow figures moved to a new Chainalysis record.
 const CORRECTED_SOURCE = { R130: 'ofacra260701' };
+// The corrections of 2026-12-05: cautions added, headline labels kept to what the statement says, and figures that keep
+// the statement's bound or quote its numbers in place of a share worked out from them.
+const CORRECTED_FIELDS = {
+  R002: { lab: 'One ransom reported in 2025' },
+  R006: { fig: '1,776 of 1,835' },
+  R009: { fig: 'over 90%' },
+  R037: { fig: 'up to $116k a day', flag: 'contested' },
+  R041: { flag: 'old' },
+  R049: { lab: 'Ransom confirmed paid in Nigeria in a year' },
+  R052: { fig: 'over 416' },
+  R098: { flag: 'old' },
+  R102: { flag: 'single' },
+  R158: { flag: 'single' },
+  R205: { fig: 'over $185k' },
+  R410: { fig: 'over 24,000 USDT' },
+  R437: { fig: 'over $1.4M' }
+};
 
 test('counts', () => {
   assert.equal(IMPORTED, 155);
   assert.equal(D.records.length, 467);
-  assert.equal(Object.keys(D.sources).length, 182);
+  assert.equal(Object.keys(D.sources).length, 181);
   assert.equal(Object.keys(D.cells).length, 127);
   assert.equal(D.hubs.length, 33);
   assert.equal(D.flows.length, 30);
@@ -51,6 +69,27 @@ test('every imported statement, group, method, source and year is unchanged, bar
     assert.equal(r.t, CORRECTED[r.id] ?? f.t, r.id + ' text changed');
     assert.deepEqual(r.g, f.g); assert.equal(r.m, f.m); assert.equal(r.s, CORRECTED_SOURCE[r.id] ?? f.s, r.id + ' source changed'); assert.equal(r.y, CORRECTED_YEAR[r.id] ?? f.y, r.id + ' year changed');
   });
+});
+
+test('the corrections of 5 December 2026 hold: cautions, headline labels and figures', () => {
+  for (const [id, want] of Object.entries(CORRECTED_FIELDS)) {
+    const r = D.records.find(x => x.id === id);
+    assert.ok(r, id + ' is missing');
+    if ('fig' in want) assert.equal(r.fig, want.fig, id + ' figure');
+    if ('flag' in want) assert.equal(r.flag, want.flag, id + ' caution');
+    if ('lab' in want) assert.equal(r.big && r.big.lab, want.lab, id + ' headline label');
+  }
+  // the yearly sum worked out from R037 is the tracker's own, in the gap on ISWAP's income, and no title gives it
+  const gap = D.gaps.find(g => g.cells.includes('iswap:tax') && /ISWAP's income/.test(g.t));
+  assert.ok(gap && /\$42 million, a sum this tracker works out and no source states/.test(gap.d), 'the gap names the sum as the tracker\'s');
+  assert.equal(D.gaps.some(g => /\$42 million/.test(g.t)), false);
+  assert.equal(D.records.some(r => /\$42 million/.test(r.t)), false);
+});
+
+test('the gold price vendor is a credit on the gold chart and no graded source', () => {
+  assert.deepEqual(D.goldCredit, { org: 'Alpha Vantage', url: 'https://www.alphavantage.co/' });
+  assert.equal(Object.hasOwn(D.sources, 'av'), false);
+  assert.equal(Object.values(D.sources).some(s => /alpha ?vantage/i.test(s.org + ' ' + s.url)), false);
 });
 
 test('mechanism vocabulary and step rules', () => {
@@ -111,6 +150,10 @@ test('validator rejects bad input', async () => {
   assert.throws(() => validate(bad2), /bad source/);
   const bad3 = structuredClone(D); bad3.sources.mt38.url = 'http://x';
   assert.throws(() => validate(bad3), /url mt38/);
+  const back = structuredClone(D); back.sources.av = { org: 'Alpha Vantage', title: 'Gold', date: '2026-11-30', grade: 'A', url: 'https://www.alphavantage.co/' };
+  assert.throws(() => validate(back), /source av is the gold chart credit, which is never a graded source/);
+  const plain = structuredClone(D); plain.goldCredit.url = 'http://www.alphavantage.co/';
+  assert.throws(() => validate(plain), /goldCredit needs an org and an https url/);
 });
 
 test('malformed input gives one aggregated error, never a TypeError', async () => {

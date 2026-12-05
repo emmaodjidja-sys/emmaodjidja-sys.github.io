@@ -37,13 +37,13 @@ export function showLedger(f = {}) {
 
 /* ---------- the register of sources ---------- */
 export function renderRegister() {
-  const reg = X.sourcesRegister(), a = reg.filter(s => s.records > 0).length, b = reg.filter(s => !s.records && s.movements > 0).length;
-  $('#srcCount').textContent = `${reg.length} sources: ${a} behind records, ${b} behind dated movements only, ${reg.length - a - b} for the gold price.`;
+  const reg = X.sourcesRegister(), a = reg.filter(s => s.records > 0).length, b = reg.filter(s => !s.records && s.movements > 0).length, rest = reg.length - a - b;
+  $('#srcCount').textContent = `${reg.length} sources: ${a} behind records, ${b} behind dated movements only${rest ? `, ${rest} behind neither` : ''}.`;
   $('#srcBody').innerHTML = reg.map(s => {
     const u = safeUrl(s.url), g = s.grade || 'C';
     return `<tr data-src="${esc(s.id)}"${s.records ? ' tabindex="0"' : ''}><td><span class="gr ${esc(g)}" title="${esc(GRADE_LABEL[g] || '')}">${esc(g)}</span></td>` +
       `<td class="pub">${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(s.org)}</a>` : esc(s.org)}</td><td>${esc(s.title)}</td><td>${esc(fmtDate(s.date))}</td>` +
-      (s.records ? `<td class="rc" data-n="${s.records}">${s.records}</td>` : `<td class="rc"><small>${s.movements ? 'Movements only' : 'Gold price'}</small></td>`) + `</tr>`;
+      (s.records ? `<td class="rc" data-n="${s.records}">${s.records}</td>` : `<td class="rc"><small>${s.movements ? 'Movements only' : 'None'}</small></td>`) + `</tr>`;
   }).join('');
   markRegister();
 }

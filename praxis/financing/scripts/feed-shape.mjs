@@ -33,7 +33,7 @@ const scalesOf = () => ({
   grades: [['A', 'UN bodies, FATF, governments.'], ['B', 'Research organisations.'], ['C', 'Press, or one unconfirmed account.']]
     .map(([grade, means]) => ({ grade, label: GRADE_LABEL[grade], means })),
   evidence: [['solid', 'At least one official or research record not flagged single or contested, with evidence from 2024 or later.'],
-    ['screen', 'Evidence from 2024 or later that rests on press or a single account.'], ['ring', 'Nothing newer than 2023.']]
+    ['screen', 'Evidence from 2024 or later, all of it press, a single account or contested. An older official or research record leaves it screened.'], ['ring', 'Nothing newer than 2023.']]
     .map(([id, means]) => ({ id, label: MODE_LABEL[id], means })),
   cautions: [['single', 'Single account.'], ['contested', 'Estimates differ.'], ['old', 'Older evidence.']].map(([id, label]) => ({ id, label })),
   steps: ['take', 'convert'].map(id => ({ id, label: STEP_LABEL[id] }))

@@ -72,7 +72,7 @@ test('precedent and indicator show only from reach 1, as the page does', () => {
   for (const x of shown) { const c = X.cellInfo(x.group, x.method); assert.equal(x.precedent, c.precedent || null, x.id); assert.equal(x.indicator, c.indicator || null, x.id); }
   assert.ok(T.group_methods.filter(x => x.reach < 1).every(x => x.precedent === null && x.indicator === null));
 });
-test('counts', () => assert.deepEqual(T.about.counts, { records: 467, withdrawn: 0, sources: 182, sources_cited: 177, groups: 16, methods: 17,
+test('counts', () => assert.deepEqual(T.about.counts, { records: 467, withdrawn: 0, sources: 181, sources_cited: 177, groups: 16, methods: 17,
   group_methods: 127, places: 33, tied_to_place: 97, movements: 27, flows: 30, gaps: 13 }));
 test('the group-level kinds are scale and spending', () => {
   assert.deepEqual(T.methods.slice(-2).map(m => [m.id, m.kind]), [['scale', 'group_level'], ['spending', 'group_level']]);
@@ -140,6 +140,27 @@ test('mechanisms, scales and limits read as the page does', () => {
   const X = createModel(data), live = Object.keys(data.cells).map(k => X.cellInfo(...k.split(':'))).filter(c => c.w > 0);
   assert.deepEqual(T.limits.press_or_single, live.filter(c => c.mode === 'screen').map(c => c.key));
   assert.deepEqual(T.limits.nothing_newer_than_2023, live.filter(c => c.mode === 'ring').map(c => c.key));
+});
+// the reading notes say what the data holds: every weight on the scale, the seventh mechanism, and the ink as modeOf decides it
+test('the reading notes are true of the data', () => {
+  const note = term => T.limits.how_to_read.find(x => x.term === term).text;
+  assert.match(note('Weights'), /^Five weights, from 0 to 4: no income recorded, reported, regular, major, main\./);
+  assert.deepEqual(T.scales.weights.map(w => w.value), [0, 1, 2, 3, 4]);
+  for (const w of T.scales.weights) assert.ok(note('Weights').toLowerCase().includes(w.label.toLowerCase().replace(/ source$/, '')), w.label);
+  assert.ok(T.records.some(r => r.mechanism === 'response'));
+  assert.match(note('Mechanisms'), /one of six mechanisms, or under a seventh, response,/);
+  assert.match(note('Evidence ink'), /^Solid: at least one official or research record from 2024 or later, flagged neither single nor contested\. Screened: evidence from 2024 or later, all of it press, a single account or contested; an older official or research record leaves it screened\. Ring: nothing newer than 2023\.$/);
+  assert.deepEqual(T.scales.evidence.map(e => e.means), ['At least one official or research record not flagged single or contested, with evidence from 2024 or later.',
+    'Evidence from 2024 or later, all of it press, a single account or contested. An older official or research record leaves it screened.', 'Nothing newer than 2023.']);
+  // a screened assessment can hold an official or research record from before 2024: etim:gift holds R278 (2025, single) beside R454 (2009, official)
+  const X = createModel(data), c = X.cellInfo('etim', 'gift');
+  assert.equal(c.mode, 'screen');
+  assert.ok(c.recs.some(r => r.y < 2024 && X.gradeOf(r) !== 'C' && r.flag !== 'single' && r.flag !== 'contested'));
+});
+test('the gold price vendor is in no source list or count of the feed', () => {
+  assert.equal(T.sources.some(s => s.id === 'av' || /alpha ?vantage/i.test(s.org)), false);
+  assert.equal(JSON.stringify(T).includes('Alpha Vantage'), false);
+  assert.equal(T.about.counts.sources, Object.keys(data.sources).length);
 });
 test('flows and places keep their ends', () => {
   assert.deepEqual(T.flows[0].from, { place: data.flows[0].a });

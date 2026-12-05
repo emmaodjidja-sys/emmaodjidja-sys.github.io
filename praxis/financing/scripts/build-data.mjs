@@ -13,7 +13,7 @@ const SIX = ['raise', 'use', 'move', 'store', 'manage', 'obscure'];
 const STAGES = [...SIX, 'response'];
 const STEPS = ['take', 'convert'];
 
-const KEYS = ['edition', 'groups', 'methods', 'sources', 'records', 'cells', 'hubs', 'flows', 'movements', 'gaps', 'mechanisms', 'neighbours', 'neighboursChecked', 'frame', 'chapters', 'pages', 'withdrawn'];
+const KEYS = ['edition', 'groups', 'methods', 'sources', 'goldCredit', 'records', 'cells', 'hubs', 'flows', 'movements', 'gaps', 'mechanisms', 'neighbours', 'neighboursChecked', 'frame', 'chapters', 'pages', 'withdrawn'];
 
 export function validate(out) {
   const errs = [], warn = [];
@@ -75,8 +75,11 @@ export function validate(out) {
     if (!/^https:\/\//.test(s.url)) errs.push('url ' + k);
     if (!/^\d{4}(-\d{2}(-\d{2})?)?$/.test(s.date)) errs.push('bad date ' + k + ' ' + s.date);
     else if (s.date > String(edition).slice(0, s.date.length)) errs.push('date ' + k + ' ' + s.date + ' is after the edition ' + edition);
-    if (!used.has(k) && k !== 'av') warn.push('unused source ' + k);
+    if (!used.has(k)) warn.push('unused source ' + k);
   }
+  // the gold price vendor is a credit on the gold chart, kept out of the graded sources
+  if (!out.goldCredit.org || !/^https:\/\//.test(out.goldCredit.url)) errs.push('goldCredit needs an org and an https url');
+  for (const [k, s] of Object.entries(out.sources)) if (s.org === out.goldCredit.org) errs.push('source ' + k + ' is the gold chart credit, which is never a graded source');
 
   // mechanisms, neighbours, frame, chapters, pages
   if (JSON.stringify(out.mechanisms.map(m => m.id)) !== JSON.stringify(SIX)) errs.push('mechanisms must be ' + SIX.join(', '));
@@ -101,7 +104,7 @@ export function validate(out) {
   for (const c of out.chapters) if (c.page !== null && !pids.has(c.page)) errs.push('chapter ' + c.id + ' names no page ' + c.page);
 
   // copy scan
-  for (const k of ['groups', 'methods', 'records', 'cells', 'hubs', 'flows', 'movements', 'gaps', 'mechanisms', 'neighbours', 'frame', 'chapters', 'pages', 'withdrawn']) {
+  for (const k of ['groups', 'methods', 'goldCredit', 'records', 'cells', 'hubs', 'flows', 'movements', 'gaps', 'mechanisms', 'neighbours', 'frame', 'chapters', 'pages', 'withdrawn']) {
     for (const h of hits(JSON.stringify(out[k]))) errs.push('style in ' + k + ': ' + h);
   }
 
@@ -136,7 +139,7 @@ export function assemble({ D, N, chapters, pages }) {
     if (typeof r.withdrawn !== 'string' || !r.withdrawn.trim() || hits(r.withdrawn).length) throw new Error(r.id + ' withdrawn needs a reason');
   }
   return {
-    edition: D.edition, groups: D.groups, methods: D.methods, sources: D.sources, records: D.records.filter(r => r.withdrawn === undefined), cells: D.cells,
+    edition: D.edition, groups: D.groups, methods: D.methods, sources: D.sources, goldCredit: D.goldCredit, records: D.records.filter(r => r.withdrawn === undefined), cells: D.cells,
     hubs: D.hubs, flows: D.flows, movements: D.movements, gaps: D.gaps,
     mechanisms: N.mechanisms, neighbours: N.neighbours, neighboursChecked: N.neighboursChecked, frame: N.frame, chapters, pages, withdrawn
   };

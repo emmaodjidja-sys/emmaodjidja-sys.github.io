@@ -42,14 +42,14 @@ export function renderGold() {
   hitbox.addEventListener('pointerleave', () => { tip.style.display = 'none'; gx.setAttribute('visibility', 'hidden'); gd.setAttribute('visibility', 'hidden'); });
   const last = g.fired.length ? goldLabel(g.fired[g.fired.length - 1]) : 'never', imp = g.implied;
   const rows = v.slice(-24).map((p, j) => { const i = n - 24 + j, ch = v[i] / v[i - g.k] - 1; return `<tr><td>${goldLabel(i)}</td><td>${money(p)}</td><td>${ch >= 0 ? 'Up' : 'Down'} ${pct(ch)}</td><td>${ch >= g.th ? 'Open' : 'Closed'}</td></tr>`; }).join('');
-  const src = D.sources.gcerf, est = `GCERF's analysis for Mali ties a 10% rise in the gold price to about a third more jihadist events in gold-suitable areas.`;
+  const src = D.sources.gcerf, vendor = D.goldCredit, est = `GCERF's analysis for Mali ties a 10% rise in the gold price to about a third more jihadist events in gold-suitable areas.`;
   $('#goldRead').innerHTML =
     `<p>Under this rule the window was open in <b>${g.fired.length} of ${n - g.k} months</b> since ${goldLabel(g.k)}. Last open: ${last}. Dots on the line mark those months.</p>` +
     (g.now >= 0
       ? `<p>${est} Applied to the rise of the last ${span}, that points to about <b>${pct(imp, 0)} more</b> events there.</p>`
       : `<p>${est} Read in reverse for the fall of the last ${span}, the same estimate implies about <b>${pct(imp, 0)} fewer</b> events there. It treats a fall as the mirror of a rise, and that is an assumption.</p>`) +
     `<p class="q">Mali only. Burkina Faso reversed sign after 2022 and Ghana shows no effect. The estimate concerns events. Fatalities do not follow the price.</p>` +
-    `<p class="q">Monthly spot gold in US dollars per ounce, ${esc(D.sources.av.org)}, to ${fmtDate(GOLD.asof)}. Estimate: <a href="${esc(safeUrl(src.url))}" target="_blank" rel="noopener">${esc(src.org)}, ${esc(src.title)}</a>.</p>` +
+    `<p class="q">Monthly spot gold in US dollars per ounce, <a href="${esc(safeUrl(vendor.url))}" target="_blank" rel="noopener">${esc(vendor.org)}</a>, to ${fmtDate(GOLD.asof)}. Estimate: <a href="${esc(safeUrl(src.url))}" target="_blank" rel="noopener">${esc(src.org)}, ${esc(src.title)}</a>.</p>` +
     `<details><summary>Show the last 24 months as a table</summary><div class="tablewrap" style="max-height:260px;margin-top:8px"><table><thead><tr><th>Month</th><th>Price</th><th>Change over ${span}</th><th>Window</th></tr></thead><tbody style="cursor:default">${rows}</tbody></table></div></details>`;
 }
 

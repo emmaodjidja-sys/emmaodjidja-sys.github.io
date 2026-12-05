@@ -1,4 +1,4 @@
-// Opens every source URL, neighbour link and the frame credit link in Chrome and reports what answers.
+// Opens every source URL, neighbour link, the frame credit link and the gold chart credit link in Chrome and reports what answers.
 // One page at a time, 30 s timeout, a desktop user agent. It reports and never judges: the exit code is 0.
 // A page on a host that challenges automated browsers is reported as OK when its title is an ordinary one, and as CHALLENGED
 // when its title is the host's challenge page: the link was not read, and nothing is known about it.
@@ -43,6 +43,7 @@ async function main() {
   for (const [id, s] of Object.entries(data.sources || {})) if (s.url) items.push({ kind: 'source', label: id, url: s.url });
   for (const n of data.neighbours || []) for (const l of n.links || []) items.push({ kind: 'neighbour', label: n.id, url: l.u });
   if (data.frame && data.frame.u) items.push({ kind: 'frame', label: 'credit', url: data.frame.u });
+  if (data.goldCredit && data.goldCredit.url) items.push({ kind: 'gold', label: 'credit', url: data.goldCredit.url });
 
   const browser = await chromium.launch({ channel: 'chrome' });
   const ctx = await browser.newContext({ userAgent: UA, viewport: { width: 1440, height: 900 }, locale: 'en-GB' });

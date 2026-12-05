@@ -707,18 +707,18 @@ test('mechanisms: arrow keys move between squares that hold records', async () =
   } finally { await A.close(); }
 });
 
-test('ledger: the sources register lists 182 and a row filters the ledger', async () => {
+test('ledger: the sources register lists 181 and a row filters the ledger', async () => {
   const A = await open({ page: 'ledger' });
   try {
     const p = A.page, reg = X.sourcesRegister();
-    assert.equal(tidy(await text(p, '#srcCount')), '182 sources: 177 behind records, 4 behind dated movements only, 1 for the gold price.');
+    assert.equal(tidy(await text(p, '#srcCount')), '181 sources: 177 behind records, 4 behind dated movements only.');
     assert.deepEqual(await p.$$eval('#srcBody tr', rs => rs.map(r => r.dataset.src)), reg.map(s => s.id));
     assert.deepEqual(await p.$$eval('#sources-register thead th', ts => ts.map(t => t.textContent.trim())), ['Grade', 'Publisher', 'Title', 'Published', 'Records']);
     assert.equal(tidy(await text(p, '#sources-register h2')), 'Sources');
     const hrefs = await p.$$eval('#srcBody tr', rs => rs.map(r => { const a = r.cells[1].querySelector('a'); return a ? a.getAttribute('href') : ''; }));
     assert.deepEqual(hrefs, reg.map(s => s.url));
     assert.ok(hrefs.every(u => u.startsWith('https://')));
-    assert.deepEqual(await p.$$eval('#srcBody tr', rs => rs.map(r => r.cells[4].textContent.trim())), reg.map(s => s.records ? String(s.records) : s.movements ? 'Movements only' : 'Gold price'));
+    assert.deepEqual(await p.$$eval('#srcBody tr', rs => rs.map(r => r.cells[4].textContent.trim())), reg.map(s => s.records ? String(s.records) : s.movements ? 'Movements only' : 'None'));
 
     const row = p.locator('#srcBody tr', { hasText: '38th report' });
     assert.equal(await row.count(), 1);
@@ -752,7 +752,7 @@ test('ledger: a source address filters it, or marks the register row when the so
     assert.deepEqual(await B.page.$$eval('#srcBody tr[aria-current="true"]', rs => rs.map(r => r.dataset.src)), ['mt38']);
     assert.deepEqual(B.errors, []);
   } finally { await B.close(); }
-  for (const id of ['nmft', 'av']) {
+  for (const id of ['nmft']) {
     const C = await open({ page: 'ledger', hash: '#source/' + id });
     try {
       assert.equal(await C.page.inputValue('#lsrc'), '');
@@ -762,6 +762,16 @@ test('ledger: a source address filters it, or marks the register row when the so
       assert.deepEqual(C.errors, []);
     } finally { await C.close(); }
   }
+  // the gold price vendor is a chart credit and no source: its old address names no row of the register
+  const V = await open({ page: 'ledger', hash: '#source/av' });
+  try {
+    assert.equal(await V.page.inputValue('#lsrc'), '');
+    assert.equal((await rowIds(V.page)).length, 467);
+    assert.equal(await V.page.$('#srcBody tr[data-src="av"]'), null);
+    assert.equal(await V.page.$('#srcBody tr[aria-current]'), null);
+    assert.equal(/Alpha Vantage/.test(await text(V.page, '#sources-register')), false);
+    assert.deepEqual(V.errors, []);
+  } finally { await V.close(); }
 });
 
 test('ledger: a source address or a filter change clears the mark a record address put on a row', async () => {
@@ -868,7 +878,11 @@ test('signals: What moved shows all twenty-seven, and its links lead to the file
     const lks = await p.$$eval('#moves .lk', ls => ls.map(l => [...l.querySelectorAll('a')].map(a => [a.getAttribute('href'), a.target])));
     assert.deepEqual(lks.map(l => l[0]), D.movements.map(mv => [D.sources[mv.s].url, '_blank']));
     assert.ok(lks.every(l => l.slice(1).every(([u, t]) => u.startsWith('../sources/#file/') && t === '')), JSON.stringify(lks));
-    assert.deepEqual(await p.$eval('#goldRead a', a => [a.getAttribute('href'), a.target, a.rel]), [D.sources.gcerf.url, '_blank', 'noopener']);
+    // the gold chart credits its data vendor by its link and the month the series runs to, then cites the estimate
+    assert.deepEqual(await p.$$eval('#goldRead a', as => as.map(a => [a.getAttribute('href'), a.target, a.rel, a.textContent])),
+      [[D.goldCredit.url, '_blank', 'noopener', D.goldCredit.org], [D.sources.gcerf.url, '_blank', 'noopener', D.sources.gcerf.org + ', ' + D.sources.gcerf.title]]);
+    const asof = read('gold.json').asof.split('-');
+    assert.ok(tidy(await text(p, '#goldRead p.q:last-of-type')).startsWith(`Monthly spot gold in US dollars per ounce, ${D.goldCredit.org}, to ${+asof[2]} ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+asof[1] - 1]} ${asof[0]}. Estimate: `));
     assert.deepEqual(await p.$$eval('main .body h2.sec', hs => hs.map(h => h.textContent.trim())), ['Gold price window', 'What moved']);
     assert.deepEqual(A.errors, []);
   } finally { await A.close(); }

@@ -15,7 +15,7 @@ og/<page id>.jpg           the share picture of each page, written by scripts/og
 world.json  land.json  gold.json   map geometry
 fonts/                     Bodoni Moda, Archivo, JetBrains Mono
 src/
-  data/data.mjs            groups, methods, sources, records, cells, hubs, flows, movements, gaps
+  data/data.mjs            groups, methods, sources, the gold chart credit, records, cells, hubs, flows, movements, gaps
   data/neighbours.mjs      the five neighbouring resources and the frame credit
   data/chapters.mjs        the chapters, the plate each one uses, and the pages (id, chapter, description)
   pages/layout.html        the head, section bar, footer and shared tail of every page
