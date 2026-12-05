@@ -6,27 +6,27 @@
     "note": null,
     "summary": {
       "records": {
-        "total": 467,
-        "added": 0,
-        "changed": 13,
+        "total": 476,
+        "added": 9,
+        "changed": 22,
         "withdrawn": 0
       },
       "sources": {
-        "total": 181,
-        "added": 0,
+        "total": 188,
+        "added": 7,
         "changed": 0,
         "removed": 1
       },
       "group_methods": {
         "total": 127,
         "added": 0,
-        "changed": 0,
+        "changed": 11,
         "removed": 0
       },
       "places": {
         "total": 33,
         "added": 0,
-        "changed": 0,
+        "changed": 2,
         "removed": 0
       },
       "movements": {
@@ -37,13 +37,23 @@
       },
       "gaps": {
         "total": 13,
-        "added": 1,
-        "changed": 0,
-        "removed": 1
+        "added": 2,
+        "changed": 1,
+        "removed": 2
       }
     },
     "records": {
-      "added": [],
+      "added": [
+        "R468",
+        "R469",
+        "R470",
+        "R471",
+        "R472",
+        "R473",
+        "R474",
+        "R475",
+        "R476"
+      ],
       "changed": [
         {
           "id": "R002",
@@ -58,7 +68,7 @@
               "new": {
                 "value": 50000000,
                 "figure": "$50M",
-                "label": "One ransom reported in 2025"
+                "label": "One ransom reported for a 2025 abduction"
               }
             }
           }
@@ -136,6 +146,16 @@
           }
         },
         {
+          "id": "R089",
+          "source": "poe25",
+          "fields": {
+            "figure": {
+              "old": "$1,000",
+              "new": "up to $1,000"
+            }
+          }
+        },
+        {
           "id": "R098",
           "source": "fatf",
           "fields": {
@@ -149,6 +169,10 @@
           "id": "R102",
           "source": "acled",
           "fields": {
+            "figure": {
+              "old": "$600",
+              "new": "up to $600"
+            },
             "caution": {
               "old": null,
               "new": "single"
@@ -166,12 +190,62 @@
           }
         },
         {
+          "id": "R169",
+          "source": "ofacsom",
+          "fields": {
+            "figure": {
+              "old": "$2M a half-year",
+              "new": "nearly $2M a half-year"
+            }
+          }
+        },
+        {
+          "id": "R203",
+          "source": "ofacisil22",
+          "fields": {
+            "figure": {
+              "old": "$20k a month",
+              "new": "up to $20k a month"
+            }
+          }
+        },
+        {
           "id": "R205",
           "source": "doj_chhipa25",
           "fields": {
             "figure": {
               "old": "$185k",
               "new": "over $185k"
+            }
+          }
+        },
+        {
+          "id": "R312",
+          "source": "tsy_jy1066",
+          "fields": {
+            "figure": {
+              "old": "$300k",
+              "new": "nearly $300k"
+            }
+          }
+        },
+        {
+          "id": "R385",
+          "source": "tsy_jy1499",
+          "fields": {
+            "figure": {
+              "old": "$1.2M",
+              "new": "nearly $1.2M"
+            }
+          }
+        },
+        {
+          "id": "R402",
+          "source": "tsy_jy1066",
+          "fields": {
+            "figure": {
+              "old": "$800k, whole trade",
+              "new": "nearly $800k, whole trade"
             }
           }
         },
@@ -194,12 +268,50 @@
               "new": "over $1.4M"
             }
           }
+        },
+        {
+          "id": "R444",
+          "source": "tsy_sm0373",
+          "fields": {
+            "figure": {
+              "old": "$107k",
+              "new": "up to $107k"
+            }
+          }
+        },
+        {
+          "id": "R446",
+          "source": "tsy_jy1659",
+          "fields": {
+            "figure": {
+              "old": "$1,000",
+              "new": "nearly $1,000"
+            }
+          }
+        },
+        {
+          "id": "R461",
+          "source": "doj_babafemi15",
+          "fields": {
+            "figure": {
+              "old": "$9,000",
+              "new": "almost $9,000"
+            }
+          }
         }
       ],
       "withdrawn": []
     },
     "sources": {
-      "added": [],
+      "added": [
+        "centifci25",
+        "centifsn24",
+        "centiftg24",
+        "centiftg25",
+        "fidh26",
+        "malijo26c",
+        "tinst25"
+      ],
       "changed": [],
       "removed": [
         {
@@ -210,12 +322,139 @@
     },
     "group_methods": {
       "added": [],
-      "changed": [],
+      "changed": [
+        {
+          "id": "jnim:kfr",
+          "fields": {
+            "precedent": {
+              "old": "UNICRI's 2026 guide backs early-warning networks and women's savings groups. No measured effect on ransom income.",
+              "new": "No measured effect on ransom income."
+            }
+          }
+        },
+        {
+          "id": "jnim:gold",
+          "fields": {
+            "basis": {
+              "old": "UN: taxes and controls gold mining. GI-TOC rates gold above cocaine as an earner.",
+              "new": "UN: taxes and controls gold mining. GI-TOC: kidnapping and gold are likely far more important than cocaine to JNIM and IS Sahel."
+            },
+            "precedent": {
+              "old": "None measured. Ghana's cooperative licensing programme, announced on 31 October 2026, is the opening.",
+              "new": "None measured. Ghana's GoldBod announced on 31 October 2026 a programme to move informal small-scale miners into licensed cooperatives within six months."
+            }
+          }
+        },
+        {
+          "id": "jnim:herd",
+          "fields": {
+            "precedent": {
+              "old": "Cinkassé, Togo: brokers cut from more than 40 to 21, a receipt for every sale, copies to police. 23,000 animals sold in January to August 2025 against 14,500 in 2024.",
+              "new": "Cinkassé, Togo: brokers cut from more than 40 to 21 and a receipt for every sale. 23,000 animals were sold from January to August 2025, against 14,500 in all of 2024."
+            },
+            "note": {
+              "old": "Laundering can move upstream into Burkinabe markets. Burkina Faso's export suspension of May 2026 means every Burkinabe animal now arrives informally, whoever owns it.",
+              "new": "Burkina Faso suspended all livestock exports on 8 May 2026, which stops legal sales to Ghana and Côte d'Ivoire."
+            }
+          }
+        },
+        {
+          "id": "jas:kfr",
+          "fields": {
+            "precedent": {
+              "old": "UNICRI's 2026 guide backs early-warning networks and women's savings groups. No measured effect on ransom income.",
+              "new": "No measured effect on ransom income."
+            }
+          }
+        },
+        {
+          "id": "lakurawa:kfr",
+          "fields": {
+            "precedent": {
+              "old": "UNICRI's 2026 guide backs early-warning networks and women's savings groups. No measured effect on ransom income.",
+              "new": "No measured effect on ransom income."
+            }
+          }
+        },
+        {
+          "id": "issom:kfr",
+          "fields": {
+            "precedent": {
+              "old": "UNICRI's 2026 guide backs early-warning networks and women's savings groups. No measured effect on ransom income.",
+              "new": "No measured effect on ransom income."
+            }
+          }
+        },
+        {
+          "id": "ism:kfr",
+          "fields": {
+            "precedent": {
+              "old": "UNICRI's 2026 guide backs early-warning networks and women's savings groups. No measured effect on ransom income.",
+              "new": "No measured effect on ransom income."
+            }
+          }
+        },
+        {
+          "id": "ism:ch_crypto",
+          "fields": {
+            "basis": {
+              "old": "ACLED, on local sources: one ransom of over $50,000 paid largely in crypto in October 2026. Roadblock extortion and ransoms for Mozambicans still go by mobile money.",
+              "new": "ACLED: its use of crypto is now confirmed. Roadblock extortion and ransoms for Mozambicans are still paid by mobile money. Local sources say one ransom of over $50,000 in October 2026 was paid largely in crypto."
+            }
+          }
+        },
+        {
+          "id": "ttp:kfr",
+          "fields": {
+            "precedent": {
+              "old": "UNICRI's 2026 guide backs early-warning networks and women's savings groups. No measured effect on ransom income.",
+              "new": "No measured effect on ransom income."
+            }
+          }
+        },
+        {
+          "id": "etim:kfr",
+          "fields": {
+            "precedent": {
+              "old": "UNICRI's 2026 guide backs early-warning networks and women's savings groups. No measured effect on ransom income.",
+              "new": "No measured effect on ransom income."
+            }
+          }
+        },
+        {
+          "id": "iswap:kfr",
+          "fields": {
+            "precedent": {
+              "old": "UNICRI's 2026 guide backs early-warning networks and women's savings groups. No measured effect on ransom income.",
+              "new": "No measured effect on ransom income."
+            }
+          }
+        }
+      ],
       "removed": []
     },
     "places": {
       "added": [],
-      "changed": [],
+      "changed": [
+        {
+          "id": "kayes",
+          "fields": {
+            "description": {
+              "old": "Produces about 80% of Mali's gold. JNIM attacked mining sites in western Mali in 2025.",
+              "new": "Produces about 80% of Mali's gold. The Timbuktu Institute reports JNIM attacks on Chinese industrial sites there in July and August 2025."
+            }
+          }
+        },
+        {
+          "id": "java",
+          "fields": {
+            "description": {
+              "old": "Charity boxes in shops and restaurants, 2019 to 2021.",
+              "new": "Collection boxes in shops and restaurants. Police found 20,068 in 12 regions in December 2020."
+            }
+          }
+        }
+      ],
       "removed": []
     },
     "movements": {
@@ -227,13 +466,31 @@
       "added": [
         {
           "title": "Estimates of ISWAP's income run from up to $116,000 a day in fishing permits to more than $191 million a year.",
-          "detail": "The daily figure is a 2022 UN estimate of permit income that FATF repeats. Sustained for a year it would come to about $42 million, a sum this tracker works out and no source states. The yearly figure is a press estimate of the group's tax take, drawn from interviews with fishers, traders and former members.",
+          "detail": "The daily figure is a 2022 UN estimate of permit income that FATF repeats. Sustained for a year it would come to up to about $42 million, a sum this tracker works out from the daily figure; no source in this tracker gives it. The yearly figure is a press estimate of the group's tax take, drawn from interviews with fishers, traders and former members.",
           "group_methods": [
             "iswap:tax"
           ]
+        },
+        {
+          "title": "Courts and financial intelligence units in the Sahel and coastal states record very few terrorist-financing cases.",
+          "detail": "Côte d'Ivoire's unit received 3 terrorist-financing reports in 2024 and 1 in 2025. Togo's received 2 in 2025, worth 65.2 million CFA, and its 2024 table has no terrorist-financing line. Senegal's received 24 of 928 in 2024. At GIABA's March 2019 visit Mali had no terrorist-financing conviction, and its investigations had not found where the 24.1 million CFA it provisionally seized came from. At its visit in July and August 2018 Burkina Faso had no conviction either. Niger's 17 related convictions from 2016 to 2019 are the exception. The tables name no group.",
+          "group_methods": [
+            "jnim:ch_cash",
+            "jnim:ch_momo"
+          ]
         }
       ],
-      "changed": [],
+      "changed": [
+        {
+          "title": "A name on a Sahel freeze list is not evidence of money.",
+          "fields": {
+            "detail": {
+              "old": "Mali's orders listing JNIM's leaders give no grounds and identify no assets. In May and June 2026 Mali added 14 people to its list, among them a doctor, a university professor, a journalist and an activist, on grounds such as 'open support to JNIM and the FLA' and 'apology for terrorism'. None of the published grounds alleges financing, and FIDH calls this a grave misuse of a tool designed for terrorist-financing flows. Burkina Faso's November 2024 list of 113 people includes, the state daily Sidwaya reports, a former head of state, former ministers and journalists.",
+              "new": "Mali's orders listing JNIM's leaders give no grounds and identify no assets. In May and June 2026 Mali added 14 people to its list, among them a doctor and a university professor and, by FIDH's account, a journalist and an activist, on grounds such as 'open support to JNIM and the FLA' and 'promotion and apology of terrorism'. None of the published grounds mentions financing, and FIDH calls this use of a tool designed for terrorist-financing flows a grave misuse. Burkina Faso's November 2024 order froze the property of 113 people and two entities, with grounds that range from fighting or informing for the groups to 'participation in terrorist acts and/or terrorist financing'."
+            }
+          }
+        }
+      ],
       "removed": [
         {
           "title": "ISWAP's income is estimated at anything from $42 million to $191 million a year.",
@@ -241,11 +498,20 @@
           "group_methods": [
             "iswap:tax"
           ]
+        },
+        {
+          "title": "Courts and financial intelligence units in the Sahel and coastal states record very few terrorist-financing cases, and the units name no group.",
+          "detail": "Côte d'Ivoire's unit received 3 terrorist-financing reports in 2024 and 1 in 2025. Togo's received 2 in 2025, worth 65.2 million CFA, and its 2024 report has no terrorist-financing line. Senegal's received 24 of 928 in 2024. Mali had no terrorist-financing conviction by 2019 and could not trace the origin of 24.1 million CFA it seized; Burkina Faso had none at GIABA's 2018 visit. Niger's 17 related convictions from 2016 to 2019 are the exception.",
+          "group_methods": [
+            "jnim:ch_cash",
+            "jnim:ch_momo"
+          ]
         }
       ]
     },
     "other": [
       "scales",
+      "place_names",
       "limits"
     ]
   },

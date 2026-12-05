@@ -97,17 +97,17 @@ test('square sizes step at 1, 2, 4 and 8', () => {
   assert.deepEqual([0, 1, 2, 3, 4, 7, 8, 20].map(n => X.mechSquare(mk(n)).w), [0, 1, 2, 2, 3, 3, 4, 4]);
 });
 test('counts add up', () => {
-  const c = X.mechCounts(); assert.equal(c.total, 467); assert.ok(c.raise > c.move && c.move > c.thin && c.thin > 0);
+  const c = X.mechCounts(); assert.equal(c.total, 476); assert.ok(c.raise > c.move && c.move > c.thin && c.thin > 0);
 });
-test('sources register lists 181 and splits 177, 4, with no source behind neither', () => {
-  const s = X.sourcesRegister(); assert.equal(s.length, 181);
-  assert.equal(s.filter(x => x.records > 0).length, 177);
+test('sources register lists 188 and splits 184, 4, with no source behind neither', () => {
+  const s = X.sourcesRegister(); assert.equal(s.length, 188);
+  assert.equal(s.filter(x => x.records > 0).length, 184);
   assert.equal(s.filter(x => x.records === 0 && x.movements > 0).length, 4);
   assert.equal(s.filter(x => x.records === 0 && x.movements === 0).length, 0);
   assert.equal(s.some(x => x.id === 'av'), false);
 });
 test('ledger filters', () => {
-  assert.equal(X.ledgerRows({ q: '', g: '', m: '', gr: '', mech: '', src: '' }).length, 467);
+  assert.equal(X.ledgerRows({ q: '', g: '', m: '', gr: '', mech: '', src: '' }).length, 476);
   assert.ok(X.ledgerRows({ q: 'ruby', g: '', m: '', gr: '', mech: '', src: '' }).length >= 1);
   assert.ok(X.ledgerRows({ q: '', g: 'iskp', m: '', gr: 'A', mech: '', src: '' }).every(r => r.g.includes('iskp')));
   assert.ok(X.ledgerRows({ q: '', g: '', m: '', gr: '', mech: 'store', src: '' }).some(r => r.id === 'R128'));

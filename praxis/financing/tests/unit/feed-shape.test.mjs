@@ -72,8 +72,8 @@ test('precedent and indicator show only from reach 1, as the page does', () => {
   for (const x of shown) { const c = X.cellInfo(x.group, x.method); assert.equal(x.precedent, c.precedent || null, x.id); assert.equal(x.indicator, c.indicator || null, x.id); }
   assert.ok(T.group_methods.filter(x => x.reach < 1).every(x => x.precedent === null && x.indicator === null));
 });
-test('counts', () => assert.deepEqual(T.about.counts, { records: 467, withdrawn: 0, sources: 181, sources_cited: 177, groups: 16, methods: 17,
-  group_methods: 127, places: 33, tied_to_place: 97, movements: 27, flows: 30, gaps: 13 }));
+test('counts', () => assert.deepEqual(T.about.counts, { records: 476, withdrawn: 0, sources: 188, sources_cited: 184, groups: 16, methods: 17,
+  group_methods: 127, places: 33, tied_to_place: 98, movements: 27, flows: 30, gaps: 13 }));
 test('the group-level kinds are scale and spending', () => {
   assert.deepEqual(T.methods.slice(-2).map(m => [m.id, m.kind]), [['scale', 'group_level'], ['spending', 'group_level']]);
   assert.equal(T.methods.length, 17);
@@ -144,14 +144,19 @@ test('mechanisms, scales and limits read as the page does', () => {
 // the reading notes say what the data holds: every weight on the scale, the seventh mechanism, and the ink as modeOf decides it
 test('the reading notes are true of the data', () => {
   const note = term => T.limits.how_to_read.find(x => x.term === term).text;
-  assert.match(note('Weights'), /^Five weights, from 0 to 4: no income recorded, reported, regular, major, main\./);
+  assert.match(note('Weights'), /^Five weights, from 0 to 4\. For raising money: no income recorded, reported, regular, major, main\. For moving it: not recorded, reported, in use, and main channel at both 3 and 4\./);
   assert.deepEqual(T.scales.weights.map(w => w.value), [0, 1, 2, 3, 4]);
   for (const w of T.scales.weights) assert.ok(note('Weights').toLowerCase().includes(w.label.toLowerCase().replace(/ source$/, '')), w.label);
+  // a channel reads its weight from channel_label, and both 3 and 4 read main channel
+  for (const w of T.scales.weights) assert.ok(note('Weights').toLowerCase().includes(w.channel_label.toLowerCase()), w.channel_label);
+  assert.deepEqual(T.scales.weights.slice(3).map(w => w.channel_label), ['Main channel', 'Main channel']);
   assert.ok(T.records.some(r => r.mechanism === 'response'));
   assert.match(note('Mechanisms'), /one of six mechanisms, or under a seventh, response,/);
   assert.match(note('Evidence ink'), /^Solid: at least one official or research record from 2024 or later, flagged neither single nor contested\. Screened: evidence from 2024 or later, all of it press, a single account or contested; an older official or research record leaves it screened\. Ring: nothing newer than 2023\.$/);
   assert.deepEqual(T.scales.evidence.map(e => e.means), ['At least one official or research record not flagged single or contested, with evidence from 2024 or later.',
     'Evidence from 2024 or later, all of it press, a single account or contested. An older official or research record leaves it screened.', 'Nothing newer than 2023.']);
+  // the short labels say the same, solid and screened in the same order: what the evidence is, then that it is recent
+  assert.deepEqual(T.scales.evidence.map(e => e.label), ['Official or research, recent', 'Press, single or contested, recent', '2023 or older']);
   // a screened assessment can hold an official or research record from before 2024: etim:gift holds R278 (2025, single) beside R454 (2009, official)
   const X = createModel(data), c = X.cellInfo('etim', 'gift');
   assert.equal(c.mode, 'screen');
@@ -167,7 +172,7 @@ test('flows and places keep their ends', () => {
   const coord = T.flows.find(f => f.to.lat !== undefined);
   assert.deepEqual(Object.keys(coord.to), ['name', 'lat', 'lon']);
   assert.equal(T.places.length, 33); assert.equal(T.places[0].url, HOME + 'places/#place/' + T.places[0].id);
-  assert.equal(T.places.reduce((n, p) => n + p.records, 0), 97);
+  assert.equal(T.places.reduce((n, p) => n + p.records, 0), 98);
 });
 test('every string the feed adds obeys the copy rules', () => {
   const src = fs.readFileSync(new URL('../../scripts/feed-shape.mjs', import.meta.url), 'utf8') + fs.readFileSync(new URL('../../src/feed/schema.json', import.meta.url), 'utf8');

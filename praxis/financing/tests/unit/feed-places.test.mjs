@@ -125,3 +125,10 @@ test('Syrians for Truth and Justice names no place, and Quezon City, Shabwa and 
   assert.deepEqual(named("ISIL's Philippine branch and a Philippines-based cell"), ['Philippines']);
   assert.deepEqual(named('a Philippine bank'), ['Philippines']);
 });
+test('the Timbuktu Institute names no place, and Senegal is placed', () => {
+  assert.deepEqual(named('The Timbuktu Institute reports'), []);
+  assert.deepEqual(named('a raid near Timbuktu'), ['Mali']);
+  assert.deepEqual(namedIn(rec('R468').t, N).map(x => [x.place, x.word]), [['China', 'Chinese'], ['Mali', 'Kayes']]);
+  assert.deepEqual(named(rec('R472').t), ['Senegal']);
+  assert.deepEqual(named('Senegalese traders'), ['Senegal']);
+});

@@ -110,7 +110,7 @@ for (const mode of MODES) {
           if (id === 'sources') assert.equal(tidy(await text(p, '#file .t')), 'Pick a dot');
           if (id === 'mechanisms') assert.equal(tidy(await text(p, '#mechFile .t')), 'Pick a square');
           if (id === 'ledger') {
-            assert.match(await text(p, '#ledgerCount'), /^467 records/);
+            assert.match(await text(p, '#ledgerCount'), /^476 records/);
             for (const f of ['#lg', '#lm', '#lmech', '#lgr', '#lsrc', '#lq']) assert.equal(await p.inputValue(f), '', f);
           }
           clean(A);
@@ -140,8 +140,8 @@ for (const mode of MODES) {
       assert.equal(pathOf(p), '/praxis/financing/ledger/');
       assert.equal(await p.inputValue('#lsrc'), 'fatf');
       const rows = await p.$$eval('#ledgerBody tr[data-row]', rs => rs.length);
-      assert.ok(rows >= 1 && rows < 467, String(rows));
-      assert.match(await text(p, '#ledgerCount'), new RegExp(`^${rows} of 467 records`));
+      assert.ok(rows >= 1 && rows < 476, String(rows));
+      assert.match(await text(p, '#ledgerCount'), new RegExp(`^${rows} of 476 records`));
       clean(A);
     } finally { await A.close(); }
   });
@@ -160,7 +160,7 @@ for (const mode of MODES) {
       await p.setInputFiles('#importFile', { name: 'r.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify([plain, markup, { junk: 1 }])) });
       await p.waitForFunction(() => /Imported/.test((document.querySelector('.toast') || {}).innerText || ''));
       assert.equal(await text(p, '.toast'), 'Imported 2. Skipped 1 that did not fit.');
-      assert.match(await text(p, '#ledgerCount'), /^469 records/);
+      assert.match(await text(p, '#ledgerCount'), /^478 records/);
       assert.equal(await p.evaluate(() => typeof window.__xss), 'undefined');
       assert.equal(await p.evaluate(() => [...document.querySelectorAll('a[href]')].filter(a => /^\s*javascript:/i.test(a.getAttribute('href'))).length), 0);
       // the page's own flags are bold, so only the markup the file brought is looked for; counts, never handles, so a failure prints

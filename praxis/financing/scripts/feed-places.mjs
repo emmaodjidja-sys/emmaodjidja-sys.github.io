@@ -33,7 +33,7 @@ export const COUNTRIES = {
   Malaysia: C(['Malaysia', 'Malaysian', 'Kuala Lumpur', 'Sabah', 'Selangor', 'Johor']),
   Madagascar: C(['Madagascar']),
   Maldives: C(['Maldives', 'Maldivian']),
-  Mali: C(['Mali', 'Malian', 'Kidal', 'Timbuktu', 'Mopti', 'Ségou', 'Sikasso', 'inner Niger delta']),
+  Mali: C(['Mali', 'Malian', 'Kidal', 'Timbuktu', 'Mopti', 'Ségou', 'Sikasso', 'inner Niger delta'], ['Timbuktu Institute']),
   Mozambique: C(['Mozambique', 'Mozambican', 'Cabo Delgado', 'Niassa', 'Nampula', 'Macomia', 'Montepuez', 'Mocímboa da Praia', 'Palma']),
   Netherlands: C(['Netherlands']),
   Niger: C(['Niger', 'Nigerien', 'Niamey', 'Tillabéri', 'Tahoua'], ['Niger State', 'Niger states', 'Niger Delta', 'River Niger', 'Niger River']),
@@ -43,6 +43,7 @@ export const COUNTRIES = {
   Philippines: C(['Philippines', 'Philippine', 'Filipino', 'Sulu', 'Basilan', 'Marawi', 'Quezon City'], ["ISIL's Philippine branch"]),
   Qatar: C(['Qatar', 'Qatari']),
   'Saudi Arabia': C(['Saudi Arabia', 'Saudi'], ['Saudi riyal', 'Saudi riyals']),
+  Senegal: C(['Senegal', 'Senegalese']),
   Somalia: C(['Somalia', 'Somali', 'Kismayo', 'Puntland', 'Jubaland']),
   'South Africa': C(['South Africa', 'South African']),
   Sudan: C(['Sudan', 'Sudanese'], ['South Sudan']),
@@ -96,7 +97,8 @@ export const HUB_PLACES = {
 };
 
 // Every hub was read on 4 December. Those whose description names a second country (gao, ngold, kano, sokoto,
-// n380, jnb) name a trade partner or a route, so they stay under one country.
+// n380, jnb) name a trade partner or a route, so they stay under one country. Kayes, read again on 5 December,
+// names the country of the companies whose sites were attacked there, and stays under Mali.
 export const REVIEWED_HUBS = ['bamako', 'kayes', 'gao', 'menaka', 'swbf', 'hamile', 'bawku', 'cink', 'ngold', 'paga', 'lakechad', 'kano', 'diffa', 'ngoshe', 'sokoto', 'mog', 'lshab', 'bosaso', 'aden', 'yemen', 'irumu', 'n380', 'meluco', 'jnb', 'iraq', 'alhol', 'nafg', 'kabul', 'dushanbe', 'badakh', 'java', 'kl', 'mindanao'];
 
 export function hubPlace(hub) {

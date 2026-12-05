@@ -9,43 +9,43 @@
   "cite": "PRAXIS. Terrorism Financing Tracker, edition of 1 December 2026, version 2026-12-05. https://www.emmanuelneneodjidja.org/praxis/financing/",
   "home": "https://www.emmanuelneneodjidja.org/praxis/financing/",
   "counts": {
-    "records": 467,
+    "records": 476,
     "withdrawn": 0,
-    "sources": 181,
-    "sources_cited": 177,
+    "sources": 188,
+    "sources_cited": 184,
     "groups": 16,
     "methods": 17,
     "group_methods": 127,
     "places": 33,
-    "tied_to_place": 97,
+    "tied_to_place": 98,
     "movements": 27,
     "flows": 30,
     "gaps": 13
   },
   "files": {
     "tracker.json": {
-      "sha256": "ecaaff8410272b73f13812831ff2ab530086ed2aa2d89fe319469f0afe1c51b8",
-      "bytes": 557311
+      "sha256": "195e8a9adc3c3ac05f48e674ed0b66724a3b2c29f3d8a7233f1382ef30c399c2",
+      "bytes": 568544
     },
     "versions/2026-12-05.json": {
-      "sha256": "ecaaff8410272b73f13812831ff2ab530086ed2aa2d89fe319469f0afe1c51b8",
-      "bytes": 557311
+      "sha256": "195e8a9adc3c3ac05f48e674ed0b66724a3b2c29f3d8a7233f1382ef30c399c2",
+      "bytes": 568544
     },
     "changes.json": {
-      "sha256": "1b8e28f2e6a2316137a5f3206ebc952119dce5af1a8f058569a059e944a4f7b6",
-      "bytes": 105385
+      "sha256": "6e15b77cdb5b1008ecc0d29aaea929701944b3acb1358b6f759b7792db9ef733",
+      "bytes": 116413
     },
     "records.csv": {
-      "sha256": "244e75602e9e72d3e031a21314f1aafb952c2409f4eedf927457bc59bdebbbe7",
-      "bytes": 208203
+      "sha256": "c5a52124242dc913e9cb3a86700d4b4db48c82908acef651cbc5d34288749c25",
+      "bytes": 213147
     },
     "schema.json": {
       "sha256": "6a1e8cc586108afbca6d5886d5b6615fb1c78416ba0bd7fc509bce7f16ae10b3",
       "bytes": 30004
     },
     "guide.md": {
-      "sha256": "f3d6c358e776300a12b647b553494ecb19fbea8bb5b543ce8ce0945248236204",
-      "bytes": 36189
+      "sha256": "b40d7c3147a97b0690c4487829f4ab1e188d584ca902fd25f4be40736bd3e062",
+      "bytes": 36327
     }
   },
   "links": {

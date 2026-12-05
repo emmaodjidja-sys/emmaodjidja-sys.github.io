@@ -436,7 +436,7 @@ The CSV gives groups, methods and mechanisms by their display names, never by id
 
 ## 6. The scales
 
-A weight is a reading of the sources. It is never a dollar amount. The five weights, in `scales.weights`, run from 0 (No income recorded) to 4 (Main source). Never turn a weight into money, and never add weights across rows.
+A weight is a reading of the sources. It is never a dollar amount. The five weights, in `scales.weights`, run from 0 (No income recorded) to 4 (Main source). A channel, a way of moving money, reads them by `channel_label`, from 0 (Not recorded) to 4 (Main channel), and 3 reads Main channel too. Never turn a weight into money, and never add weights across rows.
 
 Reach says whether prevention can reach the money in the community. In `scales.reach` the four levels run from 0 to 3. Reach 0 means out of community reach (the label is "Out of community reach"). For an assessment with reach 0, `lever` holds the text the page shows under the heading Why, which says why prevention cannot reach it there and may name a response that does act, and `precedent` and `indicator` are `null`. Say so when you answer. Never suggest a lever for it.
 

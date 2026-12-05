@@ -33,33 +33,43 @@ const CORRECTED_YEAR = { R124: 2022 };
 // Sources corrected on purpose: R130's listing is OFAC's own notice; its flow figures moved to a new Chainalysis record.
 const CORRECTED_SOURCE = { R130: 'ofacra260701' };
 // The corrections of 2026-12-05: cautions added, headline labels kept to what the statement says, and figures that keep
-// the statement's bound or quote its numbers in place of a share worked out from them.
+// the statement's bound or quote its numbers in place of a share worked out from them. A review of those found ten more
+// figures without the "up to", "nearly" or "almost" their statements hold, and R002's label read as the year of the report.
 const CORRECTED_FIELDS = {
-  R002: { lab: 'One ransom reported in 2025' },
+  R002: { lab: 'One ransom reported for a 2025 abduction' },
   R006: { fig: '1,776 of 1,835' },
   R009: { fig: 'over 90%' },
   R037: { fig: 'up to $116k a day', flag: 'contested' },
   R041: { flag: 'old' },
   R049: { lab: 'Ransom confirmed paid in Nigeria in a year' },
   R052: { fig: 'over 416' },
+  R089: { fig: 'up to $1,000' },
   R098: { flag: 'old' },
-  R102: { flag: 'single' },
+  R102: { fig: 'up to $600', flag: 'single' },
   R158: { flag: 'single' },
+  R169: { fig: 'nearly $2M a half-year' },
+  R203: { fig: 'up to $20k a month' },
   R205: { fig: 'over $185k' },
+  R312: { fig: 'nearly $300k' },
+  R385: { fig: 'nearly $1.2M' },
+  R402: { fig: 'nearly $800k, whole trade' },
   R410: { fig: 'over 24,000 USDT' },
-  R437: { fig: 'over $1.4M' }
+  R437: { fig: 'over $1.4M' },
+  R444: { fig: 'up to $107k' },
+  R446: { fig: 'nearly $1,000' },
+  R461: { fig: 'almost $9,000' }
 };
 
 test('counts', () => {
   assert.equal(IMPORTED, 155);
-  assert.equal(D.records.length, 467);
-  assert.equal(Object.keys(D.sources).length, 181);
+  assert.equal(D.records.length, 476);
+  assert.equal(Object.keys(D.sources).length, 188);
   assert.equal(Object.keys(D.cells).length, 127);
   assert.equal(D.hubs.length, 33);
   assert.equal(D.flows.length, 30);
   assert.equal(D.movements.length, 27);
   assert.equal(D.gaps.length, 13);
-  assert.equal(new Set(D.records.map(r => r.s)).size, 177);
+  assert.equal(new Set(D.records.map(r => r.s)).size, 184);
 });
 
 test('every imported statement, group, method, source and year is unchanged, bar the listed corrections', () => {
@@ -79,11 +89,35 @@ test('the corrections of 5 December 2026 hold: cautions, headline labels and fig
     if ('flag' in want) assert.equal(r.flag, want.flag, id + ' caution');
     if ('lab' in want) assert.equal(r.big && r.big.lab, want.lab, id + ' headline label');
   }
-  // the yearly sum worked out from R037 is the tracker's own, in the gap on ISWAP's income, and no title gives it
+  // the yearly sum worked out from R037 is the tracker's own, in the gap on ISWAP's income, keeps the daily figure's ceiling,
+  // claims nothing about sources outside the tracker, and no title gives it
   const gap = D.gaps.find(g => g.cells.includes('iswap:tax') && /ISWAP's income/.test(g.t));
-  assert.ok(gap && /\$42 million, a sum this tracker works out and no source states/.test(gap.d), 'the gap names the sum as the tracker\'s');
+  assert.ok(gap && /up to about \$42 million, a sum this tracker works out from the daily figure; no source in this tracker gives it\./.test(gap.d), 'the gap names the sum as the tracker\'s');
+  assert.equal(/no source states/.test(gap.d), false);
+  // every bounded figure corrected here keeps the bound its statement holds ("over" stands for "over" or "more than")
+  const HELD = { 'up to': /\bup to\b/, nearly: /\bnearly\b/, almost: /\balmost\b/, over: /\b(over|more than)\b/i };
+  for (const [id, want] of Object.entries(CORRECTED_FIELDS)) {
+    const bound = /^(up to|nearly|almost|over) /.exec(want.fig || '');
+    if (bound) assert.match(D.records.find(x => x.id === id).t, HELD[bound[1]], id + ' statement holds ' + bound[1]);
+  }
   assert.equal(D.gaps.some(g => /\$42 million/.test(g.t)), false);
   assert.equal(D.records.some(r => /\$42 million/.test(r.t)), false);
+});
+
+// The owner's rule of 4 December 2026: every fact in the summary texts rests on a source. A gap quotes only what a record holds.
+test('every phrase a gap quotes is held by a record', () => {
+  const all = D.records.map(r => r.t).join('\n');
+  const quoted = D.gaps.flatMap(g => [...(g.t + ' ' + g.d).matchAll(/(?<!\p{L})'([^']+)'(?!\p{L})/gu)].map(m => m[1]));
+  assert.ok(quoted.length >= 3);
+  for (const q of quoted) assert.ok(all.includes(q), q);
+});
+// counts from financial intelligence units and evaluations that name no group are filed under JNIM, as R339 to R342 are, and say so
+test('the groupless counts filed under JNIM say that no group is named', () => {
+  for (const id of ['R469', 'R470', 'R471', 'R472', 'R473', 'R474']) {
+    const r = D.records.find(x => x.id === id);
+    assert.deepEqual([r.g, r.m, r.st], [['jnim'], '_scale', 'response'], id);
+    assert.match(r.t, /names no group|No group is named/, id);
+  }
 });
 
 test('the gold price vendor is a credit on the gold chart and no graded source', () => {
