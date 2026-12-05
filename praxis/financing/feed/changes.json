@@ -8,7 +8,7 @@
       "records": {
         "total": 476,
         "added": 9,
-        "changed": 22,
+        "changed": 23,
         "withdrawn": 0
       },
       "sources": {
@@ -216,6 +216,10 @@
             "figure": {
               "old": "$185k",
               "new": "over $185k"
+            },
+            "caution": {
+              "old": null,
+              "new": "old"
             }
           }
         },
@@ -226,6 +230,16 @@
             "figure": {
               "old": "$300k",
               "new": "nearly $300k"
+            }
+          }
+        },
+        {
+          "id": "R334",
+          "source": "unidir25",
+          "fields": {
+            "caution": {
+              "old": null,
+              "new": "old"
             }
           }
         },
