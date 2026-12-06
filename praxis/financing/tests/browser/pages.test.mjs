@@ -15,6 +15,9 @@ const X = createModel(D);
 const UPDATED = (([y, m, d]) => `${+d} ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+m - 1]} ${y}`)(D.version.slice(0, 10).split('-'));
 const CH = D.chapters, FOOT = CH.find(c => c.id === 'foot');
 const SECTIONS = PAGES.filter(p => p !== 'overview');
+// With a film rendered, the picture box of the cover is the film's frame: a square, with the words beside it on a wide
+// screen and under it on a narrow or an upright one. tests/browser/film.test.mjs holds the film itself.
+const FILM = fs.existsSync(new URL('../../film/film.json', import.meta.url));
 const chapterOf = id => CH.find(c => c.id === D.pages.find(p => p.id === id).chapter);
 // the hosts of a page, in page order: its chapters, then the footer
 const hostsOf = id => CH.filter(c => c.page === id).concat(FOOT);
@@ -236,6 +239,8 @@ test('every still fills its one picture box at five sizes, and no dot of a plate
           else assert.ok(h.inHost && h.picW > 300 && h.picH > 200, at);
           assert.ok(h.lines >= 2 && h.dots > DOTS * h.px, at);
           assert.equal(h.under, 0, at);
+          // the cover with its film: the frame is square and no line of the words lies on it
+          if (FILM && id === 'overview' && h.ch === 'top') { assert.ok(!h.fills && Math.abs(h.picW - h.picH) <= 1 && h.onPlate === 0 && (wide || h.below), at); continue; }
           // on a wide screen the picture box is the whole host where the words lie on the plate
           if (wide && onPlate.includes(h.ch)) { assert.ok(h.fills && h.onPlate >= 2, at); continue; }
           // at the foot of a plate the picture runs on under the first lines of the words and ends there, inside the host
@@ -321,8 +326,13 @@ test('the hosts hand the live scene the picture box, the clear rect and the host
     // on the plate, right column: from just left of the words out past the right edge, set at the top, so the rect
     // runs up past the top and stops under the words
     const top = r.rects.top, t = top.c;
-    assert.ok(t.x > top.w * .4 && t.x + t.w >= top.w + 1000, JSON.stringify(top));
-    assert.ok(t.y <= -1000 && t.y + t.h > top.h * .5 && t.y + t.h < top.h, JSON.stringify(top));
+    // (with a film rendered the picture is the film's frame and the words stand beside it: the rect lies wholly to
+    // the right of the picture, at every height)
+    if (FILM) assert.ok(t.x >= top.w && t.x + t.w >= top.w + 1000 && t.y <= -1000 && t.y + t.h >= top.h + 1000, JSON.stringify(top));
+    else {
+      assert.ok(t.x > top.w * .4 && t.x + t.w >= top.w + 1000, JSON.stringify(top));
+      assert.ok(t.y <= -1000 && t.y + t.h > top.h * .5 && t.y + t.h < top.h, JSON.stringify(top));
+    }
     assert.deepEqual(r.live, { mode: 'live', drawn: '', width: 0 });
     assert.equal(r.back.mode, 'static'); assert.equal(r.back.drawn, '20'); assert.ok(r.back.width > 300);
     assert.deepEqual(B.errors, []); assert.deepEqual(B.csp, []);

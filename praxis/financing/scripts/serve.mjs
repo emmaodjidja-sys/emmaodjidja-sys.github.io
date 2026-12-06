@@ -12,7 +12,8 @@ const TYPES = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.mjs': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.xml': 'application/xml; charset=utf-8',
   '.txt': 'text/plain; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp',
-  '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.bin': 'application/octet-stream', '.pdf': 'application/pdf'
+  '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.bin': 'application/octet-stream', '.pdf': 'application/pdf',
+  '.mp4': 'video/mp4', '.vtt': 'text/vtt; charset=utf-8', '.mp3': 'audio/mpeg'
 };
 
 // port 0 picks a free port. The server listens on 127.0.0.1 only; open it as http://localhost:<port>/.
@@ -31,7 +32,17 @@ export function startServer({ root = REPO_ROOT, port = 0 } = {}) {
       }
       fs.readFile(file, (readErr, buf) => {
         if (readErr) { res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }).end('Not found'); return; }
-        res.writeHead(200, { 'Content-Type': TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'no-store' });
+        const head = { 'Content-Type': TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'no-store', 'Accept-Ranges': 'bytes' };
+        // a browser asks for a film in parts, and seeks in it by byte range, as the host of the site lets it
+        const part = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
+        if (part && (part[1] || part[2])) {
+          const from = part[1] ? +part[1] : Math.max(0, buf.length - +part[2]), to = part[1] && part[2] ? Math.min(+part[2], buf.length - 1) : buf.length - 1;
+          if (from > to || from >= buf.length) { res.writeHead(416, { 'Content-Range': 'bytes */' + buf.length }).end(); return; }
+          res.writeHead(206, { ...head, 'Content-Range': `bytes ${from}-${to}/${buf.length}` });
+          res.end(buf.subarray(from, to + 1));
+          return;
+        }
+        res.writeHead(200, head);
         res.end(buf);
       });
     });

@@ -33,8 +33,18 @@ test('every string literal in src/app obeys the copy rules', () => {
     for (const s of literals(fs.readFileSync(path.join(dir, f), 'utf8'))) assert.deepEqual(hits(s), [], f);
   }
 });
+// The film: what it says, what it sets on screen and what its sources say of themselves. The figures it shows come from
+// the data and are checked there (tests/unit/film.test.mjs holds the narration, the captions and the type to the rules).
+test('every string literal and comment in src/film obeys the copy rules', () => {
+  const dir = path.join(APP, 'src/film'), files = fs.readdirSync(dir).filter(x => x.endsWith('.js'));
+  assert.ok(files.length >= 7);
+  const bad = [];
+  for (const f of files) { const src = fs.readFileSync(path.join(dir, f), 'utf8'); for (const s of [...literals(src), ...comments(src)]) for (const h of hits(s)) bad.push(f + ': ' + h); }
+  for (const h of hits(fs.readFileSync(path.join(dir, 'index.html'), 'utf8'))) bad.push('index.html: ' + h);
+  assert.deepEqual(bad, []);
+});
 test('comments and README obey the dash and arrow rules', () => {
-  const files = ['README.md', ...['src/app', 'src/stage', 'src/shared', 'src/data', 'src/styles', 'scripts'].flatMap(d => fs.existsSync(path.join(APP, d)) ? fs.readdirSync(path.join(APP, d)).filter(x => /\.(js|mjs|css|md)$/.test(x)).map(x => d + '/' + x) : [])];
+  const files = ['README.md', 'FILM-BRIEF.md', ...['src/app', 'src/film', 'src/stage', 'src/shared', 'src/data', 'src/styles', 'scripts'].flatMap(d => fs.existsSync(path.join(APP, d)) ? fs.readdirSync(path.join(APP, d)).filter(x => /\.(js|mjs|css|md)$/.test(x)).map(x => d + '/' + x) : [])];
   for (const f of files) { if (!fs.existsSync(path.join(APP, f))) continue; const t = fs.readFileSync(path.join(APP, f), 'utf8'); assert.equal(/[\u2013\u2014\u2190-\u21ff]/.test(t), false, f); }
 });
 test('comments reads comments and skips strings', () => {

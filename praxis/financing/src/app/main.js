@@ -9,6 +9,7 @@ import { PAGE, asset, hrefFor } from './links.js';
 import { drawScreens } from './screens.js';
 import { initChrome } from './chrome.js';
 import { initScene } from './scene.js';
+import { initFilm } from './film.js';
 import { loadPlates } from './plate2d.js';
 import { initStore, ledgerPart } from './ledger.js';
 import { renderFoot, limitsPart } from './limits.js';
@@ -91,7 +92,7 @@ async function start() {
   let drawn, notDrawn;
   const rendered = new Promise((ok, no) => { drawn = ok; notDrawn = no; });
   rendered.catch(() => {});
-  initChrome(); drawScreens();
+  initChrome(); drawScreens(); initFilm();
   initScene({ plates: loadPlates(asset('./')), rendered });
   const need = name => fetch(asset(name)).then(r => { if (!r.ok) throw new Error(name); return r; });
   try {

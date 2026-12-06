@@ -1,4 +1,5 @@
-// Builds data.json, the feed, llms.txt, app.js, stage.js, app.css and the eight pages.
+// Builds data.json, the feed, llms.txt, app.js, stage.js, app.css and the eight pages, and checks the film on the cover
+// against the data it has just written.
 // A part is skipped, with a note, when its input does not exist yet.
 // --out <dir> writes everything to another folder, which the build freshness test uses.
 import fs from 'node:fs';
@@ -21,6 +22,13 @@ if (has('scripts/build-feed.mjs')) {
   console.log('data.json ' + size('data.json'));
   console.log('feed ' + status + ' ' + version);
 } else console.log('skip data.json and feed: no scripts/build-feed.mjs');
+
+// The film says figures out loud and shows them. A record that no longer says what the film says stops the build here,
+// before a page is written, and so does a film in film/ that was rendered from other figures.
+if (has('scripts/film.mjs')) {
+  const { checkFilm } = await import(pathToFileURL(path.join(APP, 'scripts/film.mjs')).href);
+  try { console.log('film ' + checkFilm({ app: APP, out: OUT }).note); } catch (e) { console.error(e.message); process.exit(1); }
+} else console.log('skip the film check: no scripts/film.mjs');
 
 const common = { bundle: true, format: 'iife', minify: true, target: 'es2020', legalComments: 'eof', logLevel: 'warning' };
 for (const [entry, outfile] of [['src/app/main.js', 'app.js'], ['src/stage/entry.js', 'stage.js']]) {

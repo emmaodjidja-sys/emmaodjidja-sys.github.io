@@ -68,6 +68,10 @@ export function watchRequests(page, errors) {
     // a navigation that ends in ERR_ABORTED (a download, or one replaced by another) is no failed request either
     if (isNav(r)) { over(r); if (why === 'net::ERR_ABORTED') return; }
     else if (why === 'net::ERR_ABORTED' && (closed || docOf.get(r) < navs || navs > committed)) return;
+    // A film is fetched in parts. The browser ends a part itself once it holds what it asked for: the head of the
+    // file for a video that only preloads its metadata, and the part it left when the film is moved. A film that does
+    // not arrive answers with a status, which the page's response watch reports.
+    else if (why === 'net::ERR_ABORTED' && r.resourceType() === 'media') return;
     errors.push('requestfailed: ' + r.url() + ' ' + why);
   });
 }

@@ -55,7 +55,9 @@ function clean(A, what, allow = []) {
 function failures(page) {
   const urls = [];
   page.on('console', m => { if (m.type() === 'error' && /^Failed to load resource/.test(m.text())) urls.push(m.location().url); });
-  page.on('requestfailed', r => urls.push(r.url()));
+  // A film is fetched in parts, and the browser ends a part itself once it holds what it asked for: for the film on
+  // the cover, which only preloads its metadata, that is the head of the file. Such an end is no failure to load.
+  page.on('requestfailed', r => { if (r.resourceType() === 'media' && (r.failure() || {}).errorText === 'net::ERR_ABORTED') return; urls.push(r.url()); });
   return urls;
 }
 // clean, but for the one address the test blocks: the page failed to load it, and nothing else

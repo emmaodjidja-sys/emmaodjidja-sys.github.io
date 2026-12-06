@@ -1,0 +1,65 @@
+/* ---------- the film on the cover ---------- */
+/* The film is square, and the cover's picture box is its frame. On a wide screen the frame stands on the left edge of
+   the measure with its top on the title's, and the words keep the second column. On an upright or narrow screen it
+   stands under the site nav, centred, as wide as the screen where the words below leave it the height.
+   The plate is printed in the same square under the film, so a film that cannot play is taken out of the page and
+   leaves the cover's own picture where it stood. A cover with no film is laid out as every opener is. */
+.opener.opening:has(.film){--keepout:0px}
+.opener.opening:has(.film) > .pic{z-index:2}
+@media (min-width:701px) and (min-aspect-ratio:1001/1000){
+  .opener.opening:has(.film) > .pic{inset:auto;left:var(--edge);top:calc(var(--h) * .16);width:min(calc(var(--h) * .84 - 56px),calc(var(--col2) - var(--edge) - var(--col-gap)));height:auto;aspect-ratio:1}
+}
+@media (max-width:700px),(max-aspect-ratio:1/1){
+  /* the cover grows past the first screen before the film gets smaller than 300 px */
+  .opener.opening:has(.film){height:auto;min-height:var(--h)}
+  .opener.opening:has(.film) > .pic{flex:1 1 0;align-self:center;width:auto;max-width:100%;aspect-ratio:1;min-height:min(100vw,300px);max-height:100vw;margin:76px 0 auto}
+  /* the frame has a hard foot where a plate fades out, so the title stands off it */
+  .opener.opening:has(.film) > .host-text{padding-top:18px}
+}
+
+/* the frame is the cover's ground until the poster is in, so nothing of the scene under it shows through */
+.film{position:absolute;inset:0;z-index:1;overflow:hidden;container-type:size;background:var(--ink-4);color:#f8fafc;-webkit-tap-highlight-color:transparent}
+.film video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain}
+/* without script the video keeps the browser's own controls, and nothing else of the film shows */
+.film:not([data-state]) > :not(video){display:none}
+.film[data-full]{background:#000}
+
+/* the way in: one button on the opening frame, in the cover's own inks, with the running time */
+.film-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:14px;padding:9px 26px 9px 9px;border:0;border-radius:99px;background:var(--paper);color:var(--ink-4);text-align:left;white-space:nowrap;box-shadow:0 0 0 1px rgba(5,31,41,.55),0 16px 44px rgba(0,0,0,.5);transition:transform .16s}
+.film-play:hover{transform:translate(-50%,-50%) scale(1.035)}
+.film-play:focus-visible{outline-color:var(--paper);outline-offset:4px}
+.film-play svg{flex:none;width:56px;height:56px;padding:15px;border-radius:50%;background:var(--ink-4);color:var(--paper)}
+.film-play .l{display:block;font:700 18px/1.1 var(--text);letter-spacing:-.1px}
+.film-play .t{display:block;margin-top:6px;font:500 11px/1 var(--mono);letter-spacing:1.1px;text-transform:uppercase}
+.film:not([data-state="rest"]) .film-play{display:none}
+
+/* the bar: shown while the film is stopped part way, and while the pointer or the keyboard is on it */
+.film-bar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:2px;padding:30px 8px 6px;background:linear-gradient(to top,rgba(0,0,0,.82),rgba(0,0,0,0));transition:opacity .2s}
+.film[data-state="rest"] .film-bar{display:none}
+.film[data-state="playing"]:not([data-ui]) .film-bar{opacity:0;pointer-events:none}
+.film[data-state="playing"]:not([data-ui]){cursor:none}
+.film-bar button{flex:none;display:grid;place-items:center;min-width:40px;height:40px;padding:0 9px;border:0;border-radius:6px;background:none;color:inherit;font:600 11px/1 var(--mono);letter-spacing:1px;text-transform:uppercase}
+.film-bar button[hidden]{display:none}
+.film-bar button:hover{background:rgba(255,255,255,.16)}
+.film-bar button[aria-pressed="true"]{background:#f8fafc;color:#0b1120}
+.film-bar svg{width:20px;height:20px}
+.film[data-state="playing"] .i-play,.film:not([data-state="playing"]) .i-pause{display:none}
+.film-bar .num{flex:none;padding:0 8px 0 6px;font:500 12px/1 var(--mono);white-space:nowrap}
+#filmSeek{flex:1 1 0;min-width:36px;height:40px;margin:0 6px;padding:0;background:none;-webkit-appearance:none;appearance:none;cursor:pointer}
+#filmSeek::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:linear-gradient(to right,#f8fafc var(--p,0%),rgba(255,255,255,.32) var(--p,0%))}
+#filmSeek::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;margin-top:-5px;border-radius:50%;background:#f8fafc}
+#filmSeek::-moz-range-track{height:3px;border-radius:2px;background:rgba(255,255,255,.32)}
+#filmSeek::-moz-range-progress{height:3px;border-radius:2px;background:#f8fafc}
+#filmSeek::-moz-range-thumb{width:13px;height:13px;border:0;border-radius:50%;background:#f8fafc}
+/* a small frame takes a smaller button, and has no room for the clock beside the bar */
+@container (max-width:400px){
+  .film-play{gap:11px;padding:8px 20px 8px 8px}
+  .film-play svg{width:46px;height:46px;padding:12px}
+  .film-play .l{font-size:16px}
+  .film-play .t{font-size:10px;letter-spacing:.9px}
+}
+@container (max-width:300px){.film-bar .num{display:none}}
+
+/* captions stand at the head of the frame, in the tenth of it the film keeps clear of type */
+.film-cap{position:absolute;left:50%;top:1.1cqh;transform:translateX(-50%);width:max-content;max-width:94%;margin:0;padding:.55cqh 1.5cqh;border-radius:4px;background:rgba(3,8,12,.88);font:500 clamp(11px,3.2cqh,36px)/1.28 var(--text);text-align:center;white-space:pre-line;pointer-events:none}
+.film[data-state="rest"] .film-cap{display:none}

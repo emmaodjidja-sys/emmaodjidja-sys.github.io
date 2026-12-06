@@ -39,7 +39,23 @@
 </header>
 
 <section id="top" class="opener opening" data-ch="top" data-host data-plate="16" data-side="right" data-v="top" data-small="below" style="--keep:0.45">
-  <div class="pic" data-pic><canvas class="still" role="img" aria-label="Four caryatids holding up a temple porch, printed as a teal and straw halftone."></canvas></div>
+  <div class="pic" data-pic><canvas class="still" role="img" aria-label="Four caryatids holding up a temple porch, printed as a teal and straw halftone."></canvas>
+    <div class="film" id="film" data-seconds="108.13">
+      <video controls playsinline preload="metadata" poster="./film/film.jpg" aria-label="Film. How armed groups get paid, in 1 min 48. Narrated, with captions.">
+        <source src="./film/film.mp4" type="video/mp4">
+        <track kind="captions" srclang="en" label="English" src="./film/film.en.vtt">
+      </video>
+      <button type="button" class="film-play" id="filmPlay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5v14l11-7z" fill="currentColor"/></svg><span class="w"><span class="l">Play the film</span><span class="t">1 min 48, with sound</span></span></button>
+      <p class="film-cap" id="filmCap" hidden></p>
+      <div class="film-bar" role="group" aria-label="Film controls">
+        <button type="button" id="filmToggle" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/><path class="i-play" d="M8.5 5v14l11-7z" fill="currentColor"/></svg></button>
+        <input type="range" id="filmSeek" min="0" max="108.13" step="0.1" value="0" aria-label="Position in the film">
+        <span class="num" id="filmTime">0:00 / 1:48</span>
+        <button type="button" class="txt" id="filmCc" aria-pressed="false">Captions</button>
+        <button type="button" id="filmFull" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
+      </div>
+    </div>
+  </div>
   <div class="host-text">
     <h1>Terrorism<br>Financing<br>Tracker</h1>
     <div class="lead">

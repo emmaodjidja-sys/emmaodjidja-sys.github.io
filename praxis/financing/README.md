@@ -12,6 +12,7 @@ app.css  app.js  stage.js  built from src/
 data.json  plates.json     built from src/data and src/plates
 plates/NN.bin              built tone grids, one per plate
 og/<page id>.jpg           the share picture of each page, written by scripts/og.mjs
+film/                      built: the film on the cover (film.mp4), its poster, its captions and film.json, its manifest
 world.json  land.json  gold.json   map geometry
 fonts/                     Bodoni Moda, Archivo, JetBrains Mono
 src/
@@ -28,11 +29,13 @@ src/
   app/*.js                 the pages: state, router, ledger, matrix, map, gold, store and the rest; nav.js names
                            the pages and which addresses each one shows, main.js starts what a page holds, and
                            scene.js and hosts.js run the live scene over the plates and place it in the picture in view
+  film/                    the film on the cover: its narration, its figures, its clock, its scenes and the page that
+                           draws one frame for a given second (see The film)
   stage/*.js               the three.js scene (entry.js, stage.js), bundled into stage.js
   shared/plate-layout.js   crop and text placement shared by the page and the scene
-scripts/                   build, build-data, build-pages, build-plates, build-world, check-links, og, serve, shots, preview-plates
+scripts/                   build, build-data, build-pages, build-plates, build-world, check-links, film, og, serve, shots, preview-plates
 tests/unit/                the data, the model, the router, the page list, the page builder, the plates, the copy rules, the share pictures
-tests/browser/             pages, static, live, hardening, stage, praxis-nav (helpers.mjs opens a page in Chrome)
+tests/browser/             pages, static, live, hardening, stage, praxis-nav, film (helpers.mjs opens a page in Chrome)
 ```
 
 ## Setup and commands
@@ -53,6 +56,8 @@ npm install
 | `npm test` | Runs the unit tests. |
 | `npm run test:browser` | Runs the browser tests in the installed Chrome. |
 | `npm run og` | Writes the eight share pictures to `og/`. |
+| `npm run film` | Renders the film on the cover into `film/`. Needs a chosen take and ffmpeg (see The film). |
+| `npm run film:voice` | Records takes of the narration with ElevenLabs and makes one of them the film's voice. |
 | `npm run check:links` | Opens every source and neighbour link in Chrome and writes `tests/out/links.json`. |
 
 `node scripts/build.mjs --out <dir>` builds into another folder and leaves the committed files alone. `node scripts/shots.mjs [--w 1440 --h 900]` takes a screen of every opener, body and footer of the eight pages into `tests/out/shots/`, for looking at.
@@ -157,6 +162,37 @@ npm run build
 
 Palettes are read from `src/plates/palettes.json`. `node scripts/build-plates.mjs --refresh-palettes` derives them again from the plates; do that only when a plate image changes. `node scripts/preview-plates.mjs` renders every plate to `tests/out/plates/` for looking at.
 
+## The film
+
+The cover of the overview holds one narrated film. `film/film.mp4` is the film, `film/film.jpg` its poster (the opening frame), `film/film.en.vtt` its captions and `film/film.json` its manifest: its length, the take it was made with and every figure it shows. All four are built files. The page builder puts the film on the cover once `film/film.json` exists; `src/app/film.js` gives it its play button, its bar and its captions, and `src/styles/32-film.css` lays it out. A film that cannot play leaves the page and the cover shows plate 16 as it did before.
+
+The sources are in `src/film/`:
+
+| File | What it holds |
+| --- | --- |
+| `script.js` | The narration, one entry per paragraph, with the scene each plays under. Square brackets hold a timing direction, which never reaches the voice as a word. `TOGETHER` lists the words that belong together, which a caption keeps on one line; a figure said in words is kept whole without being listed. |
+| `facts.js` | Every figure the film says or shows, read from `data.json` and `gold.json`, and the check that the records still say it. |
+| `timeline.js` | The clock. From the time of each spoken word in the chosen take it sets the scene cuts, the captions and the edit of the take that gives every pause its length. A quick reader says the words under a figure in less time, so where a figure would stand for under two seconds the pause after it grows by what is missing (`STANDS`); `npm run film` says which pauses grew. |
+| `cues.js` | The moments the picture moves on, each one named after the word it follows. |
+| `engine.js`, `pictures.js`, `scenes.js` | The pool of dots, the map, the matrix, the gold line, and the ten scenes. |
+| `index.html`, `main.js` | The film page. It draws the frame for one second of the film: `src/film/index.html?t=42.5` shows that frame, `?play` runs it with a scrub bar. |
+| `timing.json`, `narration.mp3` | The chosen take: the time of each word, and the recording. |
+
+To make the film, or make it again:
+
+1. Set the key of an ElevenLabs account in the environment variable `ELEVENLABS_API_KEY`. The script reads it there and nowhere else, and never writes it.
+2. Choose a voice. `npm run film:voice -- models` lists the models the key can use, `npm run film:voice -- find --search "..."` lists library voices, and `npm run film:voice -- design` makes three voices from the description in the script and saves a sample of each to `tests/out/film/voices/`.
+3. `npm run film:voice -- takes --voice <voice id>` prints the voice, the model and the number of characters, and sends nothing. Add `--yes` to record three takes to `tests/out/film/takes/`.
+4. Listen to the three, then `npm run film:voice -- choose <n>`. That writes `src/film/narration.mp3` and `src/film/timing.json`.
+5. `npm run film`. It needs ffmpeg: the dev dependency `ffmpeg-static`, or the path of an ffmpeg program in the environment variable `FFMPEG`, or `ffmpeg` on the path. It steps the film page frame by frame in Chrome, encodes one file per scene with one setting, joins them with no second encode, lays the take along the film, adds the bed and writes the four files. It stops if a figure stands with its source for under two seconds, or if the film is 15 MB or more.
+6. `npm run build`, `npm test`, `npm run test:browser`.
+
+`npm run film -- --silent` renders the picture alone to `tests/out/film/preview.mp4`, timed from an estimate when no take is chosen, and leaves `film/` as it is. It says what the film will weigh with its sound on it and stops if that is 15 MB or more, so a picture too heavy is caught before a take is recorded. The bed under the voice comes in three kinds. The quiet one, used when nothing is said, is a low drone and a soft hit on each large figure. `npm run film -- --bed dramatic` lays the dramatic one: a dark chord that grows toward the turn, a slow double beat, and a breath and a deep blow on each large figure. `npm run film -- --bed urgent` lays the urgent one, a score written to the words and made to sound like the first minute of a documentary: over the same dark chord a low pulse that keeps time, a clock on the beat, drums that go from one stroke a bar to three and then fill the bar, quick strings with four notes to a beat, a heart under the scenes that count the money, strings that shake as the turn comes near, a rise and a roll of the drums into each large figure and a heavy blow on it with low horns, a stroke of drums and horns on each short sentence of the opening, each count of scene 3 and each line of the ledger, and a hall round all of it. It steps back where the money looks ordinary, is cut off for the second of nothing before the turn, comes back in the major, stops for the line about the men with guns and ends on a last blow as the title comes. In the gaps between the sentences it comes up to the level of the voice and past it. Under a word its low notes stay and its middle and top step down, further as the music builds, so the words stay clear. The weight of each of its parts is one number in `URGENT` in `scripts/film.mjs`, where `level` sets the whole of the music and `under` how much of it is kept while a word is said. With `--silent` as well as `--bed`, the picture is written over that bed alone to `tests/out/film/preview-<bed>-bed.mp4`, to judge it by ear. `npm run film -- --no-bed` leaves the bed out. All three beds are made by the script from sines, drawn waves and noise, so the film holds no sound from anywhere else. `npm run film -- --take 2` renders the film as take 2 would make it, with its sound, to `tests/out/film/preview-take-2.mp4`: a way to watch each take as a film before one is chosen. It chooses nothing and leaves `film/` and `src/film/` as they are. Each take keeps its scenes in `tests/out/film/take-<n>/`, so its sound can be made again without drawing its picture again. Where a blow of the bed lands on a loud word, the level is eased down for that moment only, so the narration keeps its minus 16 LUFS through the film.
+
+Every `npm run build` checks the film against the data it has just built, before a page is written. It stops when a record no longer says what the film says, when the film's words break the copy rules, and when the film in `film/` was rendered from figures the data no longer holds. A figure that is only shown (a gold price, a count on screen) is put right by `npm run film` and a build. A figure the voice says (the number of records, of sources, of groups) is put right in `script.js` first, then by a new take.
+
+When one paragraph of the script changes, the chosen take need not be recorded whole again. `npm run film:voice -- again --take <n> --paragraph <k>` prints that paragraph and its character count and sends nothing. With `--yes` it reads the one paragraph again in the voice and with the settings of take n, hands the model the paragraphs on both sides so the reading follows on from them, and sets it into take n as a new take with the next free number. The rest of the take stays as it was recorded: the take is cut in the middle of the pause on each side of the paragraph, both pauses keep their length, the new reading is set as loud as the one it takes the place of, and the words after it move by what the new reading adds. The command prints how the new reading compares with the old one in pace, level and pitch. `--n 3` records three readings, each as its own take. A reading is kept as it came in `tests/out/film/takes/take-<m>-reading.mp3`, and `--reading <m>` sets it in again with nothing sent. Watch the new take with `npm run film -- --take <m>`, then `npm run film:voice -- choose <m>` and `npm run film`.
+
 ## Share pictures
 
 `node scripts/og.mjs` (or `npm run og`) opens each of the eight pages in Chrome, in static mode, in a window of 1200 by 630. It waits until the first still is printed and the fonts have loaded, and saves the window as `og/<page id>.jpg`. The JPEG quality starts at 86 and goes down in steps of 4 until the file is under 250 KB. A page's picture is written only when that page reported no error and fits the limit; otherwise the earlier picture stays, the errors are listed and the script exits with 1 after the last page. Each built page names its own picture in `og:image`. Run it again after a change to a page's top, a plate or the fonts, and commit the new pictures.
@@ -177,7 +213,7 @@ npm test
 npm run test:browser
 ```
 
-The unit tests cover the data, the model, the router, the page list, the page builder, the store, the CSV, the layout, the plates, the copy rules, and whether the committed built files match a fresh build. The browser tests start the static server on a free port and drive Chrome through `playwright-core`; they cover each of the eight pages, the pages without WebGL and the ways they lead to one another, the live scene (`live.test.mjs`), small screens, hostile addresses, import, accessibility and fonts (`hardening.test.mjs`), the stage, and the nav links in the other PRAXIS pages. Cases with WebGL on run on software rendering at about ten frames a second, so they wait on the state of the stage and `hardening.test.mjs` takes several minutes. To run one suite on its own:
+The unit tests cover the data, the model, the router, the page list, the page builder, the store, the CSV, the layout, the plates, the copy rules, the film (its figures, its clock, its captions and the build check), and whether the committed built files match a fresh build. The browser tests start the static server on a free port and drive Chrome through `playwright-core`; they cover each of the eight pages, the pages without WebGL and the ways they lead to one another, the live scene (`live.test.mjs`), small screens, hostile addresses, import, accessibility and fonts (`hardening.test.mjs`), the stage, and the nav links in the other PRAXIS pages. Cases with WebGL on run on software rendering at about ten frames a second, so they wait on the state of the stage and `hardening.test.mjs` takes several minutes. To run one suite on its own:
 
 ```
 node --test --test-concurrency=1 tests/browser/praxis-nav.test.mjs

@@ -5,6 +5,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { chapters, pages } from '../src/data/chapters.mjs';
 import { PAGES, SLUG, rootOf } from '../src/app/nav.js';
+import { runningTime } from '../src/film/timeline.js';
 
 const APP = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(APP, 'src/pages');
@@ -60,6 +61,37 @@ export function contents(root, list = sections.map(chapterOf)) {
   ].join('\n');
 }
 
+// The film on the cover of the overview, once one is rendered: film/film.json holds its length. It is a plain video with
+// its poster and its captions, which is what a reader without script gets. src/app/film.js takes the browser's controls
+// away and gives it the play button, the bar and the captions set out here. With no film rendered the cover holds none.
+export function film(root, app = APP) {
+  const file = path.join(app, 'film/film.json');
+  if (!fs.existsSync(file)) return '';
+  const { duration } = JSON.parse(fs.readFileSync(file, 'utf8'));
+  if (!(duration > 0)) throw new Error('film/film.json holds no duration');
+  const time = runningTime(duration), whole = Math.floor(duration), at = f => attr(root + 'film/' + f);
+  const icon = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  return [
+    '',
+    `    <div class="film" id="film" data-seconds="${attr(duration.toFixed(2))}">`,
+    `      <video controls playsinline preload="metadata" poster="${at('film.jpg')}" aria-label="${attr(`Film. How armed groups get paid, in ${time}. Narrated, with captions.`)}">`,
+    `        <source src="${at('film.mp4')}" type="video/mp4">`,
+    `        <track kind="captions" srclang="en" label="English" src="${at('film.en.vtt')}">`,
+    '      </video>',
+    `      <button type="button" class="film-play" id="filmPlay">${icon('<path d="M8.5 5v14l11-7z" fill="currentColor"/>')}<span class="w"><span class="l">Play the film</span><span class="t">${txt(time)}, with sound</span></span></button>`,
+    '      <p class="film-cap" id="filmCap" hidden></p>',
+    '      <div class="film-bar" role="group" aria-label="Film controls">',
+    `        <button type="button" id="filmToggle" aria-label="Pause">${icon('<path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/><path class="i-play" d="M8.5 5v14l11-7z" fill="currentColor"/>')}</button>`,
+    `        <input type="range" id="filmSeek" min="0" max="${attr(duration.toFixed(2))}" step="0.1" value="0" aria-label="Position in the film">`,
+    `        <span class="num" id="filmTime">0:00 / ${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, '0')}</span>`,
+    '        <button type="button" class="txt" id="filmCc" aria-pressed="false">Captions</button>',
+    `        <button type="button" id="filmFull" aria-label="Full screen">${icon('<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" stroke="currentColor" stroke-width="2" fill="none"/>')}</button>`,
+    '      </div>',
+    '    </div>',
+    '  '
+  ].join('\n');
+}
+
 // The band before the footer of a section page, in that page's inks: the page after this one, or the way back to the
 // start from the last.
 function next(page, root) {
@@ -98,7 +130,7 @@ const HUD = `<!-- Kept off the page until the live scene places it in an instrum
 
 function page(p, layout) {
   const root = rootOf(p.id), where = `src/pages/${p.id}.html`;
-  const partial = fillTokens(fs.readFileSync(path.join(SRC, p.id + '.html'), 'utf8'), { root, contents: contents(root).replace(/^/gm, '    ') }, where);
+  const partial = fillTokens(fs.readFileSync(path.join(SRC, p.id + '.html'), 'utf8'), { root, contents: contents(root).replace(/^/gm, '    '), film: p.id === 'overview' ? film(root) : '' }, where);
   const lines = partial.split('\n'), cut = lines.indexOf(BAR_MARK);
   const title = p.id === 'overview' ? 'Terrorism Financing Tracker | PRAXIS' : `${chapterOf(p.id).title} | Terrorism Financing Tracker | PRAXIS`;
   const built = fillTokens(layout, {
