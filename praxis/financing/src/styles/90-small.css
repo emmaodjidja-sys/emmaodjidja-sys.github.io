@@ -59,6 +59,28 @@
   .reg-t td.rc[data-n="1"]::after{content:" record"}
   .reg-t td.rc small{display:inline;font-size:13px;text-transform:lowercase}
   .reg-t tbody tr[aria-current="true"] td:first-child{box-shadow:none}
+
+  /* the listed addresses read as stacked entries, each cell under a label of its own */
+  .wal-a,.wal-a caption,.wal-a tbody,.wal-a tr,.wal-a tbody th,.wal-a td{display:block}
+  .wal-a thead{display:none}
+  .wal-a tbody tr{padding:12px 0;border-bottom:1px solid var(--rule-ink)}
+  .wal-a tbody tr:last-child{border-bottom-color:var(--ink-4)}
+  .wal-a tbody th,.wal-a td,.wal-a tbody tr:last-child > *{border:0;padding:3px 0}
+  .wal-a tbody th{min-width:0;max-width:none}
+  .wal-a td[data-label]::before{content:attr(data-label);display:block;font-size:11.5px;font-weight:600;color:var(--ink-soft)}
+  .wal-a .n{text-align:left;white-space:normal}
+  .wal-a td.wal-act{display:flex;align-items:center;gap:12px}
+  .wal-a td.wal-act a{margin-top:0}
+}
+@media (max-width:700px){
+  /* the groups too: one block a group, its OFAC entries under its counts */
+  .wal-g,.wal-g caption,.wal-g tbody,.wal-g tr,.wal-g tbody th,.wal-g td{display:block}
+  .wal-g colgroup,.wal-g thead{display:none}
+  .wal-g tbody{padding:12px 0;border-bottom:1px solid var(--ink-4)}
+  .wal-g tbody th,.wal-g td,.wal-g tbody tr:last-child > *,.wal-g tbody > tr > [rowspan]{border:0;padding:3px 0}
+  .wal-g tbody th.wal-e{border-top:1px solid var(--rule-ink);margin-top:8px;padding-top:9px}
+  .wal-g [data-label]::before{content:attr(data-label);display:block;font-size:11.5px;font-weight:600;color:var(--ink-soft)}
+  .wal-g .n{text-align:left}
 }
 @media (max-width:820px){
   .two,.mechhead{grid-template-columns:minmax(0,1fr)}

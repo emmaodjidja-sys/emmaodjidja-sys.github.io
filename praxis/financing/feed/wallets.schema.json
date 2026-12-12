@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Listed wallets: the register",
+  "description": "One entry per address that an authority has listed for an armed group the tracker covers. Proposed in phase 0; field names follow feed/guide.md of the tracker.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["about", "wallets"],
+  "$defs": {
+    "walletId": { "type": "string", "pattern": "^W\\d{3,}$" },
+    "day": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "utc": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$" },
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "url": { "type": "string", "pattern": "^https://" },
+    "chain": {
+      "type": "string",
+      "enum": ["tron", "evm", "bitcoin", "litecoin", "bitcoin_cash", "bitcoin_sv", "bitcoin_gold", "dash", "zcash", "monero", "solana", "xrp", "verge", "ethereum_classic", "dogecoin", "unknown"]
+    },
+    "freeze": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["token", "issuer", "state", "since", "tx", "block"],
+      "properties": {
+        "token": { "type": "string", "enum": ["USDT", "USDC"] },
+        "issuer": { "type": "string", "enum": ["Tether", "Circle"] },
+        "state": { "type": "string", "enum": ["frozen", "released", "none"] },
+        "since": { "anyOf": [{ "$ref": "#/$defs/utc" }, { "type": "null" }] },
+        "tx": { "anyOf": [{ "type": "string", "pattern": "^(0x)?[0-9a-fA-F]{64}$" }, { "type": "null" }] },
+        "block": { "anyOf": [{ "type": "integer", "minimum": 0 }, { "type": "null" }] }
+      }
+    }
+  },
+  "properties": {
+    "about": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "publisher", "format", "as_of", "method_version", "licence", "licence_url", "floor", "floor_url", "ofac_snapshot", "counts"],
+      "properties": {
+        "title": { "type": "string" },
+        "publisher": { "type": "string" },
+        "format": { "type": "integer", "minimum": 1 },
+        "as_of": { "$ref": "#/$defs/utc" },
+        "method_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+        "licence": { "type": "string" },
+        "licence_url": { "$ref": "#/$defs/url" },
+        "floor": { "type": "string" },
+        "floor_url": { "$ref": "#/$defs/url" },
+        "ofac_snapshot": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["date_of_issue", "sha256", "retrieved"],
+          "properties": {
+            "date_of_issue": { "$ref": "#/$defs/day" },
+            "sha256": { "$ref": "#/$defs/sha256" },
+            "retrieved": { "$ref": "#/$defs/utc" }
+          }
+        },
+        "counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["wallets", "listed", "delisted", "corrected", "traceable", "entries", "groups"],
+          "properties": {
+            "wallets": { "type": "integer", "minimum": 0 },
+            "listed": { "type": "integer", "minimum": 0 },
+            "delisted": { "type": "integer", "minimum": 0 },
+            "corrected": { "type": "integer", "minimum": 0 },
+            "traceable": { "type": "integer", "minimum": 0 },
+            "entries": { "type": "integer", "minimum": 0 },
+            "groups": { "type": "integer", "minimum": 0 }
+          }
+        }
+      }
+    },
+    "wallets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "address", "listed_as", "chain", "asset_codes", "explorer_url", "status", "status_since", "replaces", "replaced_by", "listing", "group", "group_link", "traceable", "untraceable_reason", "freezes", "last_checked"],
+        "properties": {
+          "id": { "$ref": "#/$defs/walletId" },
+          "address": { "type": "string", "minLength": 1, "description": "The address in its display form: EIP-55 checksum for EVM, exactly as listed for every other chain." },
+          "listed_as": { "type": "string", "minLength": 1, "description": "The address exactly as OFAC's file writes it." },
+          "chain": { "$ref": "#/$defs/chain" },
+          "asset_codes": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "pattern": "^[A-Z0-9]+$" } },
+          "explorer_url": { "anyOf": [{ "$ref": "#/$defs/url" }, { "type": "null" }] },
+          "status": { "type": "string", "enum": ["listed", "delisted", "corrected"] },
+          "status_since": { "$ref": "#/$defs/day" },
+          "replaces": { "anyOf": [{ "$ref": "#/$defs/walletId" }, { "type": "null" }] },
+          "replaced_by": { "anyOf": [{ "$ref": "#/$defs/walletId" }, { "type": "null" }] },
+          "listing": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["authority", "list", "entry_ref", "entry_name", "entry_type", "programmes", "entry_url", "listed_on", "listed_on_basis", "listed_on_exact", "action_url"],
+            "properties": {
+              "authority": { "type": "string", "enum": ["OFAC"] },
+              "list": { "type": "string", "enum": ["SDN"] },
+              "entry_ref": { "type": "string", "pattern": "^\\d+$" },
+              "entry_name": { "type": "string", "minLength": 1 },
+              "entry_type": { "type": "string", "enum": ["entity", "individual", "vessel", "aircraft"] },
+              "programmes": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string" } },
+              "entry_url": { "$ref": "#/$defs/url" },
+              "listed_on": { "$ref": "#/$defs/day" },
+              "listed_on_basis": { "type": "string", "enum": ["ofac_action", "lists_history", "snapshot"] },
+              "listed_on_exact": { "type": "boolean" },
+              "action_url": { "anyOf": [{ "$ref": "#/$defs/url" }, { "type": "null" }] }
+            }
+          },
+          "group": { "type": "string", "pattern": "^[a-z]+$" },
+          "group_link": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["kind", "relation", "target_ref", "target_name"],
+            "properties": {
+              "kind": { "type": "string", "enum": ["entry", "linked"] },
+              "relation": { "type": ["string", "null"] },
+              "target_ref": { "anyOf": [{ "type": "string", "pattern": "^\\d+$" }, { "type": "null" }] },
+              "target_name": { "type": ["string", "null"] }
+            }
+          },
+          "traceable": { "type": "boolean" },
+          "untraceable_reason": { "type": ["string", "null"], "enum": ["privacy_coin", "format_mismatch", "not_covered_yet", null] },
+          "freezes": { "type": "array", "items": { "$ref": "#/$defs/freeze" } },
+          "last_checked": { "anyOf": [{ "$ref": "#/$defs/utc" }, { "type": "null" }] }
+        },
+        "allOf": [
+          { "if": { "properties": { "traceable": { "const": true } } }, "then": { "properties": { "untraceable_reason": { "const": null } } }, "else": { "properties": { "untraceable_reason": { "type": "string" } } } },
+          { "if": { "properties": { "status": { "const": "corrected" } } }, "then": { "properties": { "replaced_by": { "$ref": "#/$defs/walletId" } } }, "else": { "properties": { "replaced_by": { "const": null } } } },
+          { "if": { "properties": { "group_link": { "properties": { "kind": { "const": "linked" } } } } }, "then": { "properties": { "group_link": { "properties": { "relation": { "type": "string" }, "target_ref": { "type": "string" } } } } } },
+          { "if": { "properties": { "listing": { "properties": { "listed_on_basis": { "const": "ofac_action" } } } } }, "then": { "properties": { "listing": { "properties": { "listed_on_exact": { "const": true }, "action_url": { "$ref": "#/$defs/url" } } } } }, "else": { "properties": { "listing": { "properties": { "listed_on_exact": { "const": false } } } } } }
+        ]
+      }
+    }
+  }
+}

@@ -147,7 +147,7 @@ test('GCERF stays out of the feed guide, llms.txt and every built feed file but 
   const built = feedBuilt(); if (!built.length) return;
   const read = f => fs.readFileSync(path.join(APP, f), 'utf8');
   const citing = new Set();
-  for (const f of built.filter(x => /^feed\/(tracker|versions\/.*)\.json$/.test(x))) for (const id of gcerfCitingIds(JSON.parse(read(f)))) citing.add(id);
+  for (const f of built.filter(x => /^feed\/(tracker|versions\/\d{4}-\d{2}-\d{2}(\.\d+)?)\.json$/.test(x))) for (const id of gcerfCitingIds(JSON.parse(read(f)))) citing.add(id);
   for (const f of built) {
     if (f === 'llms.txt' || f === 'feed/guide.md') assert.equal(/GCERF/.test(read(f)), false, f);
     else if (f === 'feed/records.csv') assert.equal(csvLeaks(read(f), citing), false, f);

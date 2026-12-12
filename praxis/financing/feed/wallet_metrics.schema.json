@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Listed wallets: measures, method v1",
+  "description": "The section 7 measures for each traceable wallet, and totals for each OFAC entry. Amounts are integers in base units written as strings of digits, because the largest totals pass the 2^53 limit of a JSON number.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["about", "wallets", "entries"],
+  "$defs": {
+    "walletId": { "type": "string", "pattern": "^W\\d{3,}$" },
+    "utc": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$" },
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "units": { "type": "string", "pattern": "^\\d+$" },
+    "unitsOrNull": { "anyOf": [{ "$ref": "#/$defs/units" }, { "type": "null" }] },
+    "share": { "anyOf": [{ "type": "number", "minimum": 0, "maximum": 1 }, { "type": "null" }] },
+    "asset": { "type": "string", "enum": ["USDT", "USDC", "TRX", "ETH", "BTC"] },
+    "flows": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["asset", "total_in", "total_out", "balance_now", "balance_at_listing", "out_before_listing", "out_after_listing", "in_after_listing", "balance_at_freeze", "destroyed", "share_out_before_listing", "share_out_before_freeze", "intra_cluster_in", "intra_cluster_out", "transfers_in", "transfers_out"],
+      "properties": {
+        "asset": { "$ref": "#/$defs/asset" },
+        "total_in": { "$ref": "#/$defs/units" },
+        "total_out": { "$ref": "#/$defs/units" },
+        "balance_now": { "$ref": "#/$defs/units" },
+        "balance_at_listing": { "$ref": "#/$defs/unitsOrNull" },
+        "out_before_listing": { "$ref": "#/$defs/unitsOrNull" },
+        "out_after_listing": { "$ref": "#/$defs/unitsOrNull" },
+        "in_after_listing": { "$ref": "#/$defs/unitsOrNull" },
+        "balance_at_freeze": { "$ref": "#/$defs/unitsOrNull" },
+        "destroyed": { "$ref": "#/$defs/unitsOrNull" },
+        "share_out_before_listing": { "$ref": "#/$defs/share" },
+        "share_out_before_freeze": { "$ref": "#/$defs/share" },
+        "intra_cluster_in": { "$ref": "#/$defs/units" },
+        "intra_cluster_out": { "$ref": "#/$defs/units" },
+        "transfers_in": { "type": "integer", "minimum": 0 },
+        "transfers_out": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "withheld": {
+      "type": "array",
+      "description": "Assets whose figures the tracker withholds, at most one item per asset; empty when nothing is withheld. inflow_not_listed: the data source does not list some transfers into the address (TRX sent inside other parties' contract calls), so its TRX history does not reconcile with the chain and the tracker withholds the TRX figures. A withheld asset has no item in flows. An entry withholds an asset when any of its wallets does.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["asset", "reason"],
+        "properties": {
+          "asset": { "$ref": "#/$defs/asset" },
+          "reason": { "type": "string", "enum": ["inflow_not_listed"] }
+        }
+      },
+      "allOf": [
+        { "contains": { "properties": { "asset": { "const": "USDT" } } }, "minContains": 0, "maxContains": 1 },
+        { "contains": { "properties": { "asset": { "const": "USDC" } } }, "minContains": 0, "maxContains": 1 },
+        { "contains": { "properties": { "asset": { "const": "TRX" } } }, "minContains": 0, "maxContains": 1 },
+        { "contains": { "properties": { "asset": { "const": "ETH" } } }, "minContains": 0, "maxContains": 1 },
+        { "contains": { "properties": { "asset": { "const": "BTC" } } }, "minContains": 0, "maxContains": 1 }
+      ]
+    },
+    "cashOut": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["service", "label_source", "label_retrieved", "asset", "amount", "share"],
+      "properties": {
+        "service": { "type": "string" },
+        "label_source": { "type": "string" },
+        "label_retrieved": { "$ref": "#/$defs/utc" },
+        "asset": { "$ref": "#/$defs/asset" },
+        "amount": { "$ref": "#/$defs/units" },
+        "share": { "$ref": "#/$defs/share" }
+      }
+    }
+  },
+  "properties": {
+    "about": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["format", "as_of", "method_version", "units", "usdt_dollars", "floor", "listing_time_rule", "assets"],
+      "properties": {
+        "format": { "type": "integer", "minimum": 1 },
+        "as_of": { "$ref": "#/$defs/utc" },
+        "method_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+        "units": { "type": "string" },
+        "usdt_dollars": { "type": "string" },
+        "floor": { "type": "string" },
+        "listing_time_rule": { "type": "string" },
+        "assets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["asset", "chain", "contract", "decimals", "confirmations"],
+            "properties": {
+              "asset": { "$ref": "#/$defs/asset" },
+              "chain": { "type": "string" },
+              "contract": { "type": ["string", "null"] },
+              "decimals": { "type": "integer", "minimum": 0 },
+              "confirmations": { "type": "integer", "minimum": 0 }
+            }
+          }
+        }
+      }
+    },
+    "wallets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "method_version", "window", "listing_time", "listing_basis", "freeze_time", "days_listing_to_freeze", "flows", "withheld", "excluded", "cash_out", "provenance"],
+        "properties": {
+          "id": { "$ref": "#/$defs/walletId" },
+          "method_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+          "window": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["from", "to", "from_block", "to_block"],
+            "properties": {
+              "from": { "anyOf": [{ "$ref": "#/$defs/utc" }, { "type": "null" }] },
+              "to": { "$ref": "#/$defs/utc" },
+              "from_block": { "type": ["integer", "null"], "minimum": 0 },
+              "to_block": { "type": "integer", "minimum": 0 }
+            }
+          },
+          "listing_time": { "$ref": "#/$defs/utc" },
+          "listing_basis": { "type": "string", "enum": ["ofac_action", "lists_history", "snapshot"] },
+          "freeze_time": { "anyOf": [{ "$ref": "#/$defs/utc" }, { "type": "null" }] },
+          "days_listing_to_freeze": { "type": ["integer", "null"] },
+          "flows": { "type": "array", "items": { "$ref": "#/$defs/flows" } },
+          "withheld": { "$ref": "#/$defs/withheld" },
+          "excluded": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["spam_transfers", "zero_value_transfers", "lookalike_transfers"],
+            "properties": {
+              "spam_transfers": { "type": "integer", "minimum": 0 },
+              "zero_value_transfers": { "type": "integer", "minimum": 0 },
+              "lookalike_transfers": { "type": "integer", "minimum": 0 }
+            }
+          },
+          "cash_out": { "type": "array", "items": { "$ref": "#/$defs/cashOut" } },
+          "provenance": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["source", "retrieved", "inputs_sha256"],
+            "properties": {
+              "source": { "type": "string" },
+              "retrieved": { "$ref": "#/$defs/utc" },
+              "inputs_sha256": { "$ref": "#/$defs/sha256" }
+            }
+          }
+        }
+      }
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["entry_ref", "entry_name", "group", "wallets", "traceable_wallets", "frozen_wallets", "median_days_listing_to_freeze", "flows", "withheld"],
+        "properties": {
+          "entry_ref": { "type": "string", "pattern": "^\\d+$" },
+          "entry_name": { "type": "string" },
+          "group": { "type": "string", "pattern": "^[a-z]+$" },
+          "wallets": { "type": "array", "items": { "$ref": "#/$defs/walletId" } },
+          "traceable_wallets": { "type": "integer", "minimum": 0 },
+          "frozen_wallets": { "type": "integer", "minimum": 0 },
+          "median_days_listing_to_freeze": { "type": ["number", "null"], "multipleOf": 0.5, "description": "The median of the frozen wallets' days_listing_to_freeze: an integer when whole, else a number ending in .5." },
+          "flows": {
+            "type": "array",
+            "description": "Entry totals per asset. Transfers between two wallets of the same entry are left out, so nothing is counted twice.",
+            "items": { "$ref": "#/$defs/flows" }
+          },
+          "withheld": { "$ref": "#/$defs/withheld" }
+        }
+      }
+    }
+  }
+}

@@ -14,7 +14,8 @@ const read = f => fs.readFileSync(path.join(FEED, f), 'utf8');
 const json = f => JSON.parse(read(f));
 const changes = json('changes.json');
 const tracker = json('tracker.json');
-const versionFiles = fs.readdirSync(path.join(FEED, 'versions')).map(f => f.replace(/\.json$/, '')).sort(compareVersions);
+// the tracker's version files; the copies of the wallet files beside them have names of their own
+const versionFiles = fs.readdirSync(path.join(FEED, 'versions')).filter(f => /^\d{4}-\d{2}-\d{2}(\.\d+)?\.json$/.test(f)).map(f => f.replace(/\.json$/, '')).sort(compareVersions);
 const schema = JSON.parse(fs.readFileSync(path.join(APP, 'src/feed/schema.json'), 'utf8'));
 // the five versions the bootstrap wrote from the published states, newest first. Later versions go above them.
 const BOOTSTRAP = ['2026-12-04.2', '2026-12-04', '2026-12-03.3', '2026-12-03.2', '2026-12-03'];

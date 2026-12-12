@@ -1,0 +1,356 @@
+{
+  "about": {
+    "format": 2,
+    "as_of": "2026-12-10T02:17:00Z",
+    "method_version": "1.0.0",
+    "units": "FICTITIOUS TEST DATA. Every figure is invented for the tracker's tests and names no real wallet. Amounts are integers in base units, written as strings of digits.",
+    "usdt_dollars": "USDT is shown in dollars on the assumption that one USDT equals one US dollar.",
+    "floor": "OFAC says its digital currency address listings are not likely to be exhaustive (FAQ 562). Every count and total here is a floor.",
+    "listing_time_rule": "L is the start of the listed_on day in UTC. A transfer on the listing day counts as after L.",
+    "assets": [
+      {
+        "asset": "USDT",
+        "chain": "tron",
+        "contract": "TEST0CONTRACT0000000000000000000001",
+        "decimals": 6,
+        "confirmations": 19
+      },
+      {
+        "asset": "TRX",
+        "chain": "tron",
+        "contract": null,
+        "decimals": 6,
+        "confirmations": 19
+      }
+    ]
+  },
+  "wallets": [
+    {
+      "id": "W901",
+      "method_version": "1.0.0",
+      "window": {
+        "from": "2026-03-02T10:00:00Z",
+        "to": "2026-12-10T02:17:00Z",
+        "from_block": 100,
+        "to_block": 900
+      },
+      "listing_time": "2026-07-01T00:00:00Z",
+      "listing_basis": "ofac_action",
+      "freeze_time": "2026-06-28T12:00:00Z",
+      "days_listing_to_freeze": -3,
+      "flows": [
+        {
+          "asset": "USDT",
+          "total_in": "5000000000",
+          "total_out": "3000000000",
+          "balance_now": "0",
+          "balance_at_listing": "2000000000",
+          "out_before_listing": "3000000000",
+          "out_after_listing": "0",
+          "in_after_listing": "0",
+          "balance_at_freeze": "2000000000",
+          "destroyed": "2000000000",
+          "share_out_before_listing": 0.6,
+          "share_out_before_freeze": 0.6,
+          "intra_cluster_in": "0",
+          "intra_cluster_out": "1000000000",
+          "transfers_in": 12,
+          "transfers_out": 4
+        },
+        {
+          "asset": "TRX",
+          "total_in": "90000000",
+          "total_out": "80000000",
+          "balance_now": "10000000",
+          "balance_at_listing": "10000000",
+          "out_before_listing": "80000000",
+          "out_after_listing": "0",
+          "in_after_listing": "0",
+          "balance_at_freeze": null,
+          "destroyed": null,
+          "share_out_before_listing": 0.8889,
+          "share_out_before_freeze": null,
+          "intra_cluster_in": "0",
+          "intra_cluster_out": "0",
+          "transfers_in": 3,
+          "transfers_out": 2
+        }
+      ],
+      "withheld": [],
+      "excluded": {
+        "spam_transfers": 3,
+        "zero_value_transfers": 1,
+        "lookalike_transfers": 1
+      },
+      "cash_out": [],
+      "provenance": {
+        "source": "FICTITIOUS TEST SOURCE",
+        "retrieved": "2026-12-10T02:17:00Z",
+        "inputs_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "W903",
+      "method_version": "1.0.0",
+      "window": {
+        "from": "2026-04-01T09:00:00Z",
+        "to": "2026-12-10T02:17:00Z",
+        "from_block": 200,
+        "to_block": 900
+      },
+      "listing_time": "2026-07-01T00:00:00Z",
+      "listing_basis": "ofac_action",
+      "freeze_time": null,
+      "days_listing_to_freeze": null,
+      "flows": [
+        {
+          "asset": "USDT",
+          "total_in": "1000000000",
+          "total_out": "0",
+          "balance_now": "1000000000",
+          "balance_at_listing": "1000000000",
+          "out_before_listing": "0",
+          "out_after_listing": "0",
+          "in_after_listing": "0",
+          "balance_at_freeze": null,
+          "destroyed": "0",
+          "share_out_before_listing": 0,
+          "share_out_before_freeze": null,
+          "intra_cluster_in": "1000000000",
+          "intra_cluster_out": "0",
+          "transfers_in": 1,
+          "transfers_out": 0
+        }
+      ],
+      "withheld": [],
+      "excluded": {
+        "spam_transfers": 0,
+        "zero_value_transfers": 0,
+        "lookalike_transfers": 0
+      },
+      "cash_out": [],
+      "provenance": {
+        "source": "FICTITIOUS TEST SOURCE",
+        "retrieved": "2026-12-10T02:17:00Z",
+        "inputs_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "W904",
+      "method_version": "1.0.0",
+      "window": {
+        "from": "2026-05-05T08:00:00Z",
+        "to": "2026-12-10T02:17:00Z",
+        "from_block": 300,
+        "to_block": 900
+      },
+      "listing_time": "2026-07-01T00:00:00Z",
+      "listing_basis": "ofac_action",
+      "freeze_time": "2026-07-02T08:00:00Z",
+      "days_listing_to_freeze": 1,
+      "flows": [
+        {
+          "asset": "USDT",
+          "total_in": "800000000",
+          "total_out": "300000000",
+          "balance_now": "500000000",
+          "balance_at_listing": "500000000",
+          "out_before_listing": "300000000",
+          "out_after_listing": "0",
+          "in_after_listing": "0",
+          "balance_at_freeze": "500000000",
+          "destroyed": "0",
+          "share_out_before_listing": 0.375,
+          "share_out_before_freeze": 0.375,
+          "intra_cluster_in": "0",
+          "intra_cluster_out": "0",
+          "transfers_in": 4,
+          "transfers_out": 2
+        }
+      ],
+      "withheld": [],
+      "excluded": {
+        "spam_transfers": 0,
+        "zero_value_transfers": 0,
+        "lookalike_transfers": 0
+      },
+      "cash_out": [],
+      "provenance": {
+        "source": "FICTITIOUS TEST SOURCE",
+        "retrieved": "2026-12-10T02:17:00Z",
+        "inputs_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "W905",
+      "method_version": "1.0.0",
+      "window": {
+        "from": "2026-06-01T07:00:00Z",
+        "to": "2026-12-10T02:17:00Z",
+        "from_block": 400,
+        "to_block": 900
+      },
+      "listing_time": "2026-07-01T00:00:00Z",
+      "listing_basis": "ofac_action",
+      "freeze_time": null,
+      "days_listing_to_freeze": null,
+      "flows": [
+        {
+          "asset": "USDT",
+          "total_in": "2000000000",
+          "total_out": "1500000000",
+          "balance_now": "500000000",
+          "balance_at_listing": "2000000000",
+          "out_before_listing": "0",
+          "out_after_listing": "1500000000",
+          "in_after_listing": "0",
+          "balance_at_freeze": null,
+          "destroyed": "0",
+          "share_out_before_listing": 0,
+          "share_out_before_freeze": null,
+          "intra_cluster_in": "0",
+          "intra_cluster_out": "0",
+          "transfers_in": 2,
+          "transfers_out": 1
+        }
+      ],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "inflow_not_listed"
+        }
+      ],
+      "excluded": {
+        "spam_transfers": 0,
+        "zero_value_transfers": 0,
+        "lookalike_transfers": 0
+      },
+      "cash_out": [],
+      "provenance": {
+        "source": "FICTITIOUS TEST SOURCE",
+        "retrieved": "2026-12-10T02:17:00Z",
+        "inputs_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "W906",
+      "method_version": "1.0.0",
+      "window": {
+        "from": "2026-02-10T06:00:00Z",
+        "to": "2026-12-10T02:17:00Z",
+        "from_block": 50,
+        "to_block": 900
+      },
+      "listing_time": "2026-06-23T00:00:00Z",
+      "listing_basis": "lists_history",
+      "freeze_time": null,
+      "days_listing_to_freeze": null,
+      "flows": [
+        {
+          "asset": "TRX",
+          "total_in": "50000000",
+          "total_out": "0",
+          "balance_now": "50000000",
+          "balance_at_listing": "50000000",
+          "out_before_listing": "0",
+          "out_after_listing": "0",
+          "in_after_listing": "10000000",
+          "balance_at_freeze": null,
+          "destroyed": null,
+          "share_out_before_listing": 0,
+          "share_out_before_freeze": null,
+          "intra_cluster_in": "0",
+          "intra_cluster_out": "0",
+          "transfers_in": 2,
+          "transfers_out": 0
+        }
+      ],
+      "withheld": [],
+      "excluded": {
+        "spam_transfers": 0,
+        "zero_value_transfers": 0,
+        "lookalike_transfers": 0
+      },
+      "cash_out": [],
+      "provenance": {
+        "source": "FICTITIOUS TEST SOURCE",
+        "retrieved": "2026-12-10T02:17:00Z",
+        "inputs_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    }
+  ],
+  "entries": [
+    {
+      "entry_ref": "999999",
+      "entry_name": "FICTITIOUS ENTRY FOR TESTS",
+      "group": "test",
+      "wallets": [
+        "W901",
+        "W903",
+        "W904",
+        "W905"
+      ],
+      "traceable_wallets": 4,
+      "frozen_wallets": 2,
+      "median_days_listing_to_freeze": -1,
+      "flows": [
+        {
+          "asset": "USDT",
+          "total_in": "7800000000",
+          "total_out": "3800000000",
+          "balance_now": "2000000000",
+          "balance_at_listing": "4500000000",
+          "out_before_listing": "2300000000",
+          "out_after_listing": "1500000000",
+          "in_after_listing": "0",
+          "balance_at_freeze": "2500000000",
+          "destroyed": "2000000000",
+          "share_out_before_listing": 0.2949,
+          "share_out_before_freeze": 0.2949,
+          "intra_cluster_in": "1000000000",
+          "intra_cluster_out": "1000000000",
+          "transfers_in": 18,
+          "transfers_out": 6
+        }
+      ],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "inflow_not_listed"
+        }
+      ]
+    },
+    {
+      "entry_ref": "999998",
+      "entry_name": "FICTITIOUS LINKED ENTRY FOR TESTS",
+      "group": "test",
+      "wallets": [
+        "W906"
+      ],
+      "traceable_wallets": 1,
+      "frozen_wallets": 0,
+      "median_days_listing_to_freeze": null,
+      "flows": [
+        {
+          "asset": "TRX",
+          "total_in": "50000000",
+          "total_out": "0",
+          "balance_now": "50000000",
+          "balance_at_listing": "50000000",
+          "out_before_listing": "0",
+          "out_after_listing": "0",
+          "in_after_listing": "10000000",
+          "balance_at_freeze": null,
+          "destroyed": null,
+          "share_out_before_listing": 0,
+          "share_out_before_freeze": null,
+          "intra_cluster_in": "0",
+          "intra_cluster_out": "0",
+          "transfers_in": 2,
+          "transfers_out": 0
+        }
+      ],
+      "withheld": []
+    }
+  ]
+}

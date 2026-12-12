@@ -18,15 +18,20 @@ const json = (...p) => JSON.parse(read(...p));
 const remote = (feedDir, calls = []) => (args) => {
   calls.push(args.join(' '));
   if (args[0] === 'fetch' || args[0] === 'rev-parse') return '';
-  if (args[0] === 'ls-tree') return feedDir && fs.existsSync(path.join(feedDir, 'manifest.json')) ? 'feed/manifest.json' : '';
+  if (args[0] === 'ls-tree') {
+    if (!feedDir) return '';
+    if (args.at(-1) === 'feed/versions/') return fs.readdirSync(path.join(feedDir, 'versions')).map(f => `feed/versions/${f}\n`).join('');
+    return fs.existsSync(path.join(feedDir, 'manifest.json')) ? 'feed/manifest.json' : '';
+  }
   const m = /^origin\/main:\.\/feed\/(.+)$/.exec(args[1] || '');
   if (args[0] === 'show' && m && feedDir && fs.existsSync(path.join(feedDir, m[1]))) return read(feedDir, m[1]);
   throw new Error('fatal: path does not exist');
 };
-// a working copy of the app: the sources the build reads, and the committed feed
+// a working copy of the app: the sources the build reads, the wallet files among them when there are any, and the committed feed
 function workingCopy() {
   const dir = tmp();
   fs.cpSync(path.join(APP, 'src/feed'), path.join(dir, 'src/feed'), { recursive: true });
+  if (fs.existsSync(path.join(APP, 'src/wallets'))) fs.cpSync(path.join(APP, 'src/wallets'), path.join(dir, 'src/wallets'), { recursive: true });
   fs.cpSync(path.join(APP, 'feed'), path.join(dir, 'feed'), { recursive: true });
   return dir;
 }
@@ -36,7 +41,8 @@ const CURRENT = json(APP, 'feed/manifest.json').version;
 const dayAfter = n => { const d = new Date(CURRENT.slice(0, 10) + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 const [D1, D2, D3] = [dayAfter(1), dayAfter(2), dayAfter(3)];
 const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-const versionFiles = dir => fs.readdirSync(path.join(dir, 'feed/versions')).map(f => f.replace(/\.json$/, '')).sort();
+// the tracker's version files; the copies of the wallet files beside them have names of their own
+const versionFiles = dir => fs.readdirSync(path.join(dir, 'feed/versions')).filter(f => /^\d{4}-\d{2}-\d{2}(\.\d+)?\.json$/.test(f)).map(f => f.replace(/\.json$/, '')).sort();
 
 test('origin/main that cannot be read stops the build with how to fetch', async () => {
   await assert.rejects(buildDataAndFeed({ app: APP, out: tmp(), git: () => { throw new Error('fatal'); } }), /Run git fetch origin, then build again/);

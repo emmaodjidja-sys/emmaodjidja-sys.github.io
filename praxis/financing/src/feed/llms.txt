@@ -4,7 +4,7 @@
 
 Weights are readings of the sources and never dollar amounts. A `named` match means the statement mentions the place by a word in `place_names`, and `word` shows which. A tied `place` is the place the tracker files the record under: most often where it happened or the area the source covers, and not always named in the statement. A region never stands for its countries. A record's `groups` are the tracker's filing: when the statement names no group, say so.
 
-Only records and movements are sourced, graded facts. These texts are the tracker's own summaries: place descriptions, assessment bases, levers, precedents, indicators and notes, method texts, flow statements, gap titles and details, headline labels, group affiliations and theatres, the Limits reading notes and the mechanism source text. To repeat a fact from one, find the record or movement that holds it and cite its source and grade. If none holds it, attribute the fact to the tracker with `about.cite`, never to a source, and give it no grade.
+Only records and movements are sourced, graded facts. A wallet's listing is OFAC's, so cite its `entry_url` and `action_url`, and a wallet figure is the tracker's own measure of public chain data (section 10 of the field guide). These texts are the tracker's own summaries: place descriptions, assessment bases, levers, precedents, indicators and notes, method texts, flow statements, gap titles and details, headline labels, group affiliations and theatres, the Limits reading notes and the mechanism source text. To repeat a fact from one, find the record or movement that holds it and cite its source and grade. If none holds it, attribute the fact to the tracker with `about.cite`, never to a source, and give it no grade.
 
 ## Data
 
@@ -13,7 +13,8 @@ Only records and movements are sourced, graded facts. These texts are the tracke
 - [Tracker](https://www.emmanuelneneodjidja.org/praxis/financing/feed/tracker.json): the whole current dataset.
 - [Change log](https://www.emmanuelneneodjidja.org/praxis/financing/feed/changes.json): what changed in each version, newest first.
 - [Records as CSV](https://www.emmanuelneneodjidja.org/praxis/financing/feed/records.csv): one row for each record, with its source on the same row.
-- [Schema](https://www.emmanuelneneodjidja.org/praxis/financing/feed/schema.json): a JSON Schema for the tracker and for each file under `versions/`.
+- [Schema](https://www.emmanuelneneodjidja.org/praxis/financing/feed/schema.json): a JSON Schema for the tracker and for each `versions/<version>.json`.
+- [Listed wallets](https://www.emmanuelneneodjidja.org/praxis/financing/feed/wallets.json): the crypto addresses OFAC has listed on entries that the tracker files under its groups (where OFAC links an entry to a group, the file gives OFAC's words for the link), with their measures in `wallet_metrics.json` and their events in `wallet_changes.json`. Every count and total is a floor, and every amount is a string of base units. Section 10 of the field guide says how to read them.
 
 ## Pages
 

@@ -21,8 +21,9 @@ async function browserFor(gl) {
 
 // Opens one of the eight pages (a page id, as in src/app/nav.js) with an address, and waits until it has rendered its parts.
 // An address that belongs to another page sends the browser there first; the wait follows it.
-// slash: false opens the page's folder without its closing slash.
-export async function open({ page: id = 'overview', hash = '', slash = true, width = 1440, height = 900, gl = false, reducedMotion = false, mobile = false } = {}) {
+// slash: false opens the page's folder without its closing slash. before(page), when given, runs ahead of the first load,
+// so a test can set its routes there (a file served in place of one of the feed, say).
+export async function open({ page: id = 'overview', hash = '', slash = true, width = 1440, height = 900, gl = false, reducedMotion = false, mobile = false, before = null } = {}) {
   const srv = await serverInfo(), browser = await browserFor(gl);
   const ctx = await browser.newContext({
     viewport: mobile ? { width: 390, height: 844 } : { width, height },
@@ -38,6 +39,7 @@ export async function open({ page: id = 'overview', hash = '', slash = true, wid
   await page.exposeFunction('__cspReport', v => csp.push(v));
   await page.addInitScript(CSP_WATCH);
   if (!gl) await page.addInitScript(NO_WEBGL);
+  if (before) await before(page);
   await page.goto(srv.url + (id === 'overview' ? '' : id + (slash ? '/' : '')) + hash);
   await ready(page);
   return { page, errors, requests, csp, origin: srv.origin, url: srv.url, close: () => ctx.close() };
@@ -90,15 +92,29 @@ export async function text(page, selector) {
   return page.evaluate(s => { const e = document.querySelector(s); return e ? e.innerText : null; }, selector);
 }
 
+// The page's own words: the text of the body as it shows, with every node that holds words of a feed file left out.
+// The Signals page marks such nodes data-from-file (OFAC's names and wording, from the wallet files); the copy rules
+// govern the tracker's copy, never what an authority wrote. The nodes are hidden only for the reading.
+export async function ownText(page) {
+  return page.evaluate(() => {
+    const s = document.createElement('style');
+    s.textContent = '[data-from-file]{display:none!important}';
+    document.head.append(s);
+    try { return document.body.innerText; } finally { s.remove(); }
+  });
+}
+
 // A page in a context open() cannot make: one that ignores the page's Content-Security-Policy (so a test can inject a script
 // file), or one with JavaScript switched off. The page is static, as open() makes it: WebGL is blocked, so an audit never reads a live scene. It does not wait for the page to render, since a page without script never does.
-export async function openApart({ page: id = 'overview', hash = '', width = 1440, height = 900, bypassCSP = false, javaScriptEnabled = true } = {}) {
+// before(page) runs ahead of the load, as in open().
+export async function openApart({ page: id = 'overview', hash = '', width = 1440, height = 900, bypassCSP = false, javaScriptEnabled = true, before = null } = {}) {
   const srv = await serverInfo(), browser = await browserFor(false);
   const ctx = await browser.newContext({ viewport: { width, height }, bypassCSP, javaScriptEnabled });
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', e => errors.push('pageerror: ' + e.message));
   await page.addInitScript(NO_WEBGL);
+  if (before) await before(page);
   await page.goto(srv.url + (id === 'overview' ? '' : id + '/') + hash);
   return { page, ctx, errors, origin: srv.origin, url: srv.url, close: () => ctx.close() };
 }

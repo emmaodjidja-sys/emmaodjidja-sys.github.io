@@ -16,6 +16,10 @@ const change = diffTrackers(null, T);
 const RESOURCED = ['2026-12-03.2', '2026-12-03.3'];
 const history = JSON.parse(fs.readFileSync(new URL('../../feed/changes.json', import.meta.url), 'utf8'));
 
+// OFAC FAQ 562 is a name and never a count: the count check reads each file with it taken out
+const FAQ_562 = /https:\/\/ofac\.treasury\.gov\/faqs\/562(?!\d)|FAQ 562(?!\d)/g;
+const holdsCount = (text, n) => new RegExp('(?<![\\d.])' + n + '(?![\\d])').test(text.replace(FAQ_562, ''));
+
 const keysOf = rows => rows.flatMap(r => Object.keys(r));
 test('the guide names every field of tracker.json', () => {
   const fields = [...Object.keys(T), ...Object.keys(T.about), ...Object.keys(T.about.counts), ...Object.keys(T.records[0]),
@@ -44,8 +48,15 @@ test('neither file holds a count, a live version or the word GCERF', () => {
     assert.equal(/GCERF/i.test(text), false, name);
     assert.deepEqual(hits(text), [], name);
     assert.equal(/\b\d{4}-\d{2}-\d{2}\.\d\b/.test(RESOURCED.reduce((t, v) => t.split(v).join(''), text)), false, name + ' names a live version');
-    for (const n of Object.values(T.about.counts)) if (n > 99) assert.equal(new RegExp('(?<![\\d.])' + n + '(?![\\d])').test(text), false, name + ' holds ' + n);
+    for (const n of Object.values(T.about.counts)) if (n > 99) assert.equal(holdsCount(text, n), false, name + ' holds ' + n);
   }
+});
+test('the count check passes over OFAC FAQ 562 and still finds 562 anywhere else', () => {
+  assert.ok(guide.includes('FAQ 562') && guide.includes('https://ofac.treasury.gov/faqs/562'));
+  assert.equal(/(?<![\d.])562(?!\d)/.test(guide), true, 'the guide names the FAQ, so a plain search finds 562');
+  assert.equal(holdsCount(guide, 562), false);
+  assert.equal(holdsCount(guide + '\nThe tracker holds 562 records.\n', 562), true);
+  assert.equal(holdsCount('Read https://ofac.treasury.gov/faqs/5620 next.', 5620), true);
 });
 test('the guide leaves out the terms only the build knows', () => {
   for (const s of ['--release', 'The build stops', 'pending version', 'calls it a cell']) assert.equal(guide.includes(s), false, s);

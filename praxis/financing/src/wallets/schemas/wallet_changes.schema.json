@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Listed wallets: change log",
+  "description": "One entry per event, newest first, as changes.json of the tracker is ordered. An event id names the same event for good.",
+  "type": "array",
+  "$defs": {
+    "asset": { "type": "string", "enum": ["USDT", "USDC", "TRX", "ETH", "BTC"] }
+  },
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["id", "type", "time", "time_precision", "wallet", "related_wallet", "entry_ref", "group", "asset", "amount", "dormant_days", "tx", "block", "source", "source_url", "detected"],
+    "properties": {
+      "id": { "type": "string", "pattern": "^E\\d{3,}$" },
+      "type": { "type": "string", "enum": ["listed", "amended", "corrected", "delisted", "frozen", "released", "destroyed", "outflow", "reactivated"] },
+      "time": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}Z)?$" },
+      "time_precision": { "type": "string", "enum": ["day", "second"] },
+      "wallet": { "anyOf": [{ "type": "string", "pattern": "^W\\d{3,}$" }, { "type": "null" }] },
+      "related_wallet": { "anyOf": [{ "type": "string", "pattern": "^W\\d{3,}$" }, { "type": "null" }] },
+      "entry_ref": { "type": "string", "pattern": "^\\d+$" },
+      "group": { "type": "string", "pattern": "^[a-z]+$" },
+      "asset": { "anyOf": [{ "$ref": "#/$defs/asset" }, { "type": "null" }] },
+      "amount": { "anyOf": [{ "type": "string", "pattern": "^\\d+$" }, { "type": "null" }] },
+      "dormant_days": { "type": ["integer", "null"], "minimum": 0 },
+      "tx": { "anyOf": [{ "type": "string", "pattern": "^(0x)?[0-9a-fA-F]{64}$" }, { "type": "null" }] },
+      "block": { "type": ["integer", "null"], "minimum": 0 },
+      "source": { "type": "string", "enum": ["ofac_action", "lists_history", "snapshot", "usdt_contract", "chain"] },
+      "source_url": { "anyOf": [{ "type": "string", "pattern": "^https://" }, { "type": "null" }] },
+      "detected": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
+    },
+    "allOf": [
+      { "if": { "properties": { "type": { "enum": ["listed", "corrected", "delisted", "frozen", "released", "destroyed", "outflow", "reactivated"] } } }, "then": { "properties": { "wallet": { "type": "string" } } } },
+      { "if": { "properties": { "type": { "const": "amended" } } }, "then": { "properties": { "wallet": { "const": null } } } },
+      { "if": { "properties": { "type": { "const": "corrected" } } }, "then": { "properties": { "related_wallet": { "type": "string" } } } },
+      { "if": { "properties": { "type": { "enum": ["outflow", "reactivated"] } } }, "then": { "properties": { "tx": { "const": null } } } },
+      { "if": { "properties": { "type": { "const": "reactivated" } } }, "then": { "properties": { "dormant_days": { "type": "integer" } } } },
+      { "if": { "properties": { "type": { "enum": ["frozen", "released", "destroyed"] } } }, "then": { "properties": { "source": { "const": "usdt_contract" }, "tx": { "type": "string" }, "time_precision": { "const": "second" } } } }
+    ]
+  }
+}

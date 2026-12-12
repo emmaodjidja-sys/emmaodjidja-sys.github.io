@@ -33,9 +33,10 @@ src/
                            draws one frame for a given second (see The film)
   stage/*.js               the three.js scene (entry.js, stage.js), bundled into stage.js
   shared/plate-layout.js   crop and text placement shared by the page and the scene
+  wallets/                 the wallet engine's export and its schemas, when there is one (see Listed wallets)
 scripts/                   build, build-data, build-pages, build-plates, build-world, check-links, film, og, serve, shots, preview-plates
 tests/unit/                the data, the model, the router, the page list, the page builder, the plates, the copy rules, the share pictures
-tests/browser/             pages, static, live, hardening, stage, praxis-nav, film (helpers.mjs opens a page in Chrome)
+tests/browser/             pages, static, live, hardening, stage, praxis-nav, film, wallets (helpers.mjs opens a page in Chrome)
 ```
 
 ## Setup and commands
@@ -92,9 +93,16 @@ The feed is the evidence as open data for people and agents: static files under 
 | `feed/records.csv` | The records as a spreadsheet. Its rows end in CRLF, and `.gitattributes` marks it `-text` so git leaves them. |
 | `feed/schema.json` | The JSON Schema of `tracker.json`. |
 | `feed/guide.md` | The field guide. |
+| `feed/wallets.json`, `feed/wallet_metrics.json`, `feed/wallet_changes.json` | The listed wallets, with a schema each (`feed/<name>.schema.json`) and the copies `feed/versions/<version>.wallets.json` and `feed/versions/<version>.wallet_metrics.json`. Present only when `src/wallets/` is (see Listed wallets). |
 | `llms.txt` | A short entry note for agents, copied from `src/feed/llms.txt`. |
 
 The sources of the guide, the schema and `llms.txt` are in `src/feed/`. Edit those, never the copies.
+
+### Listed wallets
+
+The wallet files come from the private wallet engine. Its export goes into `src/wallets/` as `wallets.json`, `wallet_metrics.json`, `wallet_changes.json` and `schemas/<name>.schema.json` for each of the three. Never edit them by hand. The build publishes all six in `feed/`, or none when the folder is absent, and stops on a partial set, on a file its schema refuses, and on a wallet or event id that origin/main published and the new files lack. A change to one of the three data files makes a new version even when the evidence is the same, and its change log entry lists the wallets added and changed and the new events. A schema change alone makes none, as with `schema.json`. Section 10 of the guide describes the files.
+
+The Signals page shows them in its Listed wallets section (`src/app/wallets.js`, with the pure helpers in `src/app/wallet-format.js`): each group's listed addresses, then for each of its OFAC entries the USDT in dollars and the median days from listing to freeze (the figures of two entries are never added together, since an entry's totals leave out only the transfers between its own wallets), then every address with its listing, its freeze and its last check, then the method. Words that come from the wallet files are in elements marked `data-from-file`; the browser tests check the page's own copy against the copy rules and pass those over. The section starts hidden. It reads `feed/manifest.json` first and fetches the manifest's version copies, `feed/versions/<version>.wallets.json` and `feed/versions/<version>.wallet_metrics.json` (the pair that never changes, so both come from one run), only when the manifest lists the files, so a feed without wallet files asks for nothing more. A file that fails to load or parse leaves the section hidden; without `wallet_metrics.json` the register shows with no figures. `tests/browser/wallets.test.mjs` serves the fictitious fixtures in place of the feed's files.
 
 ### Versions
 
@@ -137,7 +145,7 @@ Run every command from `praxis/financing`.
    for f in tracker.json changes.json records.csv schema.json guide.md versions/<version>.json; do echo "$(curl -s $feed/$f | sha256sum | cut -c1-64)  $f"; done
    ```
 
-   The manifest must show the released version, and each hash printed must equal that file's `sha256` under `files` in the manifest. The site caches each file for up to ten minutes, so when one differs, wait ten minutes and run the check again.
+   When the feed holds the wallet files, add `wallets.json wallet_metrics.json wallet_changes.json wallets.schema.json wallet_metrics.schema.json wallet_changes.schema.json versions/<version>.wallets.json versions/<version>.wallet_metrics.json` to the list. The manifest must show the released version, and each hash printed must equal that file's `sha256` under `files` in the manifest. The site caches each file for up to ten minutes, so when one differs, wait ten minutes and run the check again.
 
 ## Recasting a plate
 
@@ -213,7 +221,7 @@ npm test
 npm run test:browser
 ```
 
-The unit tests cover the data, the model, the router, the page list, the page builder, the store, the CSV, the layout, the plates, the copy rules, the film (its figures, its clock, its captions and the build check), and whether the committed built files match a fresh build. The browser tests start the static server on a free port and drive Chrome through `playwright-core`; they cover each of the eight pages, the pages without WebGL and the ways they lead to one another, the live scene (`live.test.mjs`), small screens, hostile addresses, import, accessibility and fonts (`hardening.test.mjs`), the stage, and the nav links in the other PRAXIS pages. Cases with WebGL on run on software rendering at about ten frames a second, so they wait on the state of the stage and `hardening.test.mjs` takes several minutes. To run one suite on its own:
+The unit tests cover the data, the wallet files in the feed and the pure side of the Listed wallets view (`feed-wallets.test.mjs`, `wallets.test.mjs`), including a gate that every address-shaped string in the built wallet files is a listed address or a counted contract, the model, the router, the page list, the page builder, the store, the CSV, the layout, the plates, the copy rules, the film (its figures, its clock, its captions and the build check), and whether the committed built files match a fresh build. The browser tests start the static server on a free port and drive Chrome through `playwright-core`; they cover each of the eight pages, the pages without WebGL and the ways they lead to one another, the live scene (`live.test.mjs`), the Listed wallets section on Signals (`wallets.test.mjs`, served from the fictitious fixtures), small screens, hostile addresses, import, accessibility and fonts (`hardening.test.mjs`), the stage, and the nav links in the other PRAXIS pages. Cases with WebGL on run on software rendering at about ten frames a second, so they wait on the state of the stage and `hardening.test.mjs` takes several minutes. To run one suite on its own:
 
 ```
 node --test --test-concurrency=1 tests/browser/praxis-nav.test.mjs

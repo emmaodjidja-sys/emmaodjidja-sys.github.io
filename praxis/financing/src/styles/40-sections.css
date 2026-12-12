@@ -174,6 +174,46 @@
 .moves p{font-size:14.5px;line-height:1.42}
 .moves .lk{margin-top:5px;font-size:12.5px;color:var(--ink-soft);display:flex;flex-wrap:wrap;gap:4px 12px}
 .moves .more{padding:12px 0}
+/* the listed wallets: a full-width section under the two columns, opened by a rule in the deep ink. Its states are
+   words; a dot marks a freeze only, filled while Tether holds the address and a ring once Tether has released it. */
+.wallets{margin-top:clamp(56px,8vw,104px)}
+.wal-head{border-top:1px solid var(--ink-4);padding-top:clamp(26px,3.5vw,40px)}
+.wallets .status{max-width:34ch;margin-bottom:10px}
+.wal-asof,.wal-note{font-size:13.5px;color:var(--ink-soft)}
+.wal-note{margin-top:10px}
+.wallets h3{font:500 clamp(21px,1.9vw,26px)/1.15 var(--display);font-variation-settings:"opsz" 18;margin:clamp(36px,4.5vw,54px) 0 14px}
+.wal-scroll{overflow-x:auto}
+.wal-t caption{caption-side:top;text-align:left;font-size:13.5px;color:var(--ink-soft);padding:0 0 10px;max-width:80ch}
+.wal-t th{position:static;white-space:normal;vertical-align:bottom;background:none}
+.wal-t thead tr:first-child th{border-top:1px solid var(--ink-4)}
+.wal-t thead th.wal-span{text-align:center;border-bottom:1px solid var(--rule-ink);padding-bottom:6px}
+.wal-t tbody th{font-weight:400;padding:10px;border-bottom:1px solid var(--rule-ink);vertical-align:top;line-height:1.4}
+.wal-t td{padding:10px}
+.wal-t tbody tr:last-child > *{border-bottom:1px solid var(--ink-4)}
+.wal-t .n{text-align:right;white-space:nowrap}
+.wal-ln{display:block}
+.wal-sm{display:block;font-size:12.5px;line-height:1.38;color:var(--ink-soft);margin-top:2px}
+.wal-big{display:block;font:500 22px/1.1 var(--display);font-variation-settings:"opsz" 18}
+.wal-lk{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:12.5px;margin-top:5px}
+.wal-nw{white-space:nowrap}
+.wal-g tbody th{font-weight:600;min-width:150px}
+.wal-g tbody th.wal-e{font-weight:400;min-width:170px}
+.wal-g tbody > tr > [rowspan]{border-bottom:1px solid var(--ink-4)}
+.wal-g .wal-svc{color:var(--ink-soft);min-width:140px}
+.wal-a tbody th{min-width:280px;max-width:340px}
+.wal-a td.wal-act{white-space:nowrap}
+.wal-act a{display:block;margin-top:6px;font-size:12.5px}
+.wallets .addr{font:400 12.5px/1.5 var(--mono);overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
+.wallets .wal-copy{padding:1px 10px;font-size:12px;line-height:1.5}
+.wal-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:1px}
+.wal-dot.frozen{background:var(--ink-4)}
+.wal-dot.released{box-shadow:inset 0 0 0 1.5px var(--ink-4)}
+.wal-fold summary{cursor:pointer;font-size:14.5px;margin-bottom:12px}
+.wal-method{margin-top:4px}
+.wal-method .how{margin-top:0}
+.wal-method .how dd{color:var(--ink-soft)}
+/* the two rules every figure rests on, set in the display face */
+.wal-method .wal-rule{font:500 clamp(18px,1.5vw,20px)/1.35 var(--display);font-variation-settings:"opsz" 18;max-width:40ch;margin-bottom:6px}
 
 /* ---------- 06 the ledger: records, then the register of sources ---------- */
 /* what an address or a button scrolls to lands clear of the chapter bar, and a row clear of its table's own head */

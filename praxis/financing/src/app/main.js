@@ -20,17 +20,19 @@ import { mapPart } from './map2d.js';
 import { mechPart } from './mechanisms.js';
 import { goldPart } from './gold.js';
 import { movesPart } from './moves.js';
+import { walletsPart } from './wallets.js';
 import { neighboursPart } from './neighbours.js';
 
 // What each page holds, and the files it fetches beside data.json and the plates.
 // A part is { render(), bind?(), apply?(parsed, how), resize?() }, and touches only its own elements.
-// The instrument pages fetch gold.json for the ticker of their overlay.
+// The instrument pages fetch gold.json for the ticker of their overlay. The wallets part on Signals fetches its own
+// files after the page has drawn, and only when the feed's manifest lists them.
 const PAGE_PARTS = {
   overview: { files: ['gold.json'], parts: [overviewPart] },
   sources: { files: ['gold.json'], parts: [matrixPart, filePart, hudPart] },
   places: { files: ['world.json', 'gold.json'], parts: [mapPart, hudPart] },
   mechanisms: { parts: [mechPart] },
-  signals: { files: ['gold.json'], parts: [goldPart, movesPart] },
+  signals: { files: ['gold.json'], parts: [goldPart, movesPart, walletsPart] },
   ledger: { parts: [ledgerPart] },
   limits: { parts: [limitsPart] },
   elsewhere: { parts: [neighboursPart] }

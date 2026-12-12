@@ -1,0 +1,355 @@
+{
+  "about": {
+    "title": "FICTITIOUS TEST DATA: listed wallets for the tracker's tests. No address, entry or figure here is real.",
+    "publisher": "PRAXIS",
+    "format": 1,
+    "as_of": "2026-12-10T02:17:00Z",
+    "method_version": "1.0.0",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "floor": "OFAC says its digital currency address listings are not likely to be exhaustive (FAQ 562). Every count and total here is a floor.",
+    "floor_url": "https://ofac.treasury.gov/faqs/562",
+    "ofac_snapshot": {
+      "date_of_issue": "2026-12-10",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "retrieved": "2026-12-10T02:17:00Z"
+    },
+    "counts": {
+      "wallets": 7,
+      "listed": 5,
+      "delisted": 1,
+      "corrected": 1,
+      "traceable": 5,
+      "entries": 2,
+      "groups": 1
+    }
+  },
+  "wallets": [
+    {
+      "id": "W901",
+      "address": "TEST0ADDRESS0000000000000000000001",
+      "listed_as": "TEST0ADDRESS0000000000000000000001",
+      "chain": "tron",
+      "asset_codes": [
+        "TRX"
+      ],
+      "explorer_url": null,
+      "status": "listed",
+      "status_since": "2026-07-01",
+      "replaces": null,
+      "replaced_by": null,
+      "listing": {
+        "authority": "OFAC",
+        "list": "SDN",
+        "entry_ref": "999999",
+        "entry_name": "FICTITIOUS ENTRY FOR TESTS",
+        "entry_type": "entity",
+        "programmes": [
+          "SDGT"
+        ],
+        "entry_url": "https://example.invalid/entry/999999",
+        "listed_on": "2026-07-01",
+        "listed_on_basis": "ofac_action",
+        "listed_on_exact": true,
+        "action_url": "https://example.invalid/action/20260701"
+      },
+      "group": "test",
+      "group_link": {
+        "kind": "entry",
+        "relation": null,
+        "target_ref": null,
+        "target_name": null
+      },
+      "traceable": true,
+      "untraceable_reason": null,
+      "freezes": [
+        {
+          "token": "USDT",
+          "issuer": "Tether",
+          "state": "frozen",
+          "since": "2026-06-28T12:00:00Z",
+          "tx": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "block": 1000
+        }
+      ],
+      "last_checked": "2026-12-10T02:17:00Z"
+    },
+    {
+      "id": "W902",
+      "address": "TEST0MONERO0ADDRESS0000000000000000000l2",
+      "listed_as": "TEST0MONERO0ADDRESS0000000000000000000l2",
+      "chain": "monero",
+      "asset_codes": [
+        "XMR"
+      ],
+      "explorer_url": null,
+      "status": "corrected",
+      "status_since": "2026-09-09",
+      "replaces": null,
+      "replaced_by": "W907",
+      "listing": {
+        "authority": "OFAC",
+        "list": "SDN",
+        "entry_ref": "999999",
+        "entry_name": "FICTITIOUS ENTRY FOR TESTS",
+        "entry_type": "entity",
+        "programmes": [
+          "SDGT"
+        ],
+        "entry_url": "https://example.invalid/entry/999999",
+        "listed_on": "2026-07-01",
+        "listed_on_basis": "ofac_action",
+        "listed_on_exact": true,
+        "action_url": "https://example.invalid/action/20260701"
+      },
+      "group": "test",
+      "group_link": {
+        "kind": "entry",
+        "relation": null,
+        "target_ref": null,
+        "target_name": null
+      },
+      "traceable": false,
+      "untraceable_reason": "privacy_coin",
+      "freezes": [],
+      "last_checked": null
+    },
+    {
+      "id": "W903",
+      "address": "TEST0ADDRESS0000000000000000000003",
+      "listed_as": "TEST0ADDRESS0000000000000000000003",
+      "chain": "tron",
+      "asset_codes": [
+        "TRX"
+      ],
+      "explorer_url": null,
+      "status": "listed",
+      "status_since": "2026-07-01",
+      "replaces": null,
+      "replaced_by": null,
+      "listing": {
+        "authority": "OFAC",
+        "list": "SDN",
+        "entry_ref": "999999",
+        "entry_name": "FICTITIOUS ENTRY FOR TESTS",
+        "entry_type": "entity",
+        "programmes": [
+          "SDGT"
+        ],
+        "entry_url": "https://example.invalid/entry/999999",
+        "listed_on": "2026-07-01",
+        "listed_on_basis": "ofac_action",
+        "listed_on_exact": true,
+        "action_url": "https://example.invalid/action/20260701"
+      },
+      "group": "test",
+      "group_link": {
+        "kind": "entry",
+        "relation": null,
+        "target_ref": null,
+        "target_name": null
+      },
+      "traceable": true,
+      "untraceable_reason": null,
+      "freezes": [
+        {
+          "token": "USDT",
+          "issuer": "Tether",
+          "state": "none",
+          "since": null,
+          "tx": null,
+          "block": null
+        }
+      ],
+      "last_checked": "2026-12-10T02:17:00Z"
+    },
+    {
+      "id": "W904",
+      "address": "TEST0ADDRESS0000000000000000000004",
+      "listed_as": "TEST0ADDRESS0000000000000000000004",
+      "chain": "tron",
+      "asset_codes": [
+        "TRX"
+      ],
+      "explorer_url": null,
+      "status": "listed",
+      "status_since": "2026-07-01",
+      "replaces": null,
+      "replaced_by": null,
+      "listing": {
+        "authority": "OFAC",
+        "list": "SDN",
+        "entry_ref": "999999",
+        "entry_name": "FICTITIOUS ENTRY FOR TESTS",
+        "entry_type": "entity",
+        "programmes": [
+          "SDGT"
+        ],
+        "entry_url": "https://example.invalid/entry/999999",
+        "listed_on": "2026-07-01",
+        "listed_on_basis": "ofac_action",
+        "listed_on_exact": true,
+        "action_url": "https://example.invalid/action/20260701"
+      },
+      "group": "test",
+      "group_link": {
+        "kind": "entry",
+        "relation": null,
+        "target_ref": null,
+        "target_name": null
+      },
+      "traceable": true,
+      "untraceable_reason": null,
+      "freezes": [
+        {
+          "token": "USDT",
+          "issuer": "Tether",
+          "state": "released",
+          "since": "2026-08-01T00:00:00Z",
+          "tx": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "block": 2000
+        }
+      ],
+      "last_checked": "2026-12-10T02:17:00Z"
+    },
+    {
+      "id": "W905",
+      "address": "TEST0ADDRESS0000000000000000000005",
+      "listed_as": "TEST0ADDRESS0000000000000000000005",
+      "chain": "tron",
+      "asset_codes": [
+        "TRX"
+      ],
+      "explorer_url": null,
+      "status": "listed",
+      "status_since": "2026-07-01",
+      "replaces": null,
+      "replaced_by": null,
+      "listing": {
+        "authority": "OFAC",
+        "list": "SDN",
+        "entry_ref": "999999",
+        "entry_name": "FICTITIOUS ENTRY FOR TESTS",
+        "entry_type": "entity",
+        "programmes": [
+          "SDGT"
+        ],
+        "entry_url": "https://example.invalid/entry/999999",
+        "listed_on": "2026-07-01",
+        "listed_on_basis": "ofac_action",
+        "listed_on_exact": true,
+        "action_url": "https://example.invalid/action/20260701"
+      },
+      "group": "test",
+      "group_link": {
+        "kind": "entry",
+        "relation": null,
+        "target_ref": null,
+        "target_name": null
+      },
+      "traceable": true,
+      "untraceable_reason": null,
+      "freezes": [
+        {
+          "token": "USDT",
+          "issuer": "Tether",
+          "state": "none",
+          "since": null,
+          "tx": null,
+          "block": null
+        }
+      ],
+      "last_checked": "2026-12-10T02:17:00Z"
+    },
+    {
+      "id": "W906",
+      "address": "TEST0ADDRESS0000000000000000000006",
+      "listed_as": "TEST0ADDRESS0000000000000000000006",
+      "chain": "tron",
+      "asset_codes": [
+        "TRX",
+        "USDT"
+      ],
+      "explorer_url": null,
+      "status": "delisted",
+      "status_since": "2026-09-01",
+      "replaces": null,
+      "replaced_by": null,
+      "listing": {
+        "authority": "OFAC",
+        "list": "SDN",
+        "entry_ref": "999998",
+        "entry_name": "FICTITIOUS LINKED ENTRY FOR TESTS",
+        "entry_type": "entity",
+        "programmes": [
+          "SDGT"
+        ],
+        "entry_url": "https://example.invalid/entry/999998",
+        "listed_on": "2026-06-23",
+        "listed_on_basis": "lists_history",
+        "listed_on_exact": false,
+        "action_url": null
+      },
+      "group": "test",
+      "group_link": {
+        "kind": "linked",
+        "relation": "Providing support to",
+        "target_ref": "999999",
+        "target_name": "FICTITIOUS ENTRY FOR TESTS"
+      },
+      "traceable": true,
+      "untraceable_reason": null,
+      "freezes": [
+        {
+          "token": "USDT",
+          "issuer": "Tether",
+          "state": "none",
+          "since": null,
+          "tx": null,
+          "block": null
+        }
+      ],
+      "last_checked": "2026-12-10T02:17:00Z"
+    },
+    {
+      "id": "W907",
+      "address": "TEST0MONERO0ADDRESS000000000000000000012",
+      "listed_as": "TEST0MONERO0ADDRESS000000000000000000012",
+      "chain": "monero",
+      "asset_codes": [
+        "XMR"
+      ],
+      "explorer_url": null,
+      "status": "listed",
+      "status_since": "2026-09-09",
+      "replaces": "W902",
+      "replaced_by": null,
+      "listing": {
+        "authority": "OFAC",
+        "list": "SDN",
+        "entry_ref": "999999",
+        "entry_name": "FICTITIOUS ENTRY FOR TESTS",
+        "entry_type": "entity",
+        "programmes": [
+          "SDGT"
+        ],
+        "entry_url": "https://example.invalid/entry/999999",
+        "listed_on": "2026-07-01",
+        "listed_on_basis": "ofac_action",
+        "listed_on_exact": true,
+        "action_url": "https://example.invalid/action/20260701"
+      },
+      "group": "test",
+      "group_link": {
+        "kind": "entry",
+        "relation": null,
+        "target_ref": null,
+        "target_name": null
+      },
+      "traceable": false,
+      "untraceable_reason": "privacy_coin",
+      "freezes": [],
+      "last_checked": null
+    }
+  ]
+}

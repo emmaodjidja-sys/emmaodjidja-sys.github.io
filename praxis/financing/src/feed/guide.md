@@ -12,7 +12,7 @@ The tracker shows how armed groups raise and move money, where prevention can re
 These rules hold for every answer you build from the feed. Keep them when you quote it.
 
 - **One statement, one source.** Every record is one statement tied to one graded source. Never merge two records into one claim, and never attach a record to a source other than its own.
-- **Only records and movements are sourced facts.** A record or a movement is a fact with its own source and grade. These texts are the tracker's own summaries, with no source or grade of their own: a place `description`; a group-method `basis`, `lever`, `precedent`, `indicator` and `note`; a method's `take`, `convert`, `lever` and `indicator`; a flow `statement`; a gap `title` and `detail`; a record's `headline.label`; a group's `affiliation` and `theatre`; the texts of `limits.how_to_read`; and `mechanism_source.text`. To repeat a fact from one of them, find the record or movement that holds it and cite that record's or movement's source and grade. If no record or movement holds it, the fact is the tracker's own summary: attribute it to the tracker with `about.cite`, never to a source, and give it no grade.
+- **Only records and movements are sourced facts.** A record or a movement is a fact with its own source and grade. The wallet files (section 10) are neither: a wallet's listing is OFAC's, so cite its `entry_url` and `action_url`, and a wallet figure is the tracker's own measure of public chain data. Neither has the source and grade of a record. These texts are the tracker's own summaries, with no source or grade of their own: a place `description`; a group-method `basis`, `lever`, `precedent`, `indicator` and `note`; a method's `take`, `convert`, `lever` and `indicator`; a flow `statement`; a gap `title` and `detail`; a record's `headline.label`; a group's `affiliation` and `theatre`; the texts of `limits.how_to_read`; and `mechanism_source.text`. To repeat a fact from one of them, find the record or movement that holds it and cite that record's or movement's source and grade. If no record or movement holds it, the fact is the tracker's own summary: attribute it to the tracker with `about.cite`, never to a source, and give it no grade.
 - **A group filing is the tracker's.** `groups` lists the groups the tracker files a record under. Where the statement says no group is named, or the amount is not split between groups, the filing is the tracker's reading. Never state the filing as the source's claim, and when the statement names no group, say so.
 - **A weight is a reading.** A weight is this edition's reading of the sources. It is never a dollar amount, and it is never a share of a total.
 - **`named` is what the statement mentions; `place` is the tracker's filing.** A `named` match means the statement mentions the place by a word in `place_names`, and `word` shows which. A tied `place` is the place the tracker files the record under: most often where it happened or the area the source covers, and not always named in the statement. Never restate either as a fact about a wider area.
@@ -24,13 +24,14 @@ Group-method assessments are readings made for this edition. Where the evidence 
 
 | File | What it holds | Changes |
 | --- | --- | --- |
-| `manifest.json` | The current version, the previous version, counts, the sha256 and size of the current files (`tracker.json`, the current version's file under `versions/`, `changes.json`, `records.csv`, `schema.json` and `guide.md`), the licence, the citation line, and links to all of them and to `llms.txt`. It is small. This is the one file to poll. | Every version |
+| `manifest.json` | The current version, the previous version, counts, the sha256 and size of the current files (`tracker.json`, the current version's file under `versions/`, `changes.json`, `records.csv`, `schema.json` and `guide.md`, and the wallet files of section 10 when the feed holds them), the licence, the citation line, and links to all of them and to `llms.txt`. It is small. This is the one file to poll. | Every version |
 | `tracker.json` | The whole current dataset, in readable field names. | Every version |
 | `versions/<version>.json` | A copy of `tracker.json` as it was at that version. It never changes once the feed has served it. The manifest hashes only the current one, so keep the hash of an older one from when you first fetched it. | Added once per version |
 | `changes.json` | The change log, newest version first. | Every version |
 | `records.csv` | One row per record with its source on the same row, for spreadsheets and notebooks. Its columns are in section 5.15. | Every version |
 | `schema.json` | A JSON Schema (draft 2020-12) for `tracker.json`. | When the format changes |
 | `guide.md` | This guide. | When the format changes |
+| `wallets.json`, `wallet_metrics.json`, `wallet_changes.json` | The listed wallets: the register of addresses, their measures and their change log, each with a JSON Schema, and copies of the first two under `versions/` for each version. See section 10. | When one of them changes, which makes a new version |
 | `llms.txt` | A short index for language models, at `https://www.emmanuelneneodjidja.org/praxis/financing/llms.txt`. | When the format changes |
 
 All addresses are under the feed address above, except `llms.txt`.
@@ -39,8 +40,8 @@ All addresses are under the feed address above, except `llms.txt`.
 
 1. Poll `manifest.json` at most once every ten minutes. Send `If-None-Match` with the last ETag you saw. A `304` answer means nothing changed.
 2. The site caches every file for up to ten minutes and ignores the query string, so adding `?x=1` to an address does nothing. A new version reaches the manifest within about ten minutes of a push. Each file is cached on its own, so just after a push the manifest can be new while `tracker.json` and `changes.json` are still old.
-3. When `version` in the manifest differs from the one you hold, fetch `versions/<version>.json` with that version. It is a new address, so no old copy of it is cached. Fetch `changes.json` to see what moved.
-4. Check both before you use them. The sha256 of the version file must equal its entry in the manifest's `files`, its `about.version` must equal the manifest's `version`, and so must the `version` of the first entry in `changes.json`. On any mismatch keep the data you hold and try again after ten minutes.
+3. When `version` in the manifest differs from the one you hold, fetch `versions/<version>.json` with that version. It is a new address, so no old copy of it is cached. Fetch `changes.json` to see what moved. When the manifest lists the wallet files of section 10, fetch `versions/<version>.wallets.json`, `versions/<version>.wallet_metrics.json` and `wallet_changes.json` too.
+4. Check them before you use them. The sha256 of the version file must equal its entry in the manifest's `files`, its `about.version` must equal the manifest's `version`, and so must the `version` of the first entry in `changes.json`. Each wallet file must match its entry in `files` as well. On any mismatch keep the data you hold and try again after ten minutes.
 
 The version an agent last saw is the exact way to ask what changed. Find that version in `changes.json` and read every entry above it. To ask what changed since a date, read every entry whose `date` is on or after that date. The last entry is the first version and lists every record as added, so a date on or before its `date` covers the whole history. Keep the version with every answer you give, so the next question can start from it.
 
@@ -48,7 +49,7 @@ The version an agent last saw is the exact way to ask what changed. Find that ve
 
 - A version is named by the day it was published: `YYYY-MM-DD`. A second version on the same day is `YYYY-MM-DD.2`, a third is `YYYY-MM-DD.3`. The history starts at version `2026-12-03`, the first publication.
 - Order versions by their position in `changes.json`. Never sort the ids as strings: `.10` would sort before `.2`.
-- Every change to the published content makes a new version. A rebuild with no change makes none.
+- Every change to the published content makes a new version. A rebuild with no change makes none. The wallet files of section 10 are published content too: a change to one of them makes a new version even when the evidence is the same.
 - Content in a version file never changes once the feed has served it.
 - `added` is the version that first published a record. `updated` is the last version that changed one of its compared fields (section 5.14). `withdrawn_in` is the version that withdrew it.
 - `edition` is the named edition of the data, set by hand. `version` says when the feed last changed. Both are reported.
@@ -372,7 +373,8 @@ Do not quote a withdrawn statement as current evidence.
 | `cite` | string | The citation line. |
 | `home` | string | Address of the page. |
 | `counts` | object | The same as `about.counts`. |
-| `files` | object | For each current file (`tracker.json`, the current version's file, `changes.json`, `records.csv`, `schema.json` and `guide.md`): `sha256` and `bytes`. Older version files are not listed. They never change once the feed has served them. |
+| `wallets` | object | Only when the feed holds the wallet files of section 10: their `as_of`, `method_version` and `counts`, as the wallet files give them. |
+| `files` | object | For each current file (`tracker.json`, the current version's file, `changes.json`, `records.csv`, `schema.json` and `guide.md`, and when the feed holds them the wallet files of section 10 with the current version's copies of two of them): `sha256` and `bytes`. Older version files are not listed. They never change once the feed has served them. |
 | `links` | object | Full addresses of the files and the page. |
 
 ### 5.14 `changes.json`
@@ -393,6 +395,7 @@ An array, newest version first. One entry for each version. Order versions by th
 | `movements` | object | `added` and `removed` (whole movements, as in `tracker.json`), and `changed` (each with `key` and `fields`). |
 | `gaps` | object | `added` and `removed` (whole gaps), and `changed` (each with `title` and `fields`). |
 | `other` | array | The names of the other top-level sections of `tracker.json` whose content changed, in tracker order: `scales`, `groups`, `methods`, `mechanisms`, `mechanism_source`, `place_names`, `withdrawn`, `flows` or `limits`. They have no row by row list, so compare the section in the two version files. Record counts in `groups` and `methods` and the two assessment lists in `limits` follow the rows above, so they never name a section on their own. The first version names every one. |
+| `wallets` | object | Only in a version whose wallet files differ from the version before it: `added` (ids of wallets new in `wallets.json`), `changed` (ids of wallets that changed) and `events` (ids of events new in `wallet_changes.json`), each in file order. See section 10.5. A version that changed no wallet file has no `wallets` field. |
 
 In `fields`, each changed field is an object with `old` (the value before) and `new` (the value now). The compared fields of each kind:
 
@@ -488,6 +491,262 @@ Example, built from R001:
 
 Replace `<version>` with `about.version` of the file you read. For a record with a caution, the record line ends with the caution and its label, for example `Caution: contested, Estimates differ.`
 
-## 10. Search API and MCP
+## 10. Listed wallets
+
+The feed also publishes the crypto addresses that an authority has listed for the groups the tracker covers, and what public chain data shows of each one. The tracker publishes only addresses an authority has listed, never addresses it infers. In this phase the authority is OFAC, the Office of Foreign Assets Control of the US Treasury, with its list of Specially Designated Nationals (SDN). No counterparty of a listed address, and no address found by tracing, reaches the feed.
+
+| File | What it holds | Changes |
+| --- | --- | --- |
+| `wallets.json` | The register: one entry for each listed address, with its listing, its group and its freezes (section 10.2). | When a listing, a freeze or a check changes |
+| `wallet_metrics.json` | The measures: what moved in and out of each traceable address, and totals for each OFAC entry (section 10.3). | When the chain data or the method changes |
+| `wallet_changes.json` | The change log of the wallets: one event for each listing, correction, freeze and large movement, newest first (section 10.4). | When an event is found |
+| `wallets.schema.json`, `wallet_metrics.schema.json`, `wallet_changes.schema.json` | A JSON Schema (draft 2020-12) for each of the three. | When the format changes |
+| `versions/<version>.wallets.json`, `versions/<version>.wallet_metrics.json` | `wallets.json` and `wallet_metrics.json` as each version published them. They never change once the feed has served them. `wallet_changes.json` keeps every event, so it has no copy. | Added once per version |
+
+A manifest with no `wallets` field means the feed holds no wallet files yet.
+
+Keep these rules in every answer you build from the wallet files.
+
+- **Listed addresses only.** An address is in `wallets.json` because an authority listed it. Never present a wallet as the tracker's finding, and never add an address the files do not hold.
+- **Every count and total is a floor.** OFAC says its digital currency address listings are not likely to be exhaustive (FAQ 562, https://ofac.treasury.gov/faqs/562). A group can use addresses no list names. Read every count and every total as at least that much, and never as the whole of a group's money.
+- **Amounts are strings of digits in base units.** An amount is never a JSON number, because the largest totals pass what a JSON number holds exactly. Divide by ten to the power of the asset's `decimals` in `about.assets` of `wallet_metrics.json` for whole units. USDT has 6 decimals and TRX has 6, so `"2000000000"` in USDT is 2,000 USDT.
+- **Dollars rest on one assumption.** A figure in US dollars assumes one USDT is one US dollar. Say so beside the figure. No other asset is given in dollars.
+- **A figure is the tracker's measure.** OFAC lists an address. Every figure in `wallet_metrics.json` is the tracker's own measure of public chain data, made under the method in `method_version`. Cite it with the wallet's `id` or the entry's `entry_ref`, the file's `as_of` and `method_version`, and `about.cite` of the version you read it in (section 9). Never attribute a figure to OFAC.
+- **A withheld figure is missing on purpose.** When `withheld` lists an asset for a wallet or an entry, the tracker publishes no figure for it, and `flows` holds no item for that asset. Never read the missing item as zero (section 10.3).
+
+### 10.1 Times, rules and the method
+
+- **L, the listing time,** is the start of the listing day in UTC: `listing.listed_on` at `00:00:00Z`. A transfer at L or later counts after L. OFAC publishes during the US working day, so a transfer made earlier on the listing day counts after L too.
+- **F, the freeze time,** is the time of the first Tether `AddedBlackList` event for the address, in the USDT contract on Tron.
+- **Days from L to F** are whole days, negative when Tether froze the address before the listing day (L), and `null` when Tether never froze it. Day 0 can fall hours before OFAC published, since L is the start of the day.
+- **Counted assets.** On Tron the tracker counts USDT, known by its contract address alone, and TRX. A token from any other contract is spam, whatever its name.
+- **Excluded transfers.** Zero-value transfers, transfers from lookalike addresses (an address made to look like one the wallet paid before, so that a later payment goes astray) and spam tokens are left out of the totals, the listing and freeze splits, the intra-cluster flows and the transfer counts, and are counted in `excluded`. Balances and the share denominator include the zero-value and lookalike transfers, and never spam.
+- **Balances** count every transfer of the asset, zero-value and lookalike transfers included, and never spam. A TRX balance includes staked TRX. TRX voting rewards add to the balance and are left out of `total_in`, since no one sent them. Fees paid in TRX lower the balance and are left out of `total_out`.
+- **Shares.** `share_out_before_listing` is the counted outflow before L over all the value of that asset that entered the wallet, zero-value and lookalike transfers and voting rewards included (never spam), so it never exceeds 1. `share_out_before_freeze` is the same before F, and `null` when Tether never froze the address. Both are rounded to four decimal places, and are `null` when nothing entered.
+- **Transfers within one entry.** A transfer between two wallets of the same OFAC entry counts in each wallet's own totals, and in its `intra_cluster_in` or `intra_cluster_out`. The entry's totals in `entries` leave such transfers out, so nothing is counted twice. On an entry, `intra_cluster_in` and `intra_cluster_out` hold those transfers themselves, beside totals that already leave them out: never subtract them from an entry's totals.
+- **The method version.** `method_version` names the method that made the figures, as three numbers such as `1.0.0`. Any change to a definition in this section gives a new method version, and every figure is computed again under it, history included. Compare figures only within one method version.
+
+### 10.2 `wallets.json`
+
+An object with `about` and `wallets`, the register in id order.
+
+**`about`**
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `title` | string | The name of the file. |
+| `publisher` | string | PRAXIS. |
+| `format` | number | The format number of this file: 1. `wallet_metrics.json` has its own (2), and `wallet_changes.json` is an array with no `about`. |
+| `as_of` | string | The time the data runs to, `YYYY-MM-DDTHH:MM:SSZ`. It is read from the data (the last block counted), so the same data always gives the same time. |
+| `method_version` | string | The method of the figures (section 10.1). |
+| `licence` | string | CC BY 4.0. |
+| `licence_url` | string | Address of the licence. |
+| `floor` | string | OFAC's warning that its listings are not likely to be exhaustive, in words. |
+| `floor_url` | string | Address of OFAC FAQ 562. |
+| `ofac_snapshot` | object | The SDN file the register was read from: `date_of_issue` (OFAC's date for the file), `sha256` (the hash of the file as downloaded) and `retrieved` (when it was downloaded). The tracker keeps its hash and date, never the file. |
+| `counts` | object | `wallets` (every entry of the register), `listed`, `delisted` and `corrected` (by status), `traceable` (the addresses whose chain the tracker reads), `entries` (OFAC entries) and `groups` (tracker groups). Each is a floor. |
+
+**Each item of `wallets`**
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `id` | string | `W` and three or more digits. An id always names the same address and is never given to another. |
+| `address` | string | The address for display: with its checksum capitals on an EVM chain, and as listed on every other chain. |
+| `listed_as` | string | The address exactly as OFAC's file writes it. |
+| `chain` | string | The chain the address belongs to, such as `tron`, `evm`, `bitcoin` or `monero`, or `unknown` when no chain fits. |
+| `asset_codes` | array | The asset codes OFAC lists the address under, such as `TRX`, `USDT` or `XMR`. |
+| `explorer_url` | string or null | The address in a public block explorer, where one is set for the chain. |
+| `status` | string | `listed`, `delisted` or `corrected` (below). |
+| `status_since` | string | The day the status began, `YYYY-MM-DD`. |
+| `replaces` | string or null | For a wallet that corrects an earlier one, the id it replaces. |
+| `replaced_by` | string or null | For a `corrected` wallet, the id of the wallet that replaces it. `null` for every other status. |
+| `listing` | object | The listing (below). |
+| `group` | string | The id of the tracker group the entry is filed under, as in `groups` of `tracker.json`. |
+| `group_link` | object | How the entry leads to the group (below). |
+| `traceable` | boolean | True when the tracker reads the address's chain and the address fits that chain's format. Only a traceable wallet has measures. |
+| `untraceable_reason` | string or null | `privacy_coin` (a Monero address, whose transfers are hidden), `format_mismatch` (the address does not fit the chain of the code OFAC lists it under) or `not_covered_yet` (a chain the tracker does not read yet). `null` when `traceable` is true. |
+| `freezes` | array | One object for each stablecoin issuer whose freezes the tracker reads for the address (below). Empty on chains other than Tron. |
+| `last_checked` | string or null | When the tracker last read the address's chain data. `null` for a wallet that is not traceable. |
+
+The statuses:
+
+- `listed`: the address is on OFAC's list as published.
+- `delisted`: OFAC took the address off its list on `status_since`. The wallet keeps its id and its history.
+- `corrected`: OFAC rewrote the address, for example to fix a typing error. The old wallet is `corrected` and names the new one in `replaced_by`. The new wallet is `listed` and names the old one in `replaces`. Read the pair as one listing, and use the new address.
+
+**`listing`**
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `authority` | string | `OFAC`. |
+| `list` | string | `SDN`. |
+| `entry_ref` | string | OFAC's reference of the entry that lists the address. |
+| `entry_name` | string | The entry's name as OFAC writes it. For a person, the name and the reference are the only personal details the files hold. |
+| `entry_type` | string | `entity`, `individual`, `vessel` or `aircraft`. |
+| `programmes` | array | OFAC's sanctions programmes for the entry, such as `SDGT` and `FTO`. |
+| `entry_url` | string | The entry on OFAC's sanctions search. |
+| `listed_on` | string | The day OFAC listed the address, `YYYY-MM-DD`. |
+| `listed_on_basis` | string | Where the day comes from: `ofac_action` (OFAC's Recent Actions page of that day names the address), `lists_history` (the first day a public daily extract of OFAC's address lists holds it) or `snapshot` (the first SDN file the tracker read that holds it). |
+| `listed_on_exact` | boolean | True for `ofac_action`. Otherwise false, and the address was listed on that day or earlier. |
+| `action_url` | string or null | OFAC's Recent Actions page of that day, for `ofac_action`. |
+
+**`group_link`**
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `kind` | string | `entry` when the OFAC entry is the group itself, `linked` when OFAC links the entry to the group. |
+| `relation` | string or null | For `linked`, OFAC's words for the link, such as "Providing support to". |
+| `target_ref` | string or null | For `linked`, OFAC's reference of the entry it links to. |
+| `target_name` | string or null | For `linked`, that entry's name. |
+
+`group` is the tracker's filing of the entry, as a record's `groups` are (section 1). For a `linked` entry the filing rests on OFAC's link: quote `relation` and `target_name` when you repeat it.
+
+**Each item of `freezes`**
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `token` | string | `USDT` or `USDC`. Only USDT is read in this phase. |
+| `issuer` | string | `Tether` or `Circle`. |
+| `state` | string | `frozen`, `released` or `none` (never frozen). |
+| `since` | string or null | When the issuer set the state, `YYYY-MM-DDTHH:MM:SSZ`. `null` for `none`. |
+| `tx` | string or null | The hash of the issuer's own transaction that set the state. It is never a transaction of the wallet. |
+| `block` | number or null | Its block. |
+
+### 10.3 `wallet_metrics.json`
+
+An object with `about`, `wallets` (one item for each traceable wallet, in id order) and `entries` (one item for each OFAC entry with a traceable wallet).
+
+**`about`**
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `format` | number | The format number of this file: 2, the format that has `withheld`. `wallets.json` is format 1. |
+| `as_of` | string | The time the data runs to, as in `wallets.json`. |
+| `method_version` | string | The method of every figure in the file. |
+| `units` | string | How amounts are written, in words. |
+| `usdt_dollars` | string | The assumption under a USDT figure shown in dollars, in words. |
+| `floor` | string | OFAC's warning, in words. |
+| `listing_time_rule` | string | The rule for L, in words. |
+| `assets` | array | The counted assets, each with `asset`, `chain`, `contract` (the token's contract address, `null` for the chain's own coin), `decimals` and `confirmations` (how many blocks must follow a transfer before it counts). |
+
+**Each item of `wallets`**
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `id` | string | The wallet's `id` in `wallets.json`. |
+| `method_version` | string | The method of its figures. |
+| `window` | object | The span measured: `from` (the time of the first counted transfer, `null` when there is none), `to` (the end, the time of `as_of`), `from_block` and `to_block`. `from_block` is `null` when the first counted transfer is an incoming USDT transfer, whose source row gives no block (this holds for most wallets today); `from` always holds the time. |
+| `listing_time` | string | L (section 10.1). |
+| `listing_basis` | string | Where L comes from, as `listed_on_basis` in `wallets.json`. |
+| `freeze_time` | string or null | F, or `null` when Tether never froze the address. |
+| `days_listing_to_freeze` | number or null | Whole days from L to F, negative when Tether froze first. |
+| `flows` | array | One object for each counted asset the wallet has moved, USDT first (below). An asset the wallet withholds has no item. |
+| `withheld` | array | The assets whose figures the tracker withholds for this wallet, each an object with `asset` and `reason` (below). Empty when nothing is withheld. |
+| `excluded` | object | The transfers left out (section 10.1), each a count: `spam_transfers`, `zero_value_transfers` and `lookalike_transfers`. |
+| `cash_out` | array | The services where money left the chain, from a labelled list. Each item names the `service`, the `label_source`, when the label was read (`label_retrieved`), the `asset`, the `amount` and its `share`. Empty until service labels are added. |
+| `provenance` | object | Where the figures come from: `source` (the chain data service), `retrieved` (when it was read) and `inputs_sha256` (a hash of the raw inputs, so a rerun can be checked). |
+
+**Each item of `flows`**
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `asset` | string | The counted asset, such as `USDT` or `TRX`. |
+| `total_in` | string | The sum of counted transfers in. Voting rewards are left out. |
+| `total_out` | string | The sum of counted transfers out. Fees are left out. |
+| `balance_now` | string | The balance at the end of `window`. A TRX balance includes staked TRX. |
+| `balance_at_listing` | string or null | The balance just before L. |
+| `out_before_listing` | string or null | Counted transfers out before L. |
+| `out_after_listing` | string or null | Counted transfers out at L or after. |
+| `in_after_listing` | string or null | Counted transfers in at L or after. |
+| `balance_at_freeze` | string or null | The USDT balance just before F: the amount Tether froze. `null` for TRX and for a wallet Tether never froze. |
+| `destroyed` | string or null | USDT that Tether destroyed at the address. `null` for TRX. |
+| `share_out_before_listing` | number or null | The share that left before L (section 10.1). |
+| `share_out_before_freeze` | number or null | The share that left before F (section 10.1). |
+| `intra_cluster_in` | string | On a wallet, the part of `total_in` that came from another wallet of the same OFAC entry. On an entry, the transfers between the entry's own wallets, which its `total_in`, `total_out`, splits, `transfers_in` and `transfers_out` already leave out: do not subtract it from the entry's `total_in`. |
+| `intra_cluster_out` | string | On a wallet, the part of `total_out` that went to another wallet of the same entry. On an entry, the same transfers as `intra_cluster_in`, which the entry's other totals already leave out: do not subtract it from the entry's `total_out`. |
+| `transfers_in` | number | How many counted transfers came in. |
+| `transfers_out` | number | How many counted transfers went out. |
+
+**Each item of `entries`**
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `entry_ref` | string | OFAC's reference of the entry. |
+| `entry_name` | string | Its name as OFAC writes it. |
+| `group` | string | The tracker group it is filed under. |
+| `wallets` | array | The ids of its traceable wallets. |
+| `traceable_wallets` | number | How many traceable wallets it has. |
+| `frozen_wallets` | number | How many of them Tether froze. |
+| `median_days_listing_to_freeze` | number or null | The median of `days_listing_to_freeze` over its frozen wallets. `null` when none was frozen. |
+| `flows` | array | Totals for each asset, in the form of a wallet's `flows`, with transfers between the entry's own wallets left out. An asset the entry withholds has no item. |
+| `withheld` | array | The assets whose figures the tracker withholds for this entry, in the form of a wallet's `withheld`. An entry withholds an asset when any of its wallets does. |
+
+**Each item of `withheld`**
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `asset` | string | The asset whose figures are withheld, at most once in an array. Any counted asset can be named; the data so far withholds `TRX`. |
+| `reason` | string | Why. The one reason is `inflow_not_listed`: the data source does not list some transfers into the address, such as TRX sent to the address inside other parties' contract calls, so the TRX history does not reconcile with the chain and the tracker withholds the TRX figures. USDT is listed in full and stays published. |
+
+A withheld asset has no item in `flows` for that wallet or its entry. Read the absence as "withheld", never as zero.
+
+### 10.4 `wallet_changes.json`
+
+An array of events, newest first, as `changes.json` is ordered. It has no `about`, so it holds no format number. An event id names the same event for good.
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `id` | string | `E` and three or more digits. |
+| `type` | string | What happened (below). |
+| `time` | string | When: a day, `YYYY-MM-DD`, or a time, `YYYY-MM-DDTHH:MM:SSZ`. |
+| `time_precision` | string | `day` or `second`. A day is the whole day: never read it as its first second. |
+| `wallet` | string or null | The wallet's id. `null` for `amended`, which concerns the whole entry. |
+| `related_wallet` | string or null | For `corrected`, the id of the wallet it replaces. |
+| `entry_ref` | string | OFAC's reference of the entry. |
+| `group` | string | The tracker group. |
+| `asset` | string or null | The asset the event concerns, `null` when it concerns none. A `frozen` event gives `USDT` and a `null` `amount`. |
+| `amount` | string or null | An amount in base units. Given for `outflow` events and `null` for the others. |
+| `dormant_days` | number or null | For `reactivated`, the gap in whole days between the transfer out and the transfer out before it, or the first counted transfer if the wallet had never sent. |
+| `tx` | string or null | For `frozen`, `released` and `destroyed`, the hash of Tether's own transaction. |
+| `block` | number or null | Its block. |
+| `source` | string | Where the event comes from: `ofac_action`, `lists_history` or `snapshot` (as in `listed_on_basis`), `usdt_contract` (Tether's events on the USDT contract) or `chain` (the wallet's own transfers). |
+| `source_url` | string or null | The page behind the event, such as OFAC's Recent Actions page. |
+| `detected` | string | The day the tracker found the event. It can be later than `time`. |
+
+The types:
+
+- `listed`: OFAC listed the address.
+- `amended`: OFAC changed the entry: its name, programmes, links or addresses.
+- `corrected`: OFAC rewrote an address. `wallet` is the new wallet and `related_wallet` the old one.
+- `delisted`: OFAC took the address off its list.
+- `frozen`, `released` and `destroyed`: Tether froze the address, released it, or destroyed the USDT it held.
+- `outflow`: a counted transfer out at or above a set size, with its `asset` and `amount`.
+- `reactivated`: a counted transfer out of the wallet itself, made at least 90 days after its previous counted transfer out (or after its first counted transfer, if it had never sent). Transfers in never make one and never reset the count. `dormant_days` is that gap in whole days.
+
+`outflow` and `reactivated` events hold no transaction hash, so they lead no reader to a counterparty.
+
+### 10.5 The wallet files and versions
+
+- The wallet files share the tracker's version line. A change to one of the three data files makes a new version, even when the evidence is the same. A run that moves only `as_of` and the check times makes a new version too.
+- The three schemas change with the format, as `schema.json` does, and make no version on their own.
+- The change entry of a version whose wallet files differ from the version before has a `wallets` field (section 5.14). `added` lists the wallets new in `wallets.json`, `changed` the wallets that changed, and `events` the events new in `wallet_changes.json`, each in file order. A wallet has changed when a field of its entry in `wallets.json` other than `last_checked` changed, or a field of its entry in `wallet_metrics.json` other than `window.to`, `window.to_block` and `provenance`. What follows from the wallets, `about` and `entries`, is not listed: compare the version copies.
+- A wallet id and an event id, once published, stay in every later version.
+- To check a wallet file, compare its sha256 with its entry in the manifest's `files`. The manifest also gives the wallet files' `as_of`, `method_version` and `counts` under `wallets`.
+
+### 10.6 The ISIL-K figures checked against Chainalysis
+
+When OFAC listed the ISIL-K addresses on 1 July 2026, Chainalysis published totals for them (https://www.chainalysis.com/blog/isis-designation-crypto-addresses-july-2026/). The tracker rebuilt its own totals from public chain data under method 1.0.0, with chain data read to 11 December 2026 (feed version 2026-12-11). Chainalysis states no method, no end date, and no rule for transfers between the listed addresses, so the table compares what both state. The tracker's column is in USDT; read it in dollars only by taking one USDT as one dollar.
+
+| Measure | Chainalysis | The tracker | Gap |
+| --- | --- | --- | --- |
+| Addresses | 134: 131 on Tron, 3 on Monero | 131 on Tron and 3 on Monero, all listed. One Monero address OFAC wrote wrongly in July and corrected on 9 September 2026 stays in the register as corrected. | None. |
+| Received | Over $1.4 million since 2023 | 1,402,013.83 USDT from addresses outside the 131, the first on 11 May 2023 | None. |
+| Sent | Over $880,000 | 863,743.61 USDT to addresses outside the 131 | About 16,300 USDT less. The addresses also sent TRX, which the tracker gives in no dollar figure, and the TRX figures of this entry are withheld (section 10.3). Chainalysis may count TRX in dollars. The tracker cannot check it. |
+| Transfers between the 131 | Not stated | 1,122,617.84 USDT, left out of both totals above | Counted in, received would be 2,524,631.68 USDT. Only the total without them fits the 1.4 million figure. |
+| Tether freezes | All 131 Tron addresses frozen | 131 of 131 frozen on 1 July 2026, between 08:00:42 and 08:58:18 UTC, the listing day | None. |
+| Amount frozen | Not stated | 536,905.22 USDT at the freezes; 538,270.22 USDT held on 11 December 2026, since a frozen address can still receive; none destroyed | No figure to compare. |
+| Left out | Not stated | 1,328 spam token transfers and 9 zero-value transfers | No figure to compare. |
+
+## 11. Search API and MCP
 
 A search API and an MCP server are planned. Their addresses go here when the service is live (no address yet).

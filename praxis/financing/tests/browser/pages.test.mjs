@@ -3,7 +3,7 @@
 import test, { after } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { open, ready, text, shutdown } from './helpers.mjs';
+import { open, ready, text, ownText, shutdown } from './helpers.mjs';
 import { createModel } from '../../src/app/model.js';
 import { BANNED } from '../../scripts/copy-rules.mjs';
 import { PAGES, SLUG } from '../../src/app/nav.js';
@@ -172,8 +172,9 @@ for (const id of PAGES) {
       } else assert.equal(await p.$('#hudStore'), null);
       assert.equal(await p.$('.sitenav') !== null, id === 'overview');
 
-      // the rendered text obeys the copy rules, and GCERF is named only where a source is cited
-      const body = await p.evaluate(() => document.body.innerText);
+      // the rendered text obeys the copy rules (the words of the wallet files are OFAC's, and are passed over), and GCERF
+      // is named only where a source is cited
+      const body = await ownText(p);
       for (const re of BANNED) { const m = body.match(re); assert.equal(m, null, `${id}: ${re} near "${m ? body.slice(Math.max(0, m.index - 50), m.index + 50) : ''}"`); }
       const stray = await p.evaluate(() => [...document.querySelectorAll('body *')].filter(e => e.children.length === 0 && /GCERF/.test(e.textContent) && !e.closest('#gold, #srcBody, #ledgerBody, #moves, #lsrc')).map(e => e.outerHTML.slice(0, 120)));
       assert.deepEqual(stray, []);
@@ -882,7 +883,11 @@ test('signals: What moved shows all twenty-seven, and its links lead to the file
     assert.equal(await p.$$eval('#moves li:not(.more)', ls => ls.length), 7);
     await p.click('#movesMore');
     await p.waitForFunction(() => document.querySelectorAll('#moves li:not(.more)').length === 27);
-    const body = await p.evaluate(() => document.body.innerText);
+    // the listed wallets show when the built feed lists their files; the part has settled before the page is read
+    const wallets = Object.hasOwn(read('feed/manifest.json').files, 'wallets.json');
+    assert.equal(await p.waitForFunction(() => document.getElementById('wallets')?.dataset.state).then(h => h.jsonValue()), wallets ? 'shown' : 'absent');
+    // the copy rules hold for the page's own words; the words of the wallet files are OFAC's, and are passed over
+    const body = await ownText(p);
     for (const re of BANNED) assert.equal(body.match(re), null, String(re));
     // under each movement: its publisher's own page in a new tab, then the files it names on Sources
     const lks = await p.$$eval('#moves .lk', ls => ls.map(l => [...l.querySelectorAll('a')].map(a => [a.getAttribute('href'), a.target])));
@@ -893,7 +898,7 @@ test('signals: What moved shows all twenty-seven, and its links lead to the file
       [[D.goldCredit.url, '_blank', 'noopener', D.goldCredit.org], [D.sources.gcerf.url, '_blank', 'noopener', D.sources.gcerf.org + ', ' + D.sources.gcerf.title]]);
     const asof = read('gold.json').asof.split('-');
     assert.ok(tidy(await text(p, '#goldRead p.q:last-of-type')).startsWith(`Monthly spot gold in US dollars per ounce, ${D.goldCredit.org}, to ${+asof[2]} ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+asof[1] - 1]} ${asof[0]}. Estimate: `));
-    assert.deepEqual(await p.$$eval('main .body h2.sec', hs => hs.map(h => h.textContent.trim())), ['Gold price window', 'What moved']);
+    assert.deepEqual(await p.$$eval('main .body h2.sec', hs => hs.map(h => h.textContent.trim())), ['Gold price window', 'What moved', ...(wallets ? ['Listed wallets'] : [])]);
     assert.deepEqual(A.errors, []);
   } finally { await A.close(); }
 });
