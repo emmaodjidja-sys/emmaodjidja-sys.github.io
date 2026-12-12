@@ -1,8 +1,8 @@
 [
   {
-    "version": "2026-12-11",
+    "version": "2026-12-12",
     "previous": "2026-12-05",
-    "date": "2026-12-11",
+    "date": "2026-12-12",
     "note": "The feed adds the wallet files: the addresses OFAC has listed on entries the tracker files under its groups, Tether's freezes, and the tracker's measures of public chain data (guide section 10). The evidence of the tracker is unchanged.",
     "summary": {
       "records": {

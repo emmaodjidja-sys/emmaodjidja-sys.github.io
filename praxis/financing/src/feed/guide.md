@@ -735,7 +735,7 @@ The types:
 
 ### 10.6 The ISIL-K figures checked against Chainalysis
 
-When OFAC listed the ISIL-K addresses on 1 July 2026, Chainalysis published totals for them (https://www.chainalysis.com/blog/isis-designation-crypto-addresses-july-2026/). The tracker rebuilt its own totals from public chain data under method 1.0.0, with chain data read to 11 December 2026 (feed version 2026-12-11). Chainalysis states no method, no end date, and no rule for transfers between the listed addresses, so the table compares what both state. The tracker's column is in USDT; read it in dollars only by taking one USDT as one dollar.
+When OFAC listed the ISIL-K addresses on 1 July 2026, Chainalysis published totals for them (https://www.chainalysis.com/blog/isis-designation-crypto-addresses-july-2026/). The tracker rebuilt its own totals from public chain data under method 1.0.0, with chain data read to 11 December 2026 (feed version 2026-12-12). Chainalysis states no method, no end date, and no rule for transfers between the listed addresses, so the table compares what both state. The tracker's column is in USDT; read it in dollars only by taking one USDT as one dollar.
 
 | Measure | Chainalysis | The tracker | Gap |
 | --- | --- | --- | --- |
