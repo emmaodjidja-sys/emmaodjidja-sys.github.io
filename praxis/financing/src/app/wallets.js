@@ -221,7 +221,9 @@ function method() {
         h('p', null, "Every figure is the tracker's own measure of public chain data. OFAC lists the addresses and gives no figure."),
         h('p', { class: 'q' }, 'Section 10 of the ', own('feed/guide.md', 'field guide'), ' defines every field. The files: ',
           own('feed/wallets.json', 'wallets.json'), ' for the register, ', own('feed/wallet_metrics.json', 'wallet_metrics.json'), ' for the measures and ',
-          own('feed/wallet_changes.json', 'wallet_changes.json'), ' for the dated events.')))];
+          own('feed/wallet_changes.json', 'wallet_changes.json'), ' for the dated events.'),
+        h('p', { class: 'wal-proof-link' }, 'The definitions behind these figures are proved in Lean, and a port of them in Rust is verified by an outside service. ',
+          own('limits/#proofs', 'How the measures are proved and tested'), '.')))];
 }
 
 /* ---------- loading, and the copy button ---------- */

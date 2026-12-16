@@ -83,6 +83,11 @@
   .wal-g .n{text-align:left}
 }
 @media (max-width:820px){
+  /* the proofs on Limits: the tag stays beside the name, the reason goes under both; the commands go under the text */
+  .ties li{grid-template-columns:minmax(0,1fr) auto;row-gap:6px}
+  .ties .how-tied{grid-column:1/-1}
+  .proof-run{grid-template-columns:minmax(0,1fr)}
+  .proof-cmd{margin-top:0}
   .two,.mechhead{grid-template-columns:minmax(0,1fr)}
   .rgrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "c" "b"}
   .mx{grid-template-columns:116px repeat(10,36px) 12px repeat(5,36px);padding-right:44px}
@@ -155,6 +160,10 @@
   .mx.mech .cell.empty{width:30px}
 }
 @media (max-width:560px){
+  /* the three counts of the proofs stay on one line on a phone */
+  .proof-figs{gap:14px 18px}
+  .proof-figs dd{font-size:22px}
+  .proof-figs dt{font-size:10px;letter-spacing:.8px}
   .defs{grid-template-columns:minmax(0,1fr)}
   .filters{grid-template-columns:repeat(2,minmax(0,1fr))}
   .filters #lsrc{grid-column:1/-1}

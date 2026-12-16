@@ -19,6 +19,6 @@ export const pages = [
   { id: "mechanisms", chapter: "mechanisms", description: "The evidence filed under six mechanisms: raise, use, move, store, manage and obscure. Where the record is full and where it is thin." },
   { id: "signals", chapter: "signals", description: "A gold price signal for mining sites, and the dated events behind this edition of the tracker." },
   { id: "ledger", chapter: "ledger", description: "Every record in the tracker with its source and its grade. Filter it, download it, and add records of your own." },
-  { id: "limits", chapter: "limits", description: "What this edition of the tracker cannot see, how to read what it can, and how to cite it." },
+  { id: "limits", chapter: "limits", description: "What this edition of the tracker cannot see, how to read what it can, how the wallet measures are proved, and how to cite it." },
   { id: "elsewhere", chapter: "neighbours", description: "Five resources that cover neighbouring ground, how each differs from this tracker, and whether its data can be downloaded." }
 ];

@@ -822,7 +822,10 @@ test('limits: a line to cite and a button that copies it', async () => {
     assert.ok(terms.includes('Mechanisms'));
     // the static page shows the 2D map, so How to read it explains the map alone
     assert.ok(terms.includes('The map') && !terms.includes('The globe') && !terms.includes('The columns'), terms.join('|'));
-    assert.deepEqual(await p.$$eval('main .body h2.sec', hs => hs.map(h => h.textContent.trim())), ['What this edition cannot see', 'How to read it', 'How to cite', 'Use the data']);
+    assert.deepEqual(await p.$$eval('main .body h2.sec', hs => hs.map(h => h.textContent.trim())), ['What this edition cannot see', 'How to read it', 'How to cite', 'Use the data', 'Proofs of the wallet measures']);
+    // the proofs: four ties, three of them proofs and one a test, and the repository to check them with
+    assert.deepEqual(await p.$$eval('#proofs .ties .tag', ts => ts.map(t => t.textContent.trim())), ['Proof', 'Proof', 'Proof', 'Test']);
+    assert.equal(await p.$eval('#proofs a.btn', a => a.href), 'https://github.com/counterterrorfinance/measures-proofs');
     // the links in the gaps list lead to their files on Sources
     const gl = await p.$$eval('#gaps a', as => as.map(a => a.href));
     assert.ok(gl.length > 0 && gl.every(u => u.startsWith(B.url + 'sources/#file/')), gl.join(' '));

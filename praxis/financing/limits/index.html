@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Limits and method | Terrorism Financing Tracker | PRAXIS</title>
-<meta name="description" content="What this edition of the tracker cannot see, how to read what it can, and how to cite it.">
+<meta name="description" content="What this edition of the tracker cannot see, how to read what it can, how the wallet measures are proved, and how to cite it.">
 <meta name="theme-color" content="#0B1120">
 <link rel="canonical" href="https://www.emmanuelneneodjidja.org/praxis/financing/limits/">
 <link rel="alternate" type="application/json" href="../feed/manifest.json">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='32' y2='32' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%230B1120'/%3E%3Cstop offset='1' stop-color='%23162032'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='6' fill='url(%23g)'/%3E%3Crect x='7' y='7' width='3.5' height='18' rx='1' fill='%2314b8a6'/%3E%3Cpath d='M10.5 7h7c4.5 0 8 3 8 7.5s-3.5 7.5-8 7.5h-7' fill='none' stroke='%2314b8a6' stroke-width='3.5' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='25' r='1.5' fill='%2314b8a6' opacity='.5'/%3E%3C/svg%3E">
 <meta property="og:title" content="Limits and method | Terrorism Financing Tracker | PRAXIS">
-<meta property="og:description" content="What this edition of the tracker cannot see, how to read what it can, and how to cite it.">
+<meta property="og:description" content="What this edition of the tracker cannot see, how to read what it can, how the wallet measures are proved, and how to cite it.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.emmanuelneneodjidja.org/praxis/financing/limits/">
 <meta property="og:image" content="https://www.emmanuelneneodjidja.org/praxis/financing/og/limits.jpg">
@@ -78,6 +78,110 @@
           </div>
         </div>
       </div>
+      <section class="proofs" id="proofs">
+        <div class="wrap">
+          <div class="proofs-in">
+            <h2 class="sec">Proofs of the wallet measures</h2>
+            <p class="sub lead">Counter Terror Finance Labs wrote the wallet measures in Lean and in Rust, proved 23 theorems about them, and tied both versions to its engine by test. Method 1.1.0.</p>
+
+            <div class="proof-chain">
+              <h3 class="proof-h">How the versions are tied</h3>
+              <ol class="ties">
+                <li>
+                  <div class="who"><b>Lean specification</b><code>Measures.lean</code></div>
+                  <div class="kind"><span class="tag solid">Proof</span></div>
+                  <p class="how-tied">23 theorems proved and checked by Lean's kernel, on Lean's three standard axioms only. Every statement was fixed at the tag <code>statements-v1</code> on 15 December 2026, before any proof was written.</p>
+                </li>
+                <li>
+                  <div class="who"><b>Rust port and Aristotle's model</b><code>rust/core, Spec/Model.lean</code></div>
+                  <div class="kind"><span class="tag solid">Proof</span></div>
+                  <p class="how-tied">Aristotle, a verification service run by Harmonic, proved that each Rust function returns the value of a model it wrote, and proved the 25 written properties of the port: 24 in full, and property 24 in part, as listed below.</p>
+                </li>
+                <li>
+                  <div class="who"><b>Aristotle's model and the specification</b><code>Bridge.lean</code></div>
+                  <div class="kind"><span class="tag solid">Proof</span></div>
+                  <p class="how-tied">Lean proves each model function equal to its counterpart in the specification, for amounts below 2 to the power 127 and times below 2 to the power 64, which the port's bound gives. The model file is byte for byte the one Aristotle returned.</p>
+                </li>
+                <li>
+                  <div class="who"><b>Engine, Lean and Rust</b><code>CaseFigures.lean, rust/harness</code></div>
+                  <div class="kind"><span class="tag">Test</span></div>
+                  <p class="how-tied">15,000 generated cases and 3,712,121 values compared, with 0 differences. The comparison caught 33 of 33 wrong copies of the specification, and 41 of 42 of the port; a test of the port caught the 42nd. Agreement holds on the cases tried.</p>
+                </li>
+              </ol>
+              <p class="proof-note">The engine computes the wallet figures on Signals and stays private. The specification, the port, the bridge and Aristotle's results are public. The figures now on Signals were made with method 1.0.0. Method 1.1.0 keeps every one of its definitions; it reads more TRX transfers and adds cash-out.</p>
+            </div>
+
+            <div class="two proof-cols">
+              <div>
+                <h3 class="proof-h">What is proved</h3>
+                <dl class="proof-figs num">
+                  <div><dt>Lean theorems</dt><dd>23 / 23</dd></div>
+                  <div><dt>Rust properties in full</dt><dd>24 / 25</dd></div>
+                  <div><dt>Test differences</dt><dd>0</dd></div>
+                </dl>
+                <dl class="how">
+                  <dt>Splits add up</dt>
+                  <dd>The outflow before a time and the outflow from that time on add up to the whole outflow. Inflow and outflow each split exactly into the part inside the cluster and the part outside it. The balance now is the balance at the listing plus what moved after it, once the listing has passed.</dd>
+                  <dt>Shares stay between 0 and 1</dt>
+                  <dd>A share is never below 0 or above 1 when its whole is above 0 and its part is at most its whole. The outflow before the listing or the freeze is at most the whole outflow, and for well formed rows and a balance of 0 or more, the whole outflow is at most what entered.</dd>
+                  <dt>Entries match their wallets</dt>
+                  <dd>An entry's inflow and outflow, plus the transfers between its own wallets, equal the sum of its wallets' figures.</dd>
+                  <dt>Order changes no result</dt>
+                  <dd>In Lean, a wallet's flow does not change when its rows or events are reordered, an entry's flow when its wallets are, or a median when its values are. In Rust, property 25 proves this for twenty functions, with the rows inside each wallet of an entry reordered as well.</dd>
+                  <dt>Cash-out stays within the outflow</dt>
+                  <dd>What went to cash-out services adds up to no more than the outflow outside the cluster, when no service is named twice.</dd>
+                  <dt>Days and medians say what they mean</dt>
+                  <dd>The count of days rounds down to whole days and is negative exactly when the freeze came before the listing. A median is one of the values or half the sum of two of them, and lies between two of them.</dd>
+                  <dt>The statements stayed fixed</dt>
+                  <dd>A check compares every definition and statement with the tag <code>statements-v1</code>, and the full types Lean reads at the tag and now. One changed character fails it.</dd>
+                </dl>
+              </div>
+
+              <div>
+                <h3 class="proof-h">What is open or outside the proofs</h3>
+                <ul class="gaps">
+                  <li>
+                    <b>Two parts of property 24 are unresolved.</b>
+                    <span>Aristotle proves what holds when a call returns, so that every call returns is unresolved. So is that the two medians cannot panic when memory allocation fails. The rest of property 24 is proved: no panic in every other function, and exact results within the bound in all of them. One part was refuted as first worded, which set no limit on what a caller's closure returns; with that limit added, it was proved.</span>
+                  </li>
+                  <li>
+                    <b>The ties to the engine are tests.</b>
+                    <span>The 15,000 generated cases show agreement on those cases and nothing for other inputs.</span>
+                  </li>
+                  <li>
+                    <b>The proofs are about the definitions.</b>
+                    <span>Whether real chain data is well formed, and whether a real entry meets the cluster condition of theorem 10, are questions about the data. Theorem 13 shows that without that condition an entry's outflow can pass what entered it.</span>
+                  </li>
+                  <li>
+                    <b>Some of the engine is left out of the specification on purpose.</b>
+                    <span>A wallet's window and first block, the decimal a share is written as, withheld assets, how rows are built from the chain, and the checks of the export.</span>
+                  </li>
+                  <li>
+                    <b>Some proofs are trusted where they stand.</b>
+                    <span><code>leanchecker</code> replays the specification through Lean's kernel and trusts Mathlib as published. Harmonic checks Aristotle's proofs on its own side and returns the formal statements without the proof source, so those proofs cannot be rebuilt from the repository.</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="proof-run">
+              <div>
+                <h3 class="proof-h">Check it yourself</h3>
+                <p>With git, elan and Python 3.9 or later, on Linux or macOS, anyone can run the six checks again. Lean v4.36.0, Mathlib v4.36.0 and Rust 1.100.1 are pinned. Mathlib's published build is about 5 GB.</p>
+                <p>The script compares the statements with <code>statements-v1</code>, builds with no error and no <code>sorry</code>, checks that every theorem rests on Lean's three standard axioms only, compares the full types at the tag and now, replays the module with <code>leanchecker</code>, and checks the bridge. The repository's automatic build runs the same script on every push. The Rust tests: <code>cd rust/harness &amp;&amp; cargo test --release</code>.</p>
+                <div class="proof-acts">
+                  <a class="btn" href="https://github.com/counterterrorfinance/measures-proofs" target="_blank" rel="noopener">Open the repository</a>
+                </div>
+                <p class="proof-lic">Apache-2.0, Counter Terror Finance Labs. Aristotle is a service of Harmonic, which is not affiliated with this work and does not endorse it.</p>
+              </div>
+              <pre class="proof-cmd"><code>git clone https://github.com/counterterrorfinance/measures-proofs
+cd measures-proofs
+lake exe cache get
+python3 scripts/check.py</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
     <canvas class="screen" data-from="limits.ink3" data-to="limits.ink" aria-hidden="true"></canvas>
   </article>
