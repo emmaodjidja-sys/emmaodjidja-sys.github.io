@@ -825,7 +825,8 @@ test('limits: a line to cite and a button that copies it', async () => {
     assert.deepEqual(await p.$$eval('main .body h2.sec', hs => hs.map(h => h.textContent.trim())), ['What this edition cannot see', 'How to read it', 'How to cite', 'Use the data', 'Proofs of the wallet measures']);
     // the proofs: four ties, three of them proofs and one a test, and the repository to check them with
     assert.deepEqual(await p.$$eval('#proofs .ties .tag', ts => ts.map(t => t.textContent.trim())), ['Proof', 'Proof', 'Proof', 'Test']);
-    assert.equal(await p.$eval('#proofs a.btn', a => a.href), 'https://github.com/counterterrorfinance/measures-proofs');
+    assert.deepEqual(await p.$$eval('#proofs a.btn', as => as.map(a => a.href)), ['https://github.com/counterterrorfinance/measures-proofs', 'https://aristotle.harmonic.fun/projects/67dd2972-1021-5c6f-adb3-75ca2a463f3b']);
+    assert.equal(await p.$eval('#proofs .proof-doi a', a => a.href), 'https://doi.org/10.5281/zenodo.25308317');
     // the links in the gaps list lead to their files on Sources
     const gl = await p.$$eval('#gaps a', as => as.map(a => a.href));
     assert.ok(gl.length > 0 && gl.every(u => u.startsWith(B.url + 'sources/#file/')), gl.join(' '));
