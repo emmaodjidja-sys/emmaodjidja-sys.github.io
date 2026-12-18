@@ -4,7 +4,7 @@
 import { createModel } from '../app/model.js';
 import { FLAG, GRADE_LABEL } from '../app/strings.js';
 import { MON, MONTHS, fmtDate, money } from '../app/util.js';
-import { NARRATION, plainText, numberWords } from './script.js';
+import { NARRATION, LEDGER_SAID, plainText, numberWords } from './script.js';
 
 const ADDRESS = 'emmanuelneneodjidja.org/praxis/financing';
 const HEARD = { herd: 'A cattle market', gold: 'A gold buyer', ch_momo: 'A phone', gift: 'A charity box' };
@@ -94,6 +94,10 @@ export function filmFacts(D, gold) {
   need(gap.t === "No programme has measured its effect on an armed group's income.", 'the first gap note has changed');
   const records = D.records.length, used = [...new Set(D.records.map(r => r.s))];
   need(used.every(id => Object.hasOwn(D.sources, id) && Object.hasOwn(GRADE_LABEL, D.sources[id].grade)), 'a source behind a record has no grade');
+  // The film counts the ledger as it stood when its last line was read (LEDGER_SAID in script.js). Records are added
+  // between readings, so a larger ledger passes; the build stops only when the data holds fewer than the film says.
+  const said = LEDGER_SAID;
+  need(records >= said.records && used.length >= said.sources, `the ledger holds ${records} records and ${used.length} sources behind them, fewer than the ${said.records} and ${said.sources} the film says`);
 
   const edition = fmtDate(D.edition);
   const F = {
@@ -112,7 +116,7 @@ export function filmFacts(D, gold) {
     reach: { links: cells.length, direct: direct.map(c => ({ key: c.key, g: c.g, m: c.m, name: X.cellName(c.g, c.m), heard: HEARD[c.m] })), indirect, source: `This edition's assessment, ${edition}` },
     cink: { place: cink, brokersBefore: +brokers[2], brokersAfter: +brokers[1], brokers: `Brokers: ${brokers[2]}+ to ${brokers[1]}`, soldBefore, sold, before: `${before[1]} animals in ${before[2]}`, after: `${r24.fig} in ${numberWords(months)} months of ${span[3]}`, source: cite(r23) },
     gap: { line: 'Nobody has yet measured what that cost the men with guns.', note: gap.t },
-    ledger: { records, sources: used.length, title: 'Terrorism Financing Tracker', brand: 'PRAXIS.', address: ADDRESS },
+    ledger: { records: said.records, sources: said.sources, held: { records, sources: used.length }, title: 'Terrorism Financing Tracker', brand: 'PRAXIS.', address: ADDRESS },
     model: { groups: D.groups, src: X.SRC, ch: X.CH, cells: Object.fromEntries(Object.keys(D.cells).map(k => { const c = X.cellInfo(...k.split(':')); return [k, c ? { w: c.w, mode: c.mode, reach: c.reach, out: c.out } : null]; }).filter(([, c]) => c)) }
   };
 
@@ -124,7 +128,7 @@ export function filmFacts(D, gold) {
     'half price', 'one estimate', `above ${say(F.iswap.millions)} million dollars a year`, `more than ${say(F.shabaab.millions)} million in twelve months`,
     `${say(+rise[1])} per cent`, 'jihadist events', 'about a third', 'in mali',
     ...direct.map(c => HEARD[c.m]), 'by half', 'a receipt on every sale', 'trade went up', 'in cinkassé, togo', F.gap.line,
-    `${say(records)} records`, `${say(used.length)} sources`, 'every one graded'
+    `${say(said.records)} records`, `${say(said.sources)} sources`, 'every one graded'
   ].map(s => s.toLowerCase());
   const heard = plainText(NARRATION).toLowerCase();
   for (const phrase of F.spoken) need(heard.includes(phrase), `the narration does not say "${phrase}", which is what the data gives today. Change the script and record the voice again`);
@@ -134,7 +138,7 @@ export function filmFacts(D, gold) {
   // The figures as one flat list. The film manifest keeps the list its picture was rendered from, and the build
   // compares the two, so a film rendered from an older edition stops the build.
   F.figures = {
-    version: F.version, edition, records, sources: used.length, groups, continents, ways_to_raise: raise, ways_to_move: move, taxers,
+    version: F.version, edition, records: said.records, sources: said.sources, groups, continents, ways_to_raise: raise, ways_to_move: move, taxers,
     links: cells.length, direct: direct.map(c => c.key).join(' '), indirect,
     ransom: `${F.ransom.fig} ${F.ransom.when} ${F.ransom.source}`, offensive: `${F.offensive.day} ${F.offensive.source}`,
     herd: `${F.herd.price} ${F.herd.priceSource} | ${F.herd.gone} ${F.herd.goneSource}`,

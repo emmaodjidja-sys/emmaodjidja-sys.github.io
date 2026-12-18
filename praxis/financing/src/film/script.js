@@ -15,6 +15,11 @@ export const NARRATION = [
   { scene: 10, text: '[beat] Four hundred and seventy-six records. A hundred and eighty-four sources. Every one graded. The ledger is open.' }
 ];
 
+// The size of the ledger on the day the last line was read: the count the voice says and the closing frame shows.
+// The ledger grows between readings, and the film keeps the count it was recorded with. To bring the film up to
+// date, change the last line and these two numbers together, read the line again and render the film.
+export const LEDGER_SAID = { records: 476, sources: 184 };
+
 // Words of the narration that belong together, which the captions keep on one line.
 export const TOGETHER = ['that have gold'];
 

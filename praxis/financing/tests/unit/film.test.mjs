@@ -7,7 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { filmFacts, screenStrings } from '../../src/film/facts.js';
-import { NARRATION, plainText, spokenText, scriptWords, numberWords } from '../../src/film/script.js';
+import { NARRATION, LEDGER_SAID, plainText, spokenText, scriptWords, numberWords } from '../../src/film/script.js';
 import { buildTimeline, estimateTimes, takeTimes, spokenWords, toVTT, runningTime, FPS } from '../../src/film/timeline.js';
 import { filmCues } from '../../src/film/cues.js';
 import { spawnSync } from 'node:child_process';
@@ -39,8 +39,10 @@ const MANIFEST = { duration: T.duration, take: null, figures: F.figures };
 
 test('the figures of the film are read from the data', () => {
   assert.equal(F.version, D.version);
-  assert.equal(F.ledger.records, D.records.length);
-  assert.equal(F.ledger.sources, new Set(D.records.map(r => r.s)).size);
+  assert.deepEqual([F.ledger.records, F.ledger.sources], [LEDGER_SAID.records, LEDGER_SAID.sources]);
+  assert.equal(F.ledger.held.records, D.records.length);
+  assert.equal(F.ledger.held.sources, new Set(D.records.map(r => r.s)).size);
+  assert.ok(F.ledger.held.records >= F.ledger.records && F.ledger.held.sources >= F.ledger.sources);
   assert.equal(F.matrix.groups, D.groups.length);
   assert.equal(F.matrix.raise + F.matrix.move, D.methods.length);
   assert.equal(F.ransom.fig, D.records.find(r => r.id === 'R002').fig);
@@ -71,12 +73,14 @@ test('every count the voice says is the count in the data, in words', () => {
   assert.equal(numberWords(177), 'a hundred and seventy-seven');
   assert.equal(numberWords(184), 'a hundred and eighty-four');
   assert.equal(numberWords(191), 'a hundred and ninety-one');
+  assert.equal(numberWords(487), 'four hundred and eighty-seven');
+  assert.equal(numberWords(190), 'a hundred and ninety');
   for (const phrase of F.spoken) assert.ok(said.includes(String(phrase).toLowerCase()), phrase);
 });
 
 test('data that no longer says what the film says stops the check', () => {
-  // one record fewer: the voice says a count the data does not hold
-  const fewer = structuredClone(D); fewer.records.pop();
+  // fewer records than the film says: the voice gives a count the data does not hold
+  const fewer = structuredClone(D); fewer.records.length = LEDGER_SAID.records - 1;
   assert.throws(() => filmFacts(fewer, GOLD), /The film and the data differ/);
   // the ransom is given another figure
   const other = structuredClone(D), r = other.records.find(x => x.id === 'R002');
@@ -255,7 +259,7 @@ test('the build check stops on a film rendered from other figures, another take 
   const figures = tempApp({ manifest: { ...MANIFEST, figures: { ...F.figures, records: F.figures.records - 1 } } });
   const take = tempApp({ manifest: { ...MANIFEST, take: 2 } });
   const captions = tempApp({ manifest: MANIFEST, vtt: toVTT(T.captions).replace('Fifty', 'Sixty') });
-  const fewer = structuredClone(D); fewer.records.pop();
+  const fewer = structuredClone(D); fewer.records.length = LEDGER_SAID.records - 1;
   const data = tempApp({ data: fewer, manifest: MANIFEST });
   try {
     assert.throws(() => checkFilm({ app: figures, out: figures }), /figures the data no longer holds:\n {2}records: the film has \d+, the data \d+/);
