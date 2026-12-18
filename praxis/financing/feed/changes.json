@@ -1,5 +1,121 @@
 [
   {
+    "version": "2026-12-18",
+    "previous": "2026-12-12",
+    "date": "2026-12-18",
+    "note": "Four records gain detail from a second reading of their sources: the UN Panel's worst and best cases beside its estimate for the gold sites of northern Mali (R196), the size of the gold trade around Manguredjipa beside the ADF's share of it (R212), bank transfers among the channels that Mozambique's assessment lists (R235), and the nine prosecutions behind the six open cases in Côte d'Ivoire (R339). No record is added or withdrawn.",
+    "summary": {
+      "records": {
+        "total": 476,
+        "added": 0,
+        "changed": 4,
+        "withdrawn": 0
+      },
+      "sources": {
+        "total": 188,
+        "added": 0,
+        "changed": 0,
+        "removed": 0
+      },
+      "group_methods": {
+        "total": 127,
+        "added": 0,
+        "changed": 0,
+        "removed": 0
+      },
+      "places": {
+        "total": 33,
+        "added": 0,
+        "changed": 0,
+        "removed": 0
+      },
+      "movements": {
+        "total": 27,
+        "added": 0,
+        "changed": 0,
+        "removed": 0
+      },
+      "gaps": {
+        "total": 13,
+        "added": 0,
+        "changed": 0,
+        "removed": 0
+      }
+    },
+    "records": {
+      "added": [],
+      "changed": [
+        {
+          "id": "R196",
+          "source": "mali23",
+          "fields": {
+            "statement": {
+              "old": "The UN Panel estimated, from the value of the gold produced, that peace-deal signatory groups and terrorist groups together could earn $36 million to $41.5 million a year from guarding artisanal gold sites in northern Mali. It could not split the sum between groups.",
+              "new": "The UN Panel estimated, from the value of the gold produced, that peace-deal signatory groups and terrorist groups together could earn $36 million to $41.5 million a year from guarding artisanal gold sites in northern Mali. The annex to its report puts the worst case at $29.4 million and the best at $48.7 million. It could not split the sum between groups."
+            }
+          }
+        },
+        {
+          "id": "R212",
+          "source": "sentry",
+          "fields": {
+            "statement": {
+              "old": "The Sentry estimates, by analogy with the revenue shares other armed groups take from gold, that it could make $1 million to $1.6 million a year from gold sites around Manguredjipa alone.",
+              "new": "The Sentry estimates that gold sites under its influence around Manguredjipa produce about 800 kg a year, worth about $98 million at market prices, and that traders and intermediaries make about $6.8 million a year in profit from that gold. By analogy with the revenue shares other armed groups take from gold, it could make $1 million to $1.6 million a year from these sites alone."
+            }
+          }
+        },
+        {
+          "id": "R235",
+          "source": "bancomoc",
+          "fields": {
+            "statement": {
+              "old": "Moves its resources mostly as cash, as found at dismantled positions and from deserters and captives. It also uses mobile money, and keeps away from banks.",
+              "new": "Moves its resources mostly as cash, as found at dismantled positions and from deserters and captives. It also uses mobile money, and prefers both to banks, where controls are tighter. The assessment still lists bank transfers among its channels, beside hawala and smuggling."
+            }
+          }
+        },
+        {
+          "id": "R339",
+          "source": "giabaci23",
+          "fields": {
+            "statement": {
+              "old": "GIABA found six terrorist-financing cases open in Côte d'Ivoire in 2022, mostly over attacks on the country. The acts charged included fundraising, selling stolen cattle, kidnapping for ransom and mobile money transfers, and none had reached a conviction.",
+              "new": "GIABA found six terrorist-financing cases open in Côte d'Ivoire in 2022, mostly over attacks on the country. Nine had been prosecuted in all, and three of those were dismissed. The acts charged included fundraising, selling stolen cattle, kidnapping for ransom and mobile money transfers, and none had reached a conviction."
+            }
+          }
+        }
+      ],
+      "withdrawn": []
+    },
+    "sources": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    },
+    "group_methods": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    },
+    "places": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    },
+    "movements": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    },
+    "gaps": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    },
+    "other": []
+  },
+  {
     "version": "2026-12-12",
     "previous": "2026-12-05",
     "date": "2026-12-12",
