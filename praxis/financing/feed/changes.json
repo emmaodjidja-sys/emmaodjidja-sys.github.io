@@ -1,5 +1,150 @@
 [
   {
+    "version": "2026-12-18.2",
+    "previous": "2026-12-18",
+    "date": "2026-12-18",
+    "note": "Eleven records are added from a second reading of the sources (R477 to R487), with six sources new to the tracker: Nigeria's 2022 terrorist financing risk assessment, a Good Governance Africa study of ISWAP and the naira redesign, MENAFATF's 2024 evaluation of Iraq, the US State Department's reports on 2019 and 2023, and a release of Germany's Federal Prosecutor. Each was checked against the saved text and challenged by a second reader. The basis of three assessments (ISWAP livestock, ISIL tolls, ISIL trade) now names the new records. No record is changed or withdrawn.",
+    "summary": {
+      "records": {
+        "total": 487,
+        "added": 11,
+        "changed": 0,
+        "withdrawn": 0
+      },
+      "sources": {
+        "total": 194,
+        "added": 6,
+        "changed": 0,
+        "removed": 0
+      },
+      "group_methods": {
+        "total": 127,
+        "added": 0,
+        "changed": 4,
+        "removed": 0
+      },
+      "places": {
+        "total": 33,
+        "added": 0,
+        "changed": 0,
+        "removed": 0
+      },
+      "movements": {
+        "total": 27,
+        "added": 0,
+        "changed": 0,
+        "removed": 0
+      },
+      "gaps": {
+        "total": 13,
+        "added": 0,
+        "changed": 0,
+        "removed": 0
+      }
+    },
+    "records": {
+      "added": [
+        "R477",
+        "R478",
+        "R479",
+        "R480",
+        "R481",
+        "R482",
+        "R483",
+        "R484",
+        "R485",
+        "R486",
+        "R487"
+      ],
+      "changed": [],
+      "withdrawn": []
+    },
+    "sources": {
+      "added": [
+        "crt19",
+        "crt23",
+        "gba25jan",
+        "gganaira",
+        "menafatfiq24",
+        "nfiu22"
+      ],
+      "changed": [],
+      "removed": []
+    },
+    "group_methods": {
+      "added": [],
+      "changed": [
+        {
+          "id": "iswap:herd",
+          "fields": {
+            "evidence": {
+              "old": "screen",
+              "new": "solid"
+            },
+            "newest_evidence_year": {
+              "old": 2025,
+              "new": 2026
+            },
+            "basis": {
+              "old": "Press reporting: taxes fall on livestock owners.",
+              "new": "Good Governance Africa: 2,000 to 3,000 cattle a year reported as zakat in one wilaya. Press reporting: taxes fall on livestock owners."
+            }
+          }
+        },
+        {
+          "id": "iswap:ch_bank",
+          "fields": {
+            "newest_evidence_year": {
+              "old": 2025,
+              "new": 2026
+            }
+          }
+        },
+        {
+          "id": "isil:trade",
+          "fields": {
+            "basis": {
+              "old": "UN: weapons sales in Syria.",
+              "new": "UN: weapons sales in Syria. Iraq's 2024 evaluation: an unsourced estimate for phosphate sales, 2014 to 2017."
+            }
+          }
+        },
+        {
+          "id": "isil:toll",
+          "fields": {
+            "newest_evidence_year": {
+              "old": 2014,
+              "new": 2017
+            },
+            "basis": {
+              "old": "A Paris court, 2026: Lafarge's Syrian subsidiary paid IS and two other groups for safe passage and passes in 2013 and 2014. No later case is recorded.",
+              "new": "A Paris court, 2026: Lafarge's Syrian subsidiary paid IS and two other groups for safe passage and passes in 2013 and 2014. Iraq's 2024 evaluation: a road tax and a customs tax on trucks while it held territory, 2014 to 2017. Nothing later is recorded."
+            }
+          }
+        }
+      ],
+      "removed": []
+    },
+    "places": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    },
+    "movements": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    },
+    "gaps": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    },
+    "other": [
+      "place_names"
+    ]
+  },
+  {
     "version": "2026-12-18",
     "previous": "2026-12-12",
     "date": "2026-12-18",

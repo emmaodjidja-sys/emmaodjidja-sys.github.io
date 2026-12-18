@@ -23,6 +23,7 @@ export const COUNTRIES = {
   'Republic of the Congo': C(['Republic of the Congo', 'Congo-Brazzaville', 'Brazzaville'], ['Democratic Republic of the Congo']),
   Cyprus: C(['Cyprus']),
   Egypt: C(['Egypt', 'Egyptian']),
+  Germany: C(['Germany']),
   Ghana: C(['Ghana', 'Ghanaian', 'Hamile', 'Bawku', 'Paga']),
   India: C(['India']),
   Indonesia: C(['Indonesia', 'Indonesian', 'Java', 'Jakarta', 'Sulawesi', 'Poso']),

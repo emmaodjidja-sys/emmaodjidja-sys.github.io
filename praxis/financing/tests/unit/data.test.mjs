@@ -62,14 +62,14 @@ const CORRECTED_FIELDS = {
 
 test('counts', () => {
   assert.equal(IMPORTED, 155);
-  assert.equal(D.records.length, 476);
-  assert.equal(Object.keys(D.sources).length, 188);
+  assert.equal(D.records.length, 487);
+  assert.equal(Object.keys(D.sources).length, 194);
   assert.equal(Object.keys(D.cells).length, 127);
   assert.equal(D.hubs.length, 33);
   assert.equal(D.flows.length, 30);
   assert.equal(D.movements.length, 27);
   assert.equal(D.gaps.length, 13);
-  assert.equal(new Set(D.records.map(r => r.s)).size, 184);
+  assert.equal(new Set(D.records.map(r => r.s)).size, 190);
 });
 
 test('every imported statement, group, method, source and year is unchanged, bar the listed corrections', () => {
