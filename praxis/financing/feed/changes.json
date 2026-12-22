@@ -1,5 +1,1049 @@
 [
   {
+    "version": "2026-12-22",
+    "previous": "2026-12-18.2",
+    "date": "2026-12-22",
+    "note": "One hundred and seventy records are added from a third reading of the sources (R488 to R657): 67 from the statements that give a sum, and 103 from those that give a date, a place or a quantity. Thirty-four sources are new to the tracker: FATF's reports on crowdfunding and on West and Central Africa; its evaluations of Indonesia (2023) and Türkiye (2019 and 2026), and the regional bodies' evaluations of the Philippines (2019), Kenya (2022) and Chad (2023); the UN Monitoring Team's 31st report; the UN panels' reports on Mali (2022) and Libya (2026); five UN listing summaries; a US Treasury speech of 2016, two Treasury releases and a listing notice; a US Justice Department release; the US State Department's report on 2013 and its notice designating ISIS-DRC; a Rotterdam court release; Indonesia's 2021 risk assessment; and studies by George Washington University's Program on Extremism, the Hiraal Institute, GI-TOC, Crisis Group, CTC Sentinel, ISS, SWP, UNIDIR and PICSS. Thirty-eight records gain detail from the same reading (R014, R093, R098, R102, R104, R108, R160, R162, R166, R169, R170, R181, R185, R192, R195, R197, R203, R209, R210, R212, R222, R227, R228, R230, R283, R304, R308, R367, R387, R417, R426, R429, R432, R436, R444, R445, R446 and R484). Each was checked against the saved text and challenged by a second reader. Ten links are new: hawala for the ADF and donations to it; kidnapping for ransom for ISIL and for Al-Shabaab; banks for ISIL; gold and mining for ISIL-K and for Boko Haram (JAS); businesses for ISWAP and for IS Sahel; and trade for ISWAP. The basis of five assessments (JNIM mobile money, Al-Shabaab donations and trade, ISIL tolls, Boko Haram taxation) now names the new records. No record is withdrawn.",
+    "summary": {
+      "records": {
+        "total": 657,
+        "added": 170,
+        "changed": 38,
+        "withdrawn": 0
+      },
+      "sources": {
+        "total": 228,
+        "added": 34,
+        "changed": 0,
+        "removed": 0
+      },
+      "group_methods": {
+        "total": 137,
+        "added": 10,
+        "changed": 9,
+        "removed": 0
+      },
+      "places": {
+        "total": 33,
+        "added": 0,
+        "changed": 0,
+        "removed": 0
+      },
+      "movements": {
+        "total": 27,
+        "added": 0,
+        "changed": 0,
+        "removed": 0
+      },
+      "gaps": {
+        "total": 13,
+        "added": 0,
+        "changed": 0,
+        "removed": 0
+      }
+    },
+    "records": {
+      "added": [
+        "R488",
+        "R489",
+        "R490",
+        "R491",
+        "R492",
+        "R493",
+        "R494",
+        "R495",
+        "R496",
+        "R497",
+        "R498",
+        "R499",
+        "R500",
+        "R501",
+        "R502",
+        "R503",
+        "R504",
+        "R505",
+        "R506",
+        "R507",
+        "R508",
+        "R509",
+        "R510",
+        "R511",
+        "R512",
+        "R513",
+        "R514",
+        "R515",
+        "R516",
+        "R517",
+        "R518",
+        "R519",
+        "R520",
+        "R521",
+        "R522",
+        "R523",
+        "R524",
+        "R525",
+        "R526",
+        "R527",
+        "R528",
+        "R529",
+        "R530",
+        "R531",
+        "R532",
+        "R533",
+        "R534",
+        "R535",
+        "R536",
+        "R537",
+        "R538",
+        "R539",
+        "R540",
+        "R541",
+        "R542",
+        "R543",
+        "R544",
+        "R545",
+        "R546",
+        "R547",
+        "R548",
+        "R549",
+        "R550",
+        "R551",
+        "R552",
+        "R553",
+        "R554",
+        "R555",
+        "R556",
+        "R557",
+        "R558",
+        "R559",
+        "R560",
+        "R561",
+        "R562",
+        "R563",
+        "R564",
+        "R565",
+        "R566",
+        "R567",
+        "R568",
+        "R569",
+        "R570",
+        "R571",
+        "R572",
+        "R573",
+        "R574",
+        "R575",
+        "R576",
+        "R577",
+        "R578",
+        "R579",
+        "R580",
+        "R581",
+        "R582",
+        "R583",
+        "R584",
+        "R585",
+        "R586",
+        "R587",
+        "R588",
+        "R589",
+        "R590",
+        "R591",
+        "R592",
+        "R593",
+        "R594",
+        "R595",
+        "R596",
+        "R597",
+        "R598",
+        "R599",
+        "R600",
+        "R601",
+        "R602",
+        "R603",
+        "R604",
+        "R605",
+        "R606",
+        "R607",
+        "R608",
+        "R609",
+        "R610",
+        "R611",
+        "R612",
+        "R613",
+        "R614",
+        "R615",
+        "R616",
+        "R617",
+        "R618",
+        "R619",
+        "R620",
+        "R621",
+        "R622",
+        "R623",
+        "R624",
+        "R625",
+        "R626",
+        "R627",
+        "R628",
+        "R629",
+        "R630",
+        "R631",
+        "R632",
+        "R633",
+        "R634",
+        "R635",
+        "R636",
+        "R637",
+        "R638",
+        "R639",
+        "R640",
+        "R641",
+        "R642",
+        "R643",
+        "R644",
+        "R645",
+        "R646",
+        "R647",
+        "R648",
+        "R649",
+        "R650",
+        "R651",
+        "R652",
+        "R653",
+        "R654",
+        "R655",
+        "R656",
+        "R657"
+      ],
+      "changed": [
+        {
+          "id": "R014",
+          "source": "fatf",
+          "fields": {
+            "statement": {
+              "old": "JNIM and IS Sahel tax small-scale gold miners in Mali, Burkina Faso and Niger.",
+              "new": "JNIM and IS Sahel tax small-scale gold miners in Mali, Burkina Faso and Niger; FATF names Kidal in northern Mali and Bongou and Soum in Burkina Faso among the affected areas."
+            }
+          }
+        },
+        {
+          "id": "R093",
+          "source": "fatf",
+          "fields": {
+            "statement": {
+              "old": "Timber trafficking, rosewood above all, brings in about $3 million a year.",
+              "new": "Timber trafficking, rosewood above all, brings in about $3 million a year, and FATF, citing the UN Group of Experts, notes that some cocoa growing, sale and smuggling linked to the group was reported in 2020."
+            }
+          }
+        },
+        {
+          "id": "R098",
+          "source": "fatf",
+          "fields": {
+            "statement": {
+              "old": "Mobile money reaches members in prison. In a Uganda case it paid for recruitment and transport from May 2018 to July 2019.",
+              "new": "Mobile money reaches members in prison. In a Uganda case it paid for recruitment and transport from May 2018 to July 2019, and in 2023 the High Court convicted four people of terrorist financing and other offences and sentenced them to seven years in prison."
+            }
+          }
+        },
+        {
+          "id": "R102",
+          "source": "acled",
+          "fields": {
+            "statement": {
+              "old": "Bus passengers paid up to $600 each, by one victim's account. One truck was held for 250,000 meticais, about $4,000.",
+              "new": "Bus passengers paid up to $600 each, by one victim's account. One truck was held for 250,000 meticais, about $4,000. In March 2025 a Muslim religious leader taken at a roadblock said he was freed for $600, while non-Muslim captives had to pay five times as much."
+            }
+          }
+        },
+        {
+          "id": "R104",
+          "source": "acled",
+          "fields": {
+            "statement": {
+              "old": "More than a third of 2025's ransom and extortion actions took place on the N380 road, mostly between Macomia and Awasse.",
+              "new": "More than a third of 2025's ransom and extortion actions took place on the N380 road, mostly between Macomia and Awasse. ACLED says that in one week in March 2025 the group may have raised over $3,000 from kidnapping and extortion at roadblocks there."
+            }
+          }
+        },
+        {
+          "id": "R108",
+          "source": "fatf",
+          "fields": {
+            "statement": {
+              "old": "FATF gives an estimate, naming no source, that it made about $30 million from ruby mining alone. ACLED calls the figure likely significantly exaggerated.",
+              "new": "FATF gives an estimate, naming no source, that it made about $30 million from ruby mining alone. ACLED calls the figure likely significantly exaggerated. FATF also says Mozambican forces have recorded members found in possession of metals and precious stones."
+            },
+            "named": {
+              "old": [],
+              "new": [
+                {
+                  "place": "Mozambique",
+                  "word": "Mozambican"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R160",
+          "source": "poe26",
+          "fields": {
+            "statement": {
+              "old": "The UN Panel found its revenue falling: fewer people and businesses left to tax and less trade reaching its areas. Its leaders met on 6 September 2026 to discuss the decline.",
+              "new": "The UN Panel found its revenue falling: fewer people and businesses left to tax and less trade reaching its areas. Its leaders met on 6 September 2026 to discuss the decline; its zakat chief reportedly said most zakat came from Banadir businesses and had become hard to collect."
+            }
+          }
+        },
+        {
+          "id": "R162",
+          "source": "poe26",
+          "fields": {
+            "statement": {
+              "old": "Somali financing cases show frequent use of third-party bank accounts, some in the names of people who neither know of nor control them. The accounts receive extortion proceeds.",
+              "new": "Somali financing cases show frequent use of third-party bank accounts, some in the names of people who neither know of nor control them. The accounts receive extortion proceeds. In one case a man was prosecuted over about $300,000 in his account, money said to be linked to terrorism, though his cousin allegedly controlled the account."
+            }
+          }
+        },
+        {
+          "id": "R166",
+          "source": "hiraal18",
+          "fields": {
+            "statement": {
+              "old": "Auditors check collectors' receipts daily and accountants bank the cash. Accounts are held in the names of finance officials, and income is split between logistics, an emergency reserve for the leadership and regional offices.",
+              "new": "Hiraal, citing a former official, dates the group's Finance Department to 2008, when it took its first port city, Barawe. Auditors check collectors' receipts daily and accountants bank the cash. Accounts are held in the names of finance officials, and income is split between logistics, an emergency reserve for the leadership and regional offices. District auditors declare their assets before and after their term, and any wealth they cannot account for is taken back. Only one collector is known to have defected with money, $2,800."
+            }
+          }
+        },
+        {
+          "id": "R169",
+          "source": "ofacsom",
+          "fields": {
+            "statement": {
+              "old": "Extortion of local businesses, imports, livestock and farming brought in nearly $2 million in the first half of 2022, after about $2.5 million in 2021.",
+              "new": "Extortion of local businesses, imports, livestock and farming brought in nearly $2 million in the first half of 2022, after about $2.5 million in 2021. In July 2023 the US Treasury said most of the group's revenue, amounting to hundreds of thousands of dollars a month, came from extorting financial institutions, mobile money providers and other local businesses, most of them in the port of Bosaso."
+            },
+            "named": {
+              "old": [],
+              "new": [
+                {
+                  "place": "Somalia",
+                  "word": "Bosaso"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R170",
+          "source": "ofacsom",
+          "fields": {
+            "statement": {
+              "old": "Its finance office has had one head since at least late 2019. He reports to the group's emir and to the emir of the al-Karrar office.",
+              "new": "Its finance office has had one head since at least late 2019, a man the US listed on 27 July 2023. He reports to the group's emir and to the emir of the al-Karrar office."
+            }
+          }
+        },
+        {
+          "id": "R181",
+          "source": "ofacbh",
+          "fields": {
+            "statement": {
+              "old": "A UAE court convicted six people of sending $782,000 from Dubai to Boko Haram. The United States listed them in 2022.",
+              "new": "A UAE court convicted six people of sending $782,000 from Dubai to Boko Haram, jailing two for life and four for ten years followed by deportation. The United States listed them in 2022."
+            }
+          }
+        },
+        {
+          "id": "R185",
+          "source": "gga",
+          "fields": {
+            "statement": {
+              "old": "Cattle rustling is its major source of revenue. It reportedly holds about 1,000 head in Sokoto State, a limit insiders say it keeps so that a large herd does not slow an escape.",
+              "new": "Cattle rustling is its major source of revenue, a practice the report traces to the group's move from Borno, by November 2015, to forest at Tegina in Niger State, where it turned to preying on communities. It reportedly holds about 1,000 head in Sokoto State, a limit insiders say it keeps so that a large herd does not slow an escape."
+            },
+            "named": {
+              "old": [
+                {
+                  "place": "Nigeria",
+                  "word": "Sokoto"
+                }
+              ],
+              "new": [
+                {
+                  "place": "Nigeria",
+                  "word": "Borno"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R192",
+          "source": "wea11",
+          "fields": {
+            "statement": {
+              "old": "Taxes communities for access to Benin's W National Park and collects zakat there, though GI-TOC calls the evidence from Benin largely anecdotal.",
+              "new": "Taxes communities for access to Benin's W National Park and collects zakat there, though GI-TOC calls the evidence from Benin largely anecdotal; herders in Alibori told it the group demanded one in every 10 cattle until 2023 and two in every 10 in 2024."
+            },
+            "figure": {
+              "old": null,
+              "new": "2 in 10 cattle"
+            }
+          }
+        },
+        {
+          "id": "R195",
+          "source": "mali23",
+          "fields": {
+            "statement": {
+              "old": "Multiple sources told the UN Panel it now presents its collections as contributions to the war against IS Sahel, where before it spoke of zakat. Amounts are scaled to each community's size and wealth, and local leaders are made personally liable; some who refused the role were forced to flee.",
+              "new": "Multiple sources told the UN Panel it now presents its collections as contributions to the war against IS Sahel, where before it spoke of zakat, and the Panel notes that it ran a massive recruitment and fundraising campaign among people in Ménaka, Gao and Timbuktu in the first three months of 2023. Amounts are scaled to each community's size and wealth, and local leaders are made personally liable; some who refused the role were forced to flee."
+            },
+            "named": {
+              "old": [],
+              "new": [
+                {
+                  "place": "Mali",
+                  "word": "Ménaka"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R197",
+          "source": "mali23",
+          "fields": {
+            "statement": {
+              "old": "Cattle rustling and illegal taxes on livestock remain major sources of money for armed groups in Mali.",
+              "new": "Cattle rustling and illegal taxes on livestock remain major sources of money for armed groups in Mali; on 10 March 2023 a signatory armed group claimed to have recovered about 1,000 livestock stolen by presumed IS Sahel fighters in the Adarèn Tikilit area of Gao region."
+            },
+            "figure": {
+              "old": null,
+              "new": "about 1,000 livestock"
+            }
+          }
+        },
+        {
+          "id": "R203",
+          "source": "ofacisil22",
+          "fields": {
+            "statement": {
+              "old": "In 2022 the US Treasury said supporters in al-Hol alone had received up to $20,000 a month by hawala, most of those transfers sent from outside Syria or through neighbouring countries such as Türkiye. FinCEN repeated the figure in 2025.",
+              "new": "In 2022 the US Treasury said sympathisers in over 40 countries had sent money to ISIL-linked people in Syria's displaced persons camps, and that supporters in al-Hol alone had received up to $20,000 a month by hawala, most of those transfers sent from outside Syria or through neighbouring countries such as Türkiye. FinCEN repeated the figure in 2025."
+            }
+          }
+        },
+        {
+          "id": "R209",
+          "source": "goe26",
+          "fields": {
+            "statement": {
+              "old": "With Islamic State money falling, it widened taxation in Irumu, Mambasa and Lubero. Tokens serve as travel passes and as receipts for a cocoa tax of $15 a hectare a year.",
+              "new": "With Islamic State money falling, it widened taxation in Irumu, Mambasa and Lubero. From March to December 2025 it charged farmers, traders and timber workers in Mambasa and parts of Irumu $10 each for a token marked Dubius, which served as proof of payment and as a travel pass. A second token is the receipt for a cocoa tax of $15 a year for each hectare or field."
+            }
+          }
+        },
+        {
+          "id": "R210",
+          "source": "goe26",
+          "fields": {
+            "statement": {
+              "old": "Abducted groups along the Komanda to Luna road and around Mamove in early 2026, picking captives by their ability to pay. Ransoms often ran $2,000 to $5,000; some who could not pay were killed.",
+              "new": "Abducted groups along the Komanda to Luna road and around Mamove in early 2026, picking captives by their ability to pay. Ransoms often ran $2,000 to $5,000, and 26 hostages were freed on 16 February and 27 more the next day after ransoms were paid; some who could not pay were killed."
+            }
+          }
+        },
+        {
+          "id": "R212",
+          "source": "sentry",
+          "fields": {
+            "statement": {
+              "old": "The Sentry estimates that gold sites under its influence around Manguredjipa produce about 800 kg a year, worth about $98 million at market prices, and that traders and intermediaries make about $6.8 million a year in profit from that gold. By analogy with the revenue shares other armed groups take from gold, it could make $1 million to $1.6 million a year from these sites alone.",
+              "new": "The Sentry estimates that gold sites under its influence around Manguredjipa produce about 800 kg a year, worth about $98 million at market prices, and that traders and intermediaries make about $6.8 million a year in profit from that gold, which they route through Butembo to dealers and refiners in Uganda. By analogy with the revenue shares other armed groups take from gold, it could make $1 million to $1.6 million a year from these sites alone."
+            },
+            "named": {
+              "old": [],
+              "new": [
+                {
+                  "place": "Uganda",
+                  "word": "Uganda"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R222",
+          "source": "xttp",
+          "fields": {
+            "statement": {
+              "old": "Extortion is its most prominent source of money. Contractors in areas it reaches pay about 5% of their earnings, and up to 20% in the pine nut season.",
+              "new": "Extortion is its most prominent source of money. Contractors in areas it reaches pay about 5% of their earnings, and up to 20% in the pine nut season. Citing social media analysis by The Khorasan Diary, XCEPT adds that accounts supporting the group, acting as proxy messengers, have threatened Khyber Pakhtunkhwa residents for taking part in Chinese projects and demanded a 5% share of Chinese trade. It reports no payment."
+            },
+            "named": {
+              "old": [],
+              "new": [
+                {
+                  "place": "China",
+                  "word": "Chinese"
+                },
+                {
+                  "place": "Pakistan",
+                  "word": "Khyber"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R227",
+          "source": "ppatk23",
+          "fields": {
+            "statement": {
+              "old": "Court records: the ABA charity raised Rp200 to 500 million a year from 2004 to 2013, then Rp1 to 4 billion a year. Some paid staff and families of jailed members; funds went to the group's central treasurer.",
+              "new": "Court records: the ABA charity raised Rp200 to 500 million a year from 2004 to 2013, then Rp1 to 4 billion a year; from 2018 it placed collection boxes and appealed on Facebook, WhatsApp and Instagram. Some of the money paid staff and families of jailed members; funds went to the group's central treasurer."
+            }
+          }
+        },
+        {
+          "id": "R228",
+          "source": "ppatk23",
+          "fields": {
+            "statement": {
+              "old": "A second charity raised at least Rp28 billion from 2017 to 2020 and passed more than Rp2 billion of it to the group, money used to send members to fight and train in Syria.",
+              "new": "A second charity raised at least Rp28 billion from 2017 to 2020 and passed more than Rp2 billion of it to the group. It had agreed in 2017 to pay in cash, and from 2018 to July 2019 sums of Rp200 million to Rp1 billion were handed to the group's liaison or sent by the group's courier. The money was used to send members to fight and train in Syria."
+            }
+          }
+        },
+        {
+          "id": "R230",
+          "source": "ppatk22",
+          "fields": {
+            "statement": {
+              "old": "The ABA charity had about 13,000 collection boxes across Indonesia, a date palm plantation of about 4 hectares given as waqf, and large standing donors. A legal aid foundation of the group charges members dues of 2.5 to 5%.",
+              "new": "The ABA charity had about 13,000 collection boxes across Indonesia, a date palm plantation of about 4 hectares given as waqf, and large standing donors; its website and its branch blogs in Jakarta, Lampung and Malang showed bank accounts for online donations. A legal aid foundation of the group charges members dues of 2.5 to 5%."
+            }
+          }
+        },
+        {
+          "id": "R283",
+          "source": "fatfchn19",
+          "fields": {
+            "statement": {
+              "old": "China's financial intelligence unit flagged an account fed by cash deposits at ATMs in regions where ETIM operates and drawn on mainly by cash withdrawals in Malaysia and Türkiye. It saw similarities with ETIM's financing methods; the report does not say the money reached the group.",
+              "new": "China's financial intelligence unit flagged an account fed by cash deposits at ATMs in regions where ETIM operates and drawn on mainly by cash withdrawals in Malaysia and Türkiye. It saw similarities with ETIM's financing methods. After the account revived in June 2016 with transfers through an underground bank, a man who admitted acting for its holder was jailed for more than ten years for terrorist financing. The report does not say the money reached the group."
+            }
+          }
+        },
+        {
+          "id": "R304",
+          "source": "tsy_jl0601",
+          "fields": {
+            "statement": {
+              "old": "On 1 November 2016 the United States, working with the UAE, listed Al Omgy Exchange and its two owners. The UAE central bank had already cut the exchange off from the UAE financial sector.",
+              "new": "On 1 November 2016 the United States, working with the UAE, listed Al Omgy Exchange and its two owners. Treasury says one of them also owned money exchanges and hawalas in Aden as of early 2014 and used them for AQAP transactions. The UAE central bank had already cut the exchange off from the UAE financial sector."
+            },
+            "named": {
+              "old": [
+                {
+                  "place": "United Arab Emirates",
+                  "word": "UAE"
+                },
+                {
+                  "place": "United States",
+                  "word": "United States"
+                }
+              ],
+              "new": [
+                {
+                  "place": "United Arab Emirates",
+                  "word": "UAE"
+                },
+                {
+                  "place": "United States",
+                  "word": "United States"
+                },
+                {
+                  "place": "Yemen",
+                  "word": "Aden"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R308",
+          "source": "tsy_sm0187",
+          "fields": {
+            "statement": {
+              "old": "On 25 October 2017 the US and the six Gulf members of the new Terrorist Financing Targeting Center took their first joint action, designating AQAP and IS Yemen leaders, financiers and facilitators. The centre's members also jointly designated four earlier US targets, among them the Rahmah Charitable Organization.",
+              "new": "On 25 October 2017 the US and the six Gulf members of the new Terrorist Financing Targeting Center took their first joint action, designating AQAP and IS Yemen leaders, financiers and facilitators and one entity, Al Khayr Supermarket, which Treasury says an AQAP weapons dealer co-owned as of 2016 in Azzan, Shabwah, and Fuwwah, Hadramawt. The centre's members also jointly designated four earlier US targets, among them the Rahmah Charitable Organization."
+            },
+            "named": {
+              "old": [
+                {
+                  "place": "Gulf states",
+                  "word": "Gulf"
+                }
+              ],
+              "new": [
+                {
+                  "place": "Yemen",
+                  "word": "Hadramawt"
+                },
+                {
+                  "place": "Gulf states",
+                  "word": "Gulf"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R367",
+          "source": "tsy_jy2293",
+          "fields": {
+            "statement": {
+              "old": "On 23 April 2024 the US designated, under its hostage-taking order, a senior JNIM leader who, Treasury says, coordinated all of the group's negotiations for the release of Western hostages.",
+              "new": "On 23 April 2024 the US designated, under its hostage-taking order, a senior JNIM leader who, Treasury says, coordinated all of the group's negotiations for the release of Western hostages, and a JNIM leader in Burkina Faso who it says was believed to have supervised the detention of a US national."
+            },
+            "named": {
+              "old": [],
+              "new": [
+                {
+                  "place": "Burkina Faso",
+                  "word": "Burkina Faso"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R387",
+          "source": "tsy_jy1499",
+          "fields": {
+            "statement": {
+              "old": "In May 2023 the US Treasury said a leader of the group in Lower Shabelle oversees fee collection from local people, and that the money buys weapons, ammunition and supplies. It put the earnings of the members it listed that day at the equivalent of hundreds of thousands of dollars.",
+              "new": "In May 2023 the US Treasury said a leader of the group in Lower Shabelle oversees fee collection from local people, and that the money buys weapons, ammunition and supplies. It said a commander in the same region had ordered clans there to pay large sums of money to the group. It put the earnings of the members it listed that day at the equivalent of hundreds of thousands of dollars."
+            }
+          }
+        },
+        {
+          "id": "R417",
+          "source": "doj_attaqi25",
+          "fields": {
+            "statement": {
+              "old": "The US Justice Department says three people prosecuted in New York and one in Canada sent a self-proclaimed ISIL member over $24,000 in Bitcoin, over $1,000 by PayPal and about $10,024 of GoFundMe money by Western Union, from 2021. He sent an informant a photo of weapons as proof that such money bought weapons for fighters; a US jury convicted one sender in October 2025.",
+              "new": "The US Justice Department says three people prosecuted in New York and one in Canada sent a self-proclaimed ISIL member over $24,000 in Bitcoin, over $1,000 by PayPal and about $10,024 of GoFundMe money by Western Union, from 2021. He sent an informant a photo of weapons as proof that such money bought weapons for fighters; a US jury convicted one sender in October 2025, and the two others prosecuted in New York pleaded guilty that year."
+            }
+          }
+        },
+        {
+          "id": "R426",
+          "source": "tsy_jy1181",
+          "fields": {
+            "statement": {
+              "old": "In January 2023 the US designated Sham Express, a Türkiye-based company used to move ISIL funds. Treasury says ISIL financial facilitators used it to support gold smuggling from Syria and Sudan through Iraq, Egypt and Libya to raise more money for the group.",
+              "new": "In January 2023 the US designated Sham Express, a Türkiye-based company used to move ISIL funds. Treasury says ISIL financial facilitators used it to support gold smuggling from Syria and Sudan through Iraq, Egypt and Libya to raise more money for the group, and that ISIL's then finance leader worked with it before his arrest in July 2021 as he set up financial channels across Russia, Europe, China and Africa."
+            },
+            "named": {
+              "old": [
+                {
+                  "place": "Egypt",
+                  "word": "Egypt"
+                },
+                {
+                  "place": "Iraq",
+                  "word": "Iraq"
+                },
+                {
+                  "place": "Libya",
+                  "word": "Libya"
+                },
+                {
+                  "place": "Sudan",
+                  "word": "Sudan"
+                },
+                {
+                  "place": "Syria",
+                  "word": "Syria"
+                },
+                {
+                  "place": "Türkiye",
+                  "word": "Türkiye"
+                }
+              ],
+              "new": [
+                {
+                  "place": "China",
+                  "word": "China"
+                },
+                {
+                  "place": "Egypt",
+                  "word": "Egypt"
+                },
+                {
+                  "place": "Iraq",
+                  "word": "Iraq"
+                },
+                {
+                  "place": "Libya",
+                  "word": "Libya"
+                },
+                {
+                  "place": "Russia",
+                  "word": "Russia"
+                },
+                {
+                  "place": "Sudan",
+                  "word": "Sudan"
+                },
+                {
+                  "place": "Syria",
+                  "word": "Syria"
+                },
+                {
+                  "place": "Türkiye",
+                  "word": "Türkiye"
+                },
+                {
+                  "place": "Europe",
+                  "word": "Europe"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R429",
+          "source": "un_qde153_154_157",
+          "fields": {
+            "statement": {
+              "old": "The UN listed three money exchanges in 2017 and 2018 for moving funds for ISIL or companies tied to it. It says one had made over a hundred transfers into ISIL-held territory as of 2016.",
+              "new": "The UN listed three money exchanges in 2017 and 2018 for moving funds for ISIL or companies tied to it. It says one had made over a hundred transfers into ISIL-held territory as of 2016, and that another, the Hanifa Money Exchange Office branch in Albu Kamal in Syria, was used exclusively for ISIL-related transactions."
+            },
+            "named": {
+              "old": [],
+              "new": [
+                {
+                  "place": "Syria",
+                  "word": "Syria"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R432",
+          "source": "ofacisil22",
+          "fields": {
+            "statement": {
+              "old": "In May 2022 the US designated an ISIL financial facilitator who, Treasury says, moved money from Indonesia to people in Syria's displaced persons camps, some of it used to smuggle teenagers out to ISIL fighters. An associate, also designated, advised her on using her personal bank accounts.",
+              "new": "In May 2022 the US designated an ISIL financial facilitator who, Treasury says, helped her husband deliver nearly $4,000 and weapons to an ISIL leader in late 2017 and, as of early 2021, moved money from Indonesia to people in Syria's displaced persons camps, some of it used to smuggle teenagers out to ISIL fighters. An associate, also designated, advised her on using her personal bank accounts."
+            },
+            "figure": {
+              "old": null,
+              "new": "nearly $4,000 in 2017"
+            },
+            "period": {
+              "old": "to early 2021",
+              "new": "late 2017 to early 2021"
+            }
+          }
+        },
+        {
+          "id": "R436",
+          "source": "tsy_jy1659",
+          "fields": {
+            "statement": {
+              "old": "In July 2023 the US designated the leaders of Kuda Henveyru, a Maldives gang it calls ISIL-aligned. Treasury says the gang tried to raise funds for Maldivian ISIL fighters in Syria and staged large-scale organised robberies to generate money.",
+              "new": "In July 2023 the US designated the leaders of Kuda Henveyru, a Maldives gang it calls ISIL-aligned, and the Maldives-based companies its release names as owned or controlled by two of them (five by our count). Treasury says the gang tried to raise funds for Maldivian ISIL fighters in Syria and staged large-scale organised robberies to generate money."
+            }
+          }
+        },
+        {
+          "id": "R444",
+          "source": "tsy_sm0373",
+          "fields": {
+            "statement": {
+              "old": "In April 2018 the US designated a Philippines-based facilitator for supporting ISIL's Philippine branch. Treasury says she was involved in a transfer of up to $107,000 with the branch's then leader in January 2016, and that in March 2016 a senior ISIL official in Syria planned to send money to the branch through her.",
+              "new": "In April 2018 the US designated a Philippines-based facilitator for supporting ISIL's Philippine branch. Treasury says she was involved in a transfer of up to $107,000 with the branch's then leader in January 2016, and that in March 2016 a senior ISIL official in Syria planned to send money to the branch through her. In April 2016, Treasury adds, she accompanied to Basilan a representative of Jamaah Ansharut Daulah who had come to the Philippines to buy arms for ISIL-aligned forces in Indonesia."
+            },
+            "period": {
+              "old": "Jan to Mar 2016",
+              "new": "Jan to Apr 2016"
+            },
+            "named": {
+              "old": [
+                {
+                  "place": "Philippines",
+                  "word": "Philippines"
+                },
+                {
+                  "place": "Syria",
+                  "word": "Syria"
+                }
+              ],
+              "new": [
+                {
+                  "place": "Indonesia",
+                  "word": "Indonesia"
+                },
+                {
+                  "place": "Philippines",
+                  "word": "Philippines"
+                },
+                {
+                  "place": "Syria",
+                  "word": "Syria"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R445",
+          "source": "pna25",
+          "fields": {
+            "statement": {
+              "old": "In 2025 a Quezon City court convicted the facilitator the US listed in 2018 on 13 counts as an accessory to terrorism financing, after an Anti-Money Laundering Council inquiry. The Justice Department says she long moved funds for ISIL's Philippine branch and the Abu Sayyaf Group.",
+              "new": "In 2025 a Quezon City court convicted the facilitator the US listed in 2018, arrested in February 2024, on 13 counts as an accessory to terrorism financing, after an Anti-Money Laundering Council inquiry. The Justice Department says she long moved funds for ISIL's Philippine branch and the Abu Sayyaf Group."
+            },
+            "period": {
+              "old": "2025",
+              "new": "Feb 2024 to May 2025"
+            }
+          }
+        },
+        {
+          "id": "R446",
+          "source": "tsy_jy1659",
+          "fields": {
+            "statement": {
+              "old": "In July 2023 the US designated a Maldives-based associate of an ISIL-K recruiter who, Treasury says, sent nearly $1,000 to a leader of Jamaah Ansharut Daulah in Indonesia.",
+              "new": "In July 2023 the US designated a Maldives-based associate of an ISIL-K recruiter who, Treasury says, sent nearly $1,000 to a leader of Jamaah Ansharut Daulah in Indonesia and, separately, thousands of dollars to a Türkiye-based ISIL intermediary."
+            },
+            "named": {
+              "old": [
+                {
+                  "place": "Indonesia",
+                  "word": "Indonesia"
+                },
+                {
+                  "place": "Maldives",
+                  "word": "Maldives"
+                }
+              ],
+              "new": [
+                {
+                  "place": "Indonesia",
+                  "word": "Indonesia"
+                },
+                {
+                  "place": "Maldives",
+                  "word": "Maldives"
+                },
+                {
+                  "place": "Türkiye",
+                  "word": "Türkiye"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R484",
+          "source": "menafatfiq24",
+          "fields": {
+            "statement": {
+              "old": "Iraq's 2024 mutual evaluation tabulates funds sent out of Iraq and meant to finance ISIL or other terrorist organisations abroad, as found in investigations, convictions and border seizures: $870,800 in 2018, falling each year to $196,000 in 2022. It puts the fall down to ISIL's loss of territory and of hidden funds.",
+              "new": "Iraq's 2024 mutual evaluation tabulates funds sent out of Iraq and meant to finance ISIL or other terrorist organisations abroad, as found in investigations, convictions and border seizures: $870,800 in 2018, falling each year to $196,000 in 2022. It puts the fall down to ISIL's loss of territory and of hidden funds, and says Iraqi authorities seized hidden funds totalling $1.6 million, with no date or place given."
+            }
+          }
+        }
+      ],
+      "withdrawn": []
+    },
+    "sources": {
+      "added": [
+        "apgphl19",
+        "crt13",
+        "ctckachalla26",
+        "doj_edny20",
+        "esaamlgke22",
+        "fatfcf23",
+        "fatfidn23",
+        "fatftr19",
+        "fatftr26",
+        "fatfwca16",
+        "gabactd23",
+        "gitoc22",
+        "gwufatal23",
+        "hiraal20",
+        "icg212",
+        "isswar48",
+        "libya26",
+        "mali22",
+        "mt31",
+        "ofacra260622",
+        "picss26q3",
+        "ppatk21",
+        "rbrot22nws",
+        "state_isisdrc21",
+        "swp26",
+        "tsy_jl0590",
+        "tsy_jy1084",
+        "tsy_sb0194",
+        "un_qde147ns",
+        "un_qde161",
+        "un_qdi219ns",
+        "un_qdi295ns",
+        "un_qdi411ns",
+        "unidirne25"
+      ],
+      "changed": [],
+      "removed": []
+    },
+    "group_methods": {
+      "added": [
+        "adf:ch_hawala",
+        "isil:kfr",
+        "iskp:gold",
+        "shabaab:kfr",
+        "isil:ch_bank",
+        "adf:gift",
+        "iswap:biz",
+        "iswap:trade",
+        "jas:gold",
+        "issahel:biz"
+      ],
+      "changed": [
+        {
+          "id": "jas:net",
+          "fields": {
+            "evidence": {
+              "old": "ring",
+              "new": "solid"
+            },
+            "newest_evidence_year": {
+              "old": 2022,
+              "new": 2024
+            }
+          }
+        },
+        {
+          "id": "jas:tax",
+          "fields": {
+            "basis": {
+              "old": "Press reporting.",
+              "new": "Nigeria's 2022 risk assessment: taxes collected in more than 16 captured local government areas, 2012 to 2014. A 2016 FATF, GIABA and GABAC study: compulsory monthly levies on villages in the north-east in 2015. Press reporting on the Lake Chad Basin, 2026."
+            }
+          }
+        },
+        {
+          "id": "shabaab:toll",
+          "fields": {
+            "newest_evidence_year": {
+              "old": 2025,
+              "new": 2026
+            }
+          }
+        },
+        {
+          "id": "shabaab:trade",
+          "fields": {
+            "basis": {
+              "old": "Charcoal: US Treasury said in 2023 that a supplier was still passing charcoal revenue to the group in 2022, and State's 2024 report still lists charcoal among its sources, but the 2025 UN Panel report does not link charcoal to current revenue. UN, 2025: about a quarter of its operational funds buys arms in Yemen.",
+              "new": "Charcoal: US Treasury said in 2023 that a supplier was still passing charcoal revenue to the group in 2022, and State's 2024 report still lists charcoal among its sources, but the 2025 UN Panel report does not link charcoal to current revenue. UN, 2025: about a quarter of its operational funds buys arms in Yemen. Hiraal, 2018: the group had banned the charcoal trade and fined traders."
+            }
+          }
+        },
+        {
+          "id": "shabaab:gift",
+          "fields": {
+            "basis": {
+              "old": "South Africa's risk assessment of non-profits, by its financial intelligence centre, revenue service and social development department: one suspected case, with no arrest or prosecution, in which part of a charity's donations went by hawala to Somalia and Kenya.",
+              "new": "South Africa's risk assessment of non-profits, by its financial intelligence centre, revenue service and social development department: one suspected case, with no arrest or prosecution, in which part of a charity's donations went by hawala to Somalia and Kenya. US Treasury, 2013: a Qatar-based financier it listed had provided about $250,000 to two of the group's figures as of mid-2012."
+            }
+          }
+        },
+        {
+          "id": "ttp:tax",
+          "fields": {
+            "newest_evidence_year": {
+              "old": 2025,
+              "new": 2026
+            }
+          }
+        },
+        {
+          "id": "jnim:ch_momo",
+          "fields": {
+            "evidence": {
+              "old": "ring",
+              "new": "solid"
+            },
+            "newest_evidence_year": {
+              "old": 2022,
+              "new": 2025
+            },
+            "basis": {
+              "old": "GIABA, 2023: Ivorian investigations found the group's money moving as cash, through informal transfers and by mobile money.",
+              "new": "GIABA, 2023: Ivorian investigations found the group's money moving as cash, through informal transfers and by mobile money. A SIPRI working paper, 2025: Katiba Macina demands that villages in central Mali pay its forced levies by mobile transfer."
+            }
+          }
+        },
+        {
+          "id": "iskp:net",
+          "fields": {
+            "newest_evidence_year": {
+              "old": 2024,
+              "new": 2025
+            }
+          }
+        },
+        {
+          "id": "isil:toll",
+          "fields": {
+            "evidence": {
+              "old": "ring",
+              "new": "solid"
+            },
+            "newest_evidence_year": {
+              "old": 2017,
+              "new": 2026
+            },
+            "basis": {
+              "old": "A Paris court, 2026: Lafarge's Syrian subsidiary paid IS and two other groups for safe passage and passes in 2013 and 2014. Iraq's 2024 evaluation: a road tax and a customs tax on trucks while it held territory, 2014 to 2017. Nothing later is recorded.",
+              "new": "A Paris court, 2026: Lafarge's Syrian subsidiary paid IS and two other groups for safe passage and passes in 2013 and 2014. Iraq's 2024 evaluation: a road tax and a customs tax on trucks while it held territory, 2014 to 2017. An SWP working paper, 2026: interviews with officials in north-east Syria point to tolls on oil transports, reportedly charged at mobile checkpoints along the Iraqi border."
+            }
+          }
+        }
+      ],
+      "removed": []
+    },
+    "places": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    },
+    "movements": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    },
+    "gaps": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    },
+    "other": [
+      "place_names"
+    ]
+  },
+  {
     "version": "2026-12-18.2",
     "previous": "2026-12-18",
     "date": "2026-12-18",

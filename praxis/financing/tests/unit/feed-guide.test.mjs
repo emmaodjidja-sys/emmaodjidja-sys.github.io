@@ -16,9 +16,11 @@ const change = diffTrackers(null, T);
 const RESOURCED = ['2026-12-03.2', '2026-12-03.3'];
 const history = JSON.parse(fs.readFileSync(new URL('../../feed/changes.json', import.meta.url), 'utf8'));
 
-// OFAC FAQ 562 is a name and never a count: the count check reads each file with it taken out
+// OFAC FAQ 562 is a name and never a count: the count check reads each file with it taken out.
+// So is the number of a record (R205): the check takes record numbers out as well.
 const FAQ_562 = /https:\/\/ofac\.treasury\.gov\/faqs\/562(?!\d)|FAQ 562(?!\d)/g;
-const holdsCount = (text, n) => new RegExp('(?<![\\d.])' + n + '(?![\\d])').test(text.replace(FAQ_562, ''));
+const RECORD_NO = /\bR\d{3,}\b/g;
+const holdsCount = (text, n) => new RegExp('(?<![\\d.])' + n + '(?![\\d])').test(text.replace(FAQ_562, '').replace(RECORD_NO, ''));
 
 const keysOf = rows => rows.flatMap(r => Object.keys(r));
 test('the guide names every field of tracker.json', () => {
@@ -57,6 +59,8 @@ test('the count check passes over OFAC FAQ 562 and still finds 562 anywhere else
   assert.equal(holdsCount(guide, 562), false);
   assert.equal(holdsCount(guide + '\nThe tracker holds 562 records.\n', 562), true);
   assert.equal(holdsCount('Read https://ofac.treasury.gov/faqs/5620 next.', 5620), true);
+  assert.equal(holdsCount('R205 was re-sourced in place.', 205), false);
+  assert.equal(holdsCount('R205 is one of 205 sources.', 205), true);
 });
 test('the guide leaves out the terms only the build knows', () => {
   for (const s of ['--release', 'The build stops', 'pending version', 'calls it a cell']) assert.equal(guide.includes(s), false, s);

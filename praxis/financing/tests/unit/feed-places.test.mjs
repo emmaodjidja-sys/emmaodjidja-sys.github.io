@@ -70,7 +70,8 @@ test('the live statements', () => {
   // a group's name and a currency's name name no place
   assert.deepEqual(named(rec('R082').t), ['DR Congo']);
   for (const id of ['R085', 'R415', 'R120']) assert.deepEqual(named(rec(id).t), [], id);
-  assert.deepEqual(named(rec('R308').t), ['Gulf states']);
+  // since 2026-12-22 R308 also places a listed supermarket in Shabwah and Hadramawt, which name Yemen; 'IS Yemen' alone still names no place
+  assert.deepEqual(named(rec('R308').t), ['Yemen', 'Gulf states']);
   assert.equal(named(rec('R317').t).includes('Saudi Arabia'), false);
   assert.deepEqual(named(rec('R346').t), ['Mali']);
 });

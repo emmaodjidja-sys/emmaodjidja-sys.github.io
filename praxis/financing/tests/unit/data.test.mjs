@@ -15,10 +15,16 @@ const SIX = ['raise', 'use', 'move', 'store', 'manage', 'obscure'];
 const IMPORTED = fx.length;
 // Statements corrected on 2026-12-03 after two sources reviews and an independent check of that update, then after a source sweep whose second readers checked five more against their sources; every other imported statement is unchanged.
 // On 2026-12-05 R037 lost its last sentence, a yearly sum the tracker worked out; the gap on ISWAP's income now holds it as the tracker's own.
+// On 2026-12-22 R102 and R104 each gained one sentence from a third reading of their source, and R014, R093, R098 and R108 each gained a clause or a sentence.
 const CORRECTED = {
+  R014: "JNIM and IS Sahel tax small-scale gold miners in Mali, Burkina Faso and Niger; FATF names Kidal in northern Mali and Bongou and Soum in Burkina Faso among the affected areas.",
+  R093: "Timber trafficking, rosewood above all, brings in about $3 million a year, and FATF, citing the UN Group of Experts, notes that some cocoa growing, sale and smuggling linked to the group was reported in 2020.",
+  R098: "Mobile money reaches members in prison. In a Uganda case it paid for recruitment and transport from May 2018 to July 2019, and in 2023 the High Court convicted four people of terrorist financing and other offences and sentenced them to seven years in prison.",
+  R102: "Bus passengers paid up to $600 each, by one victim's account. One truck was held for 250,000 meticais, about $4,000. In March 2025 a Muslim religious leader taken at a roadblock said he was freed for $600, while non-Muslim captives had to pay five times as much.",
+  R104: "More than a third of 2025's ransom and extortion actions took place on the N380 road, mostly between Macomia and Awasse. ACLED says that in one week in March 2025 the group may have raised over $3,000 from kidnapping and extortion at roadblocks there.",
   R036: 'A press investigation, drawn from interviews with fishers, traders and former members, conservatively puts ISWAP\'s tax take at more than $191 million a year, largely from fishers and livestock owners on the Lake Chad islands.',
   R037: 'FATF repeats a 2022 UN estimate of income from fishing permits of up to $116,000 a day in the Lake Chad Basin.',
-  R108: 'FATF gives an estimate, naming no source, that it made about $30 million from ruby mining alone. ACLED calls the figure likely significantly exaggerated.',
+  R108: "FATF gives an estimate, naming no source, that it made about $30 million from ruby mining alone. ACLED calls the figure likely significantly exaggerated. FATF also says Mozambican forces have recorded members found in possession of metals and precious stones.",
   R124: 'FATF, relaying a 2022 TRM Labs study cited by the UN, says online campaigns for ISIL families in Syrian camps raised from twenty to tens of thousands of dollars each, taking many kinds of crypto. Some networks sent funds to al-Hol by hawala.',
   R141: 'Pakistan told FATF that the group has a central financial manager.',
   R130: "On 1 July 2026 the US Treasury added 134 crypto wallet addresses to the group's sanctions entry: 131 on TRON and 3 on Monero. It added no Bitcoin address.",
@@ -62,14 +68,14 @@ const CORRECTED_FIELDS = {
 
 test('counts', () => {
   assert.equal(IMPORTED, 155);
-  assert.equal(D.records.length, 487);
-  assert.equal(Object.keys(D.sources).length, 194);
-  assert.equal(Object.keys(D.cells).length, 127);
+  assert.equal(D.records.length, 657);
+  assert.equal(Object.keys(D.sources).length, 228);
+  assert.equal(Object.keys(D.cells).length, 137);
   assert.equal(D.hubs.length, 33);
   assert.equal(D.flows.length, 30);
   assert.equal(D.movements.length, 27);
   assert.equal(D.gaps.length, 13);
-  assert.equal(new Set(D.records.map(r => r.s)).size, 190);
+  assert.equal(new Set(D.records.map(r => r.s)).size, 224);
 });
 
 test('every imported statement, group, method, source and year is unchanged, bar the listed corrections', () => {
