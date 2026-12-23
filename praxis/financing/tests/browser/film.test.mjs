@@ -97,9 +97,12 @@ test('one click plays the film in place with its sound, and nothing is reported 
     assert.equal(await p.getAttribute('#filmToggle', 'aria-label'), 'Pause');
     // captions are off until asked for; once on they are set by the page, and the browser draws none of its own
     assert.equal(s.cap, '');
+    // a reader's pointer brings the bar up first; a click sent at a bar that has gone scrolls the film away, which pauses it
+    await p.hover('#film video', { position: { x: 40, y: 40 } });
     await p.click('#filmCc');
     assert.equal(await p.getAttribute('#filmCc', 'aria-pressed'), 'true');
-    await p.waitForFunction(() => !document.querySelector('#filmCap').hidden, null, { timeout: LONG });
+    await p.waitForFunction(() => !document.querySelector('#filmCap').hidden, null, { timeout: LONG })
+      .catch(async e => { throw new Error(e.message + ' ' + JSON.stringify(await p.evaluate(() => { const v = document.querySelector('#film video'), e = v.querySelector('track'), t = e.track; return { t: v.currentTime, paused: v.paused, ready: v.readyState, net: v.networkState, track: e.readyState, mode: t.mode, cues: t.cues && t.cues.length, active: t.activeCues && t.activeCues.length, state: document.querySelector('#film').dataset.state }; }))); });
     const c = await p.evaluate(state);
     assert.ok(CUES.includes(c.cap), JSON.stringify(c.cap));
     assert.equal(c.track, 'hidden');

@@ -95,7 +95,10 @@ export function createModel(D) {
     return { total: recs.length, raise: recs.filter(r => inMech(r, 'raise')).length, move: recs.filter(r => inMech(r, 'move')).length, thin: recs.filter(r => THIN.some(k => inMech(r, k))).length };
   }
   function sourcesRegister() {
-    return Object.keys(D.sources).map(id => ({ id, ...D.sources[id], records: D.records.filter(r => r.s === id).length, movements: D.movements.filter(m => m.s === id).length }))
+    // one pass over the records and one over the movements, whatever the number of sources
+    const count = list => { const n = new Map(); for (const x of list) n.set(x.s, (n.get(x.s) || 0) + 1); return id => n.get(id) || 0; };
+    const records = count(D.records), movements = count(D.movements);
+    return Object.keys(D.sources).map(id => ({ id, ...D.sources[id], records: records(id), movements: movements(id) }))
       .sort((a, b) => (a.grade || 'C').localeCompare(b.grade || 'C') || String(a.org).localeCompare(String(b.org)) || a.id.localeCompare(b.id));
   }
 

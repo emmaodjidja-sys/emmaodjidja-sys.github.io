@@ -87,6 +87,8 @@
 .rec p{font-size:14.5px;line-height:1.42}
 .rec .src{font-size:12.5px;color:var(--paper-soft);margin-top:3px}
 .rec .flag{font-weight:600}
+.morerows{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:16px 0;font-size:14.5px}
+.morerows[hidden]{display:none}
 .morerecs{margin-top:14px}
 .morerecs summary{display:inline-block;padding:8px 0;font-size:14.5px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .reachbox{margin-top:8px;padding-top:14px;border-top:1px solid var(--rule)}

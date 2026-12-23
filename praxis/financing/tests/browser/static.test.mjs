@@ -3,7 +3,7 @@
 import test, { after } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { open, text, ready, shutdown } from './helpers.mjs';
+import { open, text, ready, allRows, allSources, shutdown } from './helpers.mjs';
 import { createModel } from '../../src/app/model.js';
 import { RECORDS } from '../counts.mjs';
 
@@ -11,7 +11,7 @@ const X = createModel(JSON.parse(fs.readFileSync(new URL('../../data.json', impo
 const { G, M } = X;
 const nameOf = (g, m) => `${G[g].n}, ${M[m].n.toLowerCase()}`;
 const fileTitle = p => text(p, '#file .t');
-const rowIds = p => p.$$eval('#ledgerBody tr[data-row]', rs => rs.map(r => r.dataset.row));
+const rowIds = async p => { await allRows(p); return p.$$eval('#ledgerBody tr[data-row]', rs => rs.map(r => r.dataset.row)); };
 const hashOf = p => new URL(p.url()).hash;
 const pathOf = p => new URL(p.url()).pathname;
 // follows a link to another page and waits until that page has rendered
@@ -82,6 +82,7 @@ test('search and filters narrow the ledger, and the address keeps them', async (
     assert.equal(hashOf(p), '');
     await p.selectOption('#lg', 'iskp'); await p.selectOption('#lgr', 'A');
     assert.equal(hashOf(p), '#filter/g=iskp&gr=A');
+    await allRows(p);
     const iskp = await p.$$eval('#ledgerBody tr[data-row]', rs => rs.map(r => [r.cells[1].innerText, r.cells[7].innerText]));
     assert.ok(iskp.length >= 1 && iskp.length < RECORDS);
     assert.ok(iskp.every(([g, gr]) => g.includes(G.iskp.n) && gr.trim() === 'A'), JSON.stringify(iskp));
@@ -233,6 +234,7 @@ test('ledger: with text selected on the page, Enter on a register row still filt
     const p = A.page;
     await p.evaluate(() => { const r = document.createRange(); r.selectNodeContents(document.querySelector('#srcCount')); getSelection().removeAllRanges(); getSelection().addRange(r); });
     assert.ok((await p.evaluate(() => String(getSelection()))).length > 5);
+    await allSources(p);
     await p.focus('#srcBody tr[data-src="mt38"]'); await p.keyboard.press('Enter');
     assert.equal(await p.inputValue('#lsrc'), 'mt38');
     assert.equal(hashOf(p), '#filter/src=mt38');
@@ -515,13 +517,47 @@ test('ledger: the kind filter shows single cases only, tags each one and writes 
     await ready(p);
     const want = JSON.parse(fs.readFileSync(new URL('../../data.json', import.meta.url), 'utf8')).records.filter(r => r.case === true).map(r => r.id);
     await p.selectOption('#lkind', 'case');
+    await allRows(p);
     assert.deepEqual(await p.$$eval('#ledgerBody tr[data-row]', rs => rs.map(r => r.dataset.row)), want);
     assert.equal(await p.$$eval('#ledgerBody .casetag', ts => ts.length), want.length);
     assert.match(await p.evaluate(() => location.hash), /kind=case/);
     await p.selectOption('#lkind', 'pattern');
+    await allRows(p);
     assert.equal(await p.$$eval('#ledgerBody .casetag', ts => ts.length), 0);
     assert.deepEqual(A.errors, []);
   } finally { await A.close(); }
+});
+test('ledger: it opens with a hundred rows, the buttons bring in the rest in order, and a new filter starts again', async () => {
+  const ids = JSON.parse(fs.readFileSync(new URL('../../data.json', import.meta.url), 'utf8')).records.map(r => r.id);
+  const shown = p => p.$$eval('#ledgerBody tr[data-row]', rs => rs.map(r => r.dataset.row)), focused = p => p.evaluate(() => { const r = document.activeElement.closest('tr'); return r && r.dataset.row; });
+  const A = await open({ page: 'ledger' }), p = A.page;
+  try {
+    await ready(p);
+    assert.deepEqual(await shown(p), ids.slice(0, 100));
+    assert.equal(await p.locator('#ledgerBefore').isVisible(), false);
+    assert.equal(await p.$$eval('#srcBody tr', rs => rs.length), 100);
+    await p.click('#ledgerAfter [data-more="after"]');
+    assert.deepEqual(await shown(p), ids.slice(0, 200)); assert.equal(await focused(p), ids[100]);
+    await p.click('#ledgerAfter [data-more="all"]');
+    assert.deepEqual(await shown(p), ids); assert.equal(await p.$('#ledgerAfter [data-more]'), null);
+    await p.selectOption('#lgr', 'A'); assert.equal((await shown(p)).length, 100);
+    await p.selectOption('#lgr', ''); assert.deepEqual(await shown(p), ids.slice(0, 100));
+    await p.click('#srcAfter [data-more="sources"]');
+    assert.equal(await p.locator('#srcAfter').isVisible(), false);
+    assert.equal(await p.$$eval('#srcBody tr', rs => rs.length), Object.keys(X.D.sources).length);
+    assert.deepEqual(A.errors, []);
+  } finally { await A.close(); }
+  // a record far down opens the hundred that holds it, with the way back above
+  const at = ids.length - 250, B = await open({ page: 'ledger', hash: '#record/' + ids[at] }), q = B.page;
+  try {
+    await ready(q);
+    const from = at - at % 100;
+    assert.deepEqual(await shown(q), ids.slice(from, from + 100));
+    await q.waitForSelector(`#ledgerBody tr[data-row="${ids[at]}"][aria-current="true"]`);
+    await q.click('#ledgerBefore [data-more="before"]');
+    assert.deepEqual(await shown(q), ids.slice(from - 100, from + 100)); assert.equal(await focused(q), ids[from - 100]);
+    assert.deepEqual(B.errors, []);
+  } finally { await B.close(); }
 });
 test('sources: a file with a long list opens with its first dozen, and one press shows the rest', async () => {
   const A = await open({ page: 'sources', hash: '#file/shabaab:tax' }), p = A.page;

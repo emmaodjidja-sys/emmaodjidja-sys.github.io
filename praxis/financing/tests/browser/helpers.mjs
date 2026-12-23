@@ -119,6 +119,10 @@ export async function openApart({ page: id = 'overview', hash = '', width = 1440
   return { page, ctx, errors, origin: srv.origin, url: srv.url, close: () => ctx.close() };
 }
 
+// The ledger and its register open with a first run of rows. These bring in the rest, as a reader's press does.
+export async function allRows(page) { const b = await page.$('#ledgerAfter [data-more="all"]'); if (b) await b.evaluate(e => e.click()); }
+export async function allSources(page) { const b = await page.$('#srcAfter [data-more="sources"]'); if (b) await b.evaluate(e => e.click()); }
+
 // closes Chrome and the server so the test process can exit
 export async function shutdown() {
   for (const k of Object.keys(browsers)) { await browsers[k].close(); delete browsers[k]; }

@@ -14,42 +14,84 @@ let store = null;
 
 // a row leads to its file on Sources: the group's file for its method, or the group when the record names no method
 const rowHref = r => hrefFor(X.hasMethod(r.m) ? { type: 'cell', g: r.g[0], m: r.m } : { type: 'group', g: r.g[0] });
+// The table holds one run of rows, from win.from up to win.to: drawing every record at once keeps a slow phone busy for
+// a quarter of a minute. A record an address names opens the run that holds it.
+const PAGE = 100;
+let win = { sig: null, from: 0, to: PAGE };
+// the rows the filters leave, with the ones added in this browser ahead of the edition's
+function shownRows() { const rows = X.ledgerRows(S.lf); return rows.filter(r => r.yours).concat(rows.filter(r => !r.yours)); }
+const rowHTML = r => {
+  const s = srcOf(r), u = safeUrl(s.url), g = s.grade || 'C', go = esc(rowHref(r));
+  const mech = esc(isMech(r.st) ? MECH_LABEL[r.st] : '') + (isMech(r.also) ? `<small style="display:block">also ${esc(MECH_LABEL[r.also].toLowerCase())}</small>` : '');
+  return `<tr data-row="${esc(r.id)}"${S.markRow === r.id ? ' aria-current="true"' : ''}><td class="id">${esc(r.id)}${yoursTag(r)}${r.case === true ? '<small class="casetag">Single case</small>' : ''}</td><td><a class="go" href="${go}">${esc(r.g.map(x => X.hasGroup(x) ? G[x].n : x).join(', '))}</a></td><td><a class="go" href="${go}" tabindex="-1">${esc(methodName(r.m))}</a></td><td>${mech}</td>` +
+    `<td class="st">${r.fig ? `<span class="fig">${esc(r.fig)}</span>` : ''}${esc(r.t)}${FLAG[r.flag] ? ` <b>${FLAG[r.flag]}</b>` : ''}${r.yours ? (S.askDel === r.id ? ` <span class="msg">Remove this record?</span> <button type="button" class="linkish" data-delyes="${esc(r.id)}">Yes, remove</button> <button type="button" class="linkish" data-delno="1">Keep</button>` : ` <button type="button" class="linkish" data-del="${esc(r.id)}">Remove</button>`) : ''}</td>` +
+    `<td>${esc(r.per || String(r.y || ''))}</td><td class="so">${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(s.org)}</a>` : esc(s.org)}${s.title ? ', ' + esc(s.title) : ''}${s.date ? ', ' + esc(fmtDate(s.date)) : ''}</td><td><span class="gr ${esc(g)}" title="${esc(GRADE_LABEL[g] || '')}">${esc(g)}</span></td></tr>`;
+};
+const num = n => n.toLocaleString('en-US');
+function moreButtons(n) {
+  const { from, to } = win, before = $('#ledgerBefore'), after = $('#ledgerAfter'), left = n - to;
+  before.hidden = from <= 0; after.hidden = from <= 0 && left <= 0;
+  before.innerHTML = from > 0 ? `<button type="button" class="btn" data-more="before">Show ${Math.min(PAGE, from)} before</button>` : '';
+  after.innerHTML = after.hidden ? '' : (left > 0 ? `<button type="button" class="btn" data-more="after">Show ${Math.min(PAGE, left)} more</button> ` : '') +
+    `<button type="button" class="btn" data-more="all">Show all ${num(n)}</button> <span class="num">Rows ${num(from + 1)} to ${num(Math.min(to, n))} of ${num(n)} are shown.</span>`;
+}
 export function renderLedger() {
-  const rows = X.ledgerRows(S.lf), total = allRecs().length, nY = X.yours().length;
+  const rows = shownRows(), total = allRecs().length, nY = X.yours().length, sig = JSON.stringify(S.lf);
+  if (sig !== win.sig) win = { sig, from: 0, to: PAGE };
+  const at = S.markRow ? rows.findIndex(r => r.id === S.markRow) : -1;
+  if (at >= 0 && (at < win.from || at >= win.to)) { win.from = at - at % PAGE; win.to = win.from + PAGE; }
+  if (win.from >= rows.length) { win.from = 0; win.to = PAGE; }
   $('#ledgerCount').textContent = `${rows.length === total ? total : rows.length + ' of ' + total} records. ${D.records.length} belong to this edition` + (nY ? `, ${nY} ${nY === 1 ? 'was' : 'were'} added since.` : '.') + ' Pick a row to open its file.';
-  $('#ledgerBody').innerHTML = rows.map(r => {
-    const s = srcOf(r), u = safeUrl(s.url), g = s.grade || 'C', go = esc(rowHref(r));
-    const mech = esc(isMech(r.st) ? MECH_LABEL[r.st] : '') + (isMech(r.also) ? `<small style="display:block">also ${esc(MECH_LABEL[r.also].toLowerCase())}</small>` : '');
-    return `<tr data-row="${esc(r.id)}"${S.markRow === r.id ? ' aria-current="true"' : ''}><td class="id">${esc(r.id)}${yoursTag(r)}${r.case === true ? '<small class="casetag">Single case</small>' : ''}</td><td><a class="go" href="${go}">${esc(r.g.map(x => X.hasGroup(x) ? G[x].n : x).join(', '))}</a></td><td><a class="go" href="${go}" tabindex="-1">${esc(methodName(r.m))}</a></td><td>${mech}</td>` +
-      `<td class="st">${r.fig ? `<span class="fig">${esc(r.fig)}</span>` : ''}${esc(r.t)}${FLAG[r.flag] ? ` <b>${FLAG[r.flag]}</b>` : ''}${r.yours ? (S.askDel === r.id ? ` <span class="msg">Remove this record?</span> <button type="button" class="linkish" data-delyes="${esc(r.id)}">Yes, remove</button> <button type="button" class="linkish" data-delno="1">Keep</button>` : ` <button type="button" class="linkish" data-del="${esc(r.id)}">Remove</button>`) : ''}</td>` +
-      `<td>${esc(r.per || String(r.y || ''))}</td><td class="so">${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(s.org)}</a>` : esc(s.org)}${s.title ? ', ' + esc(s.title) : ''}${s.date ? ', ' + esc(fmtDate(s.date)) : ''}</td><td><span class="gr ${esc(g)}" title="${esc(GRADE_LABEL[g] || '')}">${esc(g)}</span></td></tr>`;
-  }).join('') || `<tr><td colspan="8">No record matches. Clear the search or change a filter.</td></tr>`;
+  $('#ledgerBody').innerHTML = rows.slice(win.from, win.to).map(rowHTML).join('') || `<tr><td colspan="8">No record matches. Clear the search or change a filter.</td></tr>`;
+  moreButtons(rows.length);
   markRegister();
+}
+// more rows join the ones on the page, which stay where they are; the focus goes to the first row that came in
+function moreRows(way) {
+  const rows = shownRows(), body = $('#ledgerBody'), from0 = win.from, to0 = win.to;
+  if (way !== 'after') win.from = way === 'all' ? 0 : Math.max(0, from0 - PAGE);
+  if (way !== 'before') win.to = way === 'all' ? Math.max(to0, rows.length) : to0 + PAGE;
+  body.insertAdjacentHTML('afterbegin', rows.slice(win.from, from0).map(rowHTML).join(''));
+  body.insertAdjacentHTML('beforeend', rows.slice(to0, win.to).map(rowHTML).join(''));
+  moreButtons(rows.length);
+  const first = rows[way === 'before' || to0 >= rows.length ? win.from : to0], a = first && $(`#ledgerBody tr[data-row="${CSS.escape(first.id)}"] a.go`);
+  if (a) a.focus({ preventScroll: true });
 }
 // the filters above the table, set from the state
 const FIELDS = { q: '#lq', g: '#lg', m: '#lm', gr: '#lgr', mech: '#lmech', kind: '#lkind', src: '#lsrc' };
 export function syncFilters() { for (const k of Object.keys(FIELDS)) $(FIELDS[k]).value = S.lf[k] || ''; }
 // replaces every filter with f, so the rows shown are exactly the ones asked for
 export function showLedger(f = {}) {
-  S.lf = { q: '', g: '', m: '', gr: '', mech: '', kind: '', src: '', ...f }; S.markRow = null; S.markSrc = null;
+  S.lf = { q: '', g: '', m: '', gr: '', mech: '', kind: '', src: '', ...f }; S.markRow = null; S.markSrc = null; win.sig = null;
   syncFilters(); renderLedger();
 }
 
 /* ---------- the register of sources ---------- */
+// The register opens with its first run too, and whole once asked, or once a source further down is named.
+let regAll = false, reg = [];
+const regHTML = s => {
+  const u = safeUrl(s.url), g = s.grade || 'C';
+  return `<tr data-src="${esc(s.id)}"${s.records ? ' tabindex="0"' : ''}><td><span class="gr ${esc(g)}" title="${esc(GRADE_LABEL[g] || '')}">${esc(g)}</span></td>` +
+    `<td class="pub">${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(s.org)}</a>` : esc(s.org)}</td><td>${esc(s.title)}</td><td>${esc(fmtDate(s.date))}</td>` +
+    (s.records ? `<td class="rc" data-n="${s.records}">${s.records}</td>` : `<td class="rc"><small>${s.movements ? 'Movements only' : 'None'}</small></td>`) + `</tr>`;
+};
+function drawRegister() {
+  const part = regAll || reg.length <= PAGE ? reg : reg.slice(0, PAGE), more = $('#srcAfter');
+  $('#srcBody').innerHTML = part.map(regHTML).join('');
+  more.hidden = part.length === reg.length;
+  more.innerHTML = more.hidden ? '' : `<button type="button" class="btn" data-more="sources">Show all ${num(reg.length)} sources</button> <span class="num">The first ${PAGE} are shown.</span>`;
+}
 export function renderRegister() {
-  const reg = X.sourcesRegister(), a = reg.filter(s => s.records > 0).length, b = reg.filter(s => !s.records && s.movements > 0).length, rest = reg.length - a - b;
+  reg = X.sourcesRegister();
+  const a = reg.filter(s => s.records > 0).length, b = reg.filter(s => !s.records && s.movements > 0).length, rest = reg.length - a - b;
   $('#srcCount').textContent = `${reg.length} sources: ${a} behind records, ${b} behind dated movements only${rest ? `, ${rest} behind neither` : ''}.`;
-  $('#srcBody').innerHTML = reg.map(s => {
-    const u = safeUrl(s.url), g = s.grade || 'C';
-    return `<tr data-src="${esc(s.id)}"${s.records ? ' tabindex="0"' : ''}><td><span class="gr ${esc(g)}" title="${esc(GRADE_LABEL[g] || '')}">${esc(g)}</span></td>` +
-      `<td class="pub">${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(s.org)}</a>` : esc(s.org)}</td><td>${esc(s.title)}</td><td>${esc(fmtDate(s.date))}</td>` +
-      (s.records ? `<td class="rc" data-n="${s.records}">${s.records}</td>` : `<td class="rc"><small>${s.movements ? 'Movements only' : 'None'}</small></td>`) + `</tr>`;
-  }).join('');
+  drawRegister();
   markRegister();
 }
 // the row of the source the ledger is filtered to, or of a source an address named
 export function markRegister() {
   const id = S.lf.src || S.markSrc;
+  if (id && !regAll && reg.findIndex(s => s.id === id) >= PAGE) { regAll = true; drawRegister(); }
   for (const tr of document.querySelectorAll('#srcBody tr')) { if (tr.dataset.src === id) tr.setAttribute('aria-current', 'true'); else tr.removeAttribute('aria-current'); }
 }
 export function fillSelects() {
@@ -139,9 +181,11 @@ export const ledgerPart = {
     document.addEventListener('click', e => {
       // links, the row's own and a source's, lead on by themselves
       if (e.target.closest('a')) return;
-      const t = e.target.closest('#records button, #ledgerBody tr[data-row], #srcBody tr[data-src]'); if (!t) return;
+      const t = e.target.closest('#records button, #srcAfter button, #ledgerBody tr[data-row], #srcBody tr[data-src]'); if (!t) return;
       const d = t.dataset;
       if (t.id === 'addBtn') { const p = $('#addPanel'); p.hidden = false; p.innerHTML = addFormHTML({}); panelOpener.set(p, t); return $('#f-t').focus(); }
+      if (d.more === 'sources') { regAll = true; drawRegister(); markRegister(); const next = document.querySelectorAll('#srcBody tr')[PAGE]; if (next) (next.matches('[tabindex]') ? next : next.querySelector('a') || next).focus({ preventScroll: true }); return; }
+      if (d.more) return moreRows(d.more);
       if (t.id === 'csvBtn') return downloadCSV();
       if (t.id === 'edBtn') return downloadEdition();
       if (t.id === 'exportBtn') return exportYours();

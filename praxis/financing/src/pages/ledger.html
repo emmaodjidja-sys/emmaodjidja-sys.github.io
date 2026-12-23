@@ -30,12 +30,14 @@
             <input type="file" id="importFile" accept=".json,application/json" hidden aria-label="Records file to import">
           </div>
           <div class="panel" id="addPanel" hidden></div>
+          <p class="morerows" id="ledgerBefore" hidden></p>
           <div class="tablewrap" tabindex="0" role="region" aria-label="Ledger records">
             <table class="num ledger-t">
               <thead><tr><th>No.</th><th>Group</th><th>Method</th><th>Mechanism</th><th>Statement</th><th>Covers</th><th>Source</th><th>Grade</th></tr></thead>
               <tbody id="ledgerBody"></tbody>
             </table>
           </div>
+          <p class="morerows" id="ledgerAfter" hidden></p>
         </div>
         <div class="register" id="sources-register">
           <h2 class="sec">Sources</h2>
@@ -46,6 +48,7 @@
               <tbody id="srcBody"></tbody>
             </table>
           </div>
+          <p class="morerows" id="srcAfter" hidden></p>
         </div>
       </div>
     </div>

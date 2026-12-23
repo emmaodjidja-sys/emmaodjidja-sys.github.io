@@ -3,7 +3,7 @@
 import test, { after } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { open, ready, text, ownText, shutdown } from './helpers.mjs';
+import { open, ready, text, ownText, allRows, allSources, shutdown } from './helpers.mjs';
 import { createModel } from '../../src/app/model.js';
 import { BANNED } from '../../scripts/copy-rules.mjs';
 import { PAGES, SLUG } from '../../src/app/nav.js';
@@ -23,7 +23,7 @@ const chapterOf = id => CH.find(c => c.id === D.pages.find(p => p.id === id).cha
 // the hosts of a page, in page order: its chapters, then the footer
 const hostsOf = id => CH.filter(c => c.page === id).concat(FOOT);
 const tidy = s => String(s || '').replace(/\s+/g, ' ').trim();
-const rowIds = p => p.$$eval('#ledgerBody tr[data-row]', rs => rs.map(r => r.dataset.row));
+const rowIds = async p => { await allRows(p); return p.$$eval('#ledgerBody tr[data-row]', rs => rs.map(r => r.dataset.row)); };
 const offOrigin = A => A.requests.filter(u => !u.startsWith(A.origin + '/') && !u.startsWith('blob:' + A.origin + '/') && !u.startsWith('data:'));
 // the hosts that open a chapter or close the page; the contents entries of the overview are hosts with data-thumb
 const MAIN_HOSTS = '[data-host]:not([data-thumb])';
@@ -727,6 +727,7 @@ test('ledger: the sources register lists every source and a row filters the ledg
   const A = await open({ page: 'ledger' });
   try {
     const p = A.page, reg = X.sourcesRegister();
+    await allSources(p);
     assert.equal(tidy(await text(p, '#srcCount')), `${SOURCES} sources: ${CITED} behind records, 4 behind dated movements only.`);
     assert.deepEqual(await p.$$eval('#srcBody tr', rs => rs.map(r => r.dataset.src)), reg.map(s => s.id));
     assert.deepEqual(await p.$$eval('#sources-register thead th', ts => ts.map(t => t.textContent.trim())), ['Grade', 'Publisher', 'Title', 'Published', 'Records']);
@@ -959,6 +960,7 @@ async function recordScrolls(reducedMotion) {
         Element.prototype.scrollTo = function (a, ...r) { note('elTo', a); return et.call(this, a, ...r); };
         window.scrollTo = function (a, ...r) { note('winTo', a); return st.call(this, a, ...r); };
       });
+      if (page === 'ledger') await allSources(p);
       await p.click(click);
       await p.waitForFunction(() => window.__scrolls.some(s => s.how === 'into'));
       calls.push(...(await p.evaluate(() => window.__scrolls)).map(c => ({ page, ...c })));
