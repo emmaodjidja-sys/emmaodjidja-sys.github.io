@@ -1,5 +1,583 @@
 [
   {
+    "version": "2026-12-23.3",
+    "previous": "2026-12-23.2",
+    "date": "2026-12-23",
+    "note": "One hundred and fifty records are added on AQAP, ISIL-K, TTP, ETIM/TIP, Jemaah Islamiyah and the IS networks of South-East Asia (R873 to R1022), 104 of them single cases. They rest on 104 sources new to the tracker, among them reports by IPAC, the Sana'a Center and Syrians for Truth and Justice, and press reports from Pakistan, Indonesia, the Philippines and Yemen. Most describe events before 2020 and are marked as older evidence. Twelve assessments are new and five are updated. Eleven records are corrected or gain detail: R152, R267, R282, R284, R445, R449, R548, R554, R654, R657 and R665. No record is withdrawn.",
+    "summary": {
+      "records": {
+        "total": 1022,
+        "added": 150,
+        "changed": 11,
+        "withdrawn": 0
+      },
+      "sources": {
+        "total": 462,
+        "added": 104,
+        "changed": 0,
+        "removed": 0
+      },
+      "group_methods": {
+        "total": 168,
+        "added": 12,
+        "changed": 7,
+        "removed": 0
+      },
+      "places": {
+        "total": 33,
+        "added": 0,
+        "changed": 0,
+        "removed": 0
+      },
+      "movements": {
+        "total": 27,
+        "added": 0,
+        "changed": 0,
+        "removed": 0
+      },
+      "gaps": {
+        "total": 13,
+        "added": 0,
+        "changed": 0,
+        "removed": 0
+      }
+    },
+    "records": {
+      "added": [
+        "R873",
+        "R874",
+        "R875",
+        "R876",
+        "R877",
+        "R878",
+        "R879",
+        "R880",
+        "R881",
+        "R882",
+        "R883",
+        "R884",
+        "R885",
+        "R886",
+        "R887",
+        "R888",
+        "R889",
+        "R890",
+        "R891",
+        "R892",
+        "R893",
+        "R894",
+        "R895",
+        "R896",
+        "R897",
+        "R898",
+        "R899",
+        "R900",
+        "R901",
+        "R902",
+        "R903",
+        "R904",
+        "R905",
+        "R906",
+        "R907",
+        "R908",
+        "R909",
+        "R910",
+        "R911",
+        "R912",
+        "R913",
+        "R914",
+        "R915",
+        "R916",
+        "R917",
+        "R918",
+        "R919",
+        "R920",
+        "R921",
+        "R922",
+        "R923",
+        "R924",
+        "R925",
+        "R926",
+        "R927",
+        "R928",
+        "R929",
+        "R930",
+        "R931",
+        "R932",
+        "R933",
+        "R934",
+        "R935",
+        "R936",
+        "R937",
+        "R938",
+        "R939",
+        "R940",
+        "R941",
+        "R942",
+        "R943",
+        "R944",
+        "R945",
+        "R946",
+        "R947",
+        "R948",
+        "R949",
+        "R950",
+        "R951",
+        "R952",
+        "R953",
+        "R954",
+        "R955",
+        "R956",
+        "R957",
+        "R958",
+        "R959",
+        "R960",
+        "R961",
+        "R962",
+        "R963",
+        "R964",
+        "R965",
+        "R966",
+        "R967",
+        "R968",
+        "R969",
+        "R970",
+        "R971",
+        "R972",
+        "R973",
+        "R974",
+        "R975",
+        "R976",
+        "R977",
+        "R978",
+        "R979",
+        "R980",
+        "R981",
+        "R982",
+        "R983",
+        "R984",
+        "R985",
+        "R986",
+        "R987",
+        "R988",
+        "R989",
+        "R990",
+        "R991",
+        "R992",
+        "R993",
+        "R994",
+        "R995",
+        "R996",
+        "R997",
+        "R998",
+        "R999",
+        "R1000",
+        "R1001",
+        "R1002",
+        "R1003",
+        "R1004",
+        "R1005",
+        "R1006",
+        "R1007",
+        "R1008",
+        "R1009",
+        "R1010",
+        "R1011",
+        "R1012",
+        "R1013",
+        "R1014",
+        "R1015",
+        "R1016",
+        "R1017",
+        "R1018",
+        "R1019",
+        "R1020",
+        "R1021",
+        "R1022"
+      ],
+      "changed": [
+        {
+          "id": "R152",
+          "source": "fatf",
+          "fields": {
+            "statement": {
+              "old": "An Indonesia-linked network sent bank, remittance and crypto transfers to camps in Syria. One case totals about $5,192.",
+              "new": "An Indonesia-linked network sent bank, remittance and crypto transfers to camps in Syria. One case totals about $5,192. Another man in the network, arrested in August 2023, ran several e-commerce accounts under aliases and received funds through platforms known to facilitate weapons sales."
+            }
+          }
+        },
+        {
+          "id": "R267",
+          "source": "dawn1797097",
+          "fields": {
+            "statement": {
+              "old": "Peshawar counter-terrorism police said in December 2023 that a caller claiming to represent the group demanded Rs2 million from a resident and sent bank account details for the payment.",
+              "new": "Peshawar counter-terrorism police said in December 2023 that a caller claiming to represent the group demanded Rs2 million from a resident and sent bank account details for the payment. The News reported that police had broken up a ring of 30 extortionists belonging to the group and arrested six members and facilitators."
+            }
+          }
+        },
+        {
+          "id": "R282",
+          "source": "fatfchn19",
+          "fields": {
+            "statement": {
+              "old": "Chinese authorities told FATF assessors of a student who ran an underground bank. Transfers to an overseas terrorist and to a key ETIM member, described as for supporting ISIL, were found, and in January 2017 he was sentenced to 14 years for terrorist financing.",
+              "new": "Chinese authorities told FATF assessors of a student who ran an underground bank. Transfers to an overseas terrorist and to a key ETIM member, described as for supporting ISIL, were found. Over RMB 900 million had passed through nine bank cards, RMB 5.4 million of it linked to travel to fight for a terrorist organisation the report does not name. In January 2017 he was sentenced to 14 years for terrorist financing and three for the underground bank, and RMB 20 million was forfeited."
+            },
+            "figure": {
+              "old": null,
+              "new": "RMB 5.4M"
+            }
+          }
+        },
+        {
+          "id": "R284",
+          "source": "stj19",
+          "fields": {
+            "statement": {
+              "old": "Syrians for Truth and Justice reports that from 2016 the group dismantled a power station in rural Hama and sold its equipment to merchants in northern Syria, as scrap or as working devices. An activist said it sold pipes for 5,000 to 15,000 Syrian pounds each.",
+              "new": "Syrians for Truth and Justice reports that from 2016 the group dismantled a power station in rural Hama and sold its equipment to merchants in northern Syria, as scrap or as working devices. From April 2019 it dug up and sold the gas pipes that fed the station. An activist said it also sold pipes from the store of a state irrigation company, at 5,000 Syrian pounds for a pottery pipe and 15,000 for a steel one."
+            },
+            "figure": {
+              "old": "SYP 5,000 to 15,000 a pipe",
+              "new": "SYP 5,000 and 15,000 a pipe"
+            }
+          }
+        },
+        {
+          "id": "R445",
+          "source": "pna25",
+          "fields": {
+            "statement": {
+              "old": "In 2025 a Quezon City court convicted the facilitator the US listed in 2018, arrested in February 2024, on 13 counts as an accessory to terrorism financing, after an Anti-Money Laundering Council inquiry. The Justice Department says she long moved funds for ISIL's Philippine branch and the Abu Sayyaf Group.",
+              "new": "In 2025 a Quezon City court convicted the facilitator the US listed in 2018, arrested in February 2024, on 13 counts as an accessory to terrorism financing, after an Anti-Money Laundering Council inquiry. The Justice Department says she long moved funds for ISIL's Philippine branch and the Abu Sayyaf Group. The Philippine Star put the sentence at four to 20 years in all, with a fine of PHP 1.3 million."
+            }
+          }
+        },
+        {
+          "id": "R449",
+          "source": "doj_younis11",
+          "fields": {
+            "statement": {
+              "old": "The Times Square bomber said in his 2010 guilty plea that associates of the group in Pakistan arranged a cash payment he received in the US in April 2010 to fund the attempted bombing. The cash came from an unlicensed hawala operator on Long Island.",
+              "new": "The Times Square bomber said in his 2010 guilty plea that associates of the group in Pakistan arranged a cash payment he received in the US in April 2010 to fund the attempted bombing. The cash came from an unlicensed hawala operator on Long Island. The US indictment of June 2010 puts that payment at $7,000 and an earlier one, received in Massachusetts in February, at about $5,000."
+            },
+            "figure": {
+              "old": null,
+              "new": "about $5,000 and $7,000"
+            },
+            "period": {
+              "old": "Apr 2010",
+              "new": "Feb to Apr 2010"
+            }
+          }
+        },
+        {
+          "id": "R548",
+          "source": "ppatk22",
+          "fields": {
+            "statement": {
+              "old": "Court records describe a West Sumatra foundation that a member co-founded in 2017 and that the group counted among its own. It drew on 40 money boxes in donors' homes and 25 glass boxes around Payakumbuh, and in 2020 it gave Rp5 million to the group's regional treasurer.",
+              "new": "Court records describe a West Sumatra foundation that a member co-founded in 2017 and that the group counted among its own. It drew on 40 money boxes in donors' homes and 25 glass boxes around Payakumbuh, and in 2020 it gave Rp5 million to the group's regional treasurer. Detik reported in June 2022 that an East Jakarta court had jailed a member who helped set it up for six years, and that one Ramadan collection in 2017, held for humanitarian aid in Syria, had brought in Rp260 million."
+            },
+            "named": {
+              "old": [],
+              "new": [
+                {
+                  "place": "Indonesia",
+                  "word": "Jakarta"
+                },
+                {
+                  "place": "Syria",
+                  "word": "Syria"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R554",
+          "source": "ppatk21",
+          "fields": {
+            "statement": {
+              "old": "Indonesia's 2021 risk assessment describes the arrest in Surabaya in April 2020 of a suspected member of Jamaah Ansharut Daulah in East Java who was about to ship weapons. It says he had bought firearms for Rp200 million from a person in Malang, and that the sum shows the group has a large capacity to fund its actions. It does not say where the money came from.",
+              "new": "Indonesia's 2021 risk assessment describes the arrest in Surabaya in April 2020 of a suspected member of Jamaah Ansharut Daulah in East Java who was about to ship weapons. It says he had bought firearms for Rp200 million from a person in Malang, and that the sum shows the group has a large capacity to fund its actions. It does not say where the money came from. IPAC's 2021 report describes what looks like the same arrest, on 23 April 2020, but calls the man a Jemaah Islamiyah member. It says he had been given Rp175 million to buy guns, which came from Malang, for attacks on Chinese investments."
+            },
+            "named": {
+              "old": [
+                {
+                  "place": "Indonesia",
+                  "word": "Indonesia"
+                }
+              ],
+              "new": [
+                {
+                  "place": "China",
+                  "word": "Chinese"
+                },
+                {
+                  "place": "Indonesia",
+                  "word": "Indonesia"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R654",
+          "source": "apgphl19",
+          "fields": {
+            "statement": {
+              "old": "The APG's 2019 evaluation of the Philippines says the military seized PHP 52 million in cash, about $1 million, in Marawi in June 2017 from an abandoned house linked to the Maute Group. Freeze orders followed on 120 hectares of land, vehicles and 59 bank accounts of its members, which held PHP 28,500 in all, and a civil forfeiture case was brought for the cash. A joint analysis of the group's network by the financial intelligence units of four countries found financiers and facilitators unknown until then.",
+              "new": "The APG's 2019 evaluation of the Philippines says the military seized PHP 52 million in cash, about $1 million, in Marawi in June 2017 from an abandoned house linked to the Maute Group. IPAC wrote that it was never clear that cash and checks found in a Marawi house belonged to the group, as the owner of the house was a well-known money lender. The APG says freeze orders followed on 120 hectares of land, vehicles and 59 bank accounts of the group's members, which held PHP 28,500 in all, and a civil forfeiture case was brought for the cash."
+            }
+          }
+        },
+        {
+          "id": "R657",
+          "source": "fatfidn23",
+          "fields": {
+            "statement": {
+              "old": "FATF's 2023 evaluation of Indonesia describes a case in which an intermediary agreed to pass IDR 14 million, in instalments, from an Australian donor to a contact in Poso. The money went through the intermediary's account to the account of an Islamic boarding school in Makassar, whose ATM card the contact held, and was withdrawn to buy items in support of Mujahidin Indonesia Timur (MIT). The intermediary was convicted of terrorist financing and jailed for six years, and the investigations found that certain non-profits based in Australia had been funding MIT.",
+              "new": "FATF's 2023 evaluation of Indonesia describes a case in which an intermediary agreed to pass IDR 14 million, in instalments, from an Australian donor to a contact in Poso. The money went through the intermediary's account to the account of an Islamic boarding school in Makassar, whose ATM card the contact held, and was withdrawn to buy items in support of Mujahidin Indonesia Timur (MIT). The intermediary was convicted of terrorist financing and jailed for six years, and the investigations found that certain non-profits based in Australia had been funding MIT. FATF adds that three parties in Indonesia, the intermediary among them, received about IDR 280 million between 2019 and 2021 from TOBPI, a non-profit registered in Australia. It does not say that all of this reached the group."
+            },
+            "period": {
+              "old": "to 2022",
+              "new": "2019 to 2022"
+            }
+          }
+        },
+        {
+          "id": "R665",
+          "source": "ctedftf24",
+          "fields": {
+            "statement": {
+              "old": "The UN's counter-terrorism directorate (CTED), citing TRM Labs and the UN Monitoring Team, describes action against a fundraising campaign run by one of several pro-ISIL groups identified in Tajikistan that used crypto, including to recruit fighters for ISIL-K. The campaign controlled an address that received about 2 million USDT on TRON in 2022. TRM Labs traced the funds and told the exchange the group used to cash out some of them; the exchange identified the account's operator through its customer checks and alerted local authorities. On 22 June 2023 Turkish authorities arrested a senior ISIL fundraiser alleged to be behind the campaign.",
+              "new": "The UN's counter-terrorism directorate (CTED), citing TRM Labs and the UN Monitoring Team, describes action against a fundraising campaign run by one of several pro-ISIL groups identified in Tajikistan that used crypto, including to recruit fighters for ISIL-K. The campaign controlled an address that received about 2 million USDT on TRON in 2022. TRM Labs traced the funds and told the exchange the group used to cash out some of them; the exchange identified the account's operator through its customer checks and alerted local authorities. On 22 June 2023 Turkish authorities arrested a senior ISIL fundraiser alleged to be behind the campaign. In a March 2024 article TRM Labs names the exchange as Binance, says its information also led to two arrests in Tajikistan, and dates the Turkish arrest to August 2023."
+            }
+          }
+        }
+      ],
+      "withdrawn": []
+    },
+    "sources": {
+      "added": [
+        "aawsat15",
+        "alayyam14",
+        "amu24",
+        "ap16",
+        "ap_yemen23",
+        "apgftf21",
+        "arabnews22",
+        "artigercek24",
+        "benar19",
+        "bworld26",
+        "cnnid_lampung21",
+        "cpsct21",
+        "ctccamps21",
+        "ctcttp12",
+        "ctcttp13",
+        "detik21",
+        "detik2207",
+        "detik2208",
+        "detik2401",
+        "doj_sdfl13",
+        "doj_shabaqap13",
+        "emirates11",
+        "fatfmys25",
+        "flash16",
+        "gitocttp21",
+        "gnet25azaim",
+        "gulfnews17",
+        "inq12",
+        "inq14",
+        "inq_jul14",
+        "inq_nov18",
+        "ipac25",
+        "ipac33",
+        "ipac35",
+        "ipac36",
+        "ipac37",
+        "ipac38",
+        "ipac39",
+        "ipac53",
+        "ipac6",
+        "ipac63",
+        "ipac69",
+        "ipac73",
+        "ipac75",
+        "ipac76",
+        "ipac79",
+        "ipac85",
+        "jamestown16",
+        "livelaw24",
+        "lseiskp24",
+        "medialine22",
+        "metrotv23",
+        "mkini18",
+        "mkini375518",
+        "moddip20",
+        "mt18",
+        "mt26",
+        "nation2306",
+        "national10",
+        "national15",
+        "national18wood",
+        "national_aden18",
+        "pajhwok383003",
+        "pakobs22",
+        "pakobs23",
+        "parhesia26",
+        "philstar1752116",
+        "philstar2165336",
+        "philstar2348715",
+        "philstar2469732",
+        "philstar26",
+        "philstar_dec14",
+        "philstar_oct14",
+        "ppatk_ar23",
+        "punjabctd20",
+        "reuters16apr",
+        "reuters16may",
+        "rferl16",
+        "rferlttp22",
+        "rsis20uy",
+        "sanaa20",
+        "scmp17",
+        "skynewsar14",
+        "skynewsar18",
+        "slaati16",
+        "south24_22",
+        "stj17",
+        "stj20",
+        "stj21",
+        "tft2407",
+        "trib1259839",
+        "trib1662196",
+        "trib2326565",
+        "trib2402685",
+        "trib2475322",
+        "trib2604044",
+        "trib2624160",
+        "trib925452",
+        "trm23asia",
+        "trm24moscow",
+        "trm25tf",
+        "utusan21",
+        "voa16",
+        "yemen15"
+      ],
+      "changed": [],
+      "removed": []
+    },
+    "group_methods": {
+      "added": [
+        "aqap:loot",
+        "etim:loot",
+        "iskp:trade",
+        "issea:ch_hawala",
+        "issea:drug",
+        "issea:kfr",
+        "issea:loot",
+        "issea:tax",
+        "ji:ch_cash",
+        "ji:net",
+        "ttp:biz",
+        "ttp:loot"
+      ],
+      "changed": [
+        {
+          "id": "ji:gift",
+          "fields": {
+            "basis": {
+              "old": "Court records: Rp1 to 4 billion a year through one charity. Police: 20,068 boxes and $1.5 million in 2019. The group has disbanded.",
+              "new": "One charity raised Rp1 to 4 billion a year by testimony in court records, and Rp24 to 27 billion in 2018 and 2019 by IPAC's account. Police: 20,068 boxes and $1.5 million in 2019. The group has disbanded."
+            }
+          }
+        },
+        {
+          "id": "ji:biz",
+          "fields": {
+            "basis": {
+              "old": "Court records: a members' courier firm handed over company cash to buy firearms. Schools are its biggest assets.",
+              "new": "Court records: a members' courier firm handed over company cash to buy firearms. Police: palm oil plantations paid the leaders. Schools are its biggest assets."
+            }
+          }
+        },
+        {
+          "id": "ji:ch_bank",
+          "fields": {
+            "basis": {
+              "old": "Accounts frozen in 2021.",
+              "new": "Accounts of two of its charities frozen, in 2015 and 2021."
+            }
+          }
+        },
+        {
+          "id": "ttp:gift",
+          "fields": {
+            "newest_evidence_year": {
+              "old": 2024,
+              "new": 2026
+            }
+          }
+        },
+        {
+          "id": "ttp:drug",
+          "fields": {
+            "basis": {
+              "old": "UN 1988 team, 2025: could profit from poppy grown across the border, with no income observed. Police, 2021: two linked men smuggled a heroin precursor.",
+              "new": "The Friday Times, 2024, on unnamed officials' word: a levy on hashish and a cut from big dealers in Khyber district. UN 1988 team, 2025: could profit from poppy grown across the border, with no income observed. Police, 2021: two linked men smuggled a heroin precursor."
+            }
+          }
+        },
+        {
+          "id": "issea:net",
+          "fields": {
+            "newest_evidence_year": {
+              "old": 2025,
+              "new": 2026
+            }
+          }
+        },
+        {
+          "id": "iskp:gold",
+          "fields": {
+            "evidence": {
+              "old": "ring",
+              "new": "screen"
+            },
+            "newest_evidence_year": {
+              "old": 2016,
+              "new": 2024
+            },
+            "basis": {
+              "old": "George Washington University's Program on Extremism, citing Global Witness: it set out from May 2015 to seize areas with talc and chromite mines and by mid-2016 managed extraction directly. Nothing later is recorded.",
+              "new": "George Washington University's Program on Extremism, citing Global Witness: it set out from May 2015 to seize areas with talc and chromite mines and by mid-2016 managed extraction directly. US State Department, July 2024: it still names talc mines in Nangarhar as a source, without a date or a figure."
+            }
+          }
+        }
+      ],
+      "removed": []
+    },
+    "places": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    },
+    "movements": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    },
+    "gaps": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    },
+    "other": []
+  },
+  {
     "version": "2026-12-23.2",
     "previous": "2026-12-23",
     "date": "2026-12-23",

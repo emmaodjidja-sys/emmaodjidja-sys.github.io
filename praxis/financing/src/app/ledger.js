@@ -1,5 +1,5 @@
 /* ---------- the ledger: its records, the register of sources, records added in this browser, downloads ---------- */
-import { $, esc, fmtDate, safeUrl, toast, copyText, download, safeLocalStorage, jump, glide, panelOpener } from './util.js';
+import { $, esc, fmtDate, safeUrl, toast, copyText, download, safeLocalStorage, jump, thenTo, glide, panelOpener } from './util.js';
 import { MECH_LABEL, STEP_LABEL, GRADE_LABEL, FLAG } from './strings.js';
 import { S, X, D, G, EDITION_TEXT, srcOf, allRecs, methodName } from './state.js';
 import { createStore, cleanRec } from './store.js';
@@ -174,13 +174,13 @@ export const ledgerPart = {
     if (r.type === 'record') {
       if (!X.ledgerRows(S.lf).some(x => x.id === r.id)) showLedger();
       S.markRow = r.id; renderLedger(); jump($('#records'));
-      const row = $(`#ledgerBody tr[data-row="${CSS.escape(r.id)}"]`); if (row) row.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+      const row = $(`#ledgerBody tr[data-row="${CSS.escape(r.id)}"]`); thenTo(row, 'nearest');
       return;
     }
     if (r.type === 'source') {
       if (D.records.some(x => x.s === r.s)) { showLedger({ src: r.s }); return jump($('#records')); }
       showLedger(); S.markSrc = r.s; markRegister();
-      const row = $(`#srcBody tr[data-src="${CSS.escape(r.s)}"]`); if (row) row.scrollIntoView({ block: 'center', behavior: 'instant' });
+      const row = $(`#srcBody tr[data-src="${CSS.escape(r.s)}"]`); thenTo(row, 'center');
     }
   }
 };

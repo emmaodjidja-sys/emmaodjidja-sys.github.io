@@ -90,6 +90,23 @@ function smallScreens(mode) {
 }
 for (const mode of [...MODES, LIVE]) smallScreens(mode);
 
+// Pictures and type that come in late change what stands above a section after the page has landed on it.
+test('static: a landing holds while the page above it grows, until the reader moves', async () => {
+  const A = await open({ page: 'overview', hash: '#contents', width: 320, height: 640 });
+  try {
+    const p = A.page; await settle(p);
+    const grow = px => p.evaluate(async h => { const d = document.createElement('div'); d.style.height = h + 'px'; document.querySelector('main').prepend(d); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); }, px);
+    const off = async () => Math.abs(await topOf(p, '#contents') - await barBottom(p));
+    await grow(200); assert.ok(await off() < 1, 'moved with the page');
+    // the reader scrolls on: the page no longer brings them back
+    await p.mouse.move(160, 400); await p.mouse.wheel(0, 300);
+    await p.waitForFunction(() => document.querySelector('#contents').getBoundingClientRect().top < -100);
+    await settle(p); const y = await topOf(p, '#contents');
+    await grow(50); assert.ok(await topOf(p, '#contents') < y + 60, 'pulled back after the reader had moved');
+    clean(A);
+  } finally { await A.close(); }
+});
+
 
 for (const mode of MODES) {
   const opts = { gl: mode.gl };

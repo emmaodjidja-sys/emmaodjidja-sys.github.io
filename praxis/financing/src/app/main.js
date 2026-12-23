@@ -1,6 +1,6 @@
 /* Terrorism Financing Tracker. Eight pages share this script; it starts what the page it runs on holds.
    Data lives in data.json, world.json and gold.json; plates in plates.json and plates/. All of them stand at the root. */
-import { $, jump, showTip, hideTip, panelOpener } from './util.js';
+import { $, jump, land, showTip, hideTip, panelOpener } from './util.js';
 import { createModel } from './model.js';
 import { S, X, setModel, setLoaded } from './state.js';
 import { parseHash } from './router.js';
@@ -88,6 +88,23 @@ function failed() {
 }
 
 /* ---------- start ---------- */
+// How long the page keeps the place an address asked for while its type and pictures come in.
+const HOLD = 4000;
+function holdPlace() {
+  const root = document.documentElement, evs = ['wheel', 'touchstart', 'keydown', 'pointerdown', 'mousedown'];
+  const hash = location.hash, again = () => { if (location.hash !== hash) return stop(); land(); };
+  let ro = null, timer = 0, on = true;
+  function stop() {
+    if (!on) return; on = false;
+    clearTimeout(timer); if (ro) ro.disconnect(); root.style.overflowAnchor = '';
+    for (const ev of evs) removeEventListener(ev, stop);
+  }
+  root.style.overflowAnchor = 'none';
+  for (const ev of evs) addEventListener(ev, stop, { passive: true });
+  if ('ResizeObserver' in window) { ro = new ResizeObserver(again); ro.observe(document.body); for (const c of document.querySelectorAll('main > *')) ro.observe(c); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (on) { S.hash = null; applyHash(false, true); } });
+  timer = setTimeout(stop, HOLD);
+}
 async function start() {
   // the frame, the bands and the plates need no evidence: they come up first. The scene decides between the live
   // stage and the stills, and starts the hosts; an instrument waits for the parts to have drawn.
@@ -113,12 +130,9 @@ async function start() {
     renderFoot(); drawScreens();
   } catch (e) { failed(); console.error(e); notDrawn(e); document.documentElement.dataset.ready = '1'; return; }
   applyHash(false, true);
-  // text set in the page's own faces can move what an address pointed at; land on it again once they are in
-  if (location.hash && document.fonts && document.fonts.ready) {
-    let moved = false; const stop = () => { moved = true; };
-    for (const ev of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(ev, stop, { once: true, passive: true });
-    document.fonts.ready.then(() => { if (!moved) { S.hash = null; applyHash(false, true); } });
-  }
+  // type and pictures that arrive later can move what an address pointed at, and the browser's own scroll anchoring can
+  // then follow the wrong line; hold the place until they are in, or until the reader moves
+  if (location.hash) holdPlace();
   drawn();
   document.documentElement.dataset.ready = '1';
 }

@@ -4,7 +4,13 @@ export const tone = (el, name) => getComputedStyle(el).getPropertyValue('--' + n
 // The one place that decides whether a scroll the page starts may animate: not when the reader has asked for no motion.
 export const scrollMode = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 // Brings an element's top under the section bar: at once when an address asked for it, in the reader's motion when a control did.
-export const jump = el => { if (el) el.scrollIntoView({ block: 'start', behavior: 'instant' }); };
+// What the last address brought up is kept as steps, so that land() can bring it up again if the page moves under it.
+let steps = [];
+const step = (el, block) => el.scrollIntoView({ block, behavior: 'instant' });
+export const jump = el => { if (el) { steps = [[el, 'start']]; step(el, 'start'); } };
+// a smaller move made after a jump, as to one row of the ledger
+export const thenTo = (el, block) => { if (el) { steps.push([el, block]); step(el, block); } };
+export const land = () => { for (const [el, block] of steps) if (el.isConnected) step(el, block); return steps.length > 0; };
 export const glide = el => { if (el) el.scrollIntoView({ block: 'start', behavior: scrollMode() }); };
 // on a screen this narrow a file or a panel stands below its grid
 export const narrow = () => innerWidth <= 1100;
