@@ -1,14 +1,15 @@
 /* Deep links. Pure: reads a hash against the model and writes one back. */
-import { isOtherMethod } from './model.js';
+import { isOtherMethod, isKind } from './model.js';
 const NONE = { type: 'none' };
 const ID = /^[A-Za-z0-9_-]+$/;
 
 // The ledger's filters, in the order an address writes them, and the check each value must pass to be kept.
-const FILTER_KEYS = ['g', 'm', 'mech', 'gr', 'src', 'q'];
+const FILTER_KEYS = ['g', 'm', 'mech', 'kind', 'gr', 'src', 'q'];
 const FILTER_CHECK = {
   g: (v, model) => model.hasGroup(v) ? v : null,
   m: (v, model) => model.hasMethod(v) || isOtherMethod(v) ? v : null,
   mech: (v, model) => model.isMech(v) ? v : null,
+  kind: v => isKind(v) ? v : null,
   gr: v => ['A', 'B', 'C'].includes(v) ? v : null,
   // a source no record cites has no option in the ledger's Source box
   src: (v, model) => model.hasSource(v) && model.D.records.some(r => r.s === v) ? v : null,

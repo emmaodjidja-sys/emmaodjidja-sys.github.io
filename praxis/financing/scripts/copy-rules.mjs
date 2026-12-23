@@ -5,6 +5,9 @@ export const BANNED = [/\bsits?\b/i, /\brather than\b/i, /\bcarr(y|ies|ied|ying)
 // Returns one line per violation found in the text; an empty list means the text is clean.
 export const hits = text => BANNED.map(re => { const m = text.match(re); return m ? `${re} near "${text.slice(Math.max(0, m.index - 40), m.index + 40)}"` : null; }).filter(Boolean);
 
+// The text without its web addresses: an address is quoted as its publisher wrote it, and its words are not ours.
+export const withoutAddresses = text => text.replace(/https?:\/\/[^\s"'<>)]+/g, '');
+
 // String and template literal chunks of a JS source, without comments.
 export function literals(src) {
   const out = []; let i = 0; const n = src.length;

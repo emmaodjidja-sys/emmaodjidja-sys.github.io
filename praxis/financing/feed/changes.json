@@ -1,5 +1,2982 @@
 [
   {
+    "version": "2026-12-23.2",
+    "previous": "2026-12-23",
+    "date": "2026-12-23",
+    "note": "Two hundred and four records are added on the nine African groups (R669 to R872), 109 of them single cases: one court case, listing, kidnapping, raid or seizure each. They come from a further search of courts, financial intelligence units, regional bodies, UN panels, research and local press and radio, and rest on 121 sources new to the tracker. A new way of raising money is added, looting and robbery, for money and goods taken by force: looted villages and shops, stolen vehicles and harvests, raided mines. Livestock taken in a raid stays under livestock. Every record now says whether it is a single case (the field `case`, and the last column of records.csv), and 176 earlier records are marked as one; the ledger can show single cases alone. Nineteen assessments are new and four are updated. Fourteen records are corrected or gain detail: R035, R050, R173, R194, R339, R344, R345, R346, R389, R392, R396, R416, R504 and R520. R346 had read two groups on Mali's freeze list as the affiliation of two men on it; the list holds four separate entries. R194 now gives the estimate of $6 million as the ceiling the US Treasury stated in 2024. R168 no longer names a person. The list of places gains 29 countries, with Hong Kong, Kosovo and Taiwan under the names the sources use, and more words for those already on it, so many earlier records now name a country they did not name before. No record is withdrawn.",
+    "summary": {
+      "records": {
+        "total": 872,
+        "added": 204,
+        "changed": 192,
+        "withdrawn": 0
+      },
+      "sources": {
+        "total": 358,
+        "added": 121,
+        "changed": 0,
+        "removed": 0
+      },
+      "group_methods": {
+        "total": 156,
+        "added": 19,
+        "changed": 11,
+        "removed": 0
+      },
+      "places": {
+        "total": 33,
+        "added": 0,
+        "changed": 0,
+        "removed": 0
+      },
+      "movements": {
+        "total": 27,
+        "added": 0,
+        "changed": 0,
+        "removed": 0
+      },
+      "gaps": {
+        "total": 13,
+        "added": 0,
+        "changed": 0,
+        "removed": 0
+      }
+    },
+    "records": {
+      "added": [
+        "R669",
+        "R670",
+        "R671",
+        "R672",
+        "R673",
+        "R674",
+        "R675",
+        "R676",
+        "R677",
+        "R678",
+        "R679",
+        "R680",
+        "R681",
+        "R682",
+        "R683",
+        "R684",
+        "R685",
+        "R686",
+        "R687",
+        "R688",
+        "R689",
+        "R690",
+        "R691",
+        "R692",
+        "R693",
+        "R694",
+        "R695",
+        "R696",
+        "R697",
+        "R698",
+        "R699",
+        "R700",
+        "R701",
+        "R702",
+        "R703",
+        "R704",
+        "R705",
+        "R706",
+        "R707",
+        "R708",
+        "R709",
+        "R710",
+        "R711",
+        "R712",
+        "R713",
+        "R714",
+        "R715",
+        "R716",
+        "R717",
+        "R718",
+        "R719",
+        "R720",
+        "R721",
+        "R722",
+        "R723",
+        "R724",
+        "R725",
+        "R726",
+        "R727",
+        "R728",
+        "R729",
+        "R730",
+        "R731",
+        "R732",
+        "R733",
+        "R734",
+        "R735",
+        "R736",
+        "R737",
+        "R738",
+        "R739",
+        "R740",
+        "R741",
+        "R742",
+        "R743",
+        "R744",
+        "R745",
+        "R746",
+        "R747",
+        "R748",
+        "R749",
+        "R750",
+        "R751",
+        "R752",
+        "R753",
+        "R754",
+        "R755",
+        "R756",
+        "R757",
+        "R758",
+        "R759",
+        "R760",
+        "R761",
+        "R762",
+        "R763",
+        "R764",
+        "R765",
+        "R766",
+        "R767",
+        "R768",
+        "R769",
+        "R770",
+        "R771",
+        "R772",
+        "R773",
+        "R774",
+        "R775",
+        "R776",
+        "R777",
+        "R778",
+        "R779",
+        "R780",
+        "R781",
+        "R782",
+        "R783",
+        "R784",
+        "R785",
+        "R786",
+        "R787",
+        "R788",
+        "R789",
+        "R790",
+        "R791",
+        "R792",
+        "R793",
+        "R794",
+        "R795",
+        "R796",
+        "R797",
+        "R798",
+        "R799",
+        "R800",
+        "R801",
+        "R802",
+        "R803",
+        "R804",
+        "R805",
+        "R806",
+        "R807",
+        "R808",
+        "R809",
+        "R810",
+        "R811",
+        "R812",
+        "R813",
+        "R814",
+        "R815",
+        "R816",
+        "R817",
+        "R818",
+        "R819",
+        "R820",
+        "R821",
+        "R822",
+        "R823",
+        "R824",
+        "R825",
+        "R826",
+        "R827",
+        "R828",
+        "R829",
+        "R830",
+        "R831",
+        "R832",
+        "R833",
+        "R834",
+        "R835",
+        "R836",
+        "R837",
+        "R838",
+        "R839",
+        "R840",
+        "R841",
+        "R842",
+        "R843",
+        "R844",
+        "R845",
+        "R846",
+        "R847",
+        "R848",
+        "R849",
+        "R850",
+        "R851",
+        "R852",
+        "R853",
+        "R854",
+        "R855",
+        "R856",
+        "R857",
+        "R858",
+        "R859",
+        "R860",
+        "R861",
+        "R862",
+        "R863",
+        "R864",
+        "R865",
+        "R866",
+        "R867",
+        "R868",
+        "R869",
+        "R870",
+        "R871",
+        "R872"
+      ],
+      "changed": [
+        {
+          "id": "R002",
+          "source": "mt37",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R003",
+          "source": "mt38",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R035",
+          "source": "coke",
+          "fields": {
+            "statement": {
+              "old": "Holds the key corridors of the Ménaka region alone since late 2023. Cocaine is reportedly handed to it for transit east, which may give it a growing share of passage fees.",
+              "new": "Holds the key corridors of the Ménaka region alone since late 2023. Cocaine is reportedly handed to it for transit east, which may give it a growing share of passage fees. A trafficker told GI-TOC in Gao of one shipment, bound for Ubari in Libya, that passed through the village of Indagouba, near Inkadewane, on 29 December 2025. No payment for it is stated."
+            },
+            "named": {
+              "old": [
+                {
+                  "place": "Mali",
+                  "word": "Ménaka"
+                }
+              ],
+              "new": [
+                {
+                  "place": "Libya",
+                  "word": "Libya"
+                },
+                {
+                  "place": "Mali",
+                  "word": "Ménaka"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R050",
+          "source": "sbmn",
+          "fields": {
+            "statement": {
+              "old": "About 90% of the ransom recorded, ₦7 billion, went to the JAS faction and allied cells, almost all of it from two mass abductions in Borno and Niger states.",
+              "new": "About 90% of the ransom recorded, ₦7 billion, went to the JAS faction and allied cells, almost all of it from two mass abductions. ₦5 billion, the full demand, was reportedly paid for 416 people taken at Ngoshe in Borno State, and ₦2 billion for 315 children and staff of a school at Papiri in Niger State. Over eight cases they got 76.1% of what they asked for; other kidnappers got 5.3%. In June 2026 Borno State denied that a ransom was paid to free 360 captives taken around Ngoshe."
+            },
+            "caution": {
+              "old": null,
+              "new": "contested"
+            },
+            "named": {
+              "old": [
+                {
+                  "place": "Nigeria",
+                  "word": "Borno"
+                }
+              ],
+              "new": [
+                {
+                  "place": "Nigeria",
+                  "word": "Ngoshe"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R052",
+          "source": "mt38",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R090",
+          "source": "lwj25som",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R120",
+          "source": "mt37",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R126",
+          "source": "mt37",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R130",
+          "source": "ofacra260701",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R131",
+          "source": "chain",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R140",
+          "source": "fatf",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R142",
+          "source": "fatf",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R149",
+          "source": "uca",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R154",
+          "source": "fatf",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R155",
+          "source": "fatf",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R163",
+          "source": "poe26",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R167",
+          "source": "ofacas24",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R168",
+          "source": "ofacas22",
+          "fields": {
+            "statement": {
+              "old": "Its Finance Department was led by Mahad Karate. One facilitator stored, moved and laundered money and digital currency for it.",
+              "new": "Treasury said in October 2022 that its Finance Department had its own leader. One facilitator stored, moved and laundered money and digital currency for it."
+            }
+          }
+        },
+        {
+          "id": "R173",
+          "source": "ntfra26",
+          "fields": {
+            "statement": {
+              "old": "US Treasury says African branches such as those in Somalia, DR Congo and West Africa raise hundreds of thousands of dollars a month through extortion. The 2024 fact sheet it cites gives no monthly rate; a 2023 Treasury release gave one for IS Somalia alone.",
+              "new": "US Treasury says African branches such as those in Somalia, DR Congo and West Africa raise hundreds of thousands of dollars a month through extortion. The 2024 fact sheet it cites gives no monthly rate. In 2023 a Treasury fact sheet of June gave one for IS Somalia and one for ISWAP, and a Treasury release of July gave one for IS Somalia alone."
+            }
+          }
+        },
+        {
+          "id": "R177",
+          "source": "ofac26",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R181",
+          "source": "ofacbh",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R187",
+          "source": "gga",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R194",
+          "source": "isisfs24feb",
+          "fields": {
+            "statement": {
+              "old": "FinCEN writes that it could make as much as $6 million a year from spoils of war, by some estimates. The Treasury fact sheet it cites gives no such figure.",
+              "new": "US Treasury said in February 2024 that IS Sahel could possibly generate as much as $6 million over a year, but that much of it would probably come from war spoils, which are not a steady source of income. It said the group had no steady stream of income and little access to targets for extortion, such as companies or mines. FinCEN repeated the $6 million figure in April 2025."
+            },
+            "figure": {
+              "old": "$6M a year",
+              "new": "up to $6M a year"
+            },
+            "period": {
+              "old": "to 2025",
+              "new": "to Feb 2024"
+            },
+            "evidence_year": {
+              "old": 2025,
+              "new": 2024
+            },
+            "caution": {
+              "old": "contested",
+              "new": null
+            },
+            "source": {
+              "old": "fincen",
+              "new": "isisfs24feb"
+            }
+          }
+        },
+        {
+          "id": "R204",
+          "source": "leadig",
+          "fields": {
+            "named": {
+              "old": [
+                {
+                  "place": "Syria",
+                  "word": "Syrian"
+                }
+              ],
+              "new": [
+                {
+                  "place": "Syria",
+                  "word": "Al-Hol"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R205",
+          "source": "doj_chhipa25",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R206",
+          "source": "ofac26",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R207",
+          "source": "ofac26",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R212",
+          "source": "sentry",
+          "fields": {
+            "named": {
+              "old": [
+                {
+                  "place": "Uganda",
+                  "word": "Uganda"
+                }
+              ],
+              "new": [
+                {
+                  "place": "DR Congo",
+                  "word": "Butembo"
+                },
+                {
+                  "place": "Uganda",
+                  "word": "Uganda"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R214",
+          "source": "acledism",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R239",
+          "source": "ofacadf24",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R240",
+          "source": "ofacadf24",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R241",
+          "source": "un_qdi437_438",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R243",
+          "source": "frc25",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R244",
+          "source": "sars24",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R245",
+          "source": "apg25",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R254",
+          "source": "fatf",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R259",
+          "source": "apgpak19",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R265",
+          "source": "dawn1845482",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R266",
+          "source": "dawn1778072",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R268",
+          "source": "trib2439334",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R270",
+          "source": "pakobs21",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R280",
+          "source": "fatfchn19",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R281",
+          "source": "fatfchn19",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R282",
+          "source": "fatfchn19",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R283",
+          "source": "fatfchn19",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R284",
+          "source": "stj19",
+          "fields": {
+            "named": {
+              "old": [
+                {
+                  "place": "Syria",
+                  "word": "Syria"
+                }
+              ],
+              "new": [
+                {
+                  "place": "Syria",
+                  "word": "Hama"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R285",
+          "source": "stj19",
+          "fields": {
+            "named": {
+              "old": [],
+              "new": [
+                {
+                  "place": "Syria",
+                  "word": "Hama"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R286",
+          "source": "stj19",
+          "fields": {
+            "named": {
+              "old": [],
+              "new": [
+                {
+                  "place": "Syria",
+                  "word": "Hama"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R291",
+          "source": "mt33",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            },
+            "named": {
+              "old": [
+                {
+                  "place": "Yemen",
+                  "word": "Shabwa"
+                }
+              ],
+              "new": [
+                {
+                  "place": "Yemen",
+                  "word": "Abyan"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R293",
+          "source": "mt34",
+          "fields": {
+            "named": {
+              "old": [],
+              "new": [
+                {
+                  "place": "Yemen",
+                  "word": "Abyan"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R302",
+          "source": "tsy_jl0601",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R304",
+          "source": "tsy_jl0601",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R306",
+          "source": "tsy_jl0673",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R308",
+          "source": "tsy_sm0187",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R309",
+          "source": "tsy_sm0187",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R310",
+          "source": "tsy_sm0187",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R312",
+          "source": "tsy_jy1066",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R317",
+          "source": "sanaa24",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R319",
+          "source": "un_qdi401",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R321",
+          "source": "nsc_nllkw",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R331",
+          "source": "ldrapr26",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R332",
+          "source": "ldraug26",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R333",
+          "source": "bpkebbi26",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R339",
+          "source": "giabaci23",
+          "fields": {
+            "statement": {
+              "old": "GIABA found six terrorist-financing cases open in Côte d'Ivoire in 2022, mostly over attacks on the country. Nine had been prosecuted in all, and three of those were dismissed. The acts charged included fundraising, selling stolen cattle, kidnapping for ransom and mobile money transfers, and none had reached a conviction.",
+              "new": "GIABA found six terrorist-financing cases open in Côte d'Ivoire in 2022, mostly over attacks on the country. Nine had been prosecuted in all, and three of those were dismissed. The acts charged included fundraising, selling stolen cattle, kidnapping for ransom and mobile money transfers, and none had reached a conviction. Some of the gendarmerie's inquiries concerned the kidnapping for ransom of children or of a road-grading company's employees in the north, and found links to a group that answers to JNIM's Katiba Macina."
+            }
+          }
+        },
+        {
+          "id": "R344",
+          "source": "lefaso21",
+          "fields": {
+            "statement": {
+              "old": "In September 2021 Burkina Faso's prosecutor announced 72 arrests in a fuel-smuggling network supplied through the Koualou depot and said such smuggling is a source of terrorist financing. The charges were smuggling, money laundering and corruption, and no group is named.",
+              "new": "In September 2021 Burkina Faso's prosecutor announced 72 arrests in a fuel-smuggling network supplied through the Koualou depot and said such smuggling is a source of terrorist financing. The charges were smuggling, money laundering and corruption, and no group is named. Wakat Séra, citing Radio Oméga, reported in April 2022 that the first people tried were convicted on 21 December 2021, with 10 to 15 months in prison and fines of more than 9 billion CFA francs. A second group of 14 customs officers, gendarmes and police had since been charged with corruption and possibly illicit enrichment."
+            },
+            "period": {
+              "old": "Sep 2021",
+              "new": "Sep 2021 to Apr 2022"
+            },
+            "evidence_year": {
+              "old": 2021,
+              "new": 2022
+            },
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R345",
+          "source": "malijo26a",
+          "fields": {
+            "statement": {
+              "old": "Mali has kept JNIM's leader and the head of its Katiba Macina, with four other men, on its national asset-freeze list since 8 March 2024, most recently renewing the freeze on their property for six months from 7 March 2026. The published orders give no grounds and identify no assets.",
+              "new": "Mali has kept JNIM's leader and the head of its Katiba Macina, with four other men, on its national asset-freeze list since 8 March 2024, most recently renewing the freeze on their property for six months from 7 March 2026. The published orders give no grounds and identify no assets. The list itself, as Mali's financial intelligence unit published it in October 2025, gives grounds for all six, among them acts of terrorism and terrorist financing."
+            },
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R346",
+          "source": "malijo26b",
+          "fields": {
+            "statement": {
+              "old": "Mali's national list also freezes the property of two men whom the orders describe as 'of the GSIM', that is JNIM, 'and of the Islamic State in the Greater Sahara'. They were listed on 9 May 2024, and the freeze was most recently renewed for six months from 29 April 2026, with no grounds given.",
+              "new": "Mali's national list also freezes the property of JNIM and IS Sahel themselves, and of two men listed with them on 9 May 2024. The freeze was most recently renewed for six months from 29 April 2026, in an order that gives no grounds. The list as Mali's financial intelligence unit published it in October 2025 has four separate entries: the two groups as terrorist organisations responsible for acts in Mali and Burkina Faso, and the two men for criminal association linked to a terrorist organisation, which it does not name."
+            },
+            "case": {
+              "old": false,
+              "new": true
+            },
+            "named": {
+              "old": [
+                {
+                  "place": "Mali",
+                  "word": "Mali"
+                }
+              ],
+              "new": [
+                {
+                  "place": "Burkina Faso",
+                  "word": "Burkina Faso"
+                },
+                {
+                  "place": "Mali",
+                  "word": "Mali"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R347",
+          "source": "bfgel24",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R362",
+          "source": "gitocbet",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R366",
+          "source": "state_jnim24",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R367",
+          "source": "tsy_jy2293",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R369",
+          "source": "eu_2024_954",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R370",
+          "source": "giabane21",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R371",
+          "source": "giabane21",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R379",
+          "source": "tsy_jy0806",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R380",
+          "source": "fmino23",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R385",
+          "source": "tsy_jy1499",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R386",
+          "source": "tsy_jy1499",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R387",
+          "source": "tsy_jy1499",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R388",
+          "source": "tsy_sb0084",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R389",
+          "source": "citizen25",
+          "fields": {
+            "statement": {
+              "old": "In May 2025 a Kenyan court convicted two men of facilitating the 2019 DusitD2 attack in Nairobi. Prosecutors said the court found KSh 836,900 had been sent by M-Pesa from Mandera County to one of the attackers, a member of the group, between October 2018 and January 2019.",
+              "new": "In May 2025 a Kenyan court convicted two men of facilitating the 2019 DusitD2 attack in Nairobi. Prosecutors said the court found KSh 836,900 had been sent by M-Pesa from Mandera County to one of the attackers, a member of the group, between October 2018 and January 2019. The Star, a Kenyan newspaper, gave a lower figure for these transfers, over KSh 558,000, and said the sender had also sent KSh 130,700 to suspects in a foiled car bomb plot at Merti."
+            },
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R392",
+          "source": "sonna_frc25",
+          "fields": {
+            "statement": {
+              "old": "In May 2024 a Mogadishu court jailed two people for 7 and 8 years for financing linked to the group, which an analyst at Somalia's financial intelligence unit calls the country's first terrorist financing convictions.",
+              "new": "In May 2024 a Mogadishu court jailed two people for 7 and 8 years for financing linked to the group, which an analyst at Somalia's financial intelligence unit calls the country's first terrorist financing convictions. The unit's own report for 2021 and 2022 says that nine cases related to terrorist financing, which it had supported with analysis, ended in convictions. It names no group and does not say what the charges were, so the two statements may not conflict."
+            },
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R394",
+          "source": "eastleigh25",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R395",
+          "source": "dawan26",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R396",
+          "source": "poe24",
+          "fields": {
+            "statement": {
+              "old": "The UN Panel noted, citing a press report, that a trial in Mogadishu in September 2024 showed how the group had moved over $12 million through the banking sector.",
+              "new": "The UN Panel noted, citing a press report, that a trial in Mogadishu in September 2024 showed how the group had moved over $12 million through the banking sector. Garowe Online, quoting state media, reported on 23 September 2024 that a Mogadishu court had jailed a man for 13 years and fined him $20,000 for laundering $12.6 million for the group over four years. Three others got two years each."
+            },
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R397",
+          "source": "hiiraan23",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R401",
+          "source": "tsy_jy1066",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R402",
+          "source": "tsy_jy1066",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R404",
+          "source": "hiiraan21",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R405",
+          "source": "dalsan23",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R406",
+          "source": "ap23",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R409",
+          "source": "un_qdi436",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R410",
+          "source": "monitor25",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R411",
+          "source": "un_qdi439",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R413",
+          "source": "tsy_jy0616",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R415",
+          "source": "eu_2023_845",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R416",
+          "source": "aim24",
+          "fields": {
+            "statement": {
+              "old": "In April 2024 Mozambican prosecutors charged two people caught in March 2023 with food for the Cabo Delgado insurgents and 885,500 meticais, about $14,000. They say the pair also bought SIM cards and airtime for the group's leader, who handed them out so members could make mobile wallet transactions, including to support their families.",
+              "new": "In April 2024 Mozambican prosecutors charged two people caught in March 2023 with food for the Cabo Delgado insurgents and 885,500 meticais, about $14,000. They say the pair also bought SIM cards and airtime for the group's leader, who handed them out so members could make mobile wallet transactions, including to support their families. FATF's 2025 update, which gives the same sum but dates the cash to June 2023, says the defendants were sentenced to 28 to 30 years in prison and the money was confiscated."
+            },
+            "period": {
+              "old": "to Mar 2023",
+              "new": "Mar 2023 to Sep 2024"
+            },
+            "evidence_year": {
+              "old": 2023,
+              "new": 2024
+            },
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R417",
+          "source": "doj_attaqi25",
+          "fields": {
+            "named": {
+              "old": [
+                {
+                  "place": "Canada",
+                  "word": "Canada"
+                }
+              ],
+              "new": [
+                {
+                  "place": "Canada",
+                  "word": "Canada"
+                },
+                {
+                  "place": "United States",
+                  "word": "New York"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R418",
+          "source": "rbrot22",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            },
+            "named": {
+              "old": [],
+              "new": [
+                {
+                  "place": "Netherlands",
+                  "word": "Rotterdam"
+                },
+                {
+                  "place": "Syria",
+                  "word": "al-Hol"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R419",
+          "source": "olgd25feb",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            },
+            "named": {
+              "old": [
+                {
+                  "place": "Syria",
+                  "word": "Syria"
+                }
+              ],
+              "new": [
+                {
+                  "place": "Germany",
+                  "word": "German"
+                },
+                {
+                  "place": "Syria",
+                  "word": "Syria"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R420",
+          "source": "olgd25mar",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            },
+            "named": {
+              "old": [],
+              "new": [
+                {
+                  "place": "Germany",
+                  "word": "German"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R421",
+          "source": "olgd26aug",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            },
+            "named": {
+              "old": [
+                {
+                  "place": "Austria",
+                  "word": "Austria"
+                }
+              ],
+              "new": [
+                {
+                  "place": "Austria",
+                  "word": "Austria"
+                },
+                {
+                  "place": "Germany",
+                  "word": "German"
+                },
+                {
+                  "place": "Syria",
+                  "word": "al-Hol"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R422",
+          "source": "europol26",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R423",
+          "source": "olgm25",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            },
+            "named": {
+              "old": [
+                {
+                  "place": "Iraq",
+                  "word": "Iraqi"
+                }
+              ],
+              "new": [
+                {
+                  "place": "Germany",
+                  "word": "Munich"
+                },
+                {
+                  "place": "Iraq",
+                  "word": "Iraqi"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R425",
+          "source": "ice20",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R426",
+          "source": "tsy_jy1181",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R427",
+          "source": "tsy_jy1181",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R428",
+          "source": "tsy_sm1057",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R430",
+          "source": "un_qdi411",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R431",
+          "source": "tsy_jy0806",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R432",
+          "source": "ofacisil22",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R433",
+          "source": "tsy_jy2056",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R436",
+          "source": "tsy_jy1659",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R438",
+          "source": "ghr24",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            },
+            "named": {
+              "old": [],
+              "new": [
+                {
+                  "place": "United Kingdom",
+                  "word": "England"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R440",
+          "source": "tsy_jy0806",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R441",
+          "source": "tsy_sm1057",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R442",
+          "source": "benar20",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R444",
+          "source": "tsy_sm0373",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R445",
+          "source": "pna25",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R446",
+          "source": "tsy_jy1659",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R449",
+          "source": "doj_younis11",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R450",
+          "source": "doj_younis11",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R451",
+          "source": "tsy_tg1739",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R456",
+          "source": "tsy_jl2249",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R460",
+          "source": "doj_awlaki18",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            },
+            "named": {
+              "old": [
+                {
+                  "place": "United States",
+                  "word": "United States"
+                }
+              ],
+              "new": [
+                {
+                  "place": "United States",
+                  "word": "United States"
+                },
+                {
+                  "place": "Yemen",
+                  "word": "Sana'a"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R461",
+          "source": "doj_babafemi15",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R462",
+          "source": "doj_pham25",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            },
+            "named": {
+              "old": [],
+              "new": [
+                {
+                  "place": "United Kingdom",
+                  "word": "UK"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R463",
+          "source": "un_qdi292",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R464",
+          "source": "giabane21",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R465",
+          "source": "tjparis26",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            },
+            "named": {
+              "old": [
+                {
+                  "place": "Syria",
+                  "word": "Syrian"
+                }
+              ],
+              "new": [
+                {
+                  "place": "France",
+                  "word": "Paris"
+                },
+                {
+                  "place": "Syria",
+                  "word": "Syrian"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R466",
+          "source": "un_qde147",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R475",
+          "source": "malijo26c",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R476",
+          "source": "fidh26",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R479",
+          "source": "nfiu22",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R487",
+          "source": "gba25jan",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R499",
+          "source": "fatfwca16",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R504",
+          "source": "poe24",
+          "fields": {
+            "statement": {
+              "old": "In late 2022 and early 2023 Somali authorities froze 320 accounts suspected of links to the group, acting on information from law enforcement. The government later told the UN Panel that the accounts held about $320,000 in all.",
+              "new": "In late 2022 and early 2023 Somali authorities froze 320 accounts suspected of links to the group, acting on information from law enforcement. The government later told the UN Panel that the accounts held about $320,000 in all. The Panel's 2023 report had noted a claim by Somalia's Ministry of Information, in March 2023, that the first financial measures had cut the group's income by half."
+            }
+          }
+        },
+        {
+          "id": "R505",
+          "source": "tsy_jl2249",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R512",
+          "source": "poe26",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R520",
+          "source": "gwufatal23",
+          "fields": {
+            "statement": {
+              "old": "A George Washington University study says its authors confirmed from transfer records at least $370,000 of the $400,000 or more that Somali authorities say IS cells in Somalia sent to South Africa through one trading company's hawala network in 2019 and 2020, the case behind a 2021 military court judgment. They traced at least $211,000 onward through Nairobi to recipients in Uganda, Kenya, Tanzania, Mozambique and the UAE between September 2019 and September 2020, and say some of the money went on to the ADF in Congo.",
+              "new": "A George Washington University study says its authors confirmed from transfer records at least $370,000 of the $400,000 or more that Somali authorities say IS cells in Somalia sent to South Africa through one trading company's hawala network in 2019 and 2020, the case behind a 2021 military court judgment. They traced at least $211,000 onward through Nairobi to recipients in Uganda, Kenya, Tanzania, Mozambique and the UAE between September 2019 and September 2020, and say some of the money went on to the ADF in Congo. Among the onward transfers they single out nearly $40,000 sent to Dubai in July and August 2020."
+            },
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R523",
+          "source": "gwufatal23",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R534",
+          "source": "menafatfiq24",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R535",
+          "source": "fatftr19",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R536",
+          "source": "fatftr19",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R537",
+          "source": "fatf",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R538",
+          "source": "fatftr26",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R539",
+          "source": "doj_edny20",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            },
+            "named": {
+              "old": [
+                {
+                  "place": "China",
+                  "word": "China"
+                },
+                {
+                  "place": "Pakistan",
+                  "word": "Pakistan"
+                },
+                {
+                  "place": "Türkiye",
+                  "word": "Türkiye"
+                }
+              ],
+              "new": [
+                {
+                  "place": "China",
+                  "word": "China"
+                },
+                {
+                  "place": "Pakistan",
+                  "word": "Pakistan"
+                },
+                {
+                  "place": "Türkiye",
+                  "word": "Türkiye"
+                },
+                {
+                  "place": "United States",
+                  "word": "New York"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R540",
+          "source": "fatfcf23",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            },
+            "named": {
+              "old": [
+                {
+                  "place": "France",
+                  "word": "France"
+                },
+                {
+                  "place": "Syria",
+                  "word": "Syria"
+                }
+              ],
+              "new": [
+                {
+                  "place": "France",
+                  "word": "French"
+                },
+                {
+                  "place": "Syria",
+                  "word": "Syria"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R541",
+          "source": "fatf",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R543",
+          "source": "tjparis26",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            },
+            "named": {
+              "old": [
+                {
+                  "place": "Syria",
+                  "word": "Syrian"
+                }
+              ],
+              "new": [
+                {
+                  "place": "France",
+                  "word": "Paris"
+                },
+                {
+                  "place": "Syria",
+                  "word": "Syrian"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R544",
+          "source": "mt34",
+          "fields": {
+            "named": {
+              "old": [],
+              "new": [
+                {
+                  "place": "Russia",
+                  "word": "Moscow"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R545",
+          "source": "isisfs",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            },
+            "named": {
+              "old": [],
+              "new": [
+                {
+                  "place": "Russia",
+                  "word": "Moscow"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R551",
+          "source": "fatfidn23",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R552",
+          "source": "un_qdi295ns",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R553",
+          "source": "un_qde147ns",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R554",
+          "source": "ppatk21",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R557",
+          "source": "gitocjnim",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R569",
+          "source": "wea11",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R578",
+          "source": "fatfwca16",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R580",
+          "source": "mt38",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R581",
+          "source": "crt13",
+          "fields": {
+            "named": {
+              "old": [
+                {
+                  "place": "Cameroon",
+                  "word": "Cameroon"
+                }
+              ],
+              "new": [
+                {
+                  "place": "Cameroon",
+                  "word": "Cameroon"
+                },
+                {
+                  "place": "France",
+                  "word": "French"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R592",
+          "source": "fatf",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R599",
+          "source": "crt23",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R605",
+          "source": "giabaci23",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R607",
+          "source": "mt32",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R608",
+          "source": "tsy_sb0194",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R612",
+          "source": "state_isisdrc21",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R615",
+          "source": "mt35",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R616",
+          "source": "sentry",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R617",
+          "source": "crt23",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R628",
+          "source": "mt32",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R630",
+          "source": "ntfra26",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R631",
+          "source": "tsy_jy1084",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R635",
+          "source": "fatf",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R636",
+          "source": "ofacra260622",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            },
+            "named": {
+              "old": [
+                {
+                  "place": "France",
+                  "word": "France"
+                },
+                {
+                  "place": "Syria",
+                  "word": "Syria"
+                }
+              ],
+              "new": [
+                {
+                  "place": "France",
+                  "word": "French"
+                },
+                {
+                  "place": "Syria",
+                  "word": "Syria"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R637",
+          "source": "rbrot22nws",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            },
+            "named": {
+              "old": [
+                {
+                  "place": "Syria",
+                  "word": "Syria"
+                }
+              ],
+              "new": [
+                {
+                  "place": "Netherlands",
+                  "word": "Rotterdam"
+                },
+                {
+                  "place": "Syria",
+                  "word": "Syria"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R638",
+          "source": "menafatfiq24",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R646",
+          "source": "un_qdi411ns",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R652",
+          "source": "un_qdi219ns",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R655",
+          "source": "ppatk21",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R656",
+          "source": "ppatk23",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R657",
+          "source": "fatfidn23",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R659",
+          "source": "fatfwca16",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R660",
+          "source": "ctckachalla26",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R661",
+          "source": "eagkz23",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R662",
+          "source": "olgd24apr",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            },
+            "named": {
+              "old": [
+                {
+                  "place": "Germany",
+                  "word": "Germany"
+                },
+                {
+                  "place": "Syria",
+                  "word": "Syria"
+                },
+                {
+                  "place": "Türkiye",
+                  "word": "Türkiye"
+                }
+              ],
+              "new": [
+                {
+                  "place": "Germany",
+                  "word": "Düsseldorf"
+                },
+                {
+                  "place": "Syria",
+                  "word": "al-Hol"
+                },
+                {
+                  "place": "Türkiye",
+                  "word": "Türkiye"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R663",
+          "source": "tsy_sm657",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R664",
+          "source": "rusihybrid26",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            },
+            "named": {
+              "old": [
+                {
+                  "place": "Russia",
+                  "word": "Russian"
+                },
+                {
+                  "place": "Tajikistan",
+                  "word": "Tajik"
+                }
+              ],
+              "new": [
+                {
+                  "place": "Russia",
+                  "word": "Moscow"
+                },
+                {
+                  "place": "Tajikistan",
+                  "word": "Tajik"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R665",
+          "source": "ctedftf24",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R666",
+          "source": "apg23",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R667",
+          "source": "apg23",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "R668",
+          "source": "phsc_gr252578",
+          "fields": {
+            "case": {
+              "old": false,
+              "new": true
+            }
+          }
+        }
+      ],
+      "withdrawn": []
+    },
+    "sources": {
+      "added": [
+        "afp22de",
+        "afp23men",
+        "afpcam26",
+        "afrxxi23",
+        "aim230502",
+        "aim240219",
+        "aim250825",
+        "aim251208",
+        "alain20",
+        "alwihda25",
+        "amnadf26",
+        "amnesty21",
+        "apa_bf25",
+        "apa_ml25",
+        "apa_tilla25",
+        "bicc25",
+        "carta240215",
+        "carta250303",
+        "carta250324",
+        "carta250428",
+        "carta260729",
+        "cedoca24dec",
+        "cedocaner24",
+        "centifcift25",
+        "chn_ansaru26",
+        "chn_kebbi24",
+        "civic23",
+        "clingch4",
+        "ctczenn14",
+        "dalsan26",
+        "doj_edva22",
+        "doj_miami14",
+        "doj_minn13",
+        "doj_pilot25",
+        "doj_rochester13",
+        "doj_satx15",
+        "doj_sdca14",
+        "doj_sdny13",
+        "ebuteli26",
+        "egmont135",
+        "foglio26",
+        "frcke23",
+        "frcso22",
+        "gabaccm22",
+        "gaz_kebbi25",
+        "gaz_sok26",
+        "giabacft20",
+        "giabang21",
+        "gifim25",
+        "gitocjnimbf22",
+        "gitocmoz22",
+        "goe23",
+        "goe23mid",
+        "goe24",
+        "hiiraan12",
+        "hiiraan24",
+        "hrw22ml",
+        "hrw23ml",
+        "hrw25ne",
+        "hrw26ne",
+        "hrw_bf24",
+        "icc_ml19",
+        "icc_timb24",
+        "icc_timbuktu16",
+        "icir_lak25",
+        "ifri22",
+        "ifriadf25",
+        "isisfs23",
+        "isisfs24feb",
+        "issadf26",
+        "isstimber24",
+        "kalangou20",
+        "kas26",
+        "kbc26",
+        "kentmn23",
+        "koaci21",
+        "ldrabuja26",
+        "ldrfeb26",
+        "ldrjul23",
+        "legit_lak24",
+        "mali23mid",
+        "minute_est24",
+        "nfiu25",
+        "nsc_ind1038",
+        "nsc_ind1039",
+        "nsc_ind1040",
+        "okapi250414",
+        "okapi250711",
+        "okapi251007",
+        "okapi260507",
+        "okapi261116",
+        "omshabaab21",
+        "poe23",
+        "prn210323",
+        "prn210704",
+        "pt_lak25",
+        "ptabuja26",
+        "ptzenn17",
+        "rfi_gn26",
+        "rfipapiri26",
+        "rni230918",
+        "rni250321",
+        "rni251112",
+        "rnicattle24",
+        "rnifarm24",
+        "rnifive24",
+        "rniwomen23",
+        "rniwood25",
+        "rvi23",
+        "sahelien21",
+        "shabelle25",
+        "snrt26",
+        "sonna_fin26",
+        "sunng260730",
+        "tamani23int",
+        "thisday386",
+        "tnljun26",
+        "trmccr26",
+        "ugva25",
+        "vang_lak26",
+        "volcans260426"
+      ],
+      "changed": [],
+      "removed": []
+    },
+    "group_methods": {
+      "added": [
+        "adf:biz",
+        "adf:loot",
+        "ism:ch_bank",
+        "ism:loot",
+        "ism:trade",
+        "issahel:ch_bank",
+        "issahel:loot",
+        "issahel:net",
+        "issom:ch_bank",
+        "issom:ch_momo",
+        "jas:ch_bank",
+        "jas:ch_cash",
+        "jas:loot",
+        "jnim:ch_bank",
+        "jnim:gift",
+        "jnim:loot",
+        "lakurawa:gift",
+        "lakurawa:loot",
+        "shabaab:ch_crypto"
+      ],
+      "changed": [
+        {
+          "id": "issahel:toll",
+          "fields": {
+            "newest_evidence_year": {
+              "old": 2024,
+              "new": 2026
+            }
+          }
+        },
+        {
+          "id": "issahel:trade",
+          "fields": {
+            "evidence": {
+              "old": "screen",
+              "new": "solid"
+            }
+          }
+        },
+        {
+          "id": "iswap:tax",
+          "fields": {
+            "newest_evidence_year": {
+              "old": 2025,
+              "new": 2026
+            }
+          }
+        },
+        {
+          "id": "iswap:ch_crypto",
+          "fields": {
+            "basis": {
+              "old": "UN: appeals name digital currency.",
+              "new": "UN: appeals name digital currency. US Treasury, 2024: the ISIS network, ISWAP included, made payments in Tether."
+            }
+          }
+        },
+        {
+          "id": "jas:trade",
+          "fields": {
+            "newest_evidence_year": {
+              "old": 2025,
+              "new": 2026
+            }
+          }
+        },
+        {
+          "id": "jas:tax",
+          "fields": {
+            "evidence": {
+              "old": "screen",
+              "new": "solid"
+            }
+          }
+        },
+        {
+          "id": "shabaab:gift",
+          "fields": {
+            "basis": {
+              "old": "South Africa's risk assessment of non-profits, by its financial intelligence centre, revenue service and social development department: one suspected case, with no arrest or prosecution, in which part of a charity's donations went by hawala to Somalia and Kenya. US Treasury, 2013: a Qatar-based financier it listed had provided about $250,000 to two of the group's figures as of mid-2012.",
+              "new": "US court cases from 2013 to 2022: supporters in the United States and the Netherlands collected donations, at times on the pretence of charity. South Africa: one suspected case, with no arrest, of a charity's money sent by hawala. US Treasury, 2013: a Qatar-based financier it listed had provided about $250,000 to two of the group's figures."
+            }
+          }
+        },
+        {
+          "id": "adf:ch_momo",
+          "fields": {
+            "newest_evidence_year": {
+              "old": 2025,
+              "new": 2026
+            }
+          }
+        },
+        {
+          "id": "issom:trade",
+          "fields": {
+            "newest_evidence_year": {
+              "old": 2022,
+              "new": 2023
+            },
+            "basis": {
+              "old": "US Treasury, 2022: its arms came in part through AQAP-linked dealers in Yemen, and one IS Somalia arms importer sent an AQAP facilitator nearly $300,000. These are purchases and transfers; no income is recorded.",
+              "new": "US Treasury, 2022: its arms came in part through AQAP-linked dealers in Yemen, and one IS Somalia arms importer sent an AQAP facilitator nearly $300,000. US Treasury, 2023: members also raise money from illegal fishing and black-market smuggling, with no sums given."
+            }
+          }
+        },
+        {
+          "id": "iswap:kfr",
+          "fields": {
+            "newest_evidence_year": {
+              "old": 2024,
+              "new": 2026
+            }
+          }
+        },
+        {
+          "id": "shabaab:kfr",
+          "fields": {
+            "basis": {
+              "old": "FATF: kidnaps for ransom; its example is the abduction of Cuban doctors held for payment from the Kenyan government. It gives no date and no sum.",
+              "new": "FATF: kidnaps for ransom. Kenya's 2023 risk assessment: a demand of KES 150 million for two Cuban doctors taken in Mandera in 2019, with no word on payment."
+            }
+          }
+        }
+      ],
+      "removed": []
+    },
+    "places": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    },
+    "movements": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    },
+    "gaps": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    },
+    "other": [
+      "methods",
+      "place_names"
+    ]
+  },
+  {
     "version": "2026-12-23",
     "previous": "2026-12-22",
     "date": "2026-12-23",

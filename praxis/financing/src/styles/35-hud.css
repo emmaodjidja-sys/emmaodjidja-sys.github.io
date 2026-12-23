@@ -33,6 +33,8 @@
 .chips .row{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;align-items:center}
 .chips .lab{font-size:12.5px;color:var(--paper-soft);margin-right:3px}
 .chip{background:color-mix(in srgb,var(--ink-4) 82%,transparent);border:1px solid var(--rule);border-radius:99px;padding:4px 10px;font-size:12.5px;font-weight:500;color:var(--paper);white-space:nowrap}
+/* eleven ways of raising money: at 1440 pixels they hold one line only when set a little tighter */
+@media (min-width:1101px) and (max-width:1590px){.chips .row{gap:4px}.chips .chip{padding:4px 7px}}
 .chip:hover{border-color:var(--paper)}
 .chip[aria-pressed="true"]{background:var(--paper);color:var(--ink-4);border-color:var(--paper)}
 .ctl{position:absolute;right:428px;top:60px;display:grid;gap:6px;justify-items:end}

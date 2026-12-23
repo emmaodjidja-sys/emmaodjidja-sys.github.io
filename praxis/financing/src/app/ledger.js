@@ -3,7 +3,7 @@ import { $, esc, fmtDate, safeUrl, toast, copyText, download, safeLocalStorage, 
 import { MECH_LABEL, STEP_LABEL, GRADE_LABEL, FLAG } from './strings.js';
 import { S, X, D, G, EDITION_TEXT, srcOf, allRecs, methodName } from './state.js';
 import { createStore, cleanRec } from './store.js';
-import { isMech, OTHER_METHODS } from './model.js';
+import { isMech, OTHER_METHODS, KINDS } from './model.js';
 import { toCSV } from './csv.js';
 import { formatHash } from './router.js';
 import { hrefFor } from './links.js';
@@ -20,18 +20,18 @@ export function renderLedger() {
   $('#ledgerBody').innerHTML = rows.map(r => {
     const s = srcOf(r), u = safeUrl(s.url), g = s.grade || 'C', go = esc(rowHref(r));
     const mech = esc(isMech(r.st) ? MECH_LABEL[r.st] : '') + (isMech(r.also) ? `<small style="display:block">also ${esc(MECH_LABEL[r.also].toLowerCase())}</small>` : '');
-    return `<tr data-row="${esc(r.id)}"${S.markRow === r.id ? ' aria-current="true"' : ''}><td class="id">${esc(r.id)}${yoursTag(r)}</td><td><a class="go" href="${go}">${esc(r.g.map(x => X.hasGroup(x) ? G[x].n : x).join(', '))}</a></td><td><a class="go" href="${go}" tabindex="-1">${esc(methodName(r.m))}</a></td><td>${mech}</td>` +
+    return `<tr data-row="${esc(r.id)}"${S.markRow === r.id ? ' aria-current="true"' : ''}><td class="id">${esc(r.id)}${yoursTag(r)}${r.case === true ? '<small class="casetag">Single case</small>' : ''}</td><td><a class="go" href="${go}">${esc(r.g.map(x => X.hasGroup(x) ? G[x].n : x).join(', '))}</a></td><td><a class="go" href="${go}" tabindex="-1">${esc(methodName(r.m))}</a></td><td>${mech}</td>` +
       `<td class="st">${r.fig ? `<span class="fig">${esc(r.fig)}</span>` : ''}${esc(r.t)}${FLAG[r.flag] ? ` <b>${FLAG[r.flag]}</b>` : ''}${r.yours ? (S.askDel === r.id ? ` <span class="msg">Remove this record?</span> <button type="button" class="linkish" data-delyes="${esc(r.id)}">Yes, remove</button> <button type="button" class="linkish" data-delno="1">Keep</button>` : ` <button type="button" class="linkish" data-del="${esc(r.id)}">Remove</button>`) : ''}</td>` +
       `<td>${esc(r.per || String(r.y || ''))}</td><td class="so">${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(s.org)}</a>` : esc(s.org)}${s.title ? ', ' + esc(s.title) : ''}${s.date ? ', ' + esc(fmtDate(s.date)) : ''}</td><td><span class="gr ${esc(g)}" title="${esc(GRADE_LABEL[g] || '')}">${esc(g)}</span></td></tr>`;
   }).join('') || `<tr><td colspan="8">No record matches. Clear the search or change a filter.</td></tr>`;
   markRegister();
 }
 // the filters above the table, set from the state
-const FIELDS = { q: '#lq', g: '#lg', m: '#lm', gr: '#lgr', mech: '#lmech', src: '#lsrc' };
+const FIELDS = { q: '#lq', g: '#lg', m: '#lm', gr: '#lgr', mech: '#lmech', kind: '#lkind', src: '#lsrc' };
 export function syncFilters() { for (const k of Object.keys(FIELDS)) $(FIELDS[k]).value = S.lf[k] || ''; }
 // replaces every filter with f, so the rows shown are exactly the ones asked for
 export function showLedger(f = {}) {
-  S.lf = { q: '', g: '', m: '', gr: '', mech: '', src: '', ...f }; S.markRow = null; S.markSrc = null;
+  S.lf = { q: '', g: '', m: '', gr: '', mech: '', kind: '', src: '', ...f }; S.markRow = null; S.markSrc = null;
   syncFilters(); renderLedger();
 }
 
@@ -57,6 +57,7 @@ export function fillSelects() {
   $('#lg').innerHTML = `<option value="">All groups</option>` + D.groups.map(g => `<option value="${g.id}">${esc(g.n)}</option>`).join('');
   $('#lm').innerHTML = `<option value="">All methods</option>` + D.methods.map(m => `<option value="${m.id}">${esc(m.n)}</option>`).join('') + OTHER_METHODS.map(([id, n]) => `<option value="${id}">${esc(n)}</option>`).join('');
   $('#lmech').innerHTML = `<option value="">All mechanisms</option>` + MECH_OPTS.map(k => `<option value="${k}">${esc(MECH_LABEL[k])}</option>`).join('');
+  $('#lkind').innerHTML = `<option value="">Cases and patterns</option>` + KINDS.map(([id, n]) => `<option value="${id}">${esc(n)}</option>`).join('');
   $('#lsrc').innerHTML = `<option value="">All sources</option>` + X.sourcesRegister().filter(s => s.records > 0).map(s => `<option value="${esc(s.id)}">${esc(short(s.org + ', ' + s.title))}</option>`).join('');
 }
 export function addFormHTML(pre = {}) {
@@ -66,6 +67,7 @@ export function addFormHTML(pre = {}) {
     `<label>Method<select id="f-m">${D.methods.map(m => opt(m.id, m.n, pre.m || S.sel.m)).join('')}${OTHER_METHODS.map(([id, n]) => opt(id, n, pre.m)).join('')}</select></label>` +
     `<label>Mechanism<select id="f-st">${MECH_OPTS.map(x => opt(x, MECH_LABEL[x], st)).join('')}</select></label>` +
     `<label id="f-step-l"${st === 'raise' ? '' : ' style="display:none"'}>Step<select id="f-step">${['take', 'convert'].map(x => opt(x, STEP_LABEL[x], pre.step || 'take')).join('')}</select></label>` +
+    `<label>Kind<select id="f-kind">${opt('pattern', 'A pattern or a total', pre.kind || 'pattern')}${opt('case', 'One case or incident', pre.kind)}</select></label>` +
     `<label class="wide">Statement, in your own words<textarea id="f-t" maxlength="600">${esc(pre.t || '')}</textarea></label>` +
     `<label>Figure, if any<input id="f-fig" value="${esc(pre.fig || '')}" maxlength="30"></label><label>Period covered<input id="f-per" value="${esc(pre.per || '')}" placeholder="Jan to Jun 2027"></label><label>Last year covered<input id="f-y" inputmode="numeric" value="${esc(pre.y || new Date().getFullYear())}"></label>` +
     `<label>Source organisation<input id="add-org" value="${esc(pre.org || '')}"></label><label>Title<input id="add-title" value="${esc(pre.title || '')}"></label><label>Published<input id="add-date" value="${esc(pre.date || '')}" placeholder="2027-02 or 2027-02-14"></label>` +
@@ -123,7 +125,7 @@ const follow = tr => { const a = tr.querySelector('a.go'); if (a) location.assig
 function addRecord() {
   const src = readSource(), msg = $('#addMsg'), t = $('#f-t').value.trim(), err = !t ? 'Write the statement.' : checkSource(src);
   if (err) { msg.textContent = err; return; }
-  const body = cleanRec({ g: [$('#f-g').value], m: $('#f-m').value, st: $('#f-st').value, step: $('#f-step').value, t, fig: $('#f-fig').value, per: $('#f-per').value, y: +$('#f-y').value || new Date().getFullYear(), ...src }, X);
+  const body = cleanRec({ g: [$('#f-g').value], m: $('#f-m').value, st: $('#f-st').value, step: $('#f-step').value, case: $('#f-kind').value === 'case', t, fig: $('#f-fig').value, per: $('#f-per').value, y: +$('#f-y').value || new Date().getFullYear(), ...src }, X);
   if (!body) { msg.textContent = 'Pick a group and a method, and write the statement.'; return; }
   msg.textContent = saveYours(body); $('#f-t').value = ''; $('#f-fig').value = '';
 }
@@ -165,7 +167,7 @@ export const ledgerPart = {
     document.addEventListener('submit', e => { if (e.target.id !== 'addForm') return; e.preventDefault(); addRecord(); });
     document.addEventListener('change', e => { if (e.target.id === 'f-st') showStep(); });
   },
-  // a record is marked and brought into view, a source filters the ledger or marks its register row, a filter sets the six controls
+  // a record is marked and brought into view, a source filters the ledger or marks its register row, a filter sets the seven controls
   apply(r, how) {
     if (r.type === 'none') { if (how.fromPop && !location.hash) showLedger(); return; }
     if (r.type === 'filter') { showLedger(r.f); return jump($('#records')); }

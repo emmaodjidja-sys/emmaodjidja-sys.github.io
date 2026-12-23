@@ -1,5 +1,5 @@
 /* ---------- the matrix on Sources: groups by methods, its legend, and the selection it opens ---------- */
-import { $, $$, esc, jump, narrow, revealOnce } from './util.js';
+import { $, $$, esc, jump, narrow, revealOnce, word } from './util.js';
 import { R_LABEL, MODE_LABEL } from './strings.js';
 import { S, D, SRC, CH, allRecs, cellInfo, cellName } from './state.js';
 import { dot, coinSVG } from './marks.js';
@@ -24,7 +24,7 @@ export function renderMatrix() {
   const pane = $('#matrixPane');
   const groups = D.groups.filter(g => S.region === 'all' || g.reg === S.region);
   if (S.view === 'coins') {
-    pane.innerHTML = `<div class="coinkey">${coinSVG(null, 170, true)}<p>Each coin is one group. The outer ring holds the ten ways of raising money, in the order shown. The five squares inside are the ways of moving it: cash, hawala, mobile money, crypto and banks, clockwise from the top.</p></div>` +
+    pane.innerHTML = `<div class="coinkey">${coinSVG(null, 170, true)}<p>Each coin is one group. The outer ring holds the ${word(SRC.length)} ways of raising money, in the order shown. The five squares inside are the ways of moving it: cash, hawala, mobile money, crypto and banks, clockwise from the top.</p></div>` +
       `<div class="coins">` + groups.map(g => {
         const n = allRecs().filter(r => r.g.includes(g.id)).length, cur = S.sel.g === g.id;
         return `<button type="button" class="coin" data-group="${g.id}"${cur ? ' aria-current="true"' : ''}>${coinSVG(g, 112)}<span class="cn">${esc(g.n)}</span><span class="cs num">${n} records</span></button>`;

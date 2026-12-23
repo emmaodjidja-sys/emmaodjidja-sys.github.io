@@ -13,6 +13,7 @@ export function cleanRec(d, model) {
   const st = isMech(d.st) ? d.st : 'raise';
   const out = { g, m, st, t, fig: String(d.fig || '').trim().slice(0, 30), per: String(d.per || '').trim().slice(0, 40), y: y > 1900 && y < 2100 ? y : 0,
     org: String(d.org || '').trim().slice(0, 80), title: String(d.title || '').trim().slice(0, 160), date: typeof d.date === 'string' && DATE_RE.test(d.date) ? d.date : '', url: safeUrl(String(d.url || '').trim()), grade: ['A', 'B', 'C'].includes(d.grade) ? d.grade : 'C' };
+  if (d.case === true) out.case = true;
   if (st === 'raise') out.step = isStep(d.step) ? d.step : 'take';
   return out;
 }
@@ -35,6 +36,7 @@ export function createStore(storage, model) {
   const norm = d => {
     const c = cleanRec(d, model); if (!c || !d._id) return null;
     const r = { id: idOf(d._id), yours: true, g: c.g, m: c.m, st: c.st, t: c.t, fig: c.fig, per: c.per, y: c.y, src: { org: c.org || 'Unnamed source', title: c.title, date: c.date, url: c.url, grade: c.grade } };
+    if (c.case) r.case = true;
     if (c.step) r.step = c.step;
     return r;
   };

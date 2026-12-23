@@ -73,7 +73,8 @@ test('the live statements', () => {
   // since 2026-12-22 R308 also places a listed supermarket in Shabwah and Hadramawt, which name Yemen; 'IS Yemen' alone still names no place
   assert.deepEqual(named(rec('R308').t), ['Yemen', 'Gulf states']);
   assert.equal(named(rec('R317').t).includes('Saudi Arabia'), false);
-  assert.deepEqual(named(rec('R346').t), ['Mali']);
+  // since the fourth evidence batch R346 says where the listed groups are held responsible for acts
+  assert.deepEqual(named(rec('R346').t), ['Burkina Faso', 'Mali']);
 });
 test('the three border places', () => {
   assert.deepEqual(hubPlace(hub('lakechad')), { countries: [], region: 'Lake Chad Basin', border: false });
@@ -140,4 +141,12 @@ test('the Timbuktu Institute names no place, and Senegal is placed', () => {
   assert.deepEqual(namedIn(rec('R468').t, N).map(x => [x.place, x.word]), [['China', 'Chinese'], ['Mali', 'Kayes']]);
   assert.deepEqual(named(rec('R472').t), ['Senegal']);
   assert.deepEqual(named('Senegalese traders'), ['Senegal']);
+});
+test('nationality words, currencies and publishers of the fourth evidence batch', () => {
+  for (const [w, p] of Object.entries({ Danish: 'Denmark', Dutch: 'Netherlands', German: 'Germany', Uzbek: 'Uzbekistan', Kuwaiti: 'Kuwait', Lebanese: 'Lebanon', Swiss: 'Switzerland', Moroccan: 'Morocco' })) assert.deepEqual(named('a ' + w + ' court'), [p], w);
+  for (const t of ['50,000 Jordanian dinars', '17,000 Singapore dollars', 'The Irish Times reported', "the Sana'a Center says", 'a George Washington University study', 'piracy in the Gulf of Guinea', 'Swiss Radio and Television']) assert.deepEqual(named(t).filter(p => p in COUNTRIES), [], t);
+  assert.deepEqual(named('Bosnia and Herzegovina'), ['Bosnia and Herzegovina']);
+});
+test('Hong Kong, Kosovo and Taiwan are places of their own on the region list', () => {
+  for (const p of ['Hong Kong', 'Kosovo', 'Taiwan']) { assert.deepEqual(named('a man in ' + p), [p]); assert.equal(N.find(e => e.place === p).kind, 'region'); }
 });

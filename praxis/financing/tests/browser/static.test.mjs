@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { open, text, ready, shutdown } from './helpers.mjs';
 import { createModel } from '../../src/app/model.js';
+import { RECORDS } from '../counts.mjs';
 
 const X = createModel(JSON.parse(fs.readFileSync(new URL('../../data.json', import.meta.url), 'utf8')));
 const { G, M } = X;
@@ -23,7 +24,7 @@ after(shutdown);
 test('the ledger opens with the edition', async () => {
   const A = await open({ page: 'ledger' });
   try {
-    assert.match(await text(A.page, '#ledgerCount'), /^668 records\./);
+    assert.match(await text(A.page, '#ledgerCount'), new RegExp(`^${RECORDS} records\\.`));
     assert.equal(await text(A.page, '#csvBtn'), 'Download CSV');
     assert.equal(await A.page.$('#readBtn'), null);
     // a search fits in the address: eighty characters at most
@@ -47,11 +48,11 @@ test('a record added in this browser is checked, saved, shown on every page, kep
     await p.fill('#add-org', 'Test Org'); await p.fill('#add-title', 'A title'); await p.fill('#add-date', '2027-03');
     await p.fill('#add-url', 'http://bad.example'); await p.click('#addForm button[type=submit]');
     assert.equal(await text(p, '#addMsg'), 'The link must start with https://');
-    assert.match(await text(p, '#ledgerCount'), /^668 records/);
+    assert.match(await text(p, '#ledgerCount'), new RegExp(`^${RECORDS} records`));
     await p.fill('#add-url', 'https://good.example/doc'); await p.selectOption('#f-g', 'ttp'); await p.selectOption('#f-m', 'toll');
     await p.click('#addForm button[type=submit]');
     assert.equal(await text(p, '#addMsg'), 'Saved in this browser only.');
-    assert.match(await text(p, '#ledgerCount'), /^(669 of 669|669 records)/);
+    assert.match(await text(p, '#ledgerCount'), new RegExp(`^(${RECORDS + 1} of ${RECORDS + 1}|${RECORDS + 1} records)`));
     const row = p.locator('#ledgerBody tr', { hasText: 'Local test statement' });
     assert.equal(await row.count(), 1);
     assert.equal(await row.locator('.teamtag').innerText(), 'yours');
@@ -59,9 +60,9 @@ test('a record added in this browser is checked, saved, shown on every page, kep
     assert.equal(await p.isVisible('#exportBtn'), true);
     // the record is in this browser's storage, so Sources draws its dot
     await onSources(true);
-    assert.match(await text(p, '#ledgerCount'), /^669 records/);
+    assert.match(await text(p, '#ledgerCount'), new RegExp(`^${RECORDS + 1} records`));
     await p.click('#ledgerBody [data-del]'); await p.click('#ledgerBody [data-delyes]');
-    assert.match(await text(p, '#ledgerCount'), /^668 records/);
+    assert.match(await text(p, '#ledgerCount'), new RegExp(`^${RECORDS} records`));
     assert.equal(await p.isVisible('#exportBtn'), false);
     await onSources(false);
     clean(A);
@@ -74,21 +75,21 @@ test('search and filters narrow the ledger, and the address keeps them', async (
     const p = A.page;
     await p.fill('#lq', 'ruby');
     const ruby = await rowIds(p);
-    assert.ok(ruby.length >= 1 && ruby.length < 668, String(ruby.length));
-    assert.match(await text(p, '#ledgerCount'), new RegExp(`^${ruby.length} of 668 records`));
+    assert.ok(ruby.length >= 1 && ruby.length < RECORDS, String(ruby.length));
+    assert.match(await text(p, '#ledgerCount'), new RegExp(`^${ruby.length} of ${RECORDS} records`));
     assert.equal(hashOf(p), '#filter/q=ruby');
     await p.fill('#lq', '');
     assert.equal(hashOf(p), '');
     await p.selectOption('#lg', 'iskp'); await p.selectOption('#lgr', 'A');
     assert.equal(hashOf(p), '#filter/g=iskp&gr=A');
     const iskp = await p.$$eval('#ledgerBody tr[data-row]', rs => rs.map(r => [r.cells[1].innerText, r.cells[7].innerText]));
-    assert.ok(iskp.length >= 1 && iskp.length < 668);
+    assert.ok(iskp.length >= 1 && iskp.length < RECORDS);
     assert.ok(iskp.every(([g, gr]) => g.includes(G.iskp.n) && gr.trim() === 'A'), JSON.stringify(iskp));
     await p.selectOption('#lg', ''); await p.selectOption('#lgr', '');
     await p.selectOption('#lmech', 'store');
     const store = await rowIds(p);
     assert.ok(store.includes('R128'));
-    assert.ok(store.length < 668);
+    assert.ok(store.length < RECORDS);
     await p.selectOption('#lmech', '');
     await p.selectOption('#lsrc', 'mt38');
     assert.deepEqual(await rowIds(p), X.ledgerRows({ src: 'mt38' }).map(r => r.id));
@@ -97,7 +98,7 @@ test('search and filters narrow the ledger, and the address keeps them', async (
     assert.equal(await p.inputValue('#lsrc'), 'mt38');
     assert.deepEqual(await rowIds(p), X.ledgerRows({ src: 'mt38' }).map(r => r.id));
     await p.selectOption('#lsrc', '');
-    assert.match(await text(p, '#ledgerCount'), /^668 records/);
+    assert.match(await text(p, '#ledgerCount'), new RegExp(`^${RECORDS} records`));
     clean(A);
   } finally { await A.close(); }
 });
@@ -108,7 +109,7 @@ test('a method filter the ledger offers beside the methods comes back after a re
     const p = A.page;
     await p.selectOption('#lm', { label: 'Spending' });
     const rows = await rowIds(p);
-    assert.ok(rows.length >= 1 && rows.length < 668, String(rows.length));
+    assert.ok(rows.length >= 1 && rows.length < RECORDS, String(rows.length));
     assert.equal(hashOf(p), '#filter/m=_spend');
     await p.reload(); await ready(p);
     assert.equal(await p.inputValue('#lm'), '_spend');
@@ -144,8 +145,8 @@ test('Download CSV saves a file', async () => {
     const [dl] = await Promise.all([A.page.waitForEvent('download'), A.page.click('#csvBtn')]);
     assert.match(dl.suggestedFilename(), /^terrorism-financing-ledger-.*\.csv$/);
     const body = fs.readFileSync(await dl.path(), 'utf8').split('\r\n');
-    assert.equal(body[0], '"No","Groups","Method","Mechanism","Step","Also","Statement","Figure","Covers","Source","Title","Published","Grade","URL","Flag","Origin"');
-    assert.equal(body.length, 669);
+    assert.equal(body[0], '"No","Groups","Method","Mechanism","Step","Also","Statement","Figure","Covers","Source","Title","Published","Grade","URL","Flag","Origin","Case"');
+    assert.equal(body.length, RECORDS + 1);
     clean(A);
   } finally { await A.close(); }
 });
@@ -174,7 +175,7 @@ test('the edition downloads as fetched, and records import and export', async ()
     await p.waitForFunction(() => /no list/.test((document.querySelector('.toast') || {}).innerText || ''));
     assert.equal(await text(p, '.toast'), 'That file is no list of records.');
     await row.locator('[data-del]').click(); await p.click('#ledgerBody [data-delyes]');
-    assert.match(await text(p, '#ledgerCount'), /^668 records/);
+    assert.match(await text(p, '#ledgerCount'), new RegExp(`^${RECORDS} records`));
     clean(A);
   } finally { await A.close(); }
 });
@@ -383,7 +384,7 @@ test('mechanisms: Open in the ledger lands on the ledger with the rows the squar
     assert.equal(pathOf(p), '/praxis/financing/ledger/');
     assert.equal(hashOf(p), '#filter/g=jnim&mech=obscure');
     assert.deepEqual(await rowIds(p), want);
-    assert.match(await text(p, '#ledgerCount'), new RegExp(`^${want.length} of 668 records`));
+    assert.match(await text(p, '#ledgerCount'), new RegExp(`^${want.length} of ${RECORDS} records`));
     assert.deepEqual(await p.evaluate(() => ['#lg', '#lmech'].map(s => { const e = document.querySelector(s); return e.options[e.selectedIndex].text; })), ['JNIM', 'Obscure']);
     clean(A);
   } finally { await A.close(); }
@@ -396,7 +397,7 @@ test('ledger: a filter goes into the address, a row leads to its file on Sources
     await p.selectOption('#lg', 'iswap');
     assert.equal(hashOf(p), '#filter/g=iswap');
     const rows = await rowIds(p), r = X.allRecs().find(x => x.id === rows[0]);
-    assert.ok(rows.length > 1 && rows.length < 668);
+    assert.ok(rows.length > 1 && rows.length < RECORDS);
     await Promise.all([p.waitForNavigation(), p.click(`#ledgerBody tr[data-row="${r.id}"] td.st`)]);
     await ready(p);
     assert.equal(pathOf(p), '/praxis/financing/sources/');
@@ -487,7 +488,7 @@ test('a hostile filter address shows its text as text and runs nothing', async (
     assert.equal(await p.inputValue('#lq'), '<img src=x onerror=window.__xss=1>');
     assert.equal(await p.evaluate(() => typeof window.__xss), 'undefined');
     assert.equal(await p.$('#ledgerBody img'), null);
-    assert.match(await text(p, '#ledgerCount'), /^0 of 668 records/);
+    assert.match(await text(p, '#ledgerCount'), new RegExp(`^0 of ${RECORDS} records`));
     clean(A);
   } finally { await A.close(); }
 });
@@ -508,3 +509,29 @@ test('a square address opens that square, and one that names nothing opens none'
 });
 
 function tidy(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
+test('ledger: the kind filter shows single cases only, tags each one and writes the address', async () => {
+  const A = await open({ page: 'ledger' }), p = A.page;
+  try {
+    await ready(p);
+    const want = JSON.parse(fs.readFileSync(new URL('../../data.json', import.meta.url), 'utf8')).records.filter(r => r.case === true).map(r => r.id);
+    await p.selectOption('#lkind', 'case');
+    assert.deepEqual(await p.$$eval('#ledgerBody tr[data-row]', rs => rs.map(r => r.dataset.row)), want);
+    assert.equal(await p.$$eval('#ledgerBody .casetag', ts => ts.length), want.length);
+    assert.match(await p.evaluate(() => location.hash), /kind=case/);
+    await p.selectOption('#lkind', 'pattern');
+    assert.equal(await p.$$eval('#ledgerBody .casetag', ts => ts.length), 0);
+    assert.deepEqual(A.errors, []);
+  } finally { await A.close(); }
+});
+test('sources: a file with a long list opens with its first dozen, and one press shows the rest', async () => {
+  const A = await open({ page: 'sources', hash: '#file/shabaab:tax' }), p = A.page;
+  try {
+    await ready(p);
+    const fold = '#file .morerecs', hidden = await p.$eval(fold, d => d.querySelectorAll('.rec').length);
+    assert.equal(await p.$eval(fold + ' summary', s => s.textContent), `Show the other ${hidden} records`);
+    assert.equal(await p.$eval(fold + ' .rec', r => r.checkVisibility()), false);
+    await p.click(fold + ' summary');
+    assert.equal(await p.$eval(fold + ' .rec', r => r.checkVisibility()), true);
+    assert.deepEqual(A.errors, []);
+  } finally { await A.close(); }
+});

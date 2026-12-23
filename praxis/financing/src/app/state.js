@@ -4,7 +4,7 @@ export let X = null, D = null, G = {}, M = {}, SRC = [], CH = [];
 export let WORLD = null, GOLD = null, stage = null, EDITION_TEXT = '';
 export const S = {
   sel: { type: 'none' }, region: 'all', view: 'table', reachOnly: false,
-  map: 'all', rule: { rise: 10, months: 3 }, lf: { q: '', g: '', m: '', gr: '', mech: '', src: '' }, movesAll: false, hubOpen: null, markRow: null, markSrc: null, askDel: null, mech: null, hash: null
+  map: 'all', rule: { rise: 10, months: 3 }, lf: { q: '', g: '', m: '', gr: '', mech: '', kind: '', src: '' }, movesAll: false, hubOpen: null, markRow: null, markSrc: null, askDel: null, mech: null, hash: null
 };
 
 export function setModel(model) { X = model; D = model.D; G = model.G; M = model.M; SRC = model.SRC; CH = model.CH; }

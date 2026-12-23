@@ -77,3 +77,9 @@ test('export round trips', () => {
   const a = createStore(mem(), X); a.add(cleanRec(good, X));
   const b = createStore(mem(), X); assert.equal(b.importJSON(a.exportJSON()).added, 1); assert.equal(b.list()[0].t, 'A statement.');
 });
+test('a single case is kept through cleaning, storing and a reload, and anything but true is dropped', () => {
+  assert.equal(cleanRec({ ...good, case: true }, X).case, true);
+  for (const v of [false, 'yes', 1, undefined]) assert.equal('case' in cleanRec({ ...good, case: v }, X), false, String(v));
+  const s = mem(); createStore(s, X).add(cleanRec({ ...good, case: true }, X));
+  assert.equal(createStore(s, X).list()[0].case, true);
+});

@@ -81,7 +81,7 @@ test('diffTrackers leaves both inputs untouched and lists the compared record fi
   const before = JSON.stringify([a, b]);
   diffTrackers(a, b);
   assert.equal(JSON.stringify([a, b]), before);
-  assert.ok(RECORD_FIELDS.includes('place') && RECORD_FIELDS.includes('source') && RECORD_FIELDS.includes('named') && RECORD_FIELDS.length === 15);
+  assert.ok(RECORD_FIELDS.includes('place') && RECORD_FIELDS.includes('source') && RECORD_FIELDS.includes('named') && RECORD_FIELDS.includes('case') && RECORD_FIELDS.length === 16);
 });
 test('a record whose place matches change is listed as changed', () => {
   const a = current(), b = structuredClone(a), r = b.records.find(x => x.named.length);
@@ -128,4 +128,9 @@ test('a key used twice in either list stops the comparison and names the key', (
   assert.throws(() => diffTrackers(twiceMv, a), e => e.message.includes(m.date + '|' + m.source));
   const twiceGap = structuredClone(a); twiceGap.gaps.push(structuredClone(g));
   assert.throws(() => diffTrackers(twiceGap, a), e => e.message.includes(g.title) && /gaps/.test(e.message));
+});
+test('a version from before the single-case field reads as no single case', () => {
+  const b = current(), a = structuredClone(b); a.records.forEach(r => { delete r.case; });
+  assert.deepEqual(diffTrackers(a, b).records.changed.map(c => c.id), b.records.filter(r => r.case).map(r => r.id));
+  for (const c of diffTrackers(a, b).records.changed) assert.deepEqual(c.fields, { case: { old: false, new: true } });
 });

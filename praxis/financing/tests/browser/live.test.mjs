@@ -138,7 +138,7 @@ test('sources: the plate prints, then stands up as columns with the overlay in t
     });
     assert.deepEqual({ ...hud, w: hud.w > 600, h: hud.h > 400 }, { inStage: true, visibility: 'visible', w: true, h: true, live: true, labels: true, store: 0 });
     assert.equal(await page.$$eval('#rail [data-rg]', bs => bs.length), 16);
-    assert.ok(await page.$$eval('#chips [data-cm]', bs => bs.length) >= 15);
+    assert.ok(await page.$$eval('#chips [data-cm]', bs => bs.length) >= 16);
     assert.ok(await page.$eval('#ticker', t => t.textContent.trim().length > 20));
     // the drawer's Start here explains the columns, and offers no place on a page that has none
     const start = await page.$eval('#stageFile', e => e.textContent);
@@ -234,6 +234,8 @@ test('sources: a row label moved in from its row stands on its own ground, and o
       await settled(page, 'columns');
       await page.click(`#rail [data-rg="${g}"]`);
       await page.waitForFunction(id => { const s = window.__stage.debug().sel; return s && s.type === 'group' && s.g === id; }, g, { timeout: LONG });
+      // a file can hold a character from a part of the font not loaded yet; the page fits the scene again when it arrives
+      await frames(page, 3); await page.evaluate(() => document.fonts.ready); await frames(page, 3);
       // time is held so the field stands still while it is read
       await page.evaluate(l => { if (l) window.__stage.setInsets({ l }); window.__stage.debugHold(true); }, left);
       await frames(page, 3);
@@ -266,7 +268,7 @@ test('sources: the label sets shown stay the same through the whole sway of the 
         seen.add(await page.evaluate(() => { const v = [...document.querySelectorAll('#stageLabels .slab')].filter(e => getComputedStyle(e).display !== 'none'); return `rows ${v.filter(e => e.classList.contains('row')).length}, methods ${v.filter(e => e.classList.contains('col')).length}`; }));
       }
       assert.equal(seen.size, 1, `${at}: ${[...seen].join(' | ')}`);
-      assert.match([...seen][0], /methods 15$/, at);
+      assert.match([...seen][0], /methods 16$/, at);
       clean(A, 'sway ' + at);
     } finally { await A.close(); }
   }

@@ -3,12 +3,13 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { createModel, inMech } from '../../src/app/model.js';
 import { COLUMNS } from '../../src/app/strings.js';
+import { RECORDS, SOURCES, CITED } from '../counts.mjs';
 const D = JSON.parse(fs.readFileSync(new URL('../../data.json', import.meta.url), 'utf8'));
 const X = createModel(D);
 
 test('cell info matches the handoff rules', () => {
   const c = X.cellInfo('jnim', 'herd');
-  assert.equal(c.w, 3); assert.equal(c.reach, 3); assert.equal(c.mode, 'solid'); assert.equal(c.recs.length, 16);
+  assert.equal(c.w, 3); assert.equal(c.reach, 3); assert.equal(c.mode, 'solid'); assert.equal(c.recs.length, D.records.filter(r => r.m === 'herd' && r.g.includes('jnim')).length);
   assert.equal(X.cellInfo('ji', 'ch_bank').mode, 'ring');
   assert.equal(X.cellInfo('ttp', 'toll'), null);
 });
@@ -117,19 +118,28 @@ test('square sizes step at 1, 2, 4 and 8', () => {
   assert.deepEqual([0, 1, 2, 3, 4, 7, 8, 20].map(n => X.mechSquare(mk(n)).w), [0, 1, 2, 2, 3, 3, 4, 4]);
 });
 test('counts add up', () => {
-  const c = X.mechCounts(); assert.equal(c.total, 668); assert.ok(c.raise > c.move && c.move > c.thin && c.thin > 0);
+  const c = X.mechCounts(); assert.equal(c.total, RECORDS); assert.ok(c.raise > c.move && c.move > c.thin && c.thin > 0);
 });
-test('sources register lists 237 and splits 233, 4, with no source behind neither', () => {
-  const s = X.sourcesRegister(); assert.equal(s.length, 237);
-  assert.equal(s.filter(x => x.records > 0).length, 233);
+test('sources register lists every source and splits off the 4 behind movements only, with no source behind neither', () => {
+  const s = X.sourcesRegister(); assert.equal(s.length, SOURCES);
+  assert.equal(s.filter(x => x.records > 0).length, CITED);
   assert.equal(s.filter(x => x.records === 0 && x.movements > 0).length, 4);
   assert.equal(s.filter(x => x.records === 0 && x.movements === 0).length, 0);
   assert.equal(s.some(x => x.id === 'av'), false);
 });
 test('ledger filters', () => {
-  assert.equal(X.ledgerRows({ q: '', g: '', m: '', gr: '', mech: '', src: '' }).length, 668);
+  assert.equal(X.ledgerRows({ q: '', g: '', m: '', gr: '', mech: '', src: '' }).length, RECORDS);
   assert.ok(X.ledgerRows({ q: 'ruby', g: '', m: '', gr: '', mech: '', src: '' }).length >= 1);
   assert.ok(X.ledgerRows({ q: '', g: 'iskp', m: '', gr: 'A', mech: '', src: '' }).every(r => r.g.includes('iskp')));
   assert.ok(X.ledgerRows({ q: '', g: '', m: '', gr: '', mech: 'store', src: '' }).some(r => r.id === 'R128'));
   assert.ok(X.ledgerRows({ q: '', g: '', m: '', gr: '', mech: '', src: 'mt38' }).every(r => r.s === 'mt38'));
+});
+test('the kind filter splits the ledger into single cases and the rest', () => {
+  const none = { q: '', g: '', m: '', gr: '', mech: '', kind: '', src: '' };
+  const one = X.ledgerRows({ ...none, kind: 'case' }), rest = X.ledgerRows({ ...none, kind: 'pattern' });
+  assert.ok(one.length > 0 && one.every(r => r.case === true));
+  assert.ok(rest.length > 0 && rest.every(r => r.case !== true));
+  assert.equal(one.length + rest.length, X.ledgerRows(none).length);
+  // a filter from before the kind existed has no such key and filters nothing
+  const { kind, ...older } = none; assert.equal(X.ledgerRows(older).length, RECORDS);
 });

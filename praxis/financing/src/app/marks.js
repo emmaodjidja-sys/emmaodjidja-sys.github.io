@@ -25,7 +25,7 @@ export function coinSVG(g, size, labels) {
   const pad = labels ? 64 : 0, id = 'scr' + (++seq);
   let s = `<svg viewBox="${-pad} 0 ${size + 2 * pad} ${size}"${labels ? ` width="${size + 2 * pad}" height="${size}"` : ''} aria-hidden="true">${screenDef(id)}<circle cx="${c}" cy="${c}" r="${labels ? size * 0.345 : size * 0.488}" fill="none" stroke="currentColor" stroke-opacity=".4"/>`;
   SRC.forEach((m, i) => {
-    const a = (-90 + i * 36) * Math.PI / 180, x = c + R1 * Math.cos(a), y = c + R1 * Math.sin(a);
+    const a = (-90 + i * 360 / SRC.length) * Math.PI / 180, x = c + R1 * Math.cos(a), y = c + R1 * Math.sin(a);
     if (labels) {
       const lx = c + size * 0.39 * Math.cos(a), ly = c + size * 0.39 * Math.sin(a), anchor = Math.abs(Math.cos(a)) < .2 ? 'middle' : (Math.cos(a) > 0 ? 'start' : 'end');
       s += `<circle cx="${x}" cy="${y}" r="${4.6 * k}" fill="currentColor"/><text x="${lx}" y="${ly + 4}" text-anchor="${anchor}" font-size="11.5" font-family="Archivo, Arial, sans-serif" fill="currentColor">${esc(m.short)}</text>`;

@@ -7,6 +7,7 @@ import { createModel } from '../../src/app/model.js';
 import { HOME } from '../../src/app/cite.js';
 import { BANNED } from '../../scripts/copy-rules.mjs';
 import { FORMAT, toTracker, contentOf, contentHash, feedMethodId, sourceCite } from '../../scripts/feed-shape.mjs';
+import { RECORDS, SOURCES, CITED, CELLS, TIED } from '../counts.mjs';
 
 const schema = JSON.parse(fs.readFileSync(new URL('../../src/feed/schema.json', import.meta.url), 'utf8'));
 const ajv = new Ajv2020({ allErrors: true, strict: true });
@@ -43,7 +44,7 @@ test('R001 reads as the spec shows it', () => {
   const r = rec('R001');
   assert.deepEqual({ ...r, statement: undefined, named: undefined }, { id: 'R001', url: HOME + 'ledger/#record/R001', statement: undefined,
     groups: ['jnim'], method: 'kfr', mechanism: 'raise', second_mechanism: null, mechanism_for_group: null, step: 'take', figure: '22 cases',
-    period: 'May to Oct 2025', evidence_year: 2025, headline: null, caution: null,
+    period: 'May to Oct 2025', evidence_year: 2025, headline: null, caution: null, case: false,
     place: { id: 'bamako', name: 'Bamako', countries: ['Mali'], region: null, border: false }, named: undefined,
     source: 'mt37', grade: 'A', added: '2026-12-04', updated: '2026-12-04' });
   assert.equal(r.statement, data.records[0].t);
@@ -72,11 +73,11 @@ test('precedent and indicator show only from reach 1, as the page does', () => {
   for (const x of shown) { const c = X.cellInfo(x.group, x.method); assert.equal(x.precedent, c.precedent || null, x.id); assert.equal(x.indicator, c.indicator || null, x.id); }
   assert.ok(T.group_methods.filter(x => x.reach < 1).every(x => x.precedent === null && x.indicator === null));
 });
-test('counts', () => assert.deepEqual(T.about.counts, { records: 668, withdrawn: 0, sources: 237, sources_cited: 233, groups: 16, methods: 17,
-  group_methods: 137, places: 33, tied_to_place: 120, movements: 27, flows: 30, gaps: 13 }));
+test('counts', () => assert.deepEqual(T.about.counts, { records: RECORDS, withdrawn: 0, sources: SOURCES, sources_cited: CITED, groups: 16, methods: 18,
+  group_methods: CELLS, places: 33, tied_to_place: TIED, movements: 27, flows: 30, gaps: 13 }));
 test('the group-level kinds are scale and spending', () => {
   assert.deepEqual(T.methods.slice(-2).map(m => [m.id, m.kind]), [['scale', 'group_level'], ['spending', 'group_level']]);
-  assert.equal(T.methods.length, 17);
+  assert.equal(T.methods.length, 18);
   assert.equal(T.methods.find(m => m.id === 'scale').default_reach, null);
   assert.ok(T.records.every(r => !r.method.startsWith('_')));
   assert.ok(T.records.some(r => r.method === 'spending') && T.records.some(r => r.method === 'scale'));
@@ -179,7 +180,7 @@ test('flows and places keep their ends', () => {
   const coord = T.flows.find(f => f.to.lat !== undefined);
   assert.deepEqual(Object.keys(coord.to), ['name', 'lat', 'lon']);
   assert.equal(T.places.length, 33); assert.equal(T.places[0].url, HOME + 'places/#place/' + T.places[0].id);
-  assert.equal(T.places.reduce((n, p) => n + p.records, 0), 120);
+  assert.equal(T.places.reduce((n, p) => n + p.records, 0), TIED);
 });
 test('every string the feed adds obeys the copy rules', () => {
   const src = fs.readFileSync(new URL('../../scripts/feed-shape.mjs', import.meta.url), 'utf8') + fs.readFileSync(new URL('../../src/feed/schema.json', import.meta.url), 'utf8');

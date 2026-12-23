@@ -90,7 +90,7 @@
   .proof-cmd{margin-top:0}
   .two,.mechhead{grid-template-columns:minmax(0,1fr)}
   .rgrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "c" "b"}
-  .mx{grid-template-columns:116px repeat(10,36px) 12px repeat(5,36px);padding-right:44px}
+  .mx{grid-template-columns:116px repeat(11,36px) 12px repeat(5,36px);padding-right:44px}
   .cell{width:36px;height:36px}
   .mx .rowhead,.mx .corner{position:sticky;left:0;z-index:2;background:var(--ink)}
   .mx .rowhead{height:38px;font-size:13px}
@@ -166,7 +166,6 @@
   .proof-figs dt{font-size:10px;letter-spacing:.8px}
   .defs{grid-template-columns:minmax(0,1fr)}
   .filters{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .filters #lsrc{grid-column:1/-1}
   .opening .figs{gap:20px}
   /* a reach row keeps its full width for the words: the tag drops under them */
   .reach-list:not(.figs) a{grid-template-columns:34px minmax(0,1fr);row-gap:8px}

@@ -7,7 +7,7 @@ export const STEP_LABEL = { take: 'Take', convert: 'Convert' };
 export const GRADE_LABEL = { A: 'Official source', B: 'Research source', C: 'Press or single account' };
 // what a mark's ink says about the evidence behind it
 export const MODE_LABEL = { solid: 'Official or research, recent', screen: 'Press, single or contested, recent', ring: '2023 or older' };
-export const VERB = { tax: 'collect taxes or zakat', toll: 'charge road or sea tolls', kfr: 'kidnap for ransom', gold: 'earn from gold or other mining', herd: 'take or tax livestock', trade: 'earn from contraband or trade', drug: 'earn from drugs', biz: 'run businesses or hold property', gift: 'collect donations', net: 'receive money from their wider network' };
+export const VERB = { tax: 'collect taxes or zakat', toll: 'charge road or sea tolls', kfr: 'kidnap for ransom', gold: 'earn from gold or other mining', herd: 'take or tax livestock', loot: 'loot or rob', trade: 'earn from contraband or trade', drug: 'earn from drugs', biz: 'run businesses or hold property', gift: 'collect donations', net: 'receive money from their wider network' };
 export const FLAG = { contested: 'Estimates differ.', single: 'Single account.' };
 // The six sentences the Limits page and the feed both give for how to read the tracker.
 export const READING = {

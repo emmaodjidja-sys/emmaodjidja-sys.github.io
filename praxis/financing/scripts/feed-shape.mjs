@@ -87,7 +87,7 @@ const recordsOf = (data, X, names, meta) => data.records.map(r => {
   return {
     id: r.id, url: HOME + 'ledger/#record/' + r.id, statement: r.t, groups: r.g, method: feedMethodId(r.m), mechanism: r.st,
     second_mechanism: orNull(r.also), mechanism_for_group: r.stg || null, step: orNull(r.step), figure: orNull(r.fig), period: orNull(r.per),
-    evidence_year: r.y, headline: r.big ? { value: r.big.v, figure: r.big.fig, label: r.big.lab } : null, caution: orNull(r.flag),
+    evidence_year: r.y, headline: r.big ? { value: r.big.v, figure: r.big.fig, label: r.big.lab } : null, caution: orNull(r.flag), case: r.case === true,
     place: hub ? { id: hub.id, name: hub.n, countries: p.countries, region: p.region, border: p.border } : null,
     named: namedIn(r.t, names), source: r.s, grade: X.gradeOf(r),
     added: meta.added?.[r.id] || meta.version, updated: meta.updated?.[r.id] || meta.version

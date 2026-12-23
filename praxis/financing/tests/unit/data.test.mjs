@@ -6,6 +6,8 @@ import * as DM from '../../src/data/data.mjs';
 import * as NM from '../../src/data/neighbours.mjs';
 import { chapters, pages } from '../../src/data/chapters.mjs';
 
+import { RECORDS, SOURCES, CITED, CELLS } from '../counts.mjs';
+
 const fx = JSON.parse(fs.readFileSync(new URL('../fixtures/statements.json', import.meta.url), 'utf8'));
 const D = build();
 const mods = () => structuredClone({ D: { ...DM }, N: { ...NM }, chapters, pages });
@@ -17,7 +19,10 @@ const IMPORTED = fx.length;
 // On 2026-12-05 R037 lost its last sentence, a yearly sum the tracker worked out; the gap on ISWAP's income now holds it as the tracker's own.
 // On 2026-12-22 R102 and R104 each gained one sentence from a third reading of their source, and R014, R093, R098 and R108 each gained a clause or a sentence.
 // Also on 2026-12-22, on the owner's ruling, R090 took the Long War Journal article that the UN Panel's own footnote cites, with its detail.
+// With the fourth evidence batch, R035 and R050 gained a sentence or a clause from a further reading.
 const CORRECTED = {
+  R035: "Holds the key corridors of the Ménaka region alone since late 2023. Cocaine is reportedly handed to it for transit east, which may give it a growing share of passage fees. A trafficker told GI-TOC in Gao of one shipment, bound for Ubari in Libya, that passed through the village of Indagouba, near Inkadewane, on 29 December 2025. No payment for it is stated.",
+  R050: "About 90% of the ransom recorded, ₦7 billion, went to the JAS faction and allied cells, almost all of it from two mass abductions. ₦5 billion, the full demand, was reportedly paid for 416 people taken at Ngoshe in Borno State, and ₦2 billion for 315 children and staff of a school at Papiri in Niger State. Over eight cases they got 76.1% of what they asked for; other kidnappers got 5.3%. In June 2026 Borno State denied that a ransom was paid to free 360 captives taken around Ngoshe.",
   R090: "FDD's Long War Journal reported on 26 July 2025 that a US ground raid in northern Somalia the day before had captured the group's finance emir. It draws on Puntland officials, who named him as the target of the raid, announced his capture near Laag in Puntland's Iskushuban district, and say he also oversaw the finances of Islamic State's al-Karrar regional office. US Africa Command confirmed only an operation against the group. The UN Panel of Experts' final report of November 2025 (S/2025/777, para. 38) cites this article and says he was reportedly captured in July.",
   R014: "JNIM and IS Sahel tax small-scale gold miners in Mali, Burkina Faso and Niger; FATF names Kidal in northern Mali and Bongou and Soum in Burkina Faso among the affected areas.",
   R093: "Timber trafficking, rosewood above all, brings in about $3 million a year, and FATF, citing the UN Group of Experts, notes that some cocoa growing, sale and smuggling linked to the group was reported in 2020.",
@@ -71,14 +76,14 @@ const CORRECTED_FIELDS = {
 
 test('counts', () => {
   assert.equal(IMPORTED, 155);
-  assert.equal(D.records.length, 668);
-  assert.equal(Object.keys(D.sources).length, 237);
-  assert.equal(Object.keys(D.cells).length, 137);
+  assert.equal(D.records.length, RECORDS);
+  assert.equal(Object.keys(D.sources).length, SOURCES);
+  assert.equal(Object.keys(D.cells).length, CELLS);
   assert.equal(D.hubs.length, 33);
   assert.equal(D.flows.length, 30);
   assert.equal(D.movements.length, 27);
   assert.equal(D.gaps.length, 13);
-  assert.equal(new Set(D.records.map(r => r.s)).size, 233);
+  assert.equal(new Set(D.records.map(r => r.s)).size, CITED);
 });
 
 test('every imported statement, group, method, source and year is unchanged, bar the listed corrections', () => {
@@ -192,8 +197,25 @@ test('every way of raising money a record or the method list names has a verb fo
   const { VERB } = await import('../../src/app/strings.js');
   const kind = Object.fromEntries(D.methods.map(m => [m.id, m.kind]));
   const ids = new Set([...D.methods.filter(m => m.kind === 'source').map(m => m.id), ...D.records.map(r => r.m).filter(m => kind[m] === 'source')]);
-  assert.ok(ids.size >= 10);
+  assert.ok(ids.size >= 11);
   for (const id of ids) assert.ok(typeof VERB[id] === 'string' && VERB[id].length > 0, id);
+});
+
+// the pages say the number of methods in words and the matrix gives each one a column, so a new method shows up here
+test('the pages and the matrix hold as many methods as the data', async () => {
+  const { word } = await import('../../src/app/util.js');
+  const read = f => fs.readFileSync(new URL('../../' + f, import.meta.url), 'utf8');
+  const n = kind => D.methods.filter(m => m.kind === kind).length, raise = n('source'), move = n('channel');
+  const said = [read('src/pages/sources.html'), D.chapters.find(c => c.id === 'sources').sub, D.pages.find(p => p.id === 'sources').description];
+  for (const s of said) {
+    assert.ok(s.includes(`${word(raise)} ways of raising money`), s.slice(0, 90));
+    assert.ok(s.includes(`${word(move)} ways of moving it`), s.slice(0, 90));
+  }
+  for (const f of ['src/styles/40-sections.css', 'src/styles/90-small.css']) {
+    const m = read(f).match(/\.mx\{[^}]*?repeat\((\d+),\d+px\) \d+px repeat\((\d+),/);
+    assert.deepEqual(m && [+m[1], +m[2]], [raise, move], f);
+  }
+  assert.match(read('src/styles/40-sections.css'), new RegExp(`\\.mx \\.span\\{grid-column:span ${raise};`));
 });
 
 test('validator rejects bad input', async () => {
@@ -271,4 +293,9 @@ test('a withdrawn record leaves the page data and keeps its reason', () => {
 test('a withdrawn record needs its reason in words', () => {
   const m = mods(); m.D.records[5].withdrawn = '';
   assert.throws(() => assemble(m), /R006 withdrawn needs a reason/);
+});
+test('a record is marked as a single case with true or not at all', async () => {
+  const { validate } = await import('../../scripts/build-data.mjs');
+  for (const v of [false, 'yes', 1, null]) { const bad = structuredClone(D); bad.records[4].case = v; assert.throws(() => validate(bad), /R005 bad case/, String(v)); }
+  const good = structuredClone(D); good.records[4].case = true; validate(good);
 });

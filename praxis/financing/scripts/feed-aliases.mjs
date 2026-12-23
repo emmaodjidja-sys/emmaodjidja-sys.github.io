@@ -26,6 +26,7 @@ export const METHOD_ALIASES = {
   kfr: ['kidnap for ransom', 'kidnapping', 'kidnapping for ransom', 'ransom', 'KFR'],
   gold: ['gold', 'mining', 'artisanal mining', 'gems', 'minerals'],
   herd: ['livestock', 'cattle', 'cattle rustling', 'rustling'],
+  loot: ['looting', 'robbery', 'robberies', 'bank robbery', 'bank robberies', 'cash in transit robbery', 'pillage', 'plunder', 'war spoils', 'spoils of war', 'antiquities'],
   trade: ['contraband', 'smuggling', 'charcoal', 'fuel'],
   drug: ['drugs', 'narcotics', 'drug trafficking', 'cocaine', 'opium', 'poppy'],
   biz: ['businesses', 'business', 'property', 'front companies'],

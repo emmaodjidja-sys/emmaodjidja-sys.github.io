@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { open, openApart, text, ready, shutdown } from './helpers.mjs';
 import { PAGES, SLUG, HOME } from '../../src/app/nav.js';
 import { KEY } from '../../src/app/store.js';
+import { RECORDS } from '../counts.mjs';
 
 const MODES = [{ name: 'static', gl: false }];
 const LIVE = { name: 'live', gl: true };
@@ -95,7 +96,7 @@ for (const mode of MODES) {
 
   /* ---------- addresses that name nothing ---------- */
   // each is opened on the overview and on the page its kind belongs to; the second page is where a reader would meet it
-  const NOTHING = [['#file/nope:gold', HOME.cell], ['#record/R999', HOME.record], ['#group/', HOME.group], ['#%E0%A4%A', HOME.record], ['#filter/', HOME.filter], ['#filter/zz=1', HOME.filter], ['#square/jnim:nope', HOME.square]];
+  const NOTHING = [['#file/nope:gold', HOME.cell], ['#record/R9999', HOME.record], ['#group/', HOME.group], ['#%E0%A4%A', HOME.record], ['#filter/', HOME.filter], ['#filter/zz=1', HOME.filter], ['#square/jnim:nope', HOME.square]];
   for (const [hash, home] of NOTHING) {
     for (const id of ['overview', home]) {
       test(`${mode.name}: ${hash} on ${id} loads with no selection and stays on the page`, async () => {
@@ -110,8 +111,8 @@ for (const mode of MODES) {
           if (id === 'sources') assert.equal(tidy(await text(p, '#file .t')), 'Pick a dot');
           if (id === 'mechanisms') assert.equal(tidy(await text(p, '#mechFile .t')), 'Pick a square');
           if (id === 'ledger') {
-            assert.match(await text(p, '#ledgerCount'), /^668 records/);
-            for (const f of ['#lg', '#lm', '#lmech', '#lgr', '#lsrc', '#lq']) assert.equal(await p.inputValue(f), '', f);
+            assert.match(await text(p, '#ledgerCount'), new RegExp(`^${RECORDS} records`));
+            for (const f of ['#lg', '#lm', '#lmech', '#lkind', '#lgr', '#lsrc', '#lq']) assert.equal(await p.inputValue(f), '', f);
           }
           clean(A);
         } finally { await A.close(); }
@@ -140,8 +141,8 @@ for (const mode of MODES) {
       assert.equal(pathOf(p), '/praxis/financing/ledger/');
       assert.equal(await p.inputValue('#lsrc'), 'fatf');
       const rows = await p.$$eval('#ledgerBody tr[data-row]', rs => rs.length);
-      assert.ok(rows >= 1 && rows < 668, String(rows));
-      assert.match(await text(p, '#ledgerCount'), new RegExp(`^${rows} of 668 records`));
+      assert.ok(rows >= 1 && rows < RECORDS, String(rows));
+      assert.match(await text(p, '#ledgerCount'), new RegExp(`^${rows} of ${RECORDS} records`));
       clean(A);
     } finally { await A.close(); }
   });
@@ -160,7 +161,7 @@ for (const mode of MODES) {
       await p.setInputFiles('#importFile', { name: 'r.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify([plain, markup, { junk: 1 }])) });
       await p.waitForFunction(() => /Imported/.test((document.querySelector('.toast') || {}).innerText || ''));
       assert.equal(await text(p, '.toast'), 'Imported 2. Skipped 1 that did not fit.');
-      assert.match(await text(p, '#ledgerCount'), /^670 records/);
+      assert.match(await text(p, '#ledgerCount'), new RegExp(`^${RECORDS + 2} records`));
       assert.equal(await p.evaluate(() => typeof window.__xss), 'undefined');
       assert.equal(await p.evaluate(() => [...document.querySelectorAll('a[href]')].filter(a => /^\s*javascript:/i.test(a.getAttribute('href'))).length), 0);
       // the page's own flags are bold, so only the markup the file brought is looked for; counts, never handles, so a failure prints

@@ -4,7 +4,7 @@
 import { createModel } from '../app/model.js';
 import { FLAG, GRADE_LABEL } from '../app/strings.js';
 import { MON, MONTHS, fmtDate, money } from '../app/util.js';
-import { NARRATION, LEDGER_SAID, plainText, numberWords } from './script.js';
+import { NARRATION, LEDGER_SAID, TABLE_SAID, plainText, numberWords } from './script.js';
 
 const ADDRESS = 'emmanuelneneodjidja.org/praxis/financing';
 const HEARD = { herd: 'A cattle market', gold: 'A gold buyer', ch_momo: 'A phone', gift: 'A charity box' };
@@ -36,11 +36,15 @@ export function filmFacts(D, gold) {
   need(yemen.cc === 'Yemen' && bamako.cc === 'Mali', 'the two ends of the passed share are no longer in Mali and Yemen');
 
   /* scene 3: the matrix */
-  const groups = D.groups.length, continents = new Set(D.groups.map(g => g.reg)).size, raise = X.SRC.length, move = X.CH.length;
+  const groups = D.groups.length, continents = new Set(D.groups.map(g => g.reg)).size, move = X.CH.length;
+  // the film keeps the counts of the table it was recorded with (TABLE_SAID in script.js), as it keeps the ledger's
+  const { raise, links, indirect, taxers, since } = TABLE_SAID, drawn = X.SRC.filter(m => !since.includes(m.id));
+  const atLeast = (now, then, what) => need(now >= then, `the data holds ${now} ${what}, fewer than the ${then} the film gives`);
+  need(drawn.length === raise, `the data holds ${drawn.length} ways to raise money besides ${since.join(', ')}, and the film says ${raise}. Name a method added since the recording in TABLE_SAID, or record the voice again`);
 
   /* scene 4: tax, the stolen herd and the three markets */
   const live = (g, m) => { const c = X.cellInfo(g, m); return !!c && c.w > 0; };
-  const taxers = D.groups.filter(g => live(g.id, 'tax')).length;
+  atLeast(D.groups.filter(g => live(g.id, 'tax')).length, taxers, 'groups that collect taxes');
   const r21 = rec('R021'), r19 = rec('R019'), swbf = hub('swbf');
   need(r21.fig === '1/2 price' && /half the usual price/.test(r21.t), 'R021 no longer gives half price');
   need(r21.flag === 'single', 'R021 is no longer flagged as a single account');
@@ -73,7 +77,9 @@ export function filmFacts(D, gold) {
 
   /* scene 7: the links and the ones within reach */
   const cells = Object.keys(D.cells).map(k => X.cellInfo(...k.split(':'))).filter(c => c && c.w > 0);
-  const direct = X.reachRanked().filter(c => c.w > 0), indirect = cells.filter(c => c.reach === 1).length;
+  const direct = X.reachRanked().filter(c => c.w > 0);
+  atLeast(cells.length, links, 'links');
+  atLeast(cells.filter(c => c.reach === 1).length, indirect, 'links within indirect reach');
   need(direct.length === cells.filter(c => c.reach >= 2).length, 'the links within direct reach are not all documented links');
   need(direct.every(c => Object.hasOwn(HEARD, c.m)), 'a link within direct reach has no line in the narration');
   need(Object.keys(HEARD).every(m => direct.some(c => c.m === m)), 'a line of the narration names a lever with no link within direct reach');
@@ -113,11 +119,11 @@ export function filmFacts(D, gold) {
       monthly: v, first: money(v[0]), firstAt: goldAt(0), peak: money(v[imax]), peakAt: goldAt(imax), peakIndex: imax, last: money(v[n - 1]), lastAt: goldAt(n - 1),
       line: `+${rise[1]}% gold, about ${r16.fig} events`, where: 'Mali', lineSource: cite(r16), source: `${credit.org}, to ${fmtDate(gold.asof)}`, unit: 'US dollars per ounce', rise: +rise[1]
     },
-    reach: { links: cells.length, direct: direct.map(c => ({ key: c.key, g: c.g, m: c.m, name: X.cellName(c.g, c.m), heard: HEARD[c.m] })), indirect, source: `This edition's assessment, ${edition}` },
+    reach: { links, direct: direct.map(c => ({ key: c.key, g: c.g, m: c.m, name: X.cellName(c.g, c.m), heard: HEARD[c.m] })), indirect, source: `This edition's assessment, ${edition}` },
     cink: { place: cink, brokersBefore: +brokers[2], brokersAfter: +brokers[1], brokers: `Brokers: ${brokers[2]}+ to ${brokers[1]}`, soldBefore, sold, before: `${before[1]} animals in ${before[2]}`, after: `${r24.fig} in ${numberWords(months)} months of ${span[3]}`, source: cite(r23) },
     gap: { line: 'Nobody has yet measured what that cost the men with guns.', note: gap.t },
     ledger: { records: said.records, sources: said.sources, held: { records, sources: used.length }, title: 'Terrorism Financing Tracker', brand: 'PRAXIS.', address: ADDRESS },
-    model: { groups: D.groups, src: X.SRC, ch: X.CH, cells: Object.fromEntries(Object.keys(D.cells).map(k => { const c = X.cellInfo(...k.split(':')); return [k, c ? { w: c.w, mode: c.mode, reach: c.reach, out: c.out } : null]; }).filter(([, c]) => c)) }
+    model: { groups: D.groups, src: drawn, ch: X.CH, cells: Object.fromEntries(Object.keys(D.cells).map(k => { const c = X.cellInfo(...k.split(':')); return [k, c ? { w: c.w, mode: c.mode, reach: c.reach, out: c.out } : null]; }).filter(([, c]) => c)) }
   };
 
   // What the voice says, as the data would say it today. Each phrase must stand in the narration.
@@ -139,7 +145,7 @@ export function filmFacts(D, gold) {
   // compares the two, so a film rendered from an older edition stops the build.
   F.figures = {
     version: F.version, edition, records: said.records, sources: said.sources, groups, continents, ways_to_raise: raise, ways_to_move: move, taxers,
-    links: cells.length, direct: direct.map(c => c.key).join(' '), indirect,
+    links, direct: direct.map(c => c.key).join(' '), indirect,
     ransom: `${F.ransom.fig} ${F.ransom.when} ${F.ransom.source}`, offensive: `${F.offensive.day} ${F.offensive.source}`,
     herd: `${F.herd.price} ${F.herd.priceSource} | ${F.herd.gone} ${F.herd.goneSource}`,
     iswap: `${F.iswap.fig} ${F.iswap.note} ${F.iswap.range} ${F.iswap.source}`, shabaab: `${F.shabaab.fig} ${F.shabaab.year} ${F.shabaab.source}`,

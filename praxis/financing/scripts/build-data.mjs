@@ -44,6 +44,7 @@ export function validate(out) {
       if (!r.g.includes(g)) errs.push(r.id + ' stg group ' + g + ' is not in g');
       if (!SIX.includes(v)) errs.push(r.id + ' bad stg ' + g + ' ' + v);
     }
+    if (r.case !== undefined && r.case !== true) errs.push(r.id + ' bad case ' + r.case + ': write case: true, or leave it out');
     if (!Number.isInteger(r.y) || r.y > editionYear) errs.push(r.id + ' bad year ' + r.y);
     used.add(r.s);
     if (mids.has(r.m)) for (const g of r.g) { const k = g + ':' + r.m; if (!out.cells[k]) errs.push('no cell meta for ' + k + ' (' + r.id + ')'); }

@@ -88,7 +88,7 @@ test('the guide names the records the past versions re-sourced in place', () => 
 });
 test('the guide lists every column of records.csv and the fields the change log compares', () => {
   const head = fs.readFileSync(new URL('../../feed/records.csv', import.meta.url), 'utf8').split('\r\n')[0].split(',').map(c => c.replace(/"/g, ''));
-  assert.equal(head.length, 16);
+  assert.equal(head.length, 17);
   for (const c of head) assert.ok(guide.includes('| `' + c + '` |'), c);
   for (const f of RECORD_FIELDS) assert.ok(guide.includes('`' + f + '`'), f);
   for (const s of ['`date|source`', 'on or after that date', 'position in `changes.json`', '`sources.changed`', '`places.changed`']) assert.ok(guide.includes(s), s);

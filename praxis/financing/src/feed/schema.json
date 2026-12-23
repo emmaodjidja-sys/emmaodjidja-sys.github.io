@@ -995,6 +995,9 @@
               }
             ]
           },
+          "case": {
+            "type": "boolean"
+          },
           "place": {
             "anyOf": [
               {

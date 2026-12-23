@@ -20,6 +20,12 @@ export const NARRATION = [
 // date, change the last line and these two numbers together, read the line again and render the film.
 export const LEDGER_SAID = { records: 476, sources: 184 };
 
+// The counts of the table as the film was recorded: the ways to raise money the voice says, and the links, the links
+// within indirect reach and the groups that tax, which the picture shows. since names the methods the tracker has gained
+// after that day, which the film's picture of the table leaves out so that it still shows ten columns. The build stops
+// when the data holds fewer than any of these, or gains a way to raise money that since does not name.
+export const TABLE_SAID = { raise: 10, links: 132, indirect: 21, taxers: 13, since: ['loot'] };
+
 // Words of the narration that belong together, which the captions keep on one line.
 export const TOGETHER = ['that have gold'];
 

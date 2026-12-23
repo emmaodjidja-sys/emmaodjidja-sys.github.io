@@ -18,13 +18,13 @@
 /* ---------- 02 who earns from what: the matrix ---------- */
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,400px);gap:clamp(20px,3vw,40px);align-items:start}
 .mxcol{min-width:0}
-.mx{display:grid;grid-template-columns:150px repeat(10,34px) 14px repeat(5,34px);align-items:center;width:max-content;padding-right:58px}
+.mx{display:grid;grid-template-columns:150px repeat(11,34px) 14px repeat(5,34px);align-items:center;width:max-content;padding-right:18px}
 .mx-scroll{overflow-x:auto;padding-bottom:6px}
 .mx .colhead{height:66px;position:relative;align-self:end}
 .mx .colhead button{position:absolute;left:50%;bottom:4px;transform-origin:0 100%;transform:rotate(-52deg) translateX(2px);background:none;border:0;padding:2px 4px;white-space:nowrap;font:500 12.5px/1 var(--text);font-stretch:88%;color:var(--paper-soft)}
 .mx .colhead button:hover,.mx .colhead button[aria-current="true"]{color:var(--paper)}
 .mx .colhead button[aria-current="true"]{font-weight:700}
-.mx .span{grid-column:span 10;font-size:12.5px;color:var(--paper-soft);padding:0 0 4px 6px;align-self:end;border-bottom:1px solid var(--rule);margin-bottom:6px}
+.mx .span{grid-column:span 11;font-size:12.5px;color:var(--paper-soft);padding:0 0 4px 6px;align-self:end;border-bottom:1px solid var(--rule);margin-bottom:6px}
 .mx .span.ch{grid-column:span 5}
 .mx .corner{align-self:stretch}
 .mx .region{grid-column:1/-1;font:500 15px/1 var(--display);color:var(--paper-soft);padding:14px 0 6px;border-bottom:1px solid var(--rule)}
@@ -87,6 +87,8 @@
 .rec p{font-size:14.5px;line-height:1.42}
 .rec .src{font-size:12.5px;color:var(--paper-soft);margin-top:3px}
 .rec .flag{font-weight:600}
+.morerecs{margin-top:14px}
+.morerecs summary{display:inline-block;padding:8px 0;font-size:14.5px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .reachbox{margin-top:8px;padding-top:14px;border-top:1px solid var(--rule)}
 .reachbox dl{display:grid;gap:10px;margin-top:10px}
 .reachbox dt{font-size:12.5px;color:var(--paper-soft)}
@@ -220,7 +222,7 @@
 .records{scroll-margin-top:calc(var(--bar) + 16px)}
 .ledger-t tbody tr,.reg-t tbody tr{scroll-margin:calc(var(--bar) + 48px) 0 16px}
 .records .count{margin-bottom:14px}
-.filters{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(5,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.filters{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(6,minmax(0,1fr));gap:8px;margin-bottom:10px}
 .filters .field{width:100%}
 .tools.acts{gap:8px}
 .ledger-t tbody tr,.reg-t tbody tr[tabindex]{cursor:pointer}
@@ -230,6 +232,7 @@
 .reg-t tbody tr:focus-visible{outline:2px solid var(--ink-4);outline-offset:-2px}
 .ledger-t tbody tr[aria-current="true"],.reg-t tbody tr[aria-current="true"]{background:var(--paper-2)}
 td.id{white-space:nowrap;color:var(--ink-soft)}
+.casetag{display:block;font-size:11.5px;margin-top:2px}
 td.st{min-width:300px}
 td .fig{font:500 17px/1 var(--display);margin-right:6px}
 td.so{min-width:190px}

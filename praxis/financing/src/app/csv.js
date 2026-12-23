@@ -2,7 +2,7 @@
 import { MECH_LABEL, STEP_LABEL } from './strings.js';
 import { isMech, isStep } from './model.js';
 
-const HEAD = ['No', 'Groups', 'Method', 'Mechanism', 'Step', 'Also', 'Statement', 'Figure', 'Covers', 'Source', 'Title', 'Published', 'Grade', 'URL', 'Flag', 'Origin'];
+const HEAD = ['No', 'Groups', 'Method', 'Mechanism', 'Step', 'Also', 'Statement', 'Figure', 'Covers', 'Source', 'Title', 'Published', 'Grade', 'URL', 'Flag', 'Origin', 'Case'];
 
 export function toCSV(rows, model) {
   const { G } = model;
@@ -13,7 +13,7 @@ export function toCSV(rows, model) {
   return [HEAD.map(q).join(',')].concat(rows.map(r => {
     const s = model.srcOf(r);
     const cells = [r.id, r.g.map(x => model.hasGroup(x) ? G[x].n : x).join('; '), model.methodName(r.m), mech(r.st), isStep(r.step) ? STEP_LABEL[r.step] : '', mech(r.also),
-      r.t, r.fig || '', r.per || r.y || '', s.org, s.title, s.date, s.grade, s.url, r.flag || '', r.yours ? 'yours' : 'edition'];
+      r.t, r.fig || '', r.per || r.y || '', s.org, s.title, s.date, s.grade, s.url, r.flag || '', r.yours ? 'yours' : 'edition', r.case === true ? 'yes' : ''];
     return cells.map(safe).map(q).join(',');
   })).join('\r\n');
 }

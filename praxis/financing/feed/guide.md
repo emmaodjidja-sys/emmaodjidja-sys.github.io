@@ -135,6 +135,7 @@ Ids are the ones the page uses (`jnim`, `kfr`, `mt37`, `bamako`), so feed and pa
 | `evidence_year` | number | The year of the evidence, used to judge how recent it is. |
 | `headline` | object or null | Set on seven records only: the amounts the page features, chosen by its editors. Most amounts are only in `statement` and `figure`, so never read `headline` as a list of the amounts. It holds `value` (a number), `figure` (the short text) and `label` (the page's caption). |
 | `caution` | string or null | `single`, `contested` or `old`. A record holds at most one caution, so check `evidence_year` too: evidence from 2023 or earlier is older evidence whether or not the record is flagged `old`. Labels are in `scales`. |
+| `case` | boolean | True where the statement is about one case or incident: one prosecution, ransom, seizure, robbery, transfer or listing. False for a pattern, a rate, an estimate, a total or a count of several cases. The mark is the tracker's reading. A version published before the field existed has no `case`: read that as not marked. Never count the true ones as the number of cases that happened: the tracker holds only the ones its sources report. |
 | `place` | object or null | The place the tracker files the record under: `id`, `name`, `countries` (array), `region` (string or null) and `border` (boolean). Most often where it happened or the area the source covers, and not always named in the statement. |
 | `named` | array | Every country or region the statement names by a word in `place_names`, as `{ place, word }`: the entry in `place_names` and the word that matched. |
 | `source` | string | The id of the one source. |
@@ -399,7 +400,7 @@ An array, newest version first. One entry for each version. Order versions by th
 
 In `fields`, each changed field is an object with `old` (the value before) and `new` (the value now). The compared fields of each kind:
 
-- Records: `statement`, `groups`, `method`, `mechanism`, `second_mechanism`, `mechanism_for_group`, `step`, `figure`, `period`, `evidence_year`, `headline`, `caution`, `place` (its id), `named` and `source`.
+- Records: `statement`, `groups`, `method`, `mechanism`, `second_mechanism`, `mechanism_for_group`, `step`, `figure`, `period`, `evidence_year`, `headline`, `caution`, `case`, `place` (its id), `named` and `source`.
 - Sources: `org`, `title`, `date`, `grade` and `url`.
 - Group-methods: `weight`, `weight_label`, `evidence`, `newest_evidence_year`, `reach`, `reach_label`, `reach_from`, `basis`, `lever`, `precedent`, `indicator`, `note` and `pays_out`.
 - Places: `name`, `countries`, `region`, `border`, `kind`, `lat`, `lon`, `description` and `group_methods`.
@@ -434,6 +435,7 @@ One row for each record, in the order of `records` in `tracker.json`, with a hea
 | `URL` | The source's `url`. |
 | `Flag` | `caution`, or empty. |
 | `Origin` | `edition` on every row of the feed. The page's own ledger export writes `yours` for a record added in that browser. |
+| `Case` | `yes` where `case` is true, or empty. |
 
 The CSV gives groups, methods and mechanisms by their display names, never by id; `No` holds the record id and `Flag` the caution id. It has no place, `named`, `mechanism_for_group`, `added` or `updated`. A value that would start with `=`, `+`, `-`, `@`, a tab or a carriage return starts with an apostrophe, so a spreadsheet never reads it as a formula: `'+1/3` in the CSV is `+1/3` in `tracker.json`. For ids, places, dates and citations, use `tracker.json`.
 

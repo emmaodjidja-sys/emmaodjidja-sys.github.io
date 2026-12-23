@@ -7,7 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { filmFacts, screenStrings } from '../../src/film/facts.js';
-import { NARRATION, LEDGER_SAID, plainText, spokenText, scriptWords, numberWords } from '../../src/film/script.js';
+import { NARRATION, LEDGER_SAID, TABLE_SAID, plainText, spokenText, scriptWords, numberWords } from '../../src/film/script.js';
 import { buildTimeline, estimateTimes, takeTimes, spokenWords, toVTT, runningTime, FPS } from '../../src/film/timeline.js';
 import { filmCues } from '../../src/film/cues.js';
 import { spawnSync } from 'node:child_process';
@@ -44,7 +44,11 @@ test('the figures of the film are read from the data', () => {
   assert.equal(F.ledger.held.sources, new Set(D.records.map(r => r.s)).size);
   assert.ok(F.ledger.held.records >= F.ledger.records && F.ledger.held.sources >= F.ledger.sources);
   assert.equal(F.matrix.groups, D.groups.length);
-  assert.equal(F.matrix.raise + F.matrix.move, D.methods.length);
+  // the film counts the table as it stood on the day it was recorded, and its picture leaves out the methods added since
+  assert.equal(F.matrix.raise + TABLE_SAID.since.length + F.matrix.move, D.methods.length);
+  assert.equal(F.model.src.length, F.matrix.raise);
+  assert.deepEqual([F.reach.links, F.tax.taxers], [TABLE_SAID.links, TABLE_SAID.taxers]);
+  assert.ok(Object.values(D.cells).filter(c => c.w > 0).length >= TABLE_SAID.links);
   assert.equal(F.ransom.fig, D.records.find(r => r.id === 'R002').fig);
   const usd = v => '$' + Math.round(v).toLocaleString('en-US');
   assert.equal(F.gold.last, usd(GOLD.monthly[GOLD.monthly.length - 1]));
@@ -82,6 +86,12 @@ test('data that no longer says what the film says stops the check', () => {
   // fewer records than the film says: the voice gives a count the data does not hold
   const fewer = structuredClone(D); fewer.records.length = LEDGER_SAID.records - 1;
   assert.throws(() => filmFacts(fewer, GOLD), /The film and the data differ/);
+  // a way to raise money the film does not count and TABLE_SAID does not name
+  const more = structuredClone(D); more.methods.push({ ...more.methods[0], id: 'extra' });
+  assert.throws(() => filmFacts(more, GOLD), /ways to raise money besides loot/);
+  // fewer links than the film shows
+  const thin = structuredClone(D); for (const k of Object.keys(thin.cells).filter(k => k.startsWith('isil:')).concat(Object.keys(thin.cells).filter(k => /^(shabaab|jas|aqap|iskp|ttp):/.test(k)))) thin.cells[k].w = 0;
+  assert.throws(() => filmFacts(thin, GOLD), /links, fewer than the 132/);
   // the ransom is given another figure
   const other = structuredClone(D), r = other.records.find(x => x.id === 'R002');
   r.fig = '$40M'; r.big.fig = '$40M'; r.big.v = 40e6;

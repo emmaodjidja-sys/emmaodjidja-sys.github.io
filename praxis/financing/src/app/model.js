@@ -13,6 +13,10 @@ export const isStep = v => typeof v === 'string' && STEP_SET.has(v);
 // Records that give a group's scale of income or its spending stand beside the methods; the ledger offers them as two
 // more options of its method filter, and its address and a record added in this browser may name them.
 export const OTHER_METHODS = [['_scale', 'Scale of income'], ['_spend', 'Spending']];
+// What the ledger's Kind filter offers: a record of one case or incident, or one of a pattern, a rate or a total.
+export const KINDS = [['case', 'Single cases'], ['pattern', 'Patterns and totals']];
+export const isKind = v => KINDS.some(([id]) => id === v);
+export const kindOf = r => r.case === true ? 'case' : 'pattern';
 export const isOtherMethod = v => OTHER_METHODS.some(([id]) => id === v);
 // one predicate for "this record belongs to mechanism mech": its main mechanism, its second, or its mechanism for any group
 export const inMech = (r, mech) => r.st === mech || r.also === mech || (!!r.stg && typeof r.stg === 'object' && Object.values(r.stg).includes(mech));
@@ -103,7 +107,7 @@ export function createModel(D) {
     // with no group, under its mechanism for any group
     const underMech = !f.mech ? null : f.g ? (r => mechOf(r, f.g) === f.mech || r.also === f.mech) : (r => inMech(r, f.mech));
     return allRecs().filter(r => (!f.g || r.g.includes(f.g)) && (!f.m || r.m === f.m) && (!f.gr || gradeOf(r) === f.gr) &&
-      (!underMech || underMech(r)) && (!f.src || r.s === f.src) &&
+      (!underMech || underMech(r)) && (!f.kind || kindOf(r) === f.kind) && (!f.src || r.s === f.src) &&
       (!q || (r.t + ' ' + (r.fig || '') + ' ' + srcOf(r).org + ' ' + r.g.map(x => hasGroup(x) ? G[x].n : '').join(' ')).toLowerCase().includes(q)));
   }
 

@@ -18,6 +18,13 @@ export function recHTML(r, also) {
   return `<div class="rec">${r.fig ? `<span class="fig num">${esc(r.fig)}</span>` : ''}<p>${esc(r.t)}${flag}</p>` +
     `<p class="src num"><span class="gr ${esc(g)}" title="${esc(GRADE_LABEL[g] || '')}">${esc(g)}</span> ${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${srcTxt}</a>` : srcTxt}${s.date ? ', ' + esc(fmtDate(s.date)) : ''}. Covers ${esc(r.per || String(r.y || ''))}. ${esc(r.id)}${also ? `<span class="teamtag">also</span>` : ''}${yoursTag(r)}</p></div>`;
 }
+// A list of records in a file. A long one opens with its first dozen; the rest wait under a line that says how many.
+const LONG = 20, FIRST = 12;
+export function recList(rs, also = () => false) {
+  const html = list => list.map(r => recHTML(r, also(r))).join('');
+  if (rs.length <= LONG) return html(rs);
+  return html(rs.slice(0, FIRST)) + `<details class="morerecs"><summary>Show the other ${rs.length - FIRST} records</summary>${html(rs.slice(FIRST))}</details>`;
+}
 const none = `<p class="none">No record in this edition.</p>`;
 function fileCell(gid, mid) {
   const g = G[gid], m = M[mid], c = cellInfo(gid, mid);
@@ -28,7 +35,7 @@ function fileCell(gid, mid) {
   const block = k => {
     const rs = inMech(k), isLink = c.reach >= 1 && c.link === 'move' && k === 'move';
     return `<div class="stage${isLink ? ' link' : ''}"><div class="stagehead"><h3>${MECH_LABEL[k]}</h3>${isLink ? `<span class="tag">A programme can reach this</span>` : ''}</div>` +
-      (rs.length ? rs.map(r => recHTML(r, mo(r) !== k)).join('') : none) + `</div>`;
+      (rs.length ? recList(rs, r => mo(r) !== k) : none) + `</div>`;
   };
   let h = `<p class="kicker">${esc(g.full)}. ${esc(g.th)}.</p><h2 class="t">${esc(cellName(gid, mid))}</h2>`;
   h += `<div class="meta"><span class="tag solid">${esc(c.wLabel)}</span><span class="tag">${esc(R_LABEL[c.reach])}</span><span class="tag num">${recs.length} ${recs.length === 1 ? 'record' : 'records'}, newest ${c.newest || 'undated'}</span></div>`;
@@ -36,11 +43,11 @@ function fileCell(gid, mid) {
   if (m.kind !== 'channel') {
     // a way of raising money: Raise, in two steps, then every other mechanism that has a record
     const raise = recs.filter(r => mo(r) === 'raise');
-    h += `<div class="stage"><div class="stagehead"><h3>${MECH_LABEL.raise}</h3></div>` + raise.filter(r => !STEP_LABEL[r.step]).map(r => recHTML(r)).join('');
+    h += `<div class="stage"><div class="stagehead"><h3>${MECH_LABEL.raise}</h3></div>` + recList(raise.filter(r => !STEP_LABEL[r.step]));
     for (const st of ['take', 'convert']) {
       const rs = raise.filter(r => r.step === st), isLink = c.reach >= 1 && c.link === st;
       h += `<div class="stage${isLink ? ' link' : ''}"><div class="stagehead"><h3>${STEP_LABEL[st]}</h3>${isLink ? `<span class="tag">A programme can reach this step</span>` : ''}</div>` +
-        (m[st] ? `<p class="how">${esc(m[st])}</p>` : '') + (rs.length ? rs.map(r => recHTML(r)).join('') : none) + `</div>`;
+        (m[st] ? `<p class="how">${esc(m[st])}</p>` : '') + (rs.length ? recList(rs) : none) + `</div>`;
     }
     h += `</div>`;
     const empty = [];
@@ -52,7 +59,7 @@ function fileCell(gid, mid) {
     h += (ks.length ? ks : ['move']).map(block).join('');
   }
   const resp = recs.filter(r => mo(r) === 'response');
-  if (resp.length) h += `<div class="stage"><div class="stagehead"><h3>What has been tried</h3></div>${resp.map(r => recHTML(r)).join('')}</div>`;
+  if (resp.length) h += `<div class="stage"><div class="stagehead"><h3>What has been tried</h3></div>${recList(resp)}</div>`;
   h += `<div class="reachbox"><div class="stagehead"><h3>Community reach</h3><span class="tag${c.reach === 3 ? ' solid' : ''}">${esc(R_LABEL[c.reach])}</span></div><dl>`;
   if (c.lever) h += `<div><dt>${c.reach >= 1 ? 'Lever' : 'Why'}</dt><dd>${esc(c.lever)}</dd></div>`;
   if (c.precedent && c.reach >= 1) h += `<div><dt>Precedent</dt><dd>${esc(c.precedent)}</dd></div>`;
@@ -72,9 +79,9 @@ function fileGroup(gid) {
   const scale = recordsOf(gid, '_scale'), spend = recordsOf(gid, '_spend');
   const gaps = D.gaps.filter(x => x.cells.some(k => k.startsWith(gid + ':')));
   let h = `<p class="kicker">${esc(g.aff)}. ${esc(g.th)}.</p><h2 class="t">${esc(g.full)}</h2><div style="display:flex;gap:14px;align-items:center;margin-bottom:6px"><div style="width:96px;flex:none">${coinSVG(g, 112)}</div><p class="basis" style="margin:0">${cs.filter(c => M[c.m].kind === 'source' && c.w).length} ways of raising money and ${cs.filter(c => M[c.m].kind === 'channel').length} ways of moving it are on record.</p></div>`;
-  if (scale.length) h += `<div class="stage"><div class="stagehead"><h3>Scale</h3></div>${scale.map(r => recHTML(r)).join('')}</div>`;
+  if (scale.length) h += `<div class="stage"><div class="stagehead"><h3>Scale</h3></div>${recList(scale)}</div>`;
   h += `<div class="stage"><div class="stagehead"><h3>Sources and channels</h3></div><div class="mlist">${cs.map(c => mlistRow(c, M[c.m].n)).join('')}</div></div>`;
-  if (spend.length) h += `<div class="stage"><div class="stagehead"><h3>What the money buys</h3></div>${spend.map(r => recHTML(r)).join('')}</div>`;
+  if (spend.length) h += `<div class="stage"><div class="stagehead"><h3>What the money buys</h3></div>${recList(spend)}</div>`;
   if (gaps.length) h += `<div class="stage"><div class="stagehead"><h3>Blind spots</h3></div>${gaps.map(x => `<div class="rec"><p>${esc(x.t)}</p><p class="src">${esc(x.d)}</p></div>`).join('')}</div>`;
   return h;
 }

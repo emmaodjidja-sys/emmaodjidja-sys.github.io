@@ -5,7 +5,7 @@ import { S, X, D, G } from './state.js';
 import { MECHS } from './model.js';
 import { dot } from './marks.js';
 import { legendItem, legendGroup, evidenceItems, gridStep } from './matrix.js';
-import { recHTML } from './files.js';
+import { recList } from './files.js';
 import { formatHash } from './router.js';
 import { hrefFor } from './links.js';
 
@@ -50,7 +50,7 @@ export function renderMechFile() {
   let h = `<p class="kicker">${esc(g.full)}</p><h2 class="t">${esc(squareName(s.g, s.m))}</h2>`;
   h += `<div class="meta"><span class="tag solid num">${count(sq.n)}</span>${sq.n ? `<span class="tag">${esc(MODE_LABEL[sq.mode])}</span>` : ''}</div>`;
   if (def) h += `<p class="basis">${esc(def.d)}</p>`;
-  h += `<div class="stage">` + (recs.length ? recs.map(r => recHTML(r, X.mechOf(r, s.g) !== s.m)).join('') : `<p class="none">No record in this edition.</p>`) + `</div>`;
+  h += `<div class="stage">` + (recs.length ? recList(recs, r => X.mechOf(r, s.g) !== s.m) : `<p class="none">No record in this edition.</p>`) + `</div>`;
   h += `<div class="actions"><a class="btn" href="${esc(hrefFor({ type: 'filter', f: { g: s.g, mech: s.m } }))}">Open in the ledger</a><a class="btn" href="${esc(hrefFor({ type: 'group', g: s.g }))}">All of ${esc(g.n)}</a></div>`;
   el.innerHTML = h; el.scrollTop = 0;
 }

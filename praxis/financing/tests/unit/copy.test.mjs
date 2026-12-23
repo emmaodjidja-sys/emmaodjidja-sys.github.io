@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { BANNED, hits, literals, comments } from '../../scripts/copy-rules.mjs';
+import { BANNED, hits, literals, comments, withoutAddresses } from '../../scripts/copy-rules.mjs';
 
 const APP = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 test('every pattern fires on a sample it must catch', () => {
@@ -18,7 +18,12 @@ test('literals reads strings and skips comments', () => {
 
 test('data strings obey the copy rules', () => {
   const all = fs.readFileSync(path.join(APP, 'data.json'), 'utf8');
-  assert.deepEqual(hits(all), []);
+  assert.deepEqual(hits(withoutAddresses(all)), []);
+});
+test('a web address is left out of the copy rules, and the words around it are not', () => {
+  assert.deepEqual(hits(withoutAddresses('"url":"https://x.org/five-for-carrying-out","t":"Paid"')), []);
+  assert.equal(hits(withoutAddresses('"url":"https://x.org/a","t":"It carries cash"')).length, 1);
+  assert.equal(hits(withoutAddresses('https://x.org/a carries cash')).length, 1);
 });
 // the layout, the partials and the eight pages built from them
 const PAGE_FILES = [...fs.readdirSync(path.join(APP, 'src/pages')).map(f => 'src/pages/' + f),
@@ -94,7 +99,7 @@ test('the feed sources and the current built feed obey the copy rules', () => {
   }
   const current = currentFeedTexts();
   if (exists('feed/changes.json')) assert.equal(current.length, CURRENT_FEED.length + 1);
-  for (const [f, text] of current) for (const h of hits(text)) bad.push(`${f}: ${h}`);
+  for (const [f, text] of current) for (const h of hits(withoutAddresses(text))) bad.push(`${f}: ${h}`);
   assert.deepEqual(bad, []);
 });
 

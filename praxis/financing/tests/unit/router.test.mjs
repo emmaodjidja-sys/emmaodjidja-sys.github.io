@@ -15,7 +15,7 @@ test('parses each kind', () => {
   assert.deepEqual(parseHash('#ledger', X), { type: 'chapter', id: 'ledger' });
 });
 test('unknown or malformed hashes are none', () => {
-  for (const h of ['', '#', '#file/nope:gold', '#file/jnim', '#file/jnim:', '#record/R999', '#group/', '#place/x', '#source/zz', '#nochapter', '#%E0%A4%A', '#file/jnim:gold:extra', '#file/<script>'])
+  for (const h of ['', '#', '#file/nope:gold', '#file/jnim', '#file/jnim:', '#record/R9999', '#group/', '#place/x', '#source/zz', '#nochapter', '#%E0%A4%A', '#file/jnim:gold:extra', '#file/<script>'])
     assert.deepEqual(parseHash(h, X), { type: 'none' }, h);
 });
 test('Object prototype names never parse', () => {
@@ -65,4 +65,8 @@ test('a square address names a group and a mechanism', () => {
   assert.equal(formatHash(parseHash('#square/jnim:obscure', X)), '#square/jnim:obscure');
   for (const h of ['#square/jnim:nope', '#square/nope:raise', '#square/jnim', '#square/jnim:obscure:x', '#square/constructor:raise', '#square/jnim:__proto__'])
     assert.deepEqual(parseHash(h, X), { type: 'none' }, h);
+});
+test('the kind filter has an address, and an unknown kind is dropped', () => {
+  for (const h of ['#filter/kind=case', '#filter/kind=pattern', '#filter/g=jnim&kind=case']) assert.equal(formatHash(parseHash(h, X)), h);
+  assert.equal(JSON.stringify(parseHash('#filter/g=jnim&kind=toString', X)).includes('toString'), false);
 });
