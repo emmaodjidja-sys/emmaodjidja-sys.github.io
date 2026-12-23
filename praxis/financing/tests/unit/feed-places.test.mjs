@@ -95,6 +95,14 @@ test('every country a statement names is on the list', () => {
     if (new RegExp('(?<![\\p{L}\\p{N}])' + fold(c).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![\\p{L}\\p{N}])', 'u').test(all)) assert.ok(listed.has(fold(c)), c);
   }
 });
+test('Gaza is a place of its own, named by the two statements that name it', () => {
+  assert.deepEqual(named('a Gaza-based money transfer business'), ['Gaza']);
+  assert.deepEqual(named('aid sent to the Gaza Strip'), ['Gaza']);
+  assert.deepEqual(named('a campaign that claimed to support Palestinians'), []);
+  assert.equal(N.find(e => e.place === 'Gaza').kind, 'region');
+  for (const id of ['R318', 'R630']) assert.ok(named(rec(id).t).includes('Gaza'), id);
+  assert.deepEqual(D.records.filter(r => !r.withdrawn && named(r.t).includes('Gaza')).map(r => r.id), ['R318', 'R630']);
+});
 test('bare Congo names DR Congo and the Republic has its own entry', () => {
   assert.deepEqual(named('eastern Congo and Ituri'), ['DR Congo']);
   assert.deepEqual(named('the Democratic Republic of the Congo'), ['DR Congo']);

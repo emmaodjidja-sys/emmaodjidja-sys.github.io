@@ -16,7 +16,9 @@ const IMPORTED = fx.length;
 // Statements corrected on 2026-12-03 after two sources reviews and an independent check of that update, then after a source sweep whose second readers checked five more against their sources; every other imported statement is unchanged.
 // On 2026-12-05 R037 lost its last sentence, a yearly sum the tracker worked out; the gap on ISWAP's income now holds it as the tracker's own.
 // On 2026-12-22 R102 and R104 each gained one sentence from a third reading of their source, and R014, R093, R098 and R108 each gained a clause or a sentence.
+// Also on 2026-12-22, on the owner's ruling, R090 took the Long War Journal article that the UN Panel's own footnote cites, with its detail.
 const CORRECTED = {
+  R090: "FDD's Long War Journal reported on 26 July 2025 that a US ground raid in northern Somalia the day before had captured the group's finance emir. It draws on Puntland officials, who named him as the target of the raid, announced his capture near Laag in Puntland's Iskushuban district, and say he also oversaw the finances of Islamic State's al-Karrar regional office. US Africa Command confirmed only an operation against the group. The UN Panel of Experts' final report of November 2025 (S/2025/777, para. 38) cites this article and says he was reportedly captured in July.",
   R014: "JNIM and IS Sahel tax small-scale gold miners in Mali, Burkina Faso and Niger; FATF names Kidal in northern Mali and Bongou and Soum in Burkina Faso among the affected areas.",
   R093: "Timber trafficking, rosewood above all, brings in about $3 million a year, and FATF, citing the UN Group of Experts, notes that some cocoa growing, sale and smuggling linked to the group was reported in 2020.",
   R098: "Mobile money reaches members in prison. In a Uganda case it paid for recruitment and transport from May 2018 to July 2019, and in 2023 the High Court convicted four people of terrorist financing and other offences and sentenced them to seven years in prison.",
@@ -37,7 +39,8 @@ const CORRECTED = {
 // Years corrected on purpose: R124's range comes from a 2022 study that FATF relays.
 const CORRECTED_YEAR = { R124: 2022 };
 // Sources corrected on purpose: R130's listing is OFAC's own notice; its flow figures moved to a new Chainalysis record.
-const CORRECTED_SOURCE = { R130: 'ofacra260701' };
+// R090's capture is the article's fact: the UN Panel's sentence cites it, so the record now cites the article.
+const CORRECTED_SOURCE = { R130: 'ofacra260701', R090: 'lwj25som' };
 // The corrections of 2026-12-05: cautions added, headline labels kept to what the statement says, and figures that keep
 // the statement's bound or quote its numbers in place of a share worked out from them. A review of those found ten more
 // figures without the "up to", "nearly" or "almost" their statements hold, and R002's label read as the year of the report.
@@ -68,14 +71,14 @@ const CORRECTED_FIELDS = {
 
 test('counts', () => {
   assert.equal(IMPORTED, 155);
-  assert.equal(D.records.length, 657);
-  assert.equal(Object.keys(D.sources).length, 228);
+  assert.equal(D.records.length, 668);
+  assert.equal(Object.keys(D.sources).length, 237);
   assert.equal(Object.keys(D.cells).length, 137);
   assert.equal(D.hubs.length, 33);
   assert.equal(D.flows.length, 30);
   assert.equal(D.movements.length, 27);
   assert.equal(D.gaps.length, 13);
-  assert.equal(new Set(D.records.map(r => r.s)).size, 224);
+  assert.equal(new Set(D.records.map(r => r.s)).size, 233);
 });
 
 test('every imported statement, group, method, source and year is unchanged, bar the listed corrections', () => {

@@ -1,5 +1,162 @@
 [
   {
+    "version": "2026-12-23",
+    "previous": "2026-12-22",
+    "date": "2026-12-23",
+    "note": "Eleven records are added (R658 to R668). Nine come from statements held back on 22 December because the saved copy gave no publisher address or no date; the addresses were then found and opened. Two were held for a ruling: a 2016 case from Mali on forced zakat by MUJAO in Bourem, listed under JNIM and IS Sahel with a note on why, and a Philippine Supreme Court ruling that records the designation and freezing of 16 organisations, cited from the Lawphil copy. Nine sources are new to the tracker: the APG's 2023 typologies report, the EAG's 2023 evaluation of Kazakhstan, a UN CTED paper of 2024, a US Treasury release of 2019, a Düsseldorf court release, the Philippine ruling, and papers by the Africa Center for Strategic Studies, RUSI and FDD's Long War Journal. R090 now cites the Long War Journal article that the UN Panel's own sentence rests on, gains its detail and is marked as resting on one account. Each was checked against the saved text and challenged by a second reader. The feed's place list gains Gaza, which two records name. No record is withdrawn.",
+    "summary": {
+      "records": {
+        "total": 668,
+        "added": 11,
+        "changed": 3,
+        "withdrawn": 0
+      },
+      "sources": {
+        "total": 237,
+        "added": 9,
+        "changed": 0,
+        "removed": 0
+      },
+      "group_methods": {
+        "total": 137,
+        "added": 0,
+        "changed": 0,
+        "removed": 0
+      },
+      "places": {
+        "total": 33,
+        "added": 0,
+        "changed": 0,
+        "removed": 0
+      },
+      "movements": {
+        "total": 27,
+        "added": 0,
+        "changed": 0,
+        "removed": 0
+      },
+      "gaps": {
+        "total": 13,
+        "added": 0,
+        "changed": 0,
+        "removed": 0
+      }
+    },
+    "records": {
+      "added": [
+        "R658",
+        "R659",
+        "R660",
+        "R661",
+        "R662",
+        "R663",
+        "R664",
+        "R665",
+        "R666",
+        "R667",
+        "R668"
+      ],
+      "changed": [
+        {
+          "id": "R090",
+          "source": "lwj25som",
+          "fields": {
+            "statement": {
+              "old": "Its finance emir was reportedly captured in July 2025.",
+              "new": "FDD's Long War Journal reported on 26 July 2025 that a US ground raid in northern Somalia the day before had captured the group's finance emir. It draws on Puntland officials, who named him as the target of the raid, announced his capture near Laag in Puntland's Iskushuban district, and say he also oversaw the finances of Islamic State's al-Karrar regional office. US Africa Command confirmed only an operation against the group. The UN Panel of Experts' final report of November 2025 (S/2025/777, para. 38) cites this article and says he was reportedly captured in July."
+            },
+            "caution": {
+              "old": null,
+              "new": "single"
+            },
+            "named": {
+              "old": [],
+              "new": [
+                {
+                  "place": "Somalia",
+                  "word": "Somalia"
+                }
+              ]
+            },
+            "source": {
+              "old": "poe25",
+              "new": "lwj25som"
+            }
+          }
+        },
+        {
+          "id": "R318",
+          "source": "lwj25",
+          "fields": {
+            "named": {
+              "old": [],
+              "new": [
+                {
+                  "place": "Gaza",
+                  "word": "Gaza"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R630",
+          "source": "ntfra26",
+          "fields": {
+            "named": {
+              "old": [],
+              "new": [
+                {
+                  "place": "Gaza",
+                  "word": "Gaza"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "withdrawn": []
+    },
+    "sources": {
+      "added": [
+        "acssmali25",
+        "apg23",
+        "ctedftf24",
+        "eagkz23",
+        "lwj25som",
+        "olgd24apr",
+        "phsc_gr252578",
+        "rusihybrid26",
+        "tsy_sm657"
+      ],
+      "changed": [],
+      "removed": []
+    },
+    "group_methods": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    },
+    "places": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    },
+    "movements": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    },
+    "gaps": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    },
+    "other": [
+      "place_names"
+    ]
+  },
+  {
     "version": "2026-12-22",
     "previous": "2026-12-18.2",
     "date": "2026-12-22",

@@ -33,6 +33,7 @@ export const COUNTRIES = {
   Indonesia: C(['Indonesia', 'Indonesian', 'Java', 'Jakarta', 'Sulawesi', 'Poso']),
   Iran: C(['Iran', 'Iranian']),
   Iraq: C(['Iraq', 'Iraqi', 'Mosul', 'Anbar']),
+  Kazakhstan: C(['Kazakhstan', 'Kazakh']),
   Kenya: C(['Kenya', 'Kenyan', 'Nairobi', 'Mombasa', 'Garissa', 'Lamu']),
   Libya: C(['Libya', 'Libyan']),
   Malaysia: C(['Malaysia', 'Malaysian', 'Kuala Lumpur', 'Sabah', 'Selangor', 'Johor']),
@@ -74,7 +75,7 @@ export const COUNTRIES = {
 
 // Nationality words get a plural too ('Nigerians'). Names of countries and places, and words whose plural is the
 // same word (Chinese, Congolese, Sudanese, Togolese, Beninese, Burkinabe, Turkish), are left out.
-const NATIONALITY_WORDS = ['Afghan', 'Cameroonian', 'Chadian', 'Ivorian', 'Egyptian', 'Ghanaian', 'Indonesian', 'Iranian', 'Iraqi', 'Kenyan', 'Libyan',
+const NATIONALITY_WORDS = ['Afghan', 'Cameroonian', 'Chadian', 'Ivorian', 'Egyptian', 'Ghanaian', 'Indonesian', 'Iranian', 'Iraqi', 'Kazakh', 'Kenyan', 'Libyan',
   'Malaysian', 'Maldivian', 'Malian', 'Mozambican', 'Nigerien', 'Nigerian', 'Pakistani', 'Filipino', 'Qatari', 'Saudi', 'Somali', 'South African',
   'Syrian', 'Tajik', 'Tanzanian', 'Ugandan', 'Emirati', 'Yemeni', 'Zambian'];
 for (const v of Object.values(COUNTRIES)) {
@@ -98,6 +99,8 @@ export const REGIONS = {
   'Central Asia': C(['Central Asia', 'Central Asian']),
   'South-East Asia': C(['South-East Asia', 'Southeast Asia']),
   Europe: C(['Europe']),
+  // A territory, listed by the name the statements use. It is on this list because it is no country of the feed.
+  Gaza: C(['Gaza', 'Gaza Strip']),
 };
 
 // Places that are not one country under the hub's own country.
