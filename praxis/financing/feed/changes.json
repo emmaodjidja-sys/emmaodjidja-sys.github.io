@@ -1,5 +1,683 @@
 [
   {
+    "version": "2026-12-24.2",
+    "previous": "2026-12-24",
+    "date": "2026-12-24",
+    "note": "Thirty records now say what happened next in the cases they describe: R344, R425, R449, R462, R487, R527, R543, R615, R637, R663, R694, R753, R804, R899, R916, R1023, R1080, R1100, R1203, R1207, R1221, R1226, R1235, R1267, R1311, R1321, R1322, R1329, R1336 and R1342. Most gain a verdict, a sentence, an appeal ruling or a release from custody. Where no verdict was found the record says so, and where two reports of one case conflict (R1311) it gives both. The figure of R1226, R1336 and R804 is now the one the court gave, and the figure of R637 is the term set on appeal. Thirty-four sources are new, named in `outcome_sources`. The outcomes were found and checked by AI readers against saved copies of the rulings and reports. The check goes on: more than a hundred records of arrests, charges and convictions have not yet been searched for a later outcome. No record is added or withdrawn.",
+    "summary": {
+      "records": {
+        "total": 1366,
+        "added": 0,
+        "changed": 30,
+        "withdrawn": 0
+      },
+      "sources": {
+        "total": 768,
+        "added": 34,
+        "changed": 0,
+        "removed": 0
+      },
+      "group_methods": {
+        "total": 172,
+        "added": 0,
+        "changed": 0,
+        "removed": 0
+      },
+      "places": {
+        "total": 33,
+        "added": 0,
+        "changed": 0,
+        "removed": 0
+      },
+      "movements": {
+        "total": 27,
+        "added": 0,
+        "changed": 0,
+        "removed": 0
+      },
+      "gaps": {
+        "total": 13,
+        "added": 0,
+        "changed": 0,
+        "removed": 0
+      }
+    },
+    "records": {
+      "added": [],
+      "changed": [
+        {
+          "id": "R344",
+          "source": "lefaso21",
+          "fields": {
+            "statement": {
+              "old": "In September 2021 Burkina Faso's prosecutor announced 72 arrests in a fuel-smuggling network supplied through the Koualou depot and said such smuggling is a source of terrorist financing. The charges were smuggling, money laundering and corruption, and no group is named. Wakat Séra, citing Radio Oméga, reported in April 2022 that the first people tried were convicted on 21 December 2021, with 10 to 15 months in prison and fines of more than 9 billion CFA francs. A second group of 14 customs officers, gendarmes and police had since been charged with corruption and possibly illicit enrichment.",
+              "new": "In September 2021 Burkina Faso's prosecutor announced 72 arrests in a fuel-smuggling network supplied through the Koualou depot and said such smuggling is a source of terrorist financing. The charges were smuggling, money laundering and corruption, and no group is named. Wakat Séra, citing Radio Oméga, reported in April 2022 that a first trial ended in convictions on 21 December 2021, with 10 to 15 months to be served in prison and fines of more than 9 billion CFA francs. A second group of 14 customs officers, gendarmes and police had since been charged with corruption and possibly illicit enrichment. KOACI puts those tried at about 50 and says that most of them, so not all, were convicted. Terrorist financing is not among the charges it lists."
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "koaci211222"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R425",
+          "source": "ice20",
+          "fields": {
+            "statement": {
+              "old": "In August 2020 the US seized a website and four Facebook pages that, according to its civil forfeiture complaint, a man it called an ISIL facilitator used to sell fake N95 masks during the pandemic. The complaint is an allegation, and no amount is given.",
+              "new": "In August 2020 the US seized a website and four Facebook pages that, according to its civil forfeiture complaint, a man it called an ISIL facilitator used to sell fake N95 masks during the pandemic. No amount is given. A court granted the forfeiture by default in April 2021 because nobody came forward, so the claims were never tested at a trial."
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "dcd202142"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R449",
+          "source": "doj_younis11",
+          "fields": {
+            "statement": {
+              "old": "The Times Square bomber said in his 2010 guilty plea that associates of the group in Pakistan arranged a cash payment he received in the US in April 2010 to fund the attempted bombing. The cash came from an unlicensed hawala operator on Long Island. The US indictment of June 2010 puts that payment at $7,000 and an earlier one, received in Massachusetts in February, at about $5,000.",
+              "new": "The Times Square bomber said in his 2010 guilty plea that associates of the group in Pakistan arranged a cash payment he received in the US in April 2010 to fund the attempted bombing. The cash came from an unlicensed hawala operator on Long Island. The US indictment of June 2010 puts that payment at $7,000 and an earlier one, received in Massachusetts in February, at about $5,000. The operator pleaded guilty in August 2011 to running an unlicensed money transfer business and was sentenced to three years of probation that December. He was reported to have funded the plot without knowing it."
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "trib234941",
+                "news12_111201"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R462",
+          "source": "doj_pham25",
+          "fields": {
+            "statement": {
+              "old": "US prosecutors said in 2025 that in 2011 a senior AQAP figure gave a recruit money and contact details before sending him back to the UK to find others who wanted to join AQAP. No amount is given.",
+              "new": "US prosecutors said in 2025 that in 2011 a senior AQAP figure gave a recruit money and contact details before sending him back to the UK to find others who wanted to join AQAP. No amount is given. The recruit pleaded guilty to terrorism charges that included supporting AQAP, and was sentenced to 44 years in February 2025 over a planned suicide attack at Heathrow airport."
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "star250205"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R487",
+          "source": "gba25jan",
+          "fields": {
+            "statement": {
+              "old": "Germany's Federal Prosecutor says a man arrested in Berlin in January 2025 had joined, by August 2022 at the latest, a network that collected donations for ISIL in Germany and other European countries. The money is said to have gone, partly through middlemen, to ISIL members abroad, above all women in Kurdish detention camps and fighters. He is alleged to have organised collections around Berlin and taken part in transactions of over €60,000. In March 2025 he and three others were charged over more than €174,000. CORRECTIV reported in March 2026 that a Hamburg court had convicted four men in what appears to be this case, without naming them; the judgment was open to appeal.",
+              "new": "Germany's Federal Prosecutor says a man arrested in Berlin in January 2025 had joined, by August 2022 at the latest, a network that collected donations for ISIL in Germany and other European countries. The money is said to have gone, partly through middlemen, to ISIL members abroad, above all women in Kurdish detention camps and fighters. He is alleged to have organised collections around Berlin and taken part in transactions of over €60,000. In March 2025 he and three others were charged over more than €174,000. In March 2026 a Hamburg court found the four guilty of breaking an EU embargo rule, taking part in a criminal association and supporting a terrorist organisation abroad. Their terms run from four years and nine months to eight and a half years, the longest taking in an earlier Berlin conviction. The judgment was not yet final that month."
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "beck260311"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R527",
+          "source": "gwufatal23",
+          "fields": {
+            "statement": {
+              "old": "George Washington University's Program on Extremism says the first confirmed Islamic State money reached the group in late 2017 through a Kenyan financier who was arrested in July 2018. At least $11,000 went to its operatives in Uganda. The report describes two transfers: a little over $2,000 on 17 November 2017 to an operative in Kampala and almost $9,000 on 30 December. The authors say a transfer receipt and bank records they saw bear this out.",
+              "new": "George Washington University's Program on Extremism says the first confirmed Islamic State money reached the group in late 2017 through a Kenyan financier who was arrested in July 2018. At least $11,000 went to its operatives in Uganda. The report describes two transfers: a little over $2,000 on 17 November 2017 to an operative in Kampala and almost $9,000 on 30 December. The authors say a transfer receipt and bank records they saw bear this out. The financier was charged in Nairobi with 10 counts of facilitating terrorism, and in September 2018 the High Court there upheld bail. No verdict was found."
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "hiiraan1809"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R543",
+          "source": "tjparis26",
+          "fields": {
+            "statement": {
+              "old": "For the payments by Lafarge's Syrian subsidiary to IS and two other groups, a Paris court in April 2026 gave prison terms of 18 months to 7 years and fined the nine defendants €2,205,000 in total for financing terrorism. Lafarge SA was fined €1,125,000. The court also ordered the company and four executives to pay a customs fine of €4,570,000 and confiscated €2,475,050 that had been seized. The judgment is at first instance.",
+              "new": "For the payments by Lafarge's Syrian subsidiary to IS and two other groups, a Paris court in April 2026 gave prison terms of 18 months to 7 years and fined the nine defendants €2,205,000 in total for financing terrorism. Lafarge SA was fined €1,125,000. The court also ordered the company and four executives to pay a customs fine of €4,570,000 and confiscated €2,475,050 that had been seized. The company and the eight other defendants appealed, so the judgment was not final as of May 2026."
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "clubjur260429",
+                "caparis260526"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R615",
+          "source": "mt35",
+          "fields": {
+            "statement": {
+              "old": "The UN Monitoring Team reports that a key financier of the group was arrested in Zambia and extradited to Uganda, where on 8 July 2024 he was charged with terrorism financing and with rendering support to a terrorist organisation. Member states said he had facilitated a transfer of funds that may have been used for the triple suicide bombings in Kampala on 16 November 2021.",
+              "new": "The UN Monitoring Team reports that a key financier of the group was arrested in Zambia and extradited to Uganda, where on 8 July 2024 he was charged with terrorism financing and with rendering support to a terrorist organisation. Member states said he had facilitated a transfer of funds that may have been used for the triple suicide bombings in Kampala on 16 November 2021. In October 2025 he was sent for trial with four others. No verdict was found."
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "nv251021"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R637",
+          "source": "rbrot22nws",
+          "fields": {
+            "statement": {
+              "old": "The Rotterdam court's news release of 31 August 2022 reports prison terms for two people who ran an underground hawala system that sent money to Syria without a licence from the Dutch central bank. The fundraiser the court convicted that day of financing terrorism, for money made available to women and children in the Syrian camps, had used their system. One got 15 months with 5 suspended and the other 18 months with 6 suspended, for the unlicensed transfers and for taking part in a criminal organisation. The release does not say that the two were convicted of financing terrorism.",
+              "new": "The Rotterdam court's news release of 31 August 2022 reports prison terms for two people who ran an underground hawala system that sent money to Syria without a licence from the Dutch central bank. The fundraiser the court convicted that day of financing terrorism, for money made available to women and children in the Syrian camps, had used their system. One got 15 months with 5 suspended and the other 18 months with 6 suspended, for the unlicensed transfers and for taking part in a criminal organisation. The release does not say that the two were convicted of financing terrorism. In July 2025 an appeals court cut both terms to 12 months, with 4 suspended."
+            },
+            "figure": {
+              "old": "15 and 18 months",
+              "new": "12 months each on appeal"
+            },
+            "period": {
+              "old": "Aug 2022",
+              "new": "Aug 2022 (appeal Jul 2025)"
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "ghdha1269",
+                "ghdha1270"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R663",
+          "source": "tsy_sm657",
+          "fields": {
+            "statement": {
+              "old": "In April 2019 the US designated a Kenya-based woman as a financial facilitator for ISIL. Treasury says that between 2017 and early 2018 she received large sums from around the world, mostly through hawala, and forwarded them to ISIL fighters in Syria, Libya and central Africa. It says she worked with a facilitator who was already under US sanctions when she was listed, that their network moved over $150,000 for ISIL, and that Kenyan security services arrested her in July 2018.",
+              "new": "In April 2019 the US designated a Kenya-based woman as a financial facilitator for ISIL. Treasury says that between 2017 and early 2018 she received large sums from around the world, mostly through hawala, and forwarded them to ISIL fighters in Syria, Libya and central Africa. It says she worked with a facilitator who was already under US sanctions when she was listed, that their network moved over $150,000 for ISIL, and that Kenyan security services arrested her in July 2018. She and that facilitator were brought before a Nairobi court. The facilitator faced 10 counts of facilitating terrorism; the press report lists no counts for her. In September 2018 the High Court upheld bail for both. No verdict was found."
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "hiiraan1809"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R694",
+          "source": "chn_ansaru26",
+          "fields": {
+            "statement": {
+              "old": "In July 2026 Nigeria's Federal High Court in Abuja jailed two senior commanders of Ansaru for life after they pleaded guilty. The 32 counts included terrorism financing, kidnapping for ransom and illegal mining, and the prosecution alleged that several kidnappings and armed robberies were meant to finance terrorist activities. Channels Television calls Ansaru an affiliate of Al-Qaida in the Islamic Maghreb. The tracker lists the case under JNIM because the UN Monitoring Team reported in January 2024 that Ansaru pledged allegiance to JNIM in late 2021. Two of the kidnappings cited, in 2013 and 2019, came before that.",
+              "new": "In July 2026 Nigeria's Federal High Court in Abuja jailed two senior commanders of Ansaru for life after they pleaded guilty. The 32 counts included terrorism financing, kidnapping for ransom and illegal mining, and the prosecution alleged that several kidnappings and armed robberies were meant to finance terrorist activities. Channels Television calls Ansaru an affiliate of Al-Qaida in the Islamic Maghreb. The tracker lists the case under JNIM because the UN Monitoring Team reported in January 2024 that Ansaru pledged allegiance to JNIM in late 2021. Two of the kidnappings cited, in 2013 and 2019, came before that. The security service then said it would appeal for a heavier sentence. In late July 2026 it brought the two back to court on new charges, which they denied."
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "pt260729"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R753",
+          "source": "giabang21",
+          "fields": {
+            "statement": {
+              "old": "Nigeria's 2021 mutual evaluation describes a suspected Boko Haram member extradited from Sudan after the April 2014 bombing of a bus station near Abuja. Nigeria accused him of helping to plan and pay for the attack, and of giving money to widows and dependants of members. An analysis of his accounts is said to show a dormant one revived to transfer money used in the bombing. A court once ordered his release for lack of diligent prosecution, but he stayed in custody. No sum or verdict is given.",
+              "new": "Nigeria's 2021 mutual evaluation describes a suspected Boko Haram member extradited from Sudan after the April 2014 bombing of a bus station near Abuja. Nigeria accused him of helping to plan and pay for the attack, and of giving money to widows and dependants of members. An analysis of his accounts is said to show a dormant one revived to transfer money used in the bombing. A court once ordered his release for lack of diligent prosecution, but he stayed in custody. No sum is given. The prosecution opened its case against him and five others for a second time in July 2025, and no verdict on him was found."
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "pt250714"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R804",
+          "source": "doj_sdca14",
+          "fields": {
+            "statement": {
+              "old": "A US jury in San Diego convicted four men in 2013 of conspiring to provide money to Al-Shabaab. One of them worked at the money transmitting business through which the funds moved, and prosecutors said another conspired to collect from donors in Orange County. They were sentenced to 18, 13, 10 and 6 years in prison between November 2013 and January 2014. The release gives no total.",
+              "new": "A US jury in San Diego convicted four men in 2013 of conspiring to provide money to Al-Shabaab. One of them worked at the money transmitting business through which the funds moved, and prosecutors said another conspired to collect from donors in Orange County. They were sentenced to 18, 13, 10 and 6 years in prison between November 2013 and January 2014. An appeals court upheld the convictions in September 2020 and put the total at $10,900."
+            },
+            "figure": {
+              "old": null,
+              "new": "$10,900"
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "ca9_1350572"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R899",
+          "source": "livelaw24",
+          "fields": {
+            "statement": {
+              "old": "A Delhi court sentenced five people in May 2024 in a case over links to ISIL-K. It gave the main accused, who had pleaded guilty, 20 years and said he had raised funds in Bitcoin and helped to procure arms. Another man who pleaded guilty got 15 years for raising funds for ISIL's activities in India. The report gives no sums and does not date the fundraising.",
+              "new": "A Delhi court sentenced five people in May 2024 in a case over links to ISIL-K. It gave the main accused, who had pleaded guilty, 20 years and said he had raised funds in Bitcoin and helped to procure arms. Another man who pleaded guilty got 15 years for raising funds for ISIL's activities in India. The report gives no sums and does not date the fundraising. In November 2024 the Delhi High Court cut the terms of two others among the five to six years each."
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "devd241115"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R916",
+          "source": "doj_sdfl13",
+          "fields": {
+            "statement": {
+              "old": "An imam in Miami was sentenced to 25 years in prison in August 2013 for providing material support to the Pakistani Taliban. US prosecutors said the trial evidence showed that he collected money in the United States and sent it to the group's supporters in Pakistan, mainly through bank accounts and wire transfer services, to buy guns and to support fighters and their families. In a recording played at trial he said money could not be sent to the group openly and had to go through its supporters.",
+              "new": "An imam in Miami was sentenced to 25 years in prison in August 2013 for providing material support to the Pakistani Taliban. US prosecutors said the trial evidence showed that he collected money in the United States and sent it to the group's supporters in Pakistan, mainly through bank accounts and wire transfer services, to buy guns and to support fighters and their families. In a recording played at trial he said money could not be sent to the group openly and had to go through its supporters. A US appeals court upheld the conviction in July 2015."
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "ca11_1314048"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R1023",
+          "source": "hespress260325",
+          "fields": {
+            "statement": {
+              "old": "Morocco's Central Bureau of Judicial Investigations said in March 2026 that it had broken up an ISIL cell with Spanish police. Two people arrested in Tangier are strongly suspected of financing and supplying fighters of ISIL branches active in the Sahel and Sahara region and in Somalia, Hespress reports. The alleged leader, arrested in Mallorca, is suspected of planning an attack in Spain. No sum or channel is given.",
+              "new": "Morocco's Central Bureau of Judicial Investigations said in March 2026 that it had broken up an ISIL cell with Spanish police. Two people arrested in Tangier are strongly suspected of financing and supplying fighters of ISIL branches active in the Sahel and Sahara region and in Somalia, Hespress reports. The alleged leader, arrested in Mallorca, is suspected of planning an attack in Spain. A Spanish court jailed the man held in Mallorca before trial on suspicion of indoctrination; financing was not among the suspicions reported against him. No sum or channel is given."
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "mallorcad260327"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R1080",
+          "source": "newdaily15dec",
+          "fields": {
+            "statement": {
+              "old": "A man in Sydney admitted in December 2015 to trying to make US$9,000 available to ISIL, the Australian news agency AAP reported. The court heard that a young associate was meant to send the cash in September 2014 but took it home because of the fees. The associate, a prosecution witness offered indemnity, said two lots of $3,000 had been sent earlier. Prosecutors agreed to drop two charges over those transfers in return for the plea. The report came before sentencing.",
+              "new": "A man in Sydney admitted in December 2015 to trying to make US$9,000 available to ISIL, the Australian news agency AAP reported. The court heard that a young associate was meant to send the cash in September 2014 but took it home because of the fees. The associate, a prosecution witness offered indemnity, said two lots of $3,000 had been sent earlier. Prosecutors agreed to drop two charges over those transfers in return for the plea. In 2019 he was sentenced to 18 years, a term that also covers a conviction for preparing a terrorist act. An appeal court left it in place in 2021."
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "nswpd1016"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R1100",
+          "source": "dnaveiro19",
+          "fields": {
+            "statement": {
+              "old": "French prosecutors say two men based in Aveiro, Portugal, who recruited for ISIL, received money from jihadists in Syria for the cause, according to an indictment seen by Diário de Notícias in November 2019. Both denied it. The paper reported in February 2021 that a French court had given one of them 30 years for conspiracy to prepare attacks, and did not say what it found about the money. The other man, tried in Lisbon, died before his appeal there was decided.",
+              "new": "French prosecutors say two men based in Aveiro, Portugal, who recruited for ISIL, received money from jihadists in Syria for the cause, according to an indictment seen by Diário de Notícias in November 2019. Both denied it. The paper reported in February 2021 that a French court had given one of them 30 years for conspiracy to prepare attacks, and did not say what it found about the money. A Lisbon court gave the other man 12 years in July 2019 for recruitment, financing terrorism and forgery, and found it not proved that he had joined ISIL. He died before his appeal was decided, so the conviction never became final."
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "obs190709",
+                "dn200109",
+                "dn210218"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R1203",
+          "source": "fatf",
+          "fields": {
+            "statement": {
+              "old": "FATF, citing India's Ministry of Finance, says a man arrested after an attack on guards at a temple in Uttar Pradesh in April 2022 had sent 669,841 rupees (about $7,700) abroad through PayPal in support of ISIL. There were about 44 payments, some of them to people identified as ISIL followers, and he used a VPN to hide his address. PayPal suspended the account. FATF gives no court outcome.",
+              "new": "FATF, citing India's Ministry of Finance, says a man arrested after an attack on guards at a temple in Uttar Pradesh in April 2022 had sent 669,841 rupees (about $7,700) abroad through PayPal in support of ISIL. There were about 44 payments, some of them to people identified as ISIL followers, and he used a VPN to hide his address. PayPal suspended the account. A court in Lucknow sentenced him to death in January 2023 for waging war and attempted murder. Neither is a financing offence."
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "tribin230131"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R1207",
+          "source": "fpj24",
+          "fields": {
+            "statement": {
+              "old": "India's National Investigation Agency alleges in a charge sheet, reported by The Free Press Journal in January 2024, that a man accused in a Maharashtra terror case donated $176 (14,600 rupees) through PayPal, using his Indian bank account, to The Merciful Hands, a body in Syria that the report calls linked to ISIL. The report gives no date for the payment.",
+              "new": "India's National Investigation Agency alleges in a charge sheet, reported by The Free Press Journal in January 2024, that a man accused in a Maharashtra terror case donated $176 (14,600 rupees) through PayPal, using his Indian bank account, to The Merciful Hands, a body in Syria that the report calls linked to ISIL. The report gives no date for the payment. In November 2026 another accused in the case, who is not the man accused of this payment, pleaded guilty to conspiracy, recruitment and support for ISIL and got six years. The trial of the man accused of the payment was still going on then."
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "fpj261107"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R1221",
+          "source": "gba21feb",
+          "fields": {
+            "statement": {
+              "old": "German federal prosecutors charged five men in February 2021 as members of an ISIL cell in North Rhine-Westphalia. They allege that after arrests in March 2019 the cell put attack plans aside and turned to recruiting and above all to raising money. Its leader is said to have organised many collections in Germany and sent money to ISIL in Syria in at least three cases. In one, two couriers flew €18,000 in cash to Türkiye, where it was handed to an ISIL finance agent.",
+              "new": "German federal prosecutors charged five men in February 2021 as members of an ISIL cell in North Rhine-Westphalia. They allege that after arrests in March 2019 the cell put attack plans aside and turned to recruiting and above all to raising money. Its leader is said to have organised many collections in Germany and sent money to ISIL in Syria in at least three cases. In one, two couriers flew €18,000 in cash to Türkiye, where it was handed to an ISIL finance agent. In May 2022 a Düsseldorf court convicted all five as members of ISIL and jailed them for between three years and eight months and nine and a half years. It found that the man prosecutors called the leader had, among other things, helped prepare a contract killing in Albania to raise money for ISIL, and taken part in a money transfer to Syria and in raising donations. It acquitted him on the remaining charges. Its release gives no sum, and the judgment was not yet final then."
+            },
+            "named": {
+              "old": [
+                {
+                  "place": "Germany",
+                  "word": "German"
+                },
+                {
+                  "place": "Syria",
+                  "word": "Syria"
+                },
+                {
+                  "place": "Türkiye",
+                  "word": "Türkiye"
+                }
+              ],
+              "new": [
+                {
+                  "place": "Albania",
+                  "word": "Albania"
+                },
+                {
+                  "place": "Germany",
+                  "word": "German"
+                },
+                {
+                  "place": "Syria",
+                  "word": "Syria"
+                },
+                {
+                  "place": "Türkiye",
+                  "word": "Türkiye"
+                }
+              ]
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "olgd220531"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R1226",
+          "source": "gba24oct",
+          "fields": {
+            "statement": {
+              "old": "Germany's Federal Prosecutor had a man arrested in Berlin in October 2024 on suspicion of supporting ISIL. The arrest warrant accuses him of helping to send a four-digit sum to an ISIL member in Syria in June 2020: he took the cash to another European country and gave it to a middleman to pass on. The money was meant to pay for smuggling a female ISIL member who had fled a camp in northern Syria. The release gives the accusation only.",
+              "new": "Germany's Federal Prosecutor had a man arrested in Berlin in October 2024 on suspicion of supporting ISIL. The arrest warrant accuses him of helping to send a four-digit sum to an ISIL member in Syria in June 2020: he took the cash to another European country and gave it to a middleman to pass on. The money was meant to pay for smuggling a female ISIL member who had fled a camp in northern Syria. In November 2025 a Stuttgart court convicted him of supporting ISIL and breaking foreign trade law, and gave him one year and ten months. It found that he had taken €2,500 in cash to Austria and that at least €2,200 of it went on to Syria. The judgment was not yet final."
+            },
+            "figure": {
+              "old": "four-digit sum",
+              "new": "€2,500"
+            },
+            "named": {
+              "old": [
+                {
+                  "place": "Germany",
+                  "word": "Germany"
+                },
+                {
+                  "place": "Syria",
+                  "word": "Syria"
+                }
+              ],
+              "new": [
+                {
+                  "place": "Austria",
+                  "word": "Austria"
+                },
+                {
+                  "place": "Germany",
+                  "word": "Germany"
+                },
+                {
+                  "place": "Syria",
+                  "word": "Syria"
+                }
+              ]
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "olgs251111"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R1235",
+          "source": "hansed25",
+          "fields": {
+            "statement": {
+              "old": "India's Enforcement Directorate froze 29,176 rupees in August 2025 over a blast in Mangaluru in November 2022. It cites a charge sheet by federal investigators, who call the blast part of an ISIL plan. It says an online ISIL handler arranged the money: crypto dealers paid 286,008 rupees into mule accounts and 41,680 was collected in cash. It paid for goods to build the bomb and for hideouts. The men are accused, and the report gives no verdict.",
+              "new": "India's Enforcement Directorate froze 29,176 rupees in August 2025 over a blast in Mangaluru in November 2022. It cites a charge sheet by federal investigators, who call the blast part of an ISIL plan. It says an online ISIL handler arranged the money: crypto dealers paid 286,008 rupees into mule accounts and 41,680 was collected in cash. It paid for goods to build the bomb and for hideouts. The main accused pleaded guilty and a Bengaluru court gave him ten years in April 2026; the reports do not say what it found about the money. A second accused refused to plead guilty and was still on trial then."
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "fpj260427"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R1267",
+          "source": "sozcu24jun",
+          "fields": {
+            "statement": {
+              "old": "In June 2024 an Istanbul court accepted an indictment of 19 people, 17 of them in custody, accused of moving ISIL's money by hawala. It says the network worked through six firms that kept in touch in WhatsApp groups, and marked transfers as zakat, orphans or alms. It says a man acting for the group sent $600,000 to Türkiye in about 20 transfers in January and February 2023. One defendant's tourism company had at least 1 billion lira pass through its accounts from 2017 with no record of trade; the report does not say how much of that was ISIL's. Defendants denied making the transfers.",
+              "new": "In June 2024 an Istanbul court accepted an indictment of 19 people, 17 of them in custody, accused of moving ISIL's money by hawala. It says the network worked through six firms that kept in touch in WhatsApp groups, and marked transfers as zakat, orphans or alms. It says a man acting for the group sent $600,000 to Türkiye in about 20 transfers in January and February 2023. One defendant's tourism company had at least 1 billion lira pass through its accounts from 2017 with no record of trade; the report does not say how much of that was ISIL's. Defendants denied making the transfers. A report in December 2024 said that 18 of the 19 had been released while the trial went on. The last was released under judicial control by June 2025. No verdict was found."
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "sol241223",
+                "bne250610"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R1311",
+          "source": "arabtimes20",
+          "fields": {
+            "statement": {
+              "old": "A Kuwaiti criminal court in February 2020 convicted two stateless men in a case over funding for ISIL and acquitted two others. The first got five years, which could be suspended on payment of 1,000 dinars; the second got five years with hard labour and a fine of 9,000 dinars. According to the case file, the two were accused of collecting 9,000 dinars, medicines and other goods for the group. Of the two who were cleared, one had been accused of supplying the money and goods and the other of driving them to Yemen.",
+              "new": "A Kuwaiti criminal court in February 2020 convicted two stateless men in a case over funding for ISIL and acquitted two others, Arab Times reported. It said the first got five years, which could be suspended on payment of 1,000 dinars, and the second five years with hard labour and a fine of 9,000 dinars. According to the case file, the two were accused of collecting 9,000 dinars, medicines and other goods for the group. Of the other two, one was accused of supplying the money and goods and one of driving them to Yemen. In November 2020 the paper reported that an appeals court had upheld five years with hard labour for the two men, and that a higher fine for holding weapons brought their fines to 10,000 dinars each. This second report conflicts with the first. It says the supplier had been convicted too, that the 1,000 dinars to suspend the term applied to him, and that only the driver was acquitted. No court record was found that settles it."
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "arabtimes201108"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R1321",
+          "source": "gba21oct",
+          "fields": {
+            "statement": {
+              "old": "German federal prosecutors charged a man in October 2021 with ISIL membership and sending the group money. They say a senior ISIL member in Syria told him to stay in Germany and raise funds, and that he sent about $13,000 to members in Syria and Lebanon, mainly to free ISIL women from camps. A second release, of November 2021, accuses a woman, charged separately, of organising the collection with him: she is said to have opened a donation account, written an appeal and had him send $320 to Syria in September 2020. The releases give charges and no verdict.",
+              "new": "German federal prosecutors charged a man in October 2021 with ISIL membership and sending the group money. They say a senior ISIL member in Syria told him to stay in Germany and raise funds, and that he sent about $13,000 to members in Syria and Lebanon, mainly to free ISIL women from camps. A second release, of November 2021, accuses a woman, charged separately, of organising the collection with him: she is said to have opened a donation account, written an appeal and had him send $320 to Syria in September 2020. In February 2023 a Stuttgart court convicted both. The man got six years as a member of ISIL, and his sentence is final. The woman got two years and nine months for supporting ISIL and for not reporting his plan to join it abroad. Whether her sentence is final was not found."
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "olgs230208",
+                "olgs251111"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R1322",
+          "source": "lokmat220914",
+          "fields": {
+            "statement": {
+              "old": "A special court in Ernakulam, India, convicted a man in September 2022 in an ISIL case first registered in 2017. India's National Investigation Agency said he had raised money for the group and given it to co-accused who planned to travel to Syria. The report gives no sum, and the sentence was still to come when it was published.",
+              "new": "A special court in Ernakulam, India, convicted a man in September 2022 in an ISIL case first registered in 2017. India's National Investigation Agency said he had raised money for the group and given it to co-accused who planned to travel to Syria. The report gives no sum. He had pleaded guilty and was sentenced to five years later that month."
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "verdictum220921"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R1329",
+          "source": "tgazete231017",
+          "fields": {
+            "statement": {
+              "old": "Türkiye's interior minister said in October 2023 that 17 people suspected of financing ISIL had been detained in raids on 20 homes and 7 workplaces centred on Istanbul. He said the raids targeted people whose assets had been frozen over links to terrorist groups or who had made suspicious transfers. Police seized 222,000 lira, €32,480 and $15,900 in cash.",
+              "new": "Türkiye's interior minister said in October 2023 that 17 people suspected of financing ISIL had been detained in raids on 20 homes and 7 workplaces centred on Istanbul. He said the raids targeted people whose assets had been frozen over links to terrorist groups or who had made suspicious transfers. Police seized 222,000 lira, €32,480 and $15,900 in cash. An Istanbul court then jailed 16 of the 17 before trial and freed one under judicial control. No verdict was found."
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "ensonhaber231020"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R1336",
+          "source": "gba24oct16",
+          "fields": {
+            "statement": {
+              "old": "German federal prosecutors accuse a man arrested at Hanover airport in October 2024 of sending a low four-digit sum to Syria for ISIL in the first half of that year. The arrest warrant says it went in several payments through middlemen in Türkiye, mainly to improve supplies for ISIL women held in the al-Hol and Atmah camps. It also accuses him of trying to travel to Syria to fight and of obtaining instructions for attacks online. The release gives the accusation only.",
+              "new": "German federal prosecutors accuse a man arrested at Hanover airport in October 2024 of sending a low four-digit sum to Syria for ISIL in the first half of that year. The arrest warrant says it went in several payments through middlemen in Türkiye, mainly to improve supplies for ISIL women held in the al-Hol and Atmah camps. It also accuses him of trying to travel to Syria to fight and of obtaining instructions for attacks online. In December 2025 a Düsseldorf court gave him three years and nine months for preparing an attack and supporting ISIL. The one payment its release names is $100, sent by hawala in June 2024. The judgment was not yet final."
+            },
+            "figure": {
+              "old": "low four-digit sum",
+              "new": "$100 named by the court"
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "olgd25dec"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R1342",
+          "source": "yenisafak251020",
+          "fields": {
+            "statement": {
+              "old": "Prosecutors in Adana, Türkiye, sought up to 25 years for a man accused of ISIL membership and terrorist financing, Yeni Şafak reported in October 2025. The indictment says he collected money so that members could do reconnaissance and stage attacks. A financial report found that varying amounts had come into his bank account with labels such as 'soap money', 'zakat by hand' and 'help for the sisters'. He denies the charges and the trial had not begun. No sum is given.",
+              "new": "Prosecutors in Adana, Türkiye, sought up to 25 years for a man accused of ISIL membership and terrorist financing, Yeni Şafak reported in October 2025. The indictment says he collected money so that members could do reconnaissance and stage attacks. A financial report found that varying amounts had come into his bank account with labels such as 'soap money', 'zakat by hand' and 'help for the sisters'. He denied the charges. Later that month the court gave him six years and three months for ISIL membership; the report does not say what became of the financing charge. No sum is given."
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "nefes251027"
+              ]
+            }
+          }
+        }
+      ],
+      "withdrawn": []
+    },
+    "sources": {
+      "added": [
+        "arabtimes201108",
+        "beck260311",
+        "bne250610",
+        "ca11_1314048",
+        "ca9_1350572",
+        "caparis260526",
+        "clubjur260429",
+        "dcd202142",
+        "devd241115",
+        "dn200109",
+        "dn210218",
+        "ensonhaber231020",
+        "fpj260427",
+        "fpj261107",
+        "ghdha1269",
+        "ghdha1270",
+        "hiiraan1809",
+        "koaci211222",
+        "mallorcad260327",
+        "nefes251027",
+        "news12_111201",
+        "nswpd1016",
+        "nv251021",
+        "obs190709",
+        "olgd220531",
+        "olgs230208",
+        "olgs251111",
+        "pt250714",
+        "pt260729",
+        "sol241223",
+        "star250205",
+        "trib234941",
+        "tribin230131",
+        "verdictum220921"
+      ],
+      "changed": [],
+      "removed": []
+    },
+    "group_methods": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    },
+    "places": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    },
+    "movements": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    },
+    "gaps": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    },
+    "other": []
+  },
+  {
     "version": "2026-12-24",
     "previous": "2026-12-23.4",
     "date": "2026-12-24",

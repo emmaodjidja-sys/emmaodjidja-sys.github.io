@@ -326,3 +326,10 @@ test('only a source for what happened next can be newer than the edition, and ne
   const stated = structuredClone(D); stated.records[0].s = 'ecojur26dec'; assert.throws(() => validate(stated), /date ecojur26dec 2026-12-07 is after the edition 2026-12-01/);
   const late = structuredClone(D); late.sources.ecojur26dec.date = '2999-01-01'; assert.throws(() => validate(late), /date ecojur26dec 2999-01-01 is after today/);
 });
+test('the thirty records of the second release each name a source for what happened next', () => {
+  const ids = ['R344', 'R425', 'R449', 'R462', 'R487', 'R527', 'R543', 'R615', 'R637', 'R663', 'R694', 'R753', 'R804', 'R899', 'R916', 'R1023', 'R1080', 'R1100', 'R1203', 'R1207', 'R1221', 'R1226', 'R1235', 'R1267', 'R1311', 'R1321', 'R1322', 'R1329', 'R1336', 'R1342'];
+  assert.equal(ids.length, 30);
+  assert.deepEqual(D.records.filter(r => r.s2 && !['R805', 'R1222', 'R1289', 'R1058'].includes(r.id)).map(r => r.id).sort(), ids.slice().sort());
+  const fig = id => D.records.find(r => r.id === id).fig;
+  assert.deepEqual(['R804', 'R1226', 'R1336', 'R637'].map(fig), ['$10,900', '€2,500', '$100 named by the court', '12 months each on appeal']);
+});
