@@ -1,23 +1,23 @@
 {
-  "version": "2026-12-24.5",
-  "previous": "2026-12-24.4",
+  "version": "2026-12-24.6",
+  "previous": "2026-12-24.5",
   "published": "2026-12-24",
   "edition": "2026-12-01",
   "format": 1,
   "licence": "CC BY 4.0",
   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
-  "cite": "PRAXIS. Terrorism Financing Tracker, edition of 1 December 2026, version 2026-12-24.5. https://www.emmanuelneneodjidja.org/praxis/financing/",
+  "cite": "PRAXIS. Terrorism Financing Tracker, edition of 1 December 2026, version 2026-12-24.6. https://www.emmanuelneneodjidja.org/praxis/financing/",
   "home": "https://www.emmanuelneneodjidja.org/praxis/financing/",
   "counts": {
-    "records": 1556,
+    "records": 1774,
     "withdrawn": 8,
-    "sources": 952,
-    "sources_cited": 933,
+    "sources": 1109,
+    "sources_cited": 1090,
     "groups": 16,
     "methods": 18,
-    "group_methods": 179,
+    "group_methods": 188,
     "places": 33,
-    "tied_to_place": 187,
+    "tied_to_place": 215,
     "movements": 27,
     "flows": 30,
     "gaps": 13
@@ -37,20 +37,20 @@
   },
   "files": {
     "tracker.json": {
-      "sha256": "a2abc32287509928299035095fc397f9d2ebce64918c2499d5aa9563ec2da845",
-      "bytes": 2201987
+      "sha256": "a79e28737b9697e962b362717761d4d02bbaea8e2c033f7aa1200a39ad791db9",
+      "bytes": 2502324
     },
-    "versions/2026-12-24.5.json": {
-      "sha256": "a2abc32287509928299035095fc397f9d2ebce64918c2499d5aa9563ec2da845",
-      "bytes": 2201987
+    "versions/2026-12-24.6.json": {
+      "sha256": "a79e28737b9697e962b362717761d4d02bbaea8e2c033f7aa1200a39ad791db9",
+      "bytes": 2502324
     },
     "changes.json": {
-      "sha256": "d108f3be42f2842e9447a9736cbd5a38b219c0cfedb9e142126d0dee993553cb",
-      "bytes": 465191
+      "sha256": "1befcbed4c8c28bf9e4d9483113d6c7a22705b99afe3f3c82569fdf34b1ce7cc",
+      "bytes": 476518
     },
     "records.csv": {
-      "sha256": "5f547bf8b5d1aececfb3ad1044b6e6b4993528a7bbdf6329360c10a218413321",
-      "bytes": 1038151
+      "sha256": "c1d685613efc65634799f6190491385b4e512de22045708cbe2d77104efdb7ab",
+      "bytes": 1180793
     },
     "schema.json": {
       "sha256": "f99e1422673f5397ed6a89819ca5f7220cebf98b3600ad00b574aecee68db7ab",
@@ -72,11 +72,11 @@
       "sha256": "bef9af2b966b8a884d289eba7fa4dc6234199f237ba5599d3884cabd0c5fb140",
       "bytes": 122983
     },
-    "versions/2026-12-24.5.wallets.json": {
+    "versions/2026-12-24.6.wallets.json": {
       "sha256": "1ba872b99b61f3a28bdf938a20b739b7bb87aa0e2efb9ff726dad820b25d630a",
       "bytes": 205897
     },
-    "versions/2026-12-24.5.wallet_metrics.json": {
+    "versions/2026-12-24.6.wallet_metrics.json": {
       "sha256": "b2ce52ded2df2a613cfed02b5fbc8990d160ee5da3ebcac3a31e997bfb9b29ae",
       "bytes": 258122
     },
@@ -95,7 +95,7 @@
   },
   "links": {
     "tracker": "https://www.emmanuelneneodjidja.org/praxis/financing/feed/tracker.json",
-    "version_file": "https://www.emmanuelneneodjidja.org/praxis/financing/feed/versions/2026-12-24.5.json",
+    "version_file": "https://www.emmanuelneneodjidja.org/praxis/financing/feed/versions/2026-12-24.6.json",
     "changes": "https://www.emmanuelneneodjidja.org/praxis/financing/feed/changes.json",
     "csv": "https://www.emmanuelneneodjidja.org/praxis/financing/feed/records.csv",
     "schema": "https://www.emmanuelneneodjidja.org/praxis/financing/feed/schema.json",
