@@ -302,9 +302,11 @@ test('a record is marked as a single case with true or not at all', async () => 
   const good = structuredClone(D); good.records[4].case = true; validate(good);
 });
 // The outcome check of 24 December 2026: courts had quashed or dropped cases that the tracker still told as they first stood.
-test('the records that later rulings undid are withdrawn, each with its reason and the ruling behind it', () => {
+// R1344 went out with the fifth search round: the complaint shows that the money went to the FBI. Its reason says why no page is linked.
+test('the records that later rulings or papers undid are withdrawn, each with its reason and, where it can be linked, the page behind it', () => {
   assert.deepEqual(D.withdrawn.map(r => [r.id, r.s2]), [['R797', ['shahidi211127']], ['R923', ['trib1622476']], ['R926', ['nation240723']], ['R1104', ['andrialive241012']],
-    ['R1129', ['ecojur26dec']], ['R1251', ['arabtimes180130', 'arabtimes180412']], ['R1252', ['almonitor250902']]]);
+    ['R1129', ['ecojur26dec']], ['R1251', ['arabtimes180130', 'arabtimes180412']], ['R1252', ['almonitor250902']], ['R1344', undefined]]);
+  assert.match(D.withdrawn.find(r => r.id === 'R1344').withdrawn, /confidential FBI source/);
   assert.match(D.withdrawn.find(r => r.id === 'R1251').withdrawn, /^The six people this record reported as accused were acquitted\./);
   assert.match(D.withdrawn.find(r => r.id === 'R923').withdrawn, /set aside by the Sindh High Court on 30 January 2018/);
   assert.match(D.withdrawn.find(r => r.id === 'R1129').withdrawn, /cleared both men of terrorism on 26 November 2026/);
@@ -331,7 +333,17 @@ test('only a source for what happened next can be newer than the edition, and ne
 test('the thirty records of the second release each name a source for what happened next', () => {
   const ids = ['R344', 'R425', 'R449', 'R462', 'R487', 'R527', 'R543', 'R615', 'R637', 'R663', 'R694', 'R753', 'R804', 'R899', 'R916', 'R1023', 'R1080', 'R1100', 'R1203', 'R1207', 'R1221', 'R1226', 'R1235', 'R1267', 'R1311', 'R1321', 'R1322', 'R1329', 'R1336', 'R1342'];
   assert.equal(ids.length, 30);
-  assert.deepEqual(D.records.filter(r => r.s2 && !['R805', 'R1222', 'R1289', 'R1058'].includes(r.id)).map(r => r.id).sort(), ids.slice().sort());
+  for (const id of ids) assert.ok(D.records.find(r => r.id === id).s2?.length, id);
   const fig = id => D.records.find(r => r.id === id).fig;
   assert.deepEqual(['R804', 'R1226', 'R1336', 'R637'].map(fig), ['$10,900', '€2,500', '$100 named by the court', '12 months each on appeal']);
+});
+// The fifth search round: 47 live records changed with its first release, 34 of them with a later page behind the change.
+test('the changes of the fifth search round hold', () => {
+  const r = id => D.records.find(x => x.id === id);
+  assert.equal(r('R682').s, 'lesahel250408_s3'); assert.match(r('R682').t, /5,032,900 CFA francs\. APAnews, relaying state television, gave 5\.32 million/);
+  assert.equal(r('R635').flag, 'contested'); assert.deepEqual(r('R635').s2, ['elespanol251111']);
+  assert.match(r('R424').t, /Svea Court of Appeal convicted one of the three/); assert.deepEqual(r('R424').s2, ['aklagare251209']);
+  assert.match(r('R664').t, /convicted 19 people/); assert.equal(r('R862').flag, 'contested');
+  assert.deepEqual([r('R610').fig, r('R756').fig, r('R804').y, r('R1298').y], ['$360,000 a month', '$20,000 or nearly $30,000', 2008, 2016]);
+  assert.equal(Object.hasOwn(D.sources, 'apa_tilla25'), false);
 });

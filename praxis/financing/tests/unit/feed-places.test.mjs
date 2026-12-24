@@ -47,7 +47,7 @@ test('a Saudi riyal or a Syrian pound never names its country, and the phrases m
   assert.deepEqual(named('one Saudi riyal'), []);
   assert.deepEqual(named('a Saudi riyal-denominated sum'), []);
   assert.deepEqual(named('Saudi riyals reached Saudi Arabia'), ['Saudi Arabia']);
-  assert.deepEqual(named('toward the Saudi and Omani borders'), ['Saudi Arabia']);
+  assert.deepEqual(named('toward the Saudi and Omani borders'), ['Oman', 'Saudi Arabia']);
   assert.deepEqual(named('pipes sold for 5,000 Syrian pounds each'), []);
   assert.deepEqual(named('one Syrian pound'), []);
   assert.deepEqual(named('Syrian pounds paid in Syria'), ['Syria']);

@@ -713,12 +713,14 @@ test('mechanisms: arrow keys move between squares that hold records', async () =
     await p.keyboard.press('ArrowRight');
     await p.keyboard.press('ArrowRight');
     assert.deepEqual(await p.evaluate(() => [document.activeElement.dataset.mg, document.activeElement.dataset.mm]), ['iswap', 'store']);
-    // Boko Haram (JAS) holds no store record, so the next step down passes over it
-    // (it held no use record until R660, which is why this step is taken in the store column)
-    await p.keyboard.press('ArrowDown');
-    assert.deepEqual(await p.evaluate(() => [document.activeElement.dataset.mg, document.activeElement.dataset.mm]), ['lakurawa', 'store']);
+    // IS Somalia and the ADF hold no store record, so the step down from Al-Shabaab passes over both
+    // (Boko Haram (JAS) held none either until the fifth search round)
+    for (const g of ['jas', 'lakurawa', 'shabaab', 'ism']) {
+      await p.keyboard.press('ArrowDown');
+      assert.deepEqual(await p.evaluate(() => [document.activeElement.dataset.mg, document.activeElement.dataset.mm]), [g, 'store']);
+    }
     await p.keyboard.press('Enter');
-    assert.equal(tidy(await text(p, '#mechFile .t')), 'Lakurawa, store');
+    assert.equal(tidy(await text(p, '#mechFile .t')), 'IS Mozambique, store');
     assert.deepEqual(A.errors, []);
   } finally { await A.close(); }
 });
@@ -733,7 +735,7 @@ test('a corrected case names the sources for what happened next in the ledger an
     assert.deepEqual(await p.$$eval('#ledgerBody .nextsrc a', as => as.map(a => a.getAttribute('href'))), want);
     await p.fill('#lq', ''); await p.selectOption('#lsrc', ''); await allRows(p);
     const ids = await p.$$eval('#ledgerBody tr[data-row]', rs => rs.map(r => r.dataset.row));
-    assert.equal(ids.length, RECORDS); assert.equal(['R797', 'R923', 'R926', 'R1104', 'R1129', 'R1251', 'R1252'].some(id => ids.includes(id)), false);
+    assert.equal(ids.length, RECORDS); assert.equal(['R797', 'R923', 'R926', 'R1104', 'R1129', 'R1251', 'R1252', 'R1344'].some(id => ids.includes(id)), false);
     assert.deepEqual(A.errors, []);
   } finally { await A.close(); }
   const B = await open({ page: 'sources', hash: '#file/isil:gift' });
@@ -749,7 +751,7 @@ test('ledger: the sources register lists every source and a row filters the ledg
   try {
     const p = A.page, reg = X.sourcesRegister();
     await allSources(p);
-    assert.equal(tidy(await text(p, '#srcCount')), `${SOURCES} sources: ${CITED} behind records, 4 behind dated movements only, 14 behind withdrawn records only.`);
+    assert.equal(tidy(await text(p, '#srcCount')), `${SOURCES} sources: ${CITED} behind records, 4 behind dated movements only, ${SOURCES - CITED - 4} behind withdrawn records only.`);
     assert.deepEqual(await p.$$eval('#srcBody tr', rs => rs.map(r => r.dataset.src)), reg.map(s => s.id));
     assert.deepEqual(await p.$$eval('#sources-register thead th', ts => ts.map(t => t.textContent.trim())), ['Grade', 'Publisher', 'Title', 'Published', 'Records']);
     assert.equal(tidy(await text(p, '#sources-register h2')), 'Sources');

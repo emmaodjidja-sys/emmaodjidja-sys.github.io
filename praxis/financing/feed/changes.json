@@ -1,5 +1,2067 @@
 [
   {
+    "version": "2026-12-24.5",
+    "previous": "2026-12-24.4",
+    "date": "2026-12-24",
+    "note": "One hundred and ninety-six records are added on JNIM, IS Sahel, ISWAP, Boko Haram (JAS) and Lakurawa (R1369 to R1564), 105 of them single cases. They come from a fifth and deeper search, of courts, local press and local radio, financial intelligence units, UN and research reports. The new sources include Radio Ndarason International, Neptune Prime, Solacebase and TruthNigeria, press from Niger, and press from Algeria on Al-Qaida in the Islamic Maghreb, whose Saharan branch joined in forming JNIM. This is the first of four releases from that search. One record is withdrawn: R1344 reported three men charged in the United States with sending money to ISIL, and the criminal complaint shows that the person who received it was an FBI source. Forty-seven records change: R163, R181, R214, R389, R416, R420, R424, R425, R427, R473, R493, R550, R554, R582, R610, R616, R635, R664, R682, R696, R756, R804, R825, R833, R862, R952, R970, R972, R978, R980, R994, R1001, R1037, R1043, R1057, R1060, R1062, R1065, R1081, R1114, R1120, R1152, R1186, R1216, R1284, R1291 and R1298. Most gain a verdict, an appeal or a later account, with its source named in `outcome_sources`; R610, R682 and R756 also change the figure shown, and R682 now cites Niger's state newspaper. Seven assessments are new. The list of places gains Brazil, Guinea-Bissau, Hungary, Japan, North Korea, Oman and Sri Lanka, and more towns and provinces for countries already on it, so some earlier records now name a country they did not name before. The records were found, written and challenged by AI readers against saved copies of the pages. Thirty-one cases from the search are held back because nobody has yet looked for their outcome.",
+    "summary": {
+      "records": {
+        "total": 1556,
+        "added": 196,
+        "changed": 77,
+        "withdrawn": 1
+      },
+      "sources": {
+        "total": 952,
+        "added": 179,
+        "changed": 0,
+        "removed": 1
+      },
+      "group_methods": {
+        "total": 179,
+        "added": 7,
+        "changed": 5,
+        "removed": 0
+      },
+      "places": {
+        "total": 33,
+        "added": 0,
+        "changed": 0,
+        "removed": 0
+      },
+      "movements": {
+        "total": 27,
+        "added": 0,
+        "changed": 0,
+        "removed": 0
+      },
+      "gaps": {
+        "total": 13,
+        "added": 0,
+        "changed": 0,
+        "removed": 0
+      }
+    },
+    "records": {
+      "added": [
+        "R1369",
+        "R1370",
+        "R1371",
+        "R1372",
+        "R1373",
+        "R1374",
+        "R1375",
+        "R1376",
+        "R1377",
+        "R1378",
+        "R1379",
+        "R1380",
+        "R1381",
+        "R1382",
+        "R1383",
+        "R1384",
+        "R1385",
+        "R1386",
+        "R1387",
+        "R1388",
+        "R1389",
+        "R1390",
+        "R1391",
+        "R1392",
+        "R1393",
+        "R1394",
+        "R1395",
+        "R1396",
+        "R1397",
+        "R1398",
+        "R1399",
+        "R1400",
+        "R1401",
+        "R1402",
+        "R1403",
+        "R1404",
+        "R1405",
+        "R1406",
+        "R1407",
+        "R1408",
+        "R1409",
+        "R1410",
+        "R1411",
+        "R1412",
+        "R1413",
+        "R1414",
+        "R1415",
+        "R1416",
+        "R1417",
+        "R1418",
+        "R1419",
+        "R1420",
+        "R1421",
+        "R1422",
+        "R1423",
+        "R1424",
+        "R1425",
+        "R1426",
+        "R1427",
+        "R1428",
+        "R1429",
+        "R1430",
+        "R1431",
+        "R1432",
+        "R1433",
+        "R1434",
+        "R1435",
+        "R1436",
+        "R1437",
+        "R1438",
+        "R1439",
+        "R1440",
+        "R1441",
+        "R1442",
+        "R1443",
+        "R1444",
+        "R1445",
+        "R1446",
+        "R1447",
+        "R1448",
+        "R1449",
+        "R1450",
+        "R1451",
+        "R1452",
+        "R1453",
+        "R1454",
+        "R1455",
+        "R1456",
+        "R1457",
+        "R1458",
+        "R1459",
+        "R1460",
+        "R1461",
+        "R1462",
+        "R1463",
+        "R1464",
+        "R1465",
+        "R1466",
+        "R1467",
+        "R1468",
+        "R1469",
+        "R1470",
+        "R1471",
+        "R1472",
+        "R1473",
+        "R1474",
+        "R1475",
+        "R1476",
+        "R1477",
+        "R1478",
+        "R1479",
+        "R1480",
+        "R1481",
+        "R1482",
+        "R1483",
+        "R1484",
+        "R1485",
+        "R1486",
+        "R1487",
+        "R1488",
+        "R1489",
+        "R1490",
+        "R1491",
+        "R1492",
+        "R1493",
+        "R1494",
+        "R1495",
+        "R1496",
+        "R1497",
+        "R1498",
+        "R1499",
+        "R1500",
+        "R1501",
+        "R1502",
+        "R1503",
+        "R1504",
+        "R1505",
+        "R1506",
+        "R1507",
+        "R1508",
+        "R1509",
+        "R1510",
+        "R1511",
+        "R1512",
+        "R1513",
+        "R1514",
+        "R1515",
+        "R1516",
+        "R1517",
+        "R1518",
+        "R1519",
+        "R1520",
+        "R1521",
+        "R1522",
+        "R1523",
+        "R1524",
+        "R1525",
+        "R1526",
+        "R1527",
+        "R1528",
+        "R1529",
+        "R1530",
+        "R1531",
+        "R1532",
+        "R1533",
+        "R1534",
+        "R1535",
+        "R1536",
+        "R1537",
+        "R1538",
+        "R1539",
+        "R1540",
+        "R1541",
+        "R1542",
+        "R1543",
+        "R1544",
+        "R1545",
+        "R1546",
+        "R1547",
+        "R1548",
+        "R1549",
+        "R1550",
+        "R1551",
+        "R1552",
+        "R1553",
+        "R1554",
+        "R1555",
+        "R1556",
+        "R1557",
+        "R1558",
+        "R1559",
+        "R1560",
+        "R1561",
+        "R1562",
+        "R1563",
+        "R1564"
+      ],
+      "changed": [
+        {
+          "id": "R068",
+          "source": "poe25",
+          "fields": {
+            "named": {
+              "old": [],
+              "new": [
+                {
+                  "place": "Somalia",
+                  "word": "Middle Shabelle"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R163",
+          "source": "poe26",
+          "fields": {
+            "statement": {
+              "old": "Money from accounts linked to the group has bought land. In November 2025 a Mogadishu court convicted a woman and confiscated eight plots; the Attorney General's office said $2.17 million had passed through five accounts and five phone numbers linked to the group.",
+              "new": "Money from accounts linked to the group has bought land. In November 2025 a Mogadishu court convicted a woman and confiscated eight plots; the Attorney General's office said $2.17 million had passed through five accounts and five phone numbers linked to the group. She was sentenced to six years in prison and fined $20,000."
+            }
+          }
+        },
+        {
+          "id": "R181",
+          "source": "ofacbh",
+          "fields": {
+            "statement": {
+              "old": "A UAE court convicted six people of sending $782,000 from Dubai to Boko Haram, jailing two for life and four for ten years followed by deportation. The United States listed them in 2022.",
+              "new": "A UAE court convicted six people of sending $782,000 from Dubai to Boko Haram, jailing two for life and four for ten years followed by deportation. The United States listed them in 2022. The UAE's top court had turned down their appeal in December 2019, and Gulf News called the verdict final."
+            },
+            "named": {
+              "old": [
+                {
+                  "place": "United Arab Emirates",
+                  "word": "UAE"
+                },
+                {
+                  "place": "United States",
+                  "word": "United States"
+                }
+              ],
+              "new": [
+                {
+                  "place": "United Arab Emirates",
+                  "word": "UAE"
+                },
+                {
+                  "place": "United States",
+                  "word": "United States"
+                },
+                {
+                  "place": "Gulf states",
+                  "word": "Gulf"
+                }
+              ]
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "gulfnews191211_l1"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R214",
+          "source": "acledism",
+          "fields": {
+            "statement": {
+              "old": "Received over $50,000 in October 2026 for a South African man taken from a hunting camp in Niassa. Local sources say much of it was paid in crypto, the sum being too large for mobile money.",
+              "new": "ACLED says the group received over $50,000 in October 2026 for a South African man taken from a hunting camp in Niassa. Local sources say much of it was paid in crypto, the sum being too large for mobile money. ACLED's Mozambique Conflict Monitor update of October 2026 tells it differently: a local source there gives 3.2 million meticais, about $53,000, for three hostages freed together on 4 October, a South African, a Zimbabwean and a Mozambican."
+            }
+          }
+        },
+        {
+          "id": "R216",
+          "source": "acledism",
+          "fields": {
+            "named": {
+              "old": [],
+              "new": [
+                {
+                  "place": "Mozambique",
+                  "word": "Ancuabe"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R315",
+          "source": "ctchorton24",
+          "fields": {
+            "named": {
+              "old": [
+                {
+                  "place": "Saudi Arabia",
+                  "word": "Saudi"
+                },
+                {
+                  "place": "Yemen",
+                  "word": "Yemen"
+                }
+              ],
+              "new": [
+                {
+                  "place": "Oman",
+                  "word": "Omani"
+                },
+                {
+                  "place": "Saudi Arabia",
+                  "word": "Saudi"
+                },
+                {
+                  "place": "Yemen",
+                  "word": "Yemen"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R389",
+          "source": "citizen25",
+          "fields": {
+            "statement": {
+              "old": "In May 2025 a Kenyan court convicted two men of facilitating the 2019 DusitD2 attack in Nairobi. Prosecutors said the court found KSh 836,900 had been sent by M-Pesa from Mandera County to one of the attackers, a member of the group, between October 2018 and January 2019. The Star, a Kenyan newspaper, gave a lower figure for these transfers, over KSh 558,000, and said the sender had also sent KSh 130,700 to suspects in a foiled car bomb plot at Merti.",
+              "new": "In May 2025 a Kenyan court convicted two men of facilitating the 2019 DusitD2 attack in Nairobi. Prosecutors said the court found KSh 836,900 had been sent by M-Pesa from Mandera County to one of the attackers, a member of the group, between October 2018 and January 2019. The Star, a Kenyan newspaper, gave a lower figure for these transfers, over KSh 558,000, and said the sender had also sent KSh 130,700 to suspects in a foiled car bomb plot at Merti. In June 2025 the two were jailed for 30 years each. One of them appealed that month, and in February 2026 prosecutors opposed his request for bail while the appeal was pending."
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "starke250619_l1",
+                "capital260204_l1"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R416",
+          "source": "aim24",
+          "fields": {
+            "statement": {
+              "old": "In April 2024 Mozambican prosecutors charged two people caught in March 2023 with food for the Cabo Delgado insurgents and 885,500 meticais, about $14,000. They say the pair also bought SIM cards and airtime for the group's leader, who handed them out so members could make mobile wallet transactions, including to support their families. FATF's 2025 update, which gives the same sum but dates the cash to June 2023, says the defendants were sentenced to 28 to 30 years in prison and the money was confiscated.",
+              "new": "In April 2024 Mozambican prosecutors charged two people caught in March 2023 with food for the Cabo Delgado insurgents and 885,500 meticais, about $14,000. They say the pair also bought SIM cards and airtime for the group's leader, who handed them out so members could make mobile wallet transactions, including to support their families. FATF's 2025 update, which gives the same sum but dates the cash to June 2023, says the defendants were sentenced to 28 to 30 years in prison and the money was confiscated. This appears to be the case in which the provincial court of Cabo Delgado sentenced two Mozambicans to such terms on 4 September 2024. Prosecutors called it their first case of terrorist financing. That report does not mention the cash."
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "jornalnot240911_l1"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R420",
+          "source": "olgd25mar",
+          "fields": {
+            "statement": {
+              "old": "A German court found in March 2025 that a man sent $1,675.59 in Monero to ISIL in mid-September 2023. He then planned to join ISIL-K.",
+              "new": "A German court found in March 2025 that a man sent $1,675.59 in Monero to ISIL in mid-September 2023. He then planned to join ISIL-K, and was arrested at an airport in June 2024. The court gave him three years in prison for supporting a terrorist group abroad and other offences."
+            }
+          }
+        },
+        {
+          "id": "R424",
+          "source": "sapo26",
+          "fields": {
+            "statement": {
+              "old": "Sweden's Security Service says courts convicted three men in 2025 of financing ISIL. They collected money on TikTok and through fundraising campaigns, and two of them sent it on as crypto. According to the charge, one of them sent just over 8,000 kronor and tried to send nearly 40,000 more, the news agency TT reported.",
+              "new": "Sweden's Security Service says courts convicted three men in 2025 of financing ISIL. They collected money on TikTok and through fundraising campaigns, and two of them sent it on as crypto. According to the charge, one of them sent just over 8,000 kronor and tried to send nearly 40,000 more, the news agency TT reported. In December 2025 the Svea Court of Appeal convicted one of the three, who had collected on TikTok, of serious terrorist financing on ten occasions, and kept his sentence at three years and nine months. The district court had found eleven. The prosecution authority called it the most extensive terrorist financing case tried in Sweden."
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "aklagare251209"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R425",
+          "source": "ice20",
+          "fields": {
+            "statement": {
+              "old": "In August 2020 the US seized a website and four Facebook pages that, according to its civil forfeiture complaint, a man it called an ISIL facilitator used to sell fake N95 masks during the pandemic. No amount is given. A court granted the forfeiture by default in April 2021 because nobody came forward, so the claims were never tested at a trial.",
+              "new": "In August 2020 the US seized a website and four Facebook pages that, according to its civil forfeiture complaint, a man it called an ISIL facilitator used to sell fake N95 masks during the pandemic. No amount is given for the sales. The court's opinion says that, by the government's account, a person who pleaded guilty to funding ISIL had sent $100,000 to one of the man's aliases. A court granted the forfeiture by default in April 2021 because nobody came forward, so the claims were never tested at a trial."
+            }
+          }
+        },
+        {
+          "id": "R427",
+          "source": "tsy_jy1181",
+          "fields": {
+            "statement": {
+              "old": "In January 2023 the US designated an ISIL financier in Türkiye, and Türkiye froze his network's assets. Treasury says he managed ISIL's finance network there from 2016, passed on funds from Gulf donors, received millions of dollars from ISIL in 2018 and ran hawala offices; his sons helped move over $500,000 in June 2021.",
+              "new": "In January 2023 the US designated an ISIL financier in Türkiye, and Türkiye froze his network's assets. Treasury says he managed ISIL's finance network there from 2016, passed on funds from Gulf donors, received millions of dollars from ISIL in 2018 and ran hawala offices; his sons helped move over $500,000 in June 2021. FATF's 2026 evaluation of Türkiye says five people whose assets were frozen in this joint action were later convicted of terrorist financing offences, and a confiscation order was made against one legal entity. It gives no names, court or dates."
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "fatftr26"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R473",
+          "source": "giabaml19",
+          "fields": {
+            "statement": {
+              "old": "GIABA's evaluation says Mali had no terrorist-financing conviction at the time of its March 2019 visit. Mali had provisionally seized 24,146,750 CFA francs in a terrorist-financing investigation, and the investigations had not found where the seized funds came from. No group is named.",
+              "new": "GIABA's evaluation says Mali had no terrorist-financing conviction at the time of its March 2019 visit, though another passage says that reports from the financial intelligence unit had led to one. It also says that one of three financing prosecutions ended in a conviction for terrorism. Mali had provisionally seized 24,146,750 CFA francs in a terrorist-financing investigation, and the investigations had not found where the seized funds came from. No group is named."
+            }
+          }
+        },
+        {
+          "id": "R493",
+          "source": "sipriwp5",
+          "fields": {
+            "statement": {
+              "old": "A working paper published by SIPRI reports that mass kidnappings have risen since 2021 on the Bandiagara to Bankass road in central Mali, where Katiba Macina fighters stop coaches and demand ransoms from bus owners and families for the men and vehicles they take, and counts more than ten coaches with several hundred travellers involved in such kidnappings at the bridge between Parou and Songobia from 2021 to 2025.",
+              "new": "A working paper published by SIPRI reports that mass kidnappings have risen since 2021 on the Bandiagara to Bankass road in central Mali, where Katiba Macina fighters stop coaches and demand ransoms from bus owners and families for the men and vehicles they take, and counts more than ten coaches with several hundred travellers involved in such kidnappings at the bridge between Parou and Songobia from 2021 to 2025. The paper also reports one attack in which more than a hundred civilians were taken and 120 million CFA francs was demanded. It dates this to March 2024 but cites an article of December 2023."
+            }
+          }
+        },
+        {
+          "id": "R503",
+          "source": "poe26",
+          "fields": {
+            "named": {
+              "old": [],
+              "new": [
+                {
+                  "place": "Somalia",
+                  "word": "Middle Shabelle"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R550",
+          "source": "ppatk22",
+          "fields": {
+            "statement": {
+              "old": "Court records give the receipts of Syam Organizer, a charity run by the group: roughly Rp5 billion, Rp10 billion and Rp15 billion at the end of 2017, 2018 and 2019, then roughly Rp3 billion from January to August 2020. Regional branches had to transfer every donation to the centre, where Rp1 billion a month came in during the first three months of 2021.",
+              "new": "Court records give the receipts of Syam Organizer, a charity run by the group: roughly Rp5 billion, Rp10 billion and Rp15 billion at the end of 2017, 2018 and 2019, then roughly Rp3 billion from January to August 2020. Regional branches had to transfer every donation to the centre, where Rp1 billion a month came in during the first three months of 2021. In April 2022 an East Jakarta court jailed the secretary of a fund-raising group for six years for terrorism and terrorist financing. Detik's report gives the same receipts, which points to this charity, but does not name it."
+            },
+            "named": {
+              "old": [],
+              "new": [
+                {
+                  "place": "Indonesia",
+                  "word": "Jakarta"
+                }
+              ]
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "detik220428_l1"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R554",
+          "source": "ppatk21",
+          "fields": {
+            "statement": {
+              "old": "Indonesia's 2021 risk assessment describes the arrest in Surabaya in April 2020 of a suspected member of Jamaah Ansharut Daulah in East Java who was about to ship weapons. It says he had bought firearms for Rp200 million from a person in Malang, and that the sum shows the group has a large capacity to fund its actions. It does not say where the money came from. IPAC's 2021 report describes what looks like the same arrest, on 23 April 2020, but calls the man a Jemaah Islamiyah member. It says he had been given Rp175 million to buy guns, which came from Malang, for attacks on Chinese investments.",
+              "new": "Indonesia's 2021 risk assessment describes the arrest in Surabaya in April 2020 of a suspected member of Jamaah Ansharut Daulah in East Java who was about to ship weapons. It says he had bought firearms for Rp200 million from a person in Malang, and that the sum shows the group has a large capacity to fund its actions. It does not say where the money came from. IPAC's 2021 report describes what looks like the same arrest, on 23 April 2020, but calls the man a Jemaah Islamiyah member. It says he had been given Rp175 million to buy guns, which came from Malang, for attacks on Chinese investments. A case in the APG's 2023 typologies report, which gives no date for the arrest, looks like the same purchase: a member who had paid in was jailed for four years in 2021."
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "apg23"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R582",
+          "source": "issiswap24",
+          "fields": {
+            "statement": {
+              "old": "ISS reported in April 2024 that Nigeria had recently sanctioned several people and entities for allegedly financing terrorism. The list includes six Nigerians who, by ISS's account, were sentenced in 2019 to terms of ten years to life for setting up a Boko Haram cell in the UAE to raise cash for the group in Nigeria. ISS says this shows how terror financing crosses borders and involves bureaux de change and other businesses.",
+              "new": "ISS reported in April 2024 that Nigeria had recently sanctioned several people and entities for allegedly financing terrorism. The list includes six Nigerians who, by ISS's account, were sentenced in 2019 to terms of ten years to life for setting up a Boko Haram cell in the UAE to raise cash for the group in Nigeria. The UAE's top court turned down their appeal in December 2019, Gulf News reported. ISS says this shows how terror financing crosses borders and involves bureaux de change and other businesses."
+            },
+            "named": {
+              "old": [
+                {
+                  "place": "Nigeria",
+                  "word": "Nigeria"
+                },
+                {
+                  "place": "United Arab Emirates",
+                  "word": "UAE"
+                }
+              ],
+              "new": [
+                {
+                  "place": "Nigeria",
+                  "word": "Nigeria"
+                },
+                {
+                  "place": "United Arab Emirates",
+                  "word": "UAE"
+                },
+                {
+                  "place": "Gulf states",
+                  "word": "Gulf"
+                }
+              ]
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "gulfnews191211_l1"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R597",
+          "source": "icg212",
+          "fields": {
+            "named": {
+              "old": [],
+              "new": [
+                {
+                  "place": "Somalia",
+                  "word": "Middle Shabelle"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R610",
+          "source": "mt34",
+          "fields": {
+            "statement": {
+              "old": "The UN Monitoring Team reported in July 2024 that the group had stepped up extortion around Bosaso, aimed at businesses, exports and the shipping industry. It said the group was copying Al-Shabaab's methods of illicit taxation and taxing some commercial, mining, trading, frankincense and farming activity in Puntland.",
+              "new": "The UN Monitoring Team reported in July 2024 that the group had stepped up extortion around Bosaso, aimed at businesses, exports and the shipping industry. It said the group was copying Al-Shabaab's methods of illicit taxation and taxing some commercial, mining, trading, frankincense and farming activity in Puntland. One member state said Islamic State's al-Karrar office in Somalia generates about $360,000 a month."
+            },
+            "figure": {
+              "old": null,
+              "new": "$360,000 a month"
+            }
+          }
+        },
+        {
+          "id": "R616",
+          "source": "sentry",
+          "fields": {
+            "statement": {
+              "old": "The Sentry says a collaborator arrested in Bunia in July 2025 was a central intermediary between the group and Islamic State financing networks and a key figure in building its gold-based financing. He was later sentenced for terrorism financing. The Sentry calls the arrest a turning point and says that, with outside channels under pressure, the group has leaned more heavily on the local revenue he helped set up.",
+              "new": "The Sentry says a collaborator arrested in Bunia in July 2025 was a central intermediary between the group and Islamic State financing networks and a key figure in building its gold-based financing. In October 2025 a military court in Beni gave him 20 years for financing and committing acts of terrorism, Radio Okapi reported. The verdict was open to appeal, and a defence lawyer told Africanews that his clients would appeal. The Sentry calls the arrest a turning point and says that, with outside channels under pressure, the group has leaned more heavily on the local revenue he helped set up."
+            },
+            "named": {
+              "old": [],
+              "new": [
+                {
+                  "place": "DR Congo",
+                  "word": "Beni"
+                }
+              ]
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "okapi251007",
+                "africanews251007_l1"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R618",
+          "source": "gwufatal23",
+          "fields": {
+            "named": {
+              "old": [
+                {
+                  "place": "DR Congo",
+                  "word": "Beni"
+                }
+              ],
+              "new": [
+                {
+                  "place": "DR Congo",
+                  "word": "Mwalika"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R635",
+          "source": "fatf",
+          "fields": {
+            "statement": {
+              "old": "FATF, citing Spain's Guardia Civil and Europol, describes a 2023 operation against a person in Spain identified as a key actor in a cross-border financing network linked to ISIL and Al-Qaida that used only crypto. The network took in crypto coupons bought at tobacco shops in France and donations from online campaigns, passed the funds across many wallet addresses, usually converting Bitcoin into stablecoins such as USDT, and cashed out mostly into Turkish lira. The Guardia Civil arrested the suspect, who was placed in pretrial detention on terrorist financing charges.",
+              "new": "FATF, citing Spain's Guardia Civil and Europol, describes a 2023 operation against a person in Spain identified as a key actor in a cross-border financing network linked to ISIL and Al-Qaida that used only crypto. The network took in crypto coupons bought at tobacco shops in France and donations from online campaigns, passed the funds across many wallet addresses, usually converting Bitcoin into stablecoins such as USDT, and cashed out mostly into Turkish lira. The Guardia Civil arrested the suspect, who was placed in pretrial detention on terrorist financing charges. A National Court judge closed what is very likely the same case in November 2025, because the inquiry could not establish the offence, El Español reported."
+            },
+            "caution": {
+              "old": null,
+              "new": "contested"
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "elespanol251111"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R664",
+          "source": "rusihybrid26",
+          "fields": {
+            "statement": {
+              "old": "A RUSI research briefing of July 2026, relying on press reports, says one gunman in the March 2024 attack on Crocus City Hall near Moscow, which ISIL-K claimed, stated in an interrogation video released by Russian state media that he took part for $10,800, half of it already received by card transfer from unidentified people on Telegram. It adds that journalists found a Telegram crypto wallet linked to ISIL-K's Tajik faction, that $2,525 was withdrawn from it after the attack, and that one suspect confirmed receiving that sum on a card. The author judges that these digital asset transactions were probably only a small part of the attack's financing.",
+              "new": "A RUSI briefing of July 2026, relying on press reports, says one gunman in the March 2024 attack on Crocus City Hall near Moscow, which ISIL-K claimed, stated in an interrogation video released by Russian state media that he took part for $10,800, half already received by card from unidentified people on Telegram. It adds that $2,525 was withdrawn after the attack from a crypto wallet linked to ISIL-K's Tajik faction, and that one suspect confirmed receiving it. The author thinks such transfers were probably a small part of the financing. Meduza says the detained were tortured under questioning. In March 2026 a Moscow military court convicted 19 people and confiscated over 4.3 million roubles. Those accused of sending money said they thought it was for women and children in Palestine."
+            },
+            "period": {
+              "old": "Mar 2024",
+              "new": "Mar 2024 (convicted Mar 2026)"
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "zovs260312_l1",
+                "meduza260312_l1"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R682",
+          "source": "lesahel250408_s3",
+          "fields": {
+            "statement": {
+              "old": "Niger's army said it arrested an influential JNIM member on 3 April 2025 in the Tillabéri region and found 5.32 million CFA francs in cash, a gun and several phones in the vehicle. It said first inquiries showed the money was meant to buy supplies for the group. A garden the suspect owned, which the army called a supply base, held food, phone credit and camouflage. The report rests on the army's account and mentions no charge or trial.",
+              "new": "Niger's army said it arrested an influential JNIM member on 3 April 2025 in the Tillabéri region and found cash, a gun and several phones in the vehicle. The state newspaper, citing the army's operations centre, gives the cash as 5,032,900 CFA francs. APAnews, relaying state television, gave 5.32 million. The army said first inquiries showed the money was meant to buy supplies for the group, and that fighters got food, phone credit and clothing for camouflage at a garden the suspect owned. Both reports rest on the army's account and mention no charge or trial."
+            },
+            "figure": {
+              "old": "5.32M CFA",
+              "new": "5,032,900 or 5.32M CFA"
+            },
+            "source": {
+              "old": "apa_tilla25",
+              "new": "lesahel250408_s3"
+            }
+          }
+        },
+        {
+          "id": "R696",
+          "source": "apa_bf25",
+          "fields": {
+            "statement": {
+              "old": "A Burkina Faso court on 25 February 2025 convicted two men tasked with stealing to finance the group that prepared the attacks of 2 March 2018 on the army headquarters and the French embassy in Ouagadougou, APAnews reported. It gave their terms as 10 to 15 years, with a fine of 2 million CFA francs. That report names no group. Another by APAnews, of August 2025, says JNIM claimed the attacks, and that of six people convicted in this case and a linked one, three were jailed for life and three for 21 years. Neither says what was stolen.",
+              "new": "A Burkina Faso court on 25 February 2025 convicted two men tasked with stealing to finance the group that prepared the attacks of 2 March 2018 on the army headquarters and the French embassy in Ouagadougou, APAnews reported. It gave their terms as 10 to 15 years, with a fine of 2 million CFA francs. That report names no group. Another by APAnews, of August 2025, says JNIM claimed the attacks, and that of six people convicted in this case and a linked one, three were jailed for life and three for 21 years. Neither says what was stolen. The two accounts of the shorter terms do not agree. Prosecutors said in August 2025 that they had appealed against many rulings of January to July 2025, notably acquittals, without saying which."
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "minute250812_l1"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R756",
+          "source": "giabang21",
+          "fields": {
+            "statement": {
+              "old": "GIABA's 2021 evaluation of Nigeria, citing a study of the group's Senegalese fighters, says at least 13 Senegalese who had fought with Boko Haram in northern Nigeria had been convicted in Senegal by 2018 over efforts to set up a branch there. One of them reportedly received $20,000 in cash from the group's leader for that purpose.",
+              "new": "GIABA's 2021 evaluation of Nigeria, citing a study of the group's Senegalese fighters, says at least 13 Senegalese who had fought with Boko Haram in northern Nigeria had been convicted in Senegal by 2018 over efforts to set up a branch there. One of them reportedly received $20,000 in cash from the group's leader for that purpose. Voice of America reported in July 2018 that a Dakar court had convicted 14 people, who could appeal, and acquitted 15. A journalist, citing court documents, told it that a man jailed for 20 years had allegedly received nearly $30,000 from the leader, which looks like the same payment."
+            },
+            "figure": {
+              "old": "$20,000",
+              "new": "$20,000 or nearly $30,000"
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "voa180720_l1"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R804",
+          "source": "doj_sdca14",
+          "fields": {
+            "statement": {
+              "old": "A US jury in San Diego convicted four men in 2013 of conspiring to provide money to Al-Shabaab. One of them worked at the money transmitting business through which the funds moved, and prosecutors said another conspired to collect from donors in Orange County. They were sentenced to 18, 13, 10 and 6 years in prison between November 2013 and January 2014. An appeals court upheld the convictions in September 2020 and put the total at $10,900.",
+              "new": "A US jury in San Diego convicted four men in 2013 of conspiring to provide money to Al-Shabaab. One of them worked at the money transmitting business through which the funds moved, and prosecutors said another conspired to collect from donors in Orange County. They were sentenced to 18, 13, 10 and 6 years in prison between November 2013 and January 2014. An appeals court upheld the convictions in September 2020 and put the total at $10,900, sent between January and August 2008."
+            },
+            "period": {
+              "old": "undated, to 2013",
+              "new": "Jan to Aug 2008"
+            },
+            "evidence_year": {
+              "old": 2013,
+              "new": 2008
+            }
+          }
+        },
+        {
+          "id": "R814",
+          "source": "poe23",
+          "fields": {
+            "named": {
+              "old": [],
+              "new": [
+                {
+                  "place": "Somalia",
+                  "word": "Baidoa"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R825",
+          "source": "goe23",
+          "fields": {
+            "statement": {
+              "old": "The UN Group of Experts says at least $60,000 of the $400,000 that Islamic State in Somalia sent through a trading company in 2019 and 2020 reached known ADF collaborators in Uganda. Two women there received $10,000 and $30,000 in September 2020. A commander of the group told the collaborators how to use the money. The two were arrested in October 2021, notably over the financing of that month's Kampala bombings, but the Group could not confirm that this money was used for them.",
+              "new": "The UN Group of Experts says at least $60,000 of the $400,000 that Islamic State in Somalia sent through a trading company in 2019 and 2020 reached known ADF collaborators in Uganda. Two women there received $10,000 and $30,000 in September 2020. A commander of the group told the collaborators how to use the money. The two were arrested in October 2021, notably over the financing of that month's Kampala bombings, but the Group could not confirm that this money was used for them. In December 2023 Uganda withdrew charges, financing among them, against five women held over the bus bombing of 25 October 2021, The Observer reported. No source found says whether the two were among them."
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "observer231220_l1"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R833",
+          "source": "okapi251007",
+          "fields": {
+            "statement": {
+              "old": "Radio Okapi reports that on 6 October 2025 a military court in Beni convicted 23 people of taking part in an insurrection, criminal association, and financing and committing acts of terrorism, for joining or backing the group's attacks. Terms ran from 5 to 20 years. The longest went to a man arrested in July 2025, who had been jailed in 2021 for running a supply network for the group. Judicial authorities say he set up a new recruitment and supply network near Bunia after his release in 2023.",
+              "new": "Radio Okapi reports that on 6 October 2025 a military court in Beni convicted 23 people of taking part in an insurrection, criminal association, and financing and committing acts of terrorism, for joining or backing the group's attacks. Terms ran from 5 to 20 years. The longest went to a man arrested in July 2025, who had been jailed in 2021 for running a supply network for the group. Judicial authorities say he set up a new recruitment and supply network near Bunia after his release in 2023. The verdict was open to appeal, and a defence lawyer told Africanews that his clients would appeal."
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "africanews251007_l1"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R846",
+          "source": "okapi261116",
+          "fields": {
+            "named": {
+              "old": [],
+              "new": [
+                {
+                  "place": "DR Congo",
+                  "word": "Mambasa"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R853",
+          "source": "volcans260426",
+          "fields": {
+            "named": {
+              "old": [
+                {
+                  "place": "DR Congo",
+                  "word": "Congolese"
+                }
+              ],
+              "new": [
+                {
+                  "place": "DR Congo",
+                  "word": "Mambasa"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R854",
+          "source": "okapi260507",
+          "fields": {
+            "named": {
+              "old": [
+                {
+                  "place": "DR Congo",
+                  "word": "Congolese"
+                }
+              ],
+              "new": [
+                {
+                  "place": "DR Congo",
+                  "word": "Mambasa"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R862",
+          "source": "bancomoc",
+          "fields": {
+            "statement": {
+              "old": "Mozambique's national risk assessment cites an estimate that timber smuggling in Cabo Delgado earns the smugglers about 125 million meticais a month. It has no record of direct ties to terrorism, but says the trade runs in areas of active threat, which suggests that it has been a source of income for the group. It adds that people recruited by terrorists as intermediaries and agents take part in felling and hunting. It gives no figure for the group's share.",
+              "new": "Mozambique's national risk assessment cites an estimate that timber smuggling in Cabo Delgado earns the smugglers about 125 million meticais a month. It has no record of direct ties to terrorism, but says the trade runs in areas of active threat, which suggests that it has been a source of income for the group. It gives no figure for the group's share. Zitamar News, in an article of 3 July 2024, says the estimate seems to go back to a 2019 study by the institute IESE. That study took it from unnamed sources, for all the timber leaving for Tanzania, and said only an insignificant portion of income from illicit trade stayed with the group's local leaders."
+            },
+            "caution": {
+              "old": "single",
+              "new": "contested"
+            },
+            "named": {
+              "old": [
+                {
+                  "place": "Mozambique",
+                  "word": "Mozambique"
+                }
+              ],
+              "new": [
+                {
+                  "place": "Mozambique",
+                  "word": "Mozambique"
+                },
+                {
+                  "place": "Tanzania",
+                  "word": "Tanzania"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R896",
+          "source": "lseiskp24",
+          "fields": {
+            "named": {
+              "old": [
+                {
+                  "place": "Afghanistan",
+                  "word": "Afghanistan"
+                },
+                {
+                  "place": "Pakistan",
+                  "word": "Pakistan"
+                }
+              ],
+              "new": [
+                {
+                  "place": "Afghanistan",
+                  "word": "Kunar"
+                },
+                {
+                  "place": "Pakistan",
+                  "word": "Pakistan"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R906",
+          "source": "amu24",
+          "fields": {
+            "named": {
+              "old": [
+                {
+                  "place": "Afghanistan",
+                  "word": "Afghanistan"
+                },
+                {
+                  "place": "Pakistan",
+                  "word": "Pakistan"
+                }
+              ],
+              "new": [
+                {
+                  "place": "Afghanistan",
+                  "word": "Nangarhar"
+                },
+                {
+                  "place": "Pakistan",
+                  "word": "Pakistan"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R907",
+          "source": "rferl16",
+          "fields": {
+            "named": {
+              "old": [
+                {
+                  "place": "Afghanistan",
+                  "word": "Afghanistan"
+                }
+              ],
+              "new": [
+                {
+                  "place": "Afghanistan",
+                  "word": "Nangarhar"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R910",
+          "source": "national18wood",
+          "fields": {
+            "named": {
+              "old": [
+                {
+                  "place": "Afghanistan",
+                  "word": "Afghanistan"
+                },
+                {
+                  "place": "Pakistan",
+                  "word": "Pakistani"
+                }
+              ],
+              "new": [
+                {
+                  "place": "Afghanistan",
+                  "word": "Kunar"
+                },
+                {
+                  "place": "Pakistan",
+                  "word": "Pakistani"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R912",
+          "source": "voa16",
+          "fields": {
+            "named": {
+              "old": [
+                {
+                  "place": "Afghanistan",
+                  "word": "Afghanistan"
+                },
+                {
+                  "place": "Pakistan",
+                  "word": "Pakistan"
+                }
+              ],
+              "new": [
+                {
+                  "place": "Afghanistan",
+                  "word": "Nangarhar"
+                },
+                {
+                  "place": "Pakistan",
+                  "word": "Pakistan"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R915",
+          "source": "trib2475322",
+          "fields": {
+            "named": {
+              "old": [
+                {
+                  "place": "Pakistan",
+                  "word": "Karachi"
+                }
+              ],
+              "new": [
+                {
+                  "place": "Pakistan",
+                  "word": "Sindh"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R921",
+          "source": "nation2306",
+          "fields": {
+            "named": {
+              "old": [
+                {
+                  "place": "Pakistan",
+                  "word": "Karachi"
+                }
+              ],
+              "new": [
+                {
+                  "place": "Pakistan",
+                  "word": "Sindh"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R929",
+          "source": "arabnews22",
+          "fields": {
+            "named": {
+              "old": [],
+              "new": [
+                {
+                  "place": "Pakistan",
+                  "word": "Swat"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R932",
+          "source": "tft2407",
+          "fields": {
+            "named": {
+              "old": [],
+              "new": [
+                {
+                  "place": "Pakistan",
+                  "word": "Bajaur"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R952",
+          "source": "ipac76",
+          "fields": {
+            "statement": {
+              "old": "IPAC says the group hid a long-term fugitive from Poso in Metro, Lampung. A local farmer set him up in duck farming for Rp3.5 million, and a house and duck pen cost another Rp4.5 million. The group's branch gave Rp300,000 a month. IPAC says this went on for 18 years, but its 2021 report says the group sheltered him for some fourteen years, until his arrest in November 2020.",
+              "new": "IPAC says the group hid a long-term fugitive from Poso in Metro, Lampung. A local farmer set him up in duck farming for Rp3.5 million, and a house and duck pen cost another Rp4.5 million. The group's branch gave Rp300,000 a month. IPAC says this went on for 18 years, but its 2021 report says the group sheltered him for some fourteen years, until his arrest in November 2020. He was given life in prison for making bombs. In February 2022 the Jakarta High Court cut that to 19 years. The report of the ruling mentions no charge over money."
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "detik220215_l1"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R970",
+          "source": "utusan21",
+          "fields": {
+            "statement": {
+              "old": "In January 2021 the High Court in Kuala Lumpur jailed two friends for two years each. They pleaded guilty to giving RM100 each in March 2018, sent through an exchange house in Sungai Petani, Kedah, to an Indonesian bank account. The court heard that an Indonesian man had recruited them for ISIL on Telegram. The money was for homemade guns to be used in an attack on a prison in Jakarta to free terrorism detainees.",
+              "new": "In January 2021 the High Court in Kuala Lumpur jailed two friends for two years each. They pleaded guilty to giving RM100 each in March 2018, sent through an exchange house in Sungai Petani, Kedah, to an Indonesian bank account. The court heard that an Indonesian man had recruited them for ISIL on Telegram. The money was for homemade guns to be used in an attack on a prison in Jakarta to free terrorism detainees. Prosecutors had appealed for longer terms but withdrew the appeals in January 2022, when both men had already served their sentences."
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "fmt220104_l1"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R972",
+          "source": "ipac76",
+          "fields": {
+            "statement": {
+              "old": "IPAC says three Indonesian domestic workers were convicted in Singapore of financing terrorism after sending money to the Aseer Cruee Center, a pro-ISIL online charity in Indonesia for prisoners. One sent the most, Rp13 million, about $907. Another collected 100 Singapore dollars from friends and added 40. The third sent 130 Singapore dollars in five instalments from February to July 2019.",
+              "new": "IPAC says three Indonesian domestic workers were convicted in Singapore of financing terrorism after sending money to the Aseer Cruee Center, a pro-ISIL online charity in Indonesia for prisoners. One sent the most, Rp13 million, about $907. Another collected 100 Singapore dollars from friends and added 40. The third sent 130 Singapore dollars in five instalments from February to July 2019. The third was jailed for two years in March 2020. The other two had got 18 months and 45 months the month before, AFP reported."
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "malaymail200305_l1"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R978",
+          "source": "ipac38",
+          "fields": {
+            "statement": {
+              "old": "IPAC describes how a militant jailed in Indonesia had a bank account opened outside in early 2015 and controlled it from prison by online banking. A sender unknown to the account holder reportedly paid in Rp100 million, and the balance reached Rp150 million. From August to November 2015 the account holder and a partner arranged travel to Syria for some 60 people who wanted to join ISIL, at Rp25 million a person for tickets, visas and lodging.",
+              "new": "IPAC describes how a militant jailed in Indonesia had a bank account opened outside in early 2015 and controlled it from prison by online banking. A sender unknown to the account holder reportedly paid in Rp100 million, and the balance reached Rp150 million. From August to November 2015 the account holder and a partner arranged travel to Syria for some 60 people who wanted to join ISIL, at Rp25 million a person for tickets, visas and lodging. IPAC says the account holder was later sentenced to six years and given conditional release in 2022 after swearing allegiance to the state. It ties the case to training and guns in Mindanao and does not mention the account."
+            },
+            "named": {
+              "old": [
+                {
+                  "place": "Indonesia",
+                  "word": "Indonesia"
+                },
+                {
+                  "place": "Syria",
+                  "word": "Syria"
+                }
+              ],
+              "new": [
+                {
+                  "place": "Indonesia",
+                  "word": "Indonesia"
+                },
+                {
+                  "place": "Philippines",
+                  "word": "Mindanao"
+                },
+                {
+                  "place": "Syria",
+                  "word": "Syria"
+                }
+              ]
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "ipac85"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R980",
+          "source": "ipac25",
+          "fields": {
+            "statement": {
+              "old": "IPAC says five convicted terrorists in Tangerang prison, all ISIL supporters, bought nine guns that another inmate stole from the prison's weapons store: five for Rp10 million, about $730, in December 2015 and four for Rp12 million, about $875, in January 2016. They smuggled them out to a man whom an Indonesian ISIL commander in Syria had given money to find guns. Police arrested him on 15 January 2016.",
+              "new": "IPAC says five convicted terrorists in Tangerang prison, all ISIL supporters, bought nine guns that another inmate stole from the prison's weapons store: five for Rp10 million, about $730, in December 2015 and four for Rp12 million, about $875, in January 2016. They smuggled them out to a man whom an Indonesian ISIL commander in Syria had given money to find guns. Police arrested him on 15 January 2016. He was later jailed for six years for terrorism and terrorist financing, the APG said in 2019, in an account that does not mention these guns."
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "apgtyp19_se1"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R994",
+          "source": "ipac76",
+          "fields": {
+            "statement": {
+              "old": "IPAC says the Azzam Dakwah Center in Solo, a charity set up in September 2015, became the cover for the Central Java branch of Jamaah Ansharut Daulah. It raised money through adverts on hardline websites and collection boxes in shops and restaurants. Some went to sick relatives of convicted militants, but much paid for staff at Rp400,000 a month, prison visits and shelter for a fugitive. In early 2016 it gave Rp10 million, about $700, for an affiliated mosque in Kendal.",
+              "new": "IPAC says the Azzam Dakwah Center in Solo, a charity set up in September 2015, became the cover for the Central Java branch of Jamaah Ansharut Daulah. It raised money through adverts on hardline websites and collection boxes in shops and restaurants. Some went to sick relatives of convicted militants, but much paid for staff at Rp400,000 a month, prison visits and shelter for a fugitive. In early 2016 it gave Rp10 million, about $700, for an affiliated mosque in Kendal. IPAC's 2021 report lists a man who led both the branch and the charity as arrested in 2018 and sentenced to four years. It does not give the charges."
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "ipac69"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R1001",
+          "source": "ipac69",
+          "fields": {
+            "statement": {
+              "old": "IPAC says a preacher in the Poso area was a major donor to Mujahidin Indonesia Timur (MIT), giving Rp20 to 30 million a month through the charity GASHIBU. The money passed through another person's bank account; some went to religious schools, but a major part was for families of the group's supporters. The account was frozen before the preacher's arrest in 2020. A later IPAC report puts the preacher's gifts through the charity in 2016 at over Rp10 million.",
+              "new": "IPAC says a preacher in the Poso area was a major donor to Mujahidin Indonesia Timur (MIT), giving Rp20 to 30 million a month through the charity GASHIBU. The money passed through another person's bank account; some went to religious schools, but a major part was for families of the group's supporters. The account was frozen before the preacher's arrest in 2020. A later IPAC report puts the preacher's gifts through the charity in 2016 at over Rp10 million. IPAC reported in 2023 that the preacher was sentenced to life in prison in May 2021. It does not say whether financing was among the charges."
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "ipac86_l1"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R1037",
+          "source": "ipac25",
+          "fields": {
+            "statement": {
+              "old": "IPAC says a man arrested in Bekasi, Indonesia, in January 2016 had received over Rp1 billion, about $73,000, in instalments during 2015 from an Indonesian ISIL leader in Syria. From about June the money was for onward transfer to Mujahidin Indonesia Timur (MIT) and to a pro-ISIL group in the Philippines; the sender also gave funds for guns. A 2022 IPAC report puts what he received that year at Rp200 million. The Asia/Pacific Group on Money Laundering reports nearly $72,000 sent to Indonesia before the January 2016 attack in Jakarta but names another sender; it is unclear whether this is the same money.",
+              "new": "IPAC says a man arrested in Bekasi, Indonesia, in January 2016 had received over Rp1 billion, about $73,000, in instalments during 2015 from an Indonesian ISIL leader in Syria. From about June the money was for onward transfer to Mujahidin Indonesia Timur (MIT) and to a pro-ISIL group in the Philippines; the sender also gave funds for guns. A 2022 IPAC report puts what he received that year at Rp200 million. The Asia/Pacific Group on Money Laundering reports nearly $72,000 sent to Indonesia before the January 2016 attack in Jakarta but names another sender; it is unclear whether this is the same money. The APG said in 2019 that the man arrested had been jailed for six years for terrorism and terrorist financing. It gives no date for the judgment."
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "apgtyp19_se1"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R1043",
+          "source": "moneyvalalb18",
+          "fields": {
+            "statement": {
+              "old": "MONEYVAL's 2018 evaluation of Albania describes a network that recruited more than 70 people who went to fight in Syria, and that had direct contacts with ISIL. The trial proved that it bought plane tickets for some of them and, at least once, gave cash to the family of a recruit killed there. Nine people were convicted of recruitment and related offences; possible financing charges were split off for further inquiry. Albania later froze €60,190 and 13% of the shares in a company belonging to one of them.",
+              "new": "MONEYVAL's 2018 evaluation of Albania describes a network that recruited more than 70 people who went to fight in Syria, and that had direct contacts with ISIL. The trial proved that it bought plane tickets for some of them and, at least once, gave cash to the family of a recruit killed there. Nine people were convicted of recruitment and related offences; possible financing charges were split off for further inquiry. An appeals court upheld the nine convictions in late 2016 and cut four of the sentences by two to six years, Tirana Times reported. Albania later froze €60,190 and 13% of the shares in a company belonging to one of them."
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "tiranatimes161202_l1"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R1057",
+          "source": "moneyvalmne23",
+          "fields": {
+            "statement": {
+              "old": "MONEYVAL's 2023 evaluation of Montenegro gives the case of a man who was with ISIL in Syria between April 2015 and May 2016. The €600 in cash that paid for the journey came from another man, who died in Syria before he arrived. While there he was paid twice by ISIL, for which the report gives $100, and got $20 to $100 at times from other foreign fighters. He was sentenced to six months in 2017 for joining the group. The authorities did not treat the money as terrorist financing, partly because the sums were so small.",
+              "new": "MONEYVAL's 2023 evaluation of Montenegro gives the case of a man who was with ISIL in Syria between April 2015 and May 2016. The €600 in cash that paid for the journey came from another man, who died in Syria before he arrived. While there he was paid twice by ISIL, for which the report gives $100, and got $20 to $100 at times from other foreign fighters. He was sentenced to six months for joining the group. MONEYVAL dates this to 2017, but BIRN says January 2018, and the news site CdM says the judgment became final on 28 February 2018. The authorities did not treat the money as terrorist financing, partly because the sums were so small."
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "detektor200706_l1",
+                "cdm190201_l1"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R1060",
+          "source": "doj_mn21",
+          "fields": {
+            "statement": {
+              "old": "The US Justice Department says a Minnesota man who joined ISIL and was injured fighting for it in 2016 went on receiving a stipend from the group until he surrendered near Baghouz, Syria, in March 2019. The account rests on his guilty plea to supporting ISIL in January 2021 and on court filings. No sum is given.",
+              "new": "The US Justice Department says a Minnesota man who joined ISIL and was injured fighting for it in 2016 went on receiving a stipend from the group until he surrendered near Baghouz, Syria, in March 2019. The account rests on his guilty plea to supporting ISIL in January 2021 and on court filings. No sum is given. In June 2025 a judge cut his ten-year sentence to time served, with 15 years of supervised release, after he had helped the government in other terrorism cases, Minnesota Public Radio reported."
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "mcac250618_l1"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R1061",
+          "source": "ctctamimi16",
+          "fields": {
+            "named": {
+              "old": [
+                {
+                  "place": "Syria",
+                  "word": "Syria"
+                }
+              ],
+              "new": [
+                {
+                  "place": "Syria",
+                  "word": "Hasakah"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R1062",
+          "source": "cnnid160209",
+          "fields": {
+            "statement": {
+              "old": "A West Jakarta court jailed a man for three years in February 2016 for joining ISIL in Syria, CNN Indonesia reported. A senior Indonesian member of ISIL had paid for his flights and lodging in March 2014, about 30 million rupiah by the defendant's account, and had given him 500,000 rupiah for a passport. He had been promised better pay than at home but got only 600,000 rupiah in Syria; the report does not say for how long.",
+              "new": "A West Jakarta court jailed a man for three years in February 2016 for joining ISIL in Syria, CNN Indonesia reported. A senior Indonesian member of ISIL had paid for his flights and lodging in March 2014, about 30 million rupiah by the defendant's account, and had given him 500,000 rupiah for a passport. He had been promised better pay than at home but got only 600,000 rupiah in Syria; the report does not say for how long. IPAC lists him as released in March 2018."
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "ipac69"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R1065",
+          "source": "eurojust_tcm31",
+          "fields": {
+            "statement": {
+              "old": "Calls tapped by Belgian investigators, as Eurojust describes them, show an ISIL fighter short of money in October 2016 and still having to pay for the weapon he had got from the group. Two days later he asked for $1,700 that he still owed ISIL to be sent on his behalf, in case he died in the coming battle. A court in Antwerp sentenced him to 30 years in March 2018 for murder and taking part in a terrorist group.",
+              "new": "Calls tapped by Belgian investigators, as Eurojust describes them, show an ISIL fighter short of money in October 2016 and still having to pay for the weapon he had got from the group. Two days later he asked for $1,700 that he still owed ISIL to be sent on his behalf, in case he died in the coming battle. A court in Antwerp sentenced him in his absence to 30 years in March 2018 for murder and taking part in a terrorist group. A call tapped in March 2017 said he had been killed in battle, but with no official proof the court did not drop the case."
+            }
+          }
+        },
+        {
+          "id": "R1069",
+          "source": "doj_sandiego22",
+          "fields": {
+            "named": {
+              "old": [
+                {
+                  "place": "Canada",
+                  "word": "Canadian"
+                },
+                {
+                  "place": "Syria",
+                  "word": "Syria"
+                },
+                {
+                  "place": "Türkiye",
+                  "word": "Türkiye"
+                }
+              ],
+              "new": [
+                {
+                  "place": "Canada",
+                  "word": "Canadian"
+                },
+                {
+                  "place": "Syria",
+                  "word": "Syria"
+                },
+                {
+                  "place": "Türkiye",
+                  "word": "Gaziantep"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R1080",
+          "source": "newdaily15dec",
+          "fields": {
+            "named": {
+              "old": [
+                {
+                  "place": "Australia",
+                  "word": "Australian"
+                }
+              ],
+              "new": [
+                {
+                  "place": "Australia",
+                  "word": "Sydney"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R1081",
+          "source": "judgb17dec",
+          "fields": {
+            "statement": {
+              "old": "A man in Manchester sent £2,000 in July 2014 to his brother, who was about to enter Syria to fight and joined ISIL within days. The judge said the group's messages had shown support for both Jabhat al-Nusra and ISIL. The sender got two years for this in 2016, inside a longer sentence. The brother was jailed in December 2017 for receiving the money, joining ISIL and a weapons offence.",
+              "new": "A man in Manchester sent £2,000 in July 2014 to his brother, who was about to enter Syria to fight and joined ISIL within days. The judge said the group's messages had shown support for both Jabhat al-Nusra and ISIL. The sender got two years for this in 2016, inside a longer sentence. He sought to appeal the sentence. A public inquiry reported in 2023 that the Court of Appeal had found him rightly described as active in a terrorist group in Manchester in 2014. The inquiry still gave the full term, nine and a half years, of which four on licence. The brother was jailed in December 2017 for receiving the money, joining ISIL and a weapons offence."
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "mai3_i7"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R1114",
+          "source": "doj_edny26sep",
+          "fields": {
+            "statement": {
+              "old": "A US indictment accuses an Uzbek national of leading a Brooklyn-based group that raised money for people who wanted to fight for ISIL and the al-Nusrah Front. Members called the group by an Uzbek word for tea house or tea party. Court filings say its collections also helped fighters' families, and paid for at least three people to travel to Syria in 2013. The accused was extradited to New York from Georgia in September 2026. These are allegations that have not been tried.",
+              "new": "A US indictment accuses an Uzbek national of leading a Brooklyn-based group that raised money for people who wanted to fight for ISIL and the al-Nusrah Front. Members called the group by an Uzbek word for tea house or tea party. Court filings say its collections also helped fighters' families, and paid for at least three people to travel to Syria in 2013. The accused was extradited to New York from Georgia in September 2026, pleaded not guilty and was held without bail, The Times of Central Asia reported, citing the New York Post. These are allegations that have not been tried."
+            },
+            "named": {
+              "old": [
+                {
+                  "place": "Georgia",
+                  "word": "Georgia"
+                },
+                {
+                  "place": "Syria",
+                  "word": "Syria"
+                },
+                {
+                  "place": "United States",
+                  "word": "Brooklyn"
+                },
+                {
+                  "place": "Uzbekistan",
+                  "word": "Uzbek"
+                }
+              ],
+              "new": [
+                {
+                  "place": "Georgia",
+                  "word": "Georgia"
+                },
+                {
+                  "place": "Syria",
+                  "word": "Syria"
+                },
+                {
+                  "place": "United States",
+                  "word": "Brooklyn"
+                },
+                {
+                  "place": "Uzbekistan",
+                  "word": "Uzbek"
+                },
+                {
+                  "place": "Central Asia",
+                  "word": "Central Asia"
+                }
+              ]
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "timesca260929_l1"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R1120",
+          "source": "mvalbih24",
+          "fields": {
+            "statement": {
+              "old": "MONEYVAL's 2024 evaluation of Bosnia and Herzegovina says the state court convicted four people in 2015, one of them of financing terrorism for buying plane tickets for two people to join ISIL in Syria. The court treated the purchase as financing although the two were stopped before they reached Syria. The sentence was one year in prison. It was the only financing conviction in the period that the evaluation covers.",
+              "new": "MONEYVAL's 2024 evaluation of Bosnia and Herzegovina says the state court convicted four people in 2015, one of them of financing terrorism for buying plane tickets for two people to join ISIL in Syria. The court treated the purchase as financing although the two were stopped before they reached Syria. The sentence was one year in prison. It was the only financing conviction in the period that the evaluation covers. BIRN's Detektor site says an appeal panel confirmed the four convictions in March 2016. It puts the term of the man who gave the ticket money at a year and a half."
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "detektor170109_l1"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R1143",
+          "source": "alsumaria161007",
+          "fields": {
+            "named": {
+              "old": [
+                {
+                  "place": "Iraq",
+                  "word": "Iraq"
+                }
+              ],
+              "new": [
+                {
+                  "place": "Iraq",
+                  "word": "Kirkuk"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R1152",
+          "source": "doj_ring17",
+          "fields": {
+            "statement": {
+              "old": "US prosecutors asked a Washington court in December 2017 for authority to seize an ancient gold ring. They said there was probable cause to believe that ISIL had tried to pass it to a Syrian antiquities trafficker, who sold it to a person in Türkiye for about $250,000. Turkish police later confiscated it. The release does not say what ISIL was paid. The ring was one of seven items in a civil forfeiture case built on photographs found in a May 2015 raid on a senior ISIL figure's home in Syria. The claims are allegations, and the release gives no outcome.",
+              "new": "US prosecutors asked a Washington court in December 2017 for authority to seize an ancient gold ring. They said there was probable cause to believe that ISIL had tried to pass it to a Syrian antiquities trafficker, who sold it to a person in Türkiye for about $250,000. Turkish police later confiscated it. The release does not say what ISIL was paid. The ring was one of seven items in a civil forfeiture case built on photographs found in a May 2015 raid on a senior ISIL figure's home in Syria. The claims are allegations, and the release gives no outcome. A US heritage lawyer's blog says the court granted the forfeiture request in November 2019."
+            },
+            "period": {
+              "old": "to Dec 2017",
+              "new": "to Dec 2017 (ruling Nov 2019)"
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "chl1612_l1"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R1186",
+          "source": "cnnid16",
+          "fields": {
+            "statement": {
+              "old": "In February 2016 a West Jakarta court jailed a man for three years and fined him 50 million rupiah. The judges found him guilty of terrorism, of withholding information about it and of financing terrorism, detikcom reports. CNN Indonesia says he arranged journeys for people who wanted to join ISIL in Syria. For three who left in May 2014 he sent 23 million rupiah by bank transfer to a contact for air tickets, and one of the three handed over 1 million in cash. He denied sending anyone, and said the money was the travellers' own and that they had spoken only of aid work.",
+              "new": "In February 2016 a West Jakarta court jailed a man for three years and fined him 50 million rupiah. The judges found him guilty of terrorism, of withholding information about it and of financing terrorism, detikcom reports. He told the court that day that he accepted the verdict. CNN Indonesia says he arranged journeys for people who wanted to join ISIL in Syria. For three who left in May 2014 he sent 23 million rupiah by bank transfer to a contact for air tickets, and one of the three handed over 1 million in cash. He denied sending anyone, and said the money was the travellers' own and that they had spoken only of aid work."
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "detik160209_l1"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R1212",
+          "source": "iscihaber25",
+          "fields": {
+            "named": {
+              "old": [
+                {
+                  "place": "Syria",
+                  "word": "Syrian"
+                },
+                {
+                  "place": "Türkiye",
+                  "word": "Türkiye"
+                }
+              ],
+              "new": [
+                {
+                  "place": "Syria",
+                  "word": "Syrian"
+                },
+                {
+                  "place": "Türkiye",
+                  "word": "Adana"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R1216",
+          "source": "hdn26oct",
+          "fields": {
+            "statement": {
+              "old": "Istanbul prosecutors said in October 2026 that six people had been detained over an ISIL financial network between Türkiye and Syria, Hürriyet Daily News reports. The financial intelligence unit, MASAK, found that their bank accounts had taken in about 38.6 million lira (about $800,000) and paid out 33.7 million. Accounts linked to one suspect were allegedly used to pass on money collected to help ISIL members escape from the al-Hol camp.",
+              "new": "Istanbul prosecutors said in October 2026 that six people had been detained over an ISIL financial network between Türkiye and Syria, Hürriyet Daily News reports. The financial intelligence unit, MASAK, found that their bank accounts had taken in about 38.6 million lira (about $800,000) and paid out 33.7 million. Accounts linked to one suspect were allegedly used to pass on money collected to help ISIL members escape from the al-Hol camp. All six were jailed pending trial, the news site İşçi Haber reported, citing A Haber."
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "iscihaber261026_l1"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R1229",
+          "source": "thenews21jan",
+          "fields": {
+            "named": {
+              "old": [
+                {
+                  "place": "Pakistan",
+                  "word": "Pakistan"
+                },
+                {
+                  "place": "Syria",
+                  "word": "Syria"
+                }
+              ],
+              "new": [
+                {
+                  "place": "Pakistan",
+                  "word": "Sindh"
+                },
+                {
+                  "place": "Syria",
+                  "word": "Syria"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R1284",
+          "source": "rapsi18",
+          "fields": {
+            "statement": {
+              "old": "A Moscow military court in February 2018 gave a man seven years in prison for financing Islamic State. The case file says he sent 200,000 roubles from his account in the winter of 2013 to an unidentified person in Türkiye, and investigators believe the money went to the group. He admitted sending it but denied the charge, saying he wanted to help a relative who had gone to Syria to come home.",
+              "new": "A Moscow military court in February 2018 gave a man seven years in prison for financing Islamic State. The case file says he sent 200,000 roubles from his account in the winter of 2013 to an unidentified person in Türkiye, and investigators believe the money went to the group. He admitted sending it but denied the charge, saying he wanted to help a relative who had gone to Syria to come home. Russia's Supreme Court rejected his appeal in April 2018 and left the sentence unchanged, Caucasian Knot reported."
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "ku319754_l1"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R1291",
+          "source": "alriyadh16",
+          "fields": {
+            "statement": {
+              "old": "A Saudi court, in a first-instance ruling reported in February 2016, jailed a man for two years. It found that he had financed terrorism by paying 1,000 riyals in support of fighters belonging to ISIL, and that he had covered up another person's extremism.",
+              "new": "A Saudi court, in a first-instance ruling reported in February 2016, jailed a man for two years. It found that he had financed terrorism by paying 1,000 riyals in support of fighters belonging to ISIL, and that he had covered up another person's extremism. He had been held from about September 2014 and released about a year later, before the ruling, and the time held counted towards the two years."
+            }
+          }
+        },
+        {
+          "id": "R1292",
+          "source": "dp211008",
+          "fields": {
+            "named": {
+              "old": [
+                {
+                  "place": "Egypt",
+                  "word": "Egypt"
+                },
+                {
+                  "place": "Russia",
+                  "word": "Russia"
+                },
+                {
+                  "place": "Syria",
+                  "word": "Syria"
+                }
+              ],
+              "new": [
+                {
+                  "place": "Egypt",
+                  "word": "Egypt"
+                },
+                {
+                  "place": "Russia",
+                  "word": "Saint Petersburg"
+                },
+                {
+                  "place": "Syria",
+                  "word": "Syria"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R1298",
+          "source": "eurojust_tcm29",
+          "fields": {
+            "statement": {
+              "old": "A court in Bruges convicted twelve of thirteen men accused of recruiting fighters for Syria, with sentences from 15 months to ten years, and acquitted one. The court heard that they had often held barbecues at their homes to preach and to collect funds, which had allegedly reached ISIL. Eurojust lists the case under August 2017, citing a Belgian newspaper, and gives no sum.",
+              "new": "A court in Bruges convicted twelve of thirteen men accused of recruiting fighters for Syria, with sentences from 15 months to ten years, and acquitted one. The court heard that they had often held barbecues at their homes to preach and to collect funds, which had allegedly reached ISIL. Eurojust lists the case under August 2017, citing a Belgian newspaper, and gives no sum. The verdict seems to be older: under June 2017 the same issue says a Ghent appeal court had raised a leader's ten years from Bruges to 12, in what looks like this case."
+            },
+            "period": {
+              "old": "undated (convicted Aug 2017)",
+              "new": "undated (convicted before Jun 2017)"
+            },
+            "evidence_year": {
+              "old": 2017,
+              "new": 2016
+            }
+          }
+        },
+        {
+          "id": "R1314",
+          "source": "shc21",
+          "fields": {
+            "named": {
+              "old": [
+                {
+                  "place": "Pakistan",
+                  "word": "Karachi"
+                }
+              ],
+              "new": [
+                {
+                  "place": "Pakistan",
+                  "word": "Sindh"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R1342",
+          "source": "yenisafak251020",
+          "fields": {
+            "named": {
+              "old": [
+                {
+                  "place": "Türkiye",
+                  "word": "Türkiye"
+                }
+              ],
+              "new": [
+                {
+                  "place": "Türkiye",
+                  "word": "Adana"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R1343",
+          "source": "trt260323",
+          "fields": {
+            "named": {
+              "old": [
+                {
+                  "place": "Syria",
+                  "word": "Syria"
+                },
+                {
+                  "place": "Türkiye",
+                  "word": "Türkiye"
+                }
+              ],
+              "new": [
+                {
+                  "place": "Syria",
+                  "word": "Syria"
+                },
+                {
+                  "place": "Türkiye",
+                  "word": "Adana"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "R1364",
+          "source": "media964_25831",
+          "fields": {
+            "named": {
+              "old": [
+                {
+                  "place": "Iraq",
+                  "word": "Iraq"
+                }
+              ],
+              "new": [
+                {
+                  "place": "Iraq",
+                  "word": "Kirkuk"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "withdrawn": [
+        {
+          "id": "R1344",
+          "reason": "The money in this record did not reach ISIL. The criminal complaint in the case, filed in the District of Kansas in June 2026, says the supposed ISIL member was a confidential FBI source, and the payments it describes, about $2,040, went to FBI employees. The charges have not been tried. The complaint is not linked here because its web address names a person who has not been convicted."
+        }
+      ]
+    },
+    "sources": {
+      "added": [
+        "afp251113_s3",
+        "afpdiffa18",
+        "afpmichika19",
+        "africanews210405_s2",
+        "africanews250713_lc6",
+        "africanews251007_l1",
+        "aklagare251209",
+        "alg360_100824_s1",
+        "alg360_131101_s1",
+        "alg360_150530_s1",
+        "alg360_160321_s1",
+        "ap131230_s2",
+        "apgtyp19_se1",
+        "atlas18",
+        "bne250918_s3",
+        "bs130208_s2",
+        "camer181115",
+        "capfm131030_s1",
+        "capital260204_l1",
+        "carnegie12_s1",
+        "cdm190201_l1",
+        "chl1612_l1",
+        "chn240320_l1",
+        "codediina21_s2",
+        "csw200723_l1",
+        "ctcafrica21_l1",
+        "ctcaqim14_s1",
+        "ctcfr13_s1",
+        "ctclak22_s3",
+        "ctczenn12",
+        "ddk070111_s1",
+        "ddk080906_s1",
+        "ddk130922_s2",
+        "detektor170109_l1",
+        "detektor200706_l1",
+        "detik160209_l1",
+        "detik220215_l1",
+        "detik220428_l1",
+        "echorouk080516_s1",
+        "elcano19_s2",
+        "elespanol251111",
+        "enacthawala26",
+        "enactmines22_s2",
+        "enactwomen25_lc5",
+        "eu12450_s2",
+        "fatfwa13",
+        "fmt220104_l1",
+        "gazette210427_lc4",
+        "gazettengr260219_s3",
+        "gitoccars23_s1",
+        "gitocgold22_s1",
+        "gitocmoto23_s1",
+        "gitocwea10kfr_s3",
+        "gitocwea13arms_s3",
+        "gitocwea4_s1",
+        "gitocwea6_s3",
+        "gitocwea7cam_l1",
+        "globalnews161014",
+        "gulfnews191211_l1",
+        "hrw21ne_s1",
+        "hrw241212_s3",
+        "hrw26bf_s2",
+        "humangle241230_l1",
+        "icij09_s1",
+        "icir180719",
+        "icir260909_lc6",
+        "ifra2075",
+        "ipac86_l1",
+        "iscihaber261026_l1",
+        "iss190710_l1",
+        "isscattle24_lc5",
+        "issdarak26_l1",
+        "issshiroro25_lc6",
+        "jornalnot240911_l1",
+        "journal120720_s2",
+        "koaci200106",
+        "koaci230803_l1",
+        "ku319754_l1",
+        "le360_260511_lc6",
+        "legit230615_l1",
+        "legit260413_l1",
+        "legit260708_lc2",
+        "lesahel250408_s3",
+        "lesahel260305_lc6",
+        "lwj101102_s1",
+        "lwj150223_s1",
+        "lwj160301_s1",
+        "mai3_i7",
+        "malaymail200305_l1",
+        "managar251005_s3",
+        "managar260404_s3",
+        "managarciya220613_lc4",
+        "mcac250618_l1",
+        "meduza260312_l1",
+        "minute250812_l1",
+        "naira96",
+        "neptune200610_l1",
+        "neptune220824_lc4",
+        "neptune230726_l1",
+        "neptune230731_lc5",
+        "neptune231203_lc4",
+        "neptune241019_lc5",
+        "neptune251012_lc6",
+        "nfiulog25_lc5",
+        "nfiusmug26_s3",
+        "nfiutf23_l1",
+        "ngnra17",
+        "nsc_ent2011",
+        "observer231220_l1",
+        "ochatahoua23_s1",
+        "pmn200121",
+        "pt240725_e51",
+        "pt250121_lc6",
+        "pt250415_lc6",
+        "pt260314_s2",
+        "pt260709_s3",
+        "reut260613_e52",
+        "reut260815_e52",
+        "rfi260319_s3",
+        "rni210503_l1",
+        "rni210806_l1",
+        "rni211125_lc4",
+        "rni211126_l1",
+        "rni220304_l1",
+        "rni220407_l1",
+        "rni220714_lc4",
+        "rni220718_l1",
+        "rni230210_lc5",
+        "rni230609_lc5",
+        "rni230714_l1",
+        "rni250116_lc6",
+        "rni250308_lc6",
+        "rni251127_lc6",
+        "rni260313_lc6",
+        "rnibomb22",
+        "sahelien191218_s2",
+        "sidwaya240731_s2",
+        "solace180321_lc3",
+        "solace180816_l1",
+        "solace190605_lc3",
+        "solace200728_l1",
+        "solace220112_l1",
+        "solace220711_lc4",
+        "solace221113_l1",
+        "solace231106_lc5",
+        "solace250130_lc4",
+        "solace260801_lc2",
+        "starke250619_l1",
+        "thisday250828_lc5",
+        "timesca260929_l1",
+        "tiranatimes161202_l1",
+        "tribng191113_lc3",
+        "tribng260916_lc2",
+        "tribune221117_lc4",
+        "truthng231108_lc5",
+        "truthng240112_l1",
+        "truthng240629_lc5",
+        "truthng241108_s3",
+        "truthng250116_s3",
+        "truthng250711_s3",
+        "truthng260805_lc2",
+        "truthng261006_l1",
+        "truthng261113_lc6",
+        "unmali21_s1",
+        "unmt15_s2",
+        "unodcfuel23_s2",
+        "ustntfra15_s2",
+        "voa180720_l1",
+        "voae170711_lc2",
+        "voaf160118_lc2",
+        "voaf160126_lc2",
+        "voaf160419_lc2",
+        "voaf170303_lc2",
+        "voaf170930_lc3",
+        "voaf190802_lc3",
+        "voah160513_lc2",
+        "voah171106_lc3",
+        "von210401_lc4",
+        "zovs260312_l1"
+      ],
+      "changed": [],
+      "removed": [
+        {
+          "id": "apa_tilla25",
+          "org": "APAnews, relaying Niger's state television"
+        }
+      ]
+    },
+    "group_methods": {
+      "added": [
+        "iswap:ch_cash",
+        "iswap:loot",
+        "iswap:toll",
+        "jas:biz",
+        "jas:drug",
+        "jas:gift",
+        "jas:toll"
+      ],
+      "changed": [
+        {
+          "id": "jas:herd",
+          "fields": {
+            "newest_evidence_year": {
+              "old": 2025,
+              "new": 2026
+            }
+          }
+        },
+        {
+          "id": "jas:net",
+          "fields": {
+            "newest_evidence_year": {
+              "old": 2024,
+              "new": 2025
+            }
+          }
+        },
+        {
+          "id": "jas:ch_hawala",
+          "fields": {
+            "newest_evidence_year": {
+              "old": 2025,
+              "new": 2026
+            }
+          }
+        },
+        {
+          "id": "jas:loot",
+          "fields": {
+            "newest_evidence_year": {
+              "old": 2020,
+              "new": 2022
+            }
+          }
+        },
+        {
+          "id": "jnim:gift",
+          "fields": {
+            "newest_evidence_year": {
+              "old": 2012,
+              "new": 2014
+            }
+          }
+        }
+      ],
+      "removed": []
+    },
+    "places": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    },
+    "movements": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    },
+    "gaps": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    },
+    "other": [
+      "place_names",
+      "withdrawn"
+    ]
+  },
+  {
     "version": "2026-12-24.4",
     "previous": "2026-12-24.3",
     "date": "2026-12-24",
