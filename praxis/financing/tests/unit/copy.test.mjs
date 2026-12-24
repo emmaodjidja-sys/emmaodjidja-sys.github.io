@@ -16,9 +16,24 @@ test('literals reads strings and skips comments', () => {
   assert.deepEqual(literals('const a = "x y"; // "no"\n/* "no" */ const b = `z`;'), ['x y', 'z']);
 });
 
+// A headline is quoted as its publisher printed it. Each one that breaks a rule is listed here word for word, so the
+// rules still hold for every other title and for everything the tracker writes itself.
+const HEADLINES = ['Denmark high court rules Dane in IS was spy, not jihadist'];
+// only as the whole title of a source, or as the title inside its citation line
+const inCite = (t, h) => t.split('"cite":"').map((p, i) => i ? p.slice(0, p.indexOf('"')).replace(`. ${h}. `, '. ') + p.slice(p.indexOf('"')) : p).join('"cite":"');
+const ours = s => HEADLINES.reduce((t, h) => inCite(t.replaceAll(`"title":${JSON.stringify(h)}`, '"title":""'), h), withoutAddresses(s));
+test('a listed headline is a real source title that breaks a rule, and only that title is let through', () => {
+  const titles = Object.values(JSON.parse(fs.readFileSync(path.join(APP, 'data.json'), 'utf8')).sources).map(s => s.title);
+  for (const h of HEADLINES) { assert.ok(titles.includes(h), h); assert.ok(hits(h).length > 0, h); }
+  assert.deepEqual(hits(ours(`{"title":${JSON.stringify(HEADLINES[0])}}`)), []);
+  assert.equal(hits(ours(`{"statement":${JSON.stringify(HEADLINES[0])}}`)).length, 1);
+  assert.equal(hits(ours('{"title":"A spy, not a jihadist"}')).length, 1);
+  assert.deepEqual(hits(ours(`{"cite":"AFP. ${HEADLINES[0]}. 2 September 2025. "}`)), []);
+  assert.equal(hits(ours('{"cite":"AFP. A spy, not a jihadist. 2 September 2025. "}')).length, 1);
+});
 test('data strings obey the copy rules', () => {
   const all = fs.readFileSync(path.join(APP, 'data.json'), 'utf8');
-  assert.deepEqual(hits(withoutAddresses(all)), []);
+  assert.deepEqual(hits(ours(all)), []);
 });
 test('a web address is left out of the copy rules, and the words around it are not', () => {
   assert.deepEqual(hits(withoutAddresses('"url":"https://x.org/five-for-carrying-out","t":"Paid"')), []);
@@ -99,7 +114,7 @@ test('the feed sources and the current built feed obey the copy rules', () => {
   }
   const current = currentFeedTexts();
   if (exists('feed/changes.json')) assert.equal(current.length, CURRENT_FEED.length + 1);
-  for (const [f, text] of current) for (const h of hits(withoutAddresses(text))) bad.push(`${f}: ${h}`);
+  for (const [f, text] of current) for (const h of hits(ours(text))) bad.push(`${f}: ${h}`);
   assert.deepEqual(bad, []);
 });
 

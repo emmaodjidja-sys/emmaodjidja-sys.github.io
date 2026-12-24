@@ -189,7 +189,8 @@ test('every string the feed adds obeys the copy rules', () => {
 });
 test('a record and a withdrawal name the sources for what happened next, and every other record gives an empty list', () => {
   assert.deepEqual(rec('R1289').outcome_sources, ['ku344023', 'ku350180']); assert.deepEqual(rec('R001').outcome_sources, []);
-  assert.deepEqual(T.withdrawn.map(w => [w.id, w.outcome_sources]), [['R923', ['trib1622476']], ['R1129', ['ecojur26dec']], ['R1251', ['arabtimes180130', 'arabtimes180412']]]);
+  assert.deepEqual(T.withdrawn.map(w => [w.id, w.outcome_sources]), [['R797', ['shahidi211127']], ['R923', ['trib1622476']], ['R926', ['nation240723']], ['R1104', ['andrialive241012']],
+    ['R1129', ['ecojur26dec']], ['R1251', ['arabtimes180130', 'arabtimes180412']], ['R1252', ['almonitor250902']]]);
   assert.equal(T.sources.find(s => s.id === 'ku350180').records, 1); assert.equal(rec('R1289').grade, 'C'); assert.equal(rec('R805').grade, 'A');
   const old = structuredClone(T); old.records.forEach(r => { delete r.outcome_sources; }); old.withdrawn.forEach(r => { delete r.outcome_sources; });
   assert.ok(ajv.validate(schema, old), 'a version from before the field still fits the schema');

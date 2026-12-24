@@ -302,11 +302,12 @@ test('a record is marked as a single case with true or not at all', async () => 
   const good = structuredClone(D); good.records[4].case = true; validate(good);
 });
 // The outcome check of 24 December 2026: courts had quashed or dropped cases that the tracker still told as they first stood.
-test('the records whose people a court cleared are withdrawn, each with its reason and the ruling behind it', () => {
-  assert.deepEqual(D.withdrawn.map(r => [r.id, r.s2]), [['R923', ['trib1622476']], ['R1129', ['ecojur26dec']], ['R1251', ['arabtimes180130', 'arabtimes180412']]]);
-  assert.match(D.withdrawn[2].withdrawn, /^The six people this record reported as accused were acquitted\./);
-  assert.match(D.withdrawn[0].withdrawn, /set aside by the Sindh High Court on 30 January 2018/);
-  assert.match(D.withdrawn[1].withdrawn, /cleared both men of terrorism on 26 November 2026/);
+test('the records that later rulings undid are withdrawn, each with its reason and the ruling behind it', () => {
+  assert.deepEqual(D.withdrawn.map(r => [r.id, r.s2]), [['R797', ['shahidi211127']], ['R923', ['trib1622476']], ['R926', ['nation240723']], ['R1104', ['andrialive241012']],
+    ['R1129', ['ecojur26dec']], ['R1251', ['arabtimes180130', 'arabtimes180412']], ['R1252', ['almonitor250902']]]);
+  assert.match(D.withdrawn.find(r => r.id === 'R1251').withdrawn, /^The six people this record reported as accused were acquitted\./);
+  assert.match(D.withdrawn.find(r => r.id === 'R923').withdrawn, /set aside by the Sindh High Court on 30 January 2018/);
+  assert.match(D.withdrawn.find(r => r.id === 'R1129').withdrawn, /cleared both men of terrorism on 26 November 2026/);
 });
 test('the four corrected cases say what the courts did next and name the source for it', () => {
   const r = id => D.records.find(x => x.id === id);

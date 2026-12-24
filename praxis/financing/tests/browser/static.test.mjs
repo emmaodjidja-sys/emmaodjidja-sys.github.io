@@ -427,9 +427,11 @@ test('a record address on the overview ends on the ledger with its row marked, a
     assert.equal(pathOf(p), '/praxis/financing/ledger/');
     assert.equal(hashOf(p), '#record/R128');
     assert.equal(await p.getAttribute('#ledgerBody tr[data-row="R128"]', 'aria-current'), 'true');
+    // Checked before Back: the sitemap is a bare file, where the browser itself reports a dropped page transition and a
+    // missing site icon a moment after it opens.
+    clean(A);
     await p.goBack();
     assert.equal(pathOf(p), '/sitemap.xml');
-    clean(A);
   } finally { await A.close(); }
 });
 

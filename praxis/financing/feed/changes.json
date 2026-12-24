@@ -1,5 +1,104 @@
 [
   {
+    "version": "2026-12-24.4",
+    "previous": "2026-12-24.3",
+    "date": "2026-12-24",
+    "note": "Four records are withdrawn because of later rulings. R1104 reported four men arrested in Italy in 2021, and all four were acquitted. R1252 rested on a conviction in Spain that came into serious doubt when Denmark's Supreme Court ruled on the case of a man it closely matches; no report found shows that the conviction has been overturned. R797, on Kenya, repeated a charge of which the woman had been cleared, and R926, on Pakistan, described three arrested men of whom one was later acquitted. In both of those cases other convictions stand as far as the reports found show. Four sources are new, all behind the withdrawals.",
+    "summary": {
+      "records": {
+        "total": 1361,
+        "added": 0,
+        "changed": 0,
+        "withdrawn": 4
+      },
+      "sources": {
+        "total": 774,
+        "added": 4,
+        "changed": 0,
+        "removed": 0
+      },
+      "group_methods": {
+        "total": 172,
+        "added": 0,
+        "changed": 0,
+        "removed": 0
+      },
+      "places": {
+        "total": 33,
+        "added": 0,
+        "changed": 0,
+        "removed": 0
+      },
+      "movements": {
+        "total": 27,
+        "added": 0,
+        "changed": 0,
+        "removed": 0
+      },
+      "gaps": {
+        "total": 13,
+        "added": 0,
+        "changed": 0,
+        "removed": 0
+      }
+    },
+    "records": {
+      "added": [],
+      "changed": [],
+      "withdrawn": [
+        {
+          "id": "R797",
+          "reason": "This record repeated a charge of which a court had cleared the woman it describes. A Kenyan magistrate acquitted her of collecting rent in Nairobi and sending it to Somalia to fund Al-Shabaab, Shahidi News, a Kenyan news site, reported on 27 November 2021. She was found guilty of a separate charge of dealing in property that belonged to a suspected member of the group. Kenya's 2023 risk assessment, the source of this record, does not mention the acquittal."
+        },
+        {
+          "id": "R926",
+          "reason": "This record described three arrested men as TTP men, and one of them was later acquitted. The Nation (Pakistan) reported on 23 July 2024 that he was acquitted on 6 May 2023. It said that an anti-terrorism court in Islamabad had convicted the other two on 22 July 2024 over letters that demanded money from a private college in the TTP's name. No report found shows that an appeal was decided."
+        },
+        {
+          "id": "R1104",
+          "reason": "All four men in this record were cleared. AndriaLive, an Italian local news site, reported on 12 October 2024 that the assize appeal court in Bari had acquitted them on 22 November 2023, because the alleged offence did not take place. It said that Italy's Court of Cassation upheld the acquittal on 9 October 2024. An earlier court had convicted them. The record had shown only their arrest in July 2021."
+        },
+        {
+          "id": "R1252",
+          "reason": "This record rested only on a conviction in Spain in 2018 that is now in serious doubt. Eurojust, its source, named nobody, but the details closely match the case of one man. AFP reported on 2 September 2025 that Denmark's Supreme Court had ruled that day that this man worked with Danish intelligence in connection with trips to Syria in 2013 and 2014, and was paid for information. AFP said the ruling opened the way for him to seek a reversal in Spain. No report found shows that the Spanish conviction has been overturned, or that the Danish court ruled on the money."
+        }
+      ]
+    },
+    "sources": {
+      "added": [
+        "almonitor250902",
+        "andrialive241012",
+        "nation240723",
+        "shahidi211127"
+      ],
+      "changed": [],
+      "removed": []
+    },
+    "group_methods": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    },
+    "places": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    },
+    "movements": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    },
+    "gaps": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    },
+    "other": [
+      "withdrawn"
+    ]
+  },
+  {
     "version": "2026-12-24.3",
     "previous": "2026-12-24.2",
     "date": "2026-12-24",
