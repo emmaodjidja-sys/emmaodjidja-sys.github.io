@@ -11,7 +11,7 @@ test('cell info matches the handoff rules', () => {
   const c = X.cellInfo('jnim', 'herd');
   assert.equal(c.w, 3); assert.equal(c.reach, 3); assert.equal(c.mode, 'solid'); assert.equal(c.recs.length, D.records.filter(r => r.m === 'herd' && r.g.includes('jnim')).length);
   assert.equal(X.cellInfo('ji', 'ch_bank').mode, 'ring');
-  assert.equal(X.cellInfo('ttp', 'toll'), null);
+  assert.equal(X.cellInfo('etim', 'toll'), null);
 });
 // one cell's ink from the records given: source a is official, source c is press
 const src = { a: { org: 'O', title: 'T', date: '2025', grade: 'A', url: '' }, c: { org: 'P', title: 'T', date: '2025', grade: 'C', url: '' } };

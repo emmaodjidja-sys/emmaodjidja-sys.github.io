@@ -20,7 +20,9 @@ const history = JSON.parse(fs.readFileSync(new URL('../../feed/changes.json', im
 // So is the number of a record (R205): the check takes record numbers out as well.
 const FAQ_562 = /https:\/\/ofac\.treasury\.gov\/faqs\/562(?!\d)|FAQ 562(?!\d)/g;
 const RECORD_NO = /\bR\d{3,}\b/g;
-const holdsCount = (text, n) => new RegExp('(?<![\\d.])' + n + '(?![\\d])').test(text.replace(FAQ_562, '').replace(RECORD_NO, ''));
+// A year written as a year is no count either: the tracker held 2,023 records on the day the guide spoke of evidence from 2023.
+const YEAR = /(?:\b(?:from|since|newer than)\s+|_than_|\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+)20\d\d(?!\d)(?!\s+(?:records|sources))/g;
+const holdsCount = (text, n) => new RegExp('(?<![\\d.])' + n + '(?![\\d])').test(text.replace(FAQ_562, '').replace(RECORD_NO, '').replace(YEAR, ''));
 
 const keysOf = rows => rows.flatMap(r => Object.keys(r));
 test('the guide names every field of tracker.json', () => {
@@ -61,6 +63,10 @@ test('the count check passes over OFAC FAQ 562 and still finds 562 anywhere else
   assert.equal(holdsCount('Read https://ofac.treasury.gov/faqs/5620 next.', 5620), true);
   assert.equal(holdsCount('R205 was re-sourced in place.', 205), false);
   assert.equal(holdsCount('R205 is one of 205 sources.', 205), true);
+});
+test('the count check passes over a year written as a year and still finds the same number as a count', () => {
+  for (const s of ['evidence from 2023 or earlier', 'over $1.4 million since 2023', 'the first on 11 May 2023', 'nothing newer than 2023', '`nothing_newer_than_2023`']) assert.equal(holdsCount(s, 2023), false, s);
+  for (const s of ['The tracker holds 2023 records.', 'one of 2023 sources', 'chosen from 2023 records', '2023 in all']) assert.equal(holdsCount(s, 2023), true, s);
 });
 test('the guide leaves out the terms only the build knows', () => {
   for (const s of ['--release', 'The build stops', 'pending version', 'calls it a cell']) assert.equal(guide.includes(s), false, s);

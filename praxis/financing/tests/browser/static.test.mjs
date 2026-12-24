@@ -36,8 +36,8 @@ test('the ledger opens with the edition', async () => {
 test('a record added in this browser is checked, saved, shown on every page, kept and removed', async () => {
   const A = await open({ page: 'ledger' });
   try {
-    const p = A.page, ttpToll = '.cell[data-g="ttp"][data-m="toll"]';
-    const onSources = async want => { await p.goto(A.url + 'sources/'); await ready(p); assert.equal(await p.$(ttpToll) !== null, want); await p.goto(A.url + 'ledger/'); await ready(p); };
+    const p = A.page, emptyBox = '.cell[data-g="etim"][data-m="toll"]';
+    const onSources = async want => { await p.goto(A.url + 'sources/'); await ready(p); assert.equal(await p.$(emptyBox) !== null, want); await p.goto(A.url + 'ledger/'); await ready(p); };
     await onSources(false);
     await p.click('#addBtn');
     assert.equal(await p.isVisible('#f-step'), true);
@@ -49,7 +49,7 @@ test('a record added in this browser is checked, saved, shown on every page, kep
     await p.fill('#add-url', 'http://bad.example'); await p.click('#addForm button[type=submit]');
     assert.equal(await text(p, '#addMsg'), 'The link must start with https://');
     assert.match(await text(p, '#ledgerCount'), new RegExp(`^${RECORDS} records`));
-    await p.fill('#add-url', 'https://good.example/doc'); await p.selectOption('#f-g', 'ttp'); await p.selectOption('#f-m', 'toll');
+    await p.fill('#add-url', 'https://good.example/doc'); await p.selectOption('#f-g', 'etim'); await p.selectOption('#f-m', 'toll');
     await p.click('#addForm button[type=submit]');
     assert.equal(await text(p, '#addMsg'), 'Saved in this browser only.');
     assert.match(await text(p, '#ledgerCount'), new RegExp(`^(${RECORDS + 1} of ${RECORDS + 1}|${RECORDS + 1} records)`));
