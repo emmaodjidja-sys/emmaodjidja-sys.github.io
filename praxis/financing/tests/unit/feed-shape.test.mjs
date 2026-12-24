@@ -73,8 +73,8 @@ test('precedent and indicator show only from reach 1, as the page does', () => {
   for (const x of shown) { const c = X.cellInfo(x.group, x.method); assert.equal(x.precedent, c.precedent || null, x.id); assert.equal(x.indicator, c.indicator || null, x.id); }
   assert.ok(T.group_methods.filter(x => x.reach < 1).every(x => x.precedent === null && x.indicator === null));
 });
-test('counts', () => assert.deepEqual(T.about.counts, { records: RECORDS, withdrawn: WITHDRAWN, sources: SOURCES, sources_cited: CITED, groups: 16, methods: 18,
-  group_methods: CELLS, places: 33, tied_to_place: TIED, movements: 27, flows: 30, gaps: 13 }));
+test('counts', () => assert.deepEqual(T.about.counts, { records: RECORDS, withdrawn: WITHDRAWN, sources: SOURCES, sources_cited: CITED, groups: 17, methods: 18,
+  group_methods: CELLS, places: 34, tied_to_place: TIED, movements: 27, flows: 30, gaps: 13 }));
 test('the group-level kinds are scale and spending', () => {
   assert.deepEqual(T.methods.slice(-2).map(m => [m.id, m.kind]), [['scale', 'group_level'], ['spending', 'group_level']]);
   assert.equal(T.methods.length, 18);
@@ -180,7 +180,7 @@ test('flows and places keep their ends', () => {
   assert.deepEqual(T.flows[0].from, { place: data.flows[0].a });
   const coord = T.flows.find(f => f.to.lat !== undefined);
   assert.deepEqual(Object.keys(coord.to), ['name', 'lat', 'lon']);
-  assert.equal(T.places.length, 33); assert.equal(T.places[0].url, HOME + 'places/#place/' + T.places[0].id);
+  assert.equal(T.places.length, 34); assert.equal(T.places[0].url, HOME + 'places/#place/' + T.places[0].id);
   assert.equal(T.places.reduce((n, p) => n + p.records, 0), TIED);
 });
 test('every string the feed adds obeys the copy rules', () => {

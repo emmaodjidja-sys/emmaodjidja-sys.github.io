@@ -21,6 +21,7 @@ const IMPORTED = fx.length;
 // Also on 2026-12-22, on the owner's ruling, R090 took the Long War Journal article that the UN Panel's own footnote cites, with its detail.
 // With the fourth evidence batch, R035, R050 and R152 gained a sentence or a clause from a further reading.
 const CORRECTED = {
+  R002: 'A single ransom of about $50 million was reported for the September 2025 abduction of a member of a Gulf royal family. The UN report does not say how the money was handed over, and no public account of the handover was found by December 2026.',
   R035: "Holds the key corridors of the Ménaka region alone since late 2023. Cocaine is reportedly handed to it for transit east, which may give it a growing share of passage fees. A trafficker told GI-TOC in Gao of one shipment, bound for Ubari in Libya, that passed through the village of Indagouba, near Inkadewane, on 29 December 2025. No payment for it is stated.",
   R050: "About 90% of the ransom recorded, ₦7 billion, went to the JAS faction and allied cells, almost all of it from two mass abductions. ₦5 billion, the full demand, was reportedly paid for 416 people taken at Ngoshe in Borno State, and ₦2 billion for 315 children and staff of a school at Papiri in Niger State. Over eight cases they got 76.1% of what they asked for; other kidnappers got 5.3%. In June 2026 Borno State denied that a ransom was paid to free 360 captives taken around Ngoshe.",
   R152: "An Indonesia-linked network sent bank, remittance and crypto transfers to camps in Syria. One case totals about $5,192. Another man in the network, arrested in August 2023, ran several e-commerce accounts under aliases and received funds through platforms known to facilitate weapons sales.",
@@ -80,7 +81,7 @@ test('counts', () => {
   assert.equal(D.records.length, RECORDS);
   assert.equal(Object.keys(D.sources).length, SOURCES);
   assert.equal(Object.keys(D.cells).length, CELLS);
-  assert.equal(D.hubs.length, 33);
+  assert.equal(D.hubs.length, 34);
   assert.equal(D.flows.length, 30);
   assert.equal(D.movements.length, 27);
   assert.equal(D.gaps.length, 13);

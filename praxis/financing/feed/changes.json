@@ -1,5 +1,300 @@
 [
   {
+    "version": "2026-12-24.9",
+    "previous": "2026-12-24.8",
+    "date": "2026-12-24",
+    "note": "ISIL in Libya becomes the seventeenth group in the tracker, with 62 records (R2278 to R2339), and Sirte becomes a place on the map. Most of these records, 53, describe events up to 2022, above all the group's rule in Sirte in 2015 and 2016: taxes on shops and farmers, tolls, and cash taken from banks. The records say where sources disagree. UN monitors and others found no real income from crude oil or, in 2015, from migrant smuggling, while the UN mission in Libya called trafficking and smuggling its main source of income in late 2023. Another 29 records (R2340 to R2368) describe arrests, charges and seizures tied to seven groups that were already here. They were held back until the outcome of each case had been searched for, and each now says that none was found. The search found nobody cleared, but a missing report does not show how a case ended. R002, on the ransom of about $50 million, now says that no public account tells how the money was handed over.",
+    "summary": {
+      "records": {
+        "total": 2360,
+        "added": 91,
+        "changed": 2,
+        "withdrawn": 0
+      },
+      "sources": {
+        "total": 1639,
+        "added": 57,
+        "changed": 0,
+        "removed": 0
+      },
+      "group_methods": {
+        "total": 212,
+        "added": 15,
+        "changed": 1,
+        "removed": 0
+      },
+      "places": {
+        "total": 34,
+        "added": 1,
+        "changed": 0,
+        "removed": 0
+      },
+      "movements": {
+        "total": 27,
+        "added": 0,
+        "changed": 0,
+        "removed": 0
+      },
+      "gaps": {
+        "total": 13,
+        "added": 0,
+        "changed": 0,
+        "removed": 0
+      }
+    },
+    "records": {
+      "added": [
+        "R2278",
+        "R2279",
+        "R2280",
+        "R2281",
+        "R2282",
+        "R2283",
+        "R2284",
+        "R2285",
+        "R2286",
+        "R2287",
+        "R2288",
+        "R2289",
+        "R2290",
+        "R2291",
+        "R2292",
+        "R2293",
+        "R2294",
+        "R2295",
+        "R2296",
+        "R2297",
+        "R2298",
+        "R2299",
+        "R2300",
+        "R2301",
+        "R2302",
+        "R2303",
+        "R2304",
+        "R2305",
+        "R2306",
+        "R2307",
+        "R2308",
+        "R2309",
+        "R2310",
+        "R2311",
+        "R2312",
+        "R2313",
+        "R2314",
+        "R2315",
+        "R2316",
+        "R2317",
+        "R2318",
+        "R2319",
+        "R2320",
+        "R2321",
+        "R2322",
+        "R2323",
+        "R2324",
+        "R2325",
+        "R2326",
+        "R2327",
+        "R2328",
+        "R2329",
+        "R2330",
+        "R2331",
+        "R2332",
+        "R2333",
+        "R2334",
+        "R2335",
+        "R2336",
+        "R2337",
+        "R2338",
+        "R2339",
+        "R2340",
+        "R2341",
+        "R2342",
+        "R2343",
+        "R2344",
+        "R2345",
+        "R2346",
+        "R2347",
+        "R2348",
+        "R2349",
+        "R2350",
+        "R2351",
+        "R2352",
+        "R2353",
+        "R2354",
+        "R2355",
+        "R2356",
+        "R2357",
+        "R2358",
+        "R2359",
+        "R2360",
+        "R2361",
+        "R2362",
+        "R2363",
+        "R2364",
+        "R2365",
+        "R2366",
+        "R2367",
+        "R2368"
+      ],
+      "changed": [
+        {
+          "id": "R002",
+          "source": "mt37",
+          "fields": {
+            "statement": {
+              "old": "A single ransom of about $50 million was reported for the September 2025 abduction of a member of a Gulf royal family.",
+              "new": "A single ransom of about $50 million was reported for the September 2025 abduction of a member of a Gulf royal family. The UN report does not say how the money was handed over, and no public account of the handover was found by December 2026."
+            }
+          }
+        },
+        {
+          "id": "R1290",
+          "source": "doj_sdoh18",
+          "fields": {
+            "named": {
+              "old": [
+                {
+                  "place": "Libya",
+                  "word": "Libya"
+                },
+                {
+                  "place": "United States",
+                  "word": "Ohio"
+                }
+              ],
+              "new": [
+                {
+                  "place": "United States",
+                  "word": "Ohio"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "withdrawn": []
+    },
+    "sources": {
+      "added": [
+        "aawsat150428",
+        "ac1706_ly",
+        "alsumaria140421",
+        "alsumaria210706_i13",
+        "an3964_ly",
+        "aw160702_ly",
+        "aw160905_ly",
+        "aw231013_ly",
+        "aw250203_ly",
+        "awc2008_ly",
+        "camweb170809",
+        "ctc1903_ly",
+        "detik210630_se2",
+        "echorouk070819_s1",
+        "elbilad181217_ly",
+        "express57455",
+        "gitoc1705_ly",
+        "gitoc1911_ly",
+        "hrw160518_ly",
+        "hsi160824_ly",
+        "icir251115_lc6",
+        "interpol230609",
+        "lsm160420_ly",
+        "masrawy1804_ly",
+        "mee160503_ly",
+        "mnjtf220419_lc4",
+        "mnjtf221009_lc4",
+        "mnjtf230131_lc4",
+        "moncloa180328_ly",
+        "nation151231",
+        "neptune250910_l1",
+        "newarab160921_ly",
+        "newsng260325_lc6",
+        "nina864961_i12",
+        "objective240220_ly",
+        "philstar251108_se3",
+        "philstar261011_se3",
+        "rusi21_ly",
+        "shafaq240407_i16",
+        "shafaq240513_i16",
+        "solace190113_lc3",
+        "solace190903_lc3",
+        "solace210718_l1",
+        "solace210721_lc4",
+        "solace240413_lc5",
+        "tirto210712_se2",
+        "trib276613",
+        "tsy_sm0042_ly",
+        "un2015_891_ly",
+        "un2016_627_ly",
+        "un2018_80_ly",
+        "un2019_50_ly",
+        "un2024_117_ly",
+        "voah180117_lc3",
+        "winep161021_ly",
+        "y7170928_ly",
+        "y7210905_ly"
+      ],
+      "changed": [],
+      "removed": []
+    },
+    "group_methods": {
+      "added": [
+        "islibya:tax",
+        "islibya:herd",
+        "islibya:toll",
+        "islibya:loot",
+        "islibya:biz",
+        "islibya:gold",
+        "islibya:ch_bank",
+        "islibya:kfr",
+        "islibya:net",
+        "islibya:ch_cash",
+        "islibya:ch_hawala",
+        "islibya:ch_crypto",
+        "islibya:gift",
+        "islibya:trade",
+        "islibya:drug"
+      ],
+      "changed": [
+        {
+          "id": "jas:drug",
+          "fields": {
+            "evidence": {
+              "old": "ring",
+              "new": "screen"
+            },
+            "newest_evidence_year": {
+              "old": 2022,
+              "new": 2025
+            }
+          }
+        }
+      ],
+      "removed": []
+    },
+    "places": {
+      "added": [
+        "sirte"
+      ],
+      "changed": [],
+      "removed": []
+    },
+    "movements": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    },
+    "gaps": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    },
+    "other": [
+      "groups",
+      "place_names"
+    ]
+  },
+  {
     "version": "2026-12-24.8",
     "previous": "2026-12-24.7",
     "date": "2026-12-24",

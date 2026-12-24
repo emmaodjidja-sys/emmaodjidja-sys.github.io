@@ -7,6 +7,8 @@ export const fold = s => s.normalize('NFD').replace(/\p{M}/gu, '').replace(/[‘
 
 const C = (words, not) => (not ? { words, not } : { words });
 export const COUNTRIES = {
+  // Named for the first time by the records of the sixth search round.
+  'Antigua and Barbuda': C(['Antigua and Barbuda', 'Antigua']),
   // Named for the first time by the records of the fifth search round.
   Brazil: C(['Brazil', 'Brazilian']),
   'Guinea-Bissau': C(['Guinea-Bissau']),
@@ -74,7 +76,7 @@ export const COUNTRIES = {
   Iraq: C(['Iraq', 'Iraqi', 'Mosul', 'Anbar', 'Baghdad', 'Kirkuk', 'Diyala', 'Nineveh', 'Salah al-Din', 'Hawija']),
   Kazakhstan: C(['Kazakhstan', 'Kazakh']),
   Kenya: C(['Kenya', 'Kenyan', 'Nairobi', 'Mombasa', 'Garissa', 'Lamu']),
-  Libya: C(['Libya', 'Libyan']),
+  Libya: C(['Libya', 'Libyan', 'Benghazi', 'Misrata', 'Sabha', 'Fezzan', 'Sabratha', 'Bani Walid']),
   Malaysia: C(['Malaysia', 'Malaysian', 'Kuala Lumpur', 'Sabah', 'Selangor', 'Johor']),
   Madagascar: C(['Madagascar']),
   Maldives: C(['Maldives', 'Maldivian']),
@@ -159,7 +161,7 @@ export const HUB_PLACES = {
 // Every hub was read on 4 December. Those whose description names a second country (gao, ngold, kano, sokoto,
 // n380, jnb) name a trade partner or a route, so they stay under one country. Kayes, read again on 5 December,
 // names the country of the companies whose sites were attacked there, and stays under Mali.
-export const REVIEWED_HUBS = ['bamako', 'kayes', 'gao', 'menaka', 'swbf', 'hamile', 'bawku', 'cink', 'ngold', 'paga', 'lakechad', 'kano', 'diffa', 'ngoshe', 'sokoto', 'mog', 'lshab', 'bosaso', 'aden', 'yemen', 'irumu', 'n380', 'meluco', 'jnb', 'iraq', 'alhol', 'nafg', 'kabul', 'dushanbe', 'badakh', 'java', 'kl', 'mindanao'];
+export const REVIEWED_HUBS = ['bamako', 'kayes', 'gao', 'menaka', 'swbf', 'hamile', 'bawku', 'cink', 'ngold', 'paga', 'lakechad', 'kano', 'diffa', 'ngoshe', 'sokoto', 'mog', 'lshab', 'bosaso', 'aden', 'yemen', 'irumu', 'n380', 'meluco', 'jnb', 'iraq', 'alhol', 'nafg', 'kabul', 'dushanbe', 'badakh', 'java', 'kl', 'mindanao', 'sirte'];
 
 export function hubPlace(hub) {
   const h = HUB_PLACES[hub.id];

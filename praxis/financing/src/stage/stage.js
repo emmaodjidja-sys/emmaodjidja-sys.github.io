@@ -254,7 +254,10 @@ export function create(o) {
   const rows = o.rows || [], colsM = o.cols || [], nSrc = colsM.filter(c => c.kind === 'source').length;
   const colX = c => (c - (colsM.length - 1) / 2) * .215 + (c >= nSrc ? .07 : -.07);
   const nAf = rows.filter(r => r.reg === 'africa').length;
-  const rowZ = r => (r - (rows.length - 1) / 2) * .205 + (r >= nAf ? .06 : -.06);
+  // The field keeps the depth it has with sixteen rows: more of them stand closer together. A deeper field would be drawn
+  // smaller to fit its height, and on a low screen its method labels would lose their room.
+  const ROW = .205 * Math.min(1, 15 / Math.max(1, rows.length - 1));
+  const rowZ = r => (r - (rows.length - 1) / 2) * ROW + (r >= nAf ? .06 : -.06);
   const cellTop = {};                                               // key -> [x, z, height]
   if (full) { const dots = [], add = (x, y, z, nx, ny, nz, s, b, r, c) => dots.push([x, y, z, nx, ny, nz, s, b, r, c]);
     rows.forEach((g, r) => colsM.forEach((m, c) => {

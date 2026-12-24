@@ -137,7 +137,7 @@ test('sources: the plate prints, then stands up as columns with the overlay in t
       return { inStage: !!h.closest('#sources > .opener > [data-pic] > .host-stage'), visibility: getComputedStyle(h).visibility, w: box.width, h: box.height, live: document.querySelector('#sources > .opener').classList.contains('live'), labels: !!document.querySelector('.host-stage > #stageLabels'), store: document.querySelector('#hudStore').children.length };
     });
     assert.deepEqual({ ...hud, w: hud.w > 600, h: hud.h > 400 }, { inStage: true, visibility: 'visible', w: true, h: true, live: true, labels: true, store: 0 });
-    assert.equal(await page.$$eval('#rail [data-rg]', bs => bs.length), 16);
+    assert.equal(await page.$$eval('#rail [data-rg]', bs => bs.length), 17);
     assert.ok(await page.$$eval('#chips [data-cm]', bs => bs.length) >= 16);
     assert.ok(await page.$eval('#ticker', t => t.textContent.trim().length > 20));
     // the drawer's Start here explains the columns, and offers no place on a page that has none
@@ -200,7 +200,7 @@ test('sources: once the columns stand, every row and method label reads whole, c
       const G = await labelGeometry(page);
       assert.deepEqual(G.labels.filter(l => l.kind === 'col').map(l => l.text).sort(), methods, at + ': method labels');
       assert.deepEqual(G.labels.filter(l => l.kind === 'row').map(l => l.text).sort(), rowsShown ? groups : [], at + ': row labels');
-      if (!rowsShown) assert.equal(await page.$$eval('#rail [data-rg]', bs => bs.filter(b => b.getBoundingClientRect().height > 0).length), 16, at + ': the rail');
+      if (!rowsShown) assert.equal(await page.$$eval('#rail [data-rg]', bs => bs.filter(b => b.getBoundingClientRect().height > 0).length), 17, at + ': the rail');
       const bad = [];
       G.labels.forEach((a, i) => {
         if (!a.q.every(([x, y]) => x >= G.pic[0] && x <= G.pic[2] && y >= G.pic[1] && y <= G.pic[3])) bad.push(`${a.text} leaves the picture box`);

@@ -2,7 +2,7 @@
 export const chapters = [
   { id: "top", page: "overview", no: "", short: "", title: "Terrorism Financing Tracker", sub: "", plate: "16", ground: null },
   { id: "edition", page: "overview", no: "", short: "Summary", title: "This edition", sub: "What the record holds, the largest figures in it, and the links a programme can reach.", plate: "20", ground: "paper" },
-  { id: "sources", page: "sources", no: "01", short: "Sources", title: "Who earns from what", sub: "Sixteen groups, eleven ways of raising money, five ways of moving it.", plate: "09", ground: "ink", instrument: "columns" },
+  { id: "sources", page: "sources", no: "01", short: "Sources", title: "Who earns from what", sub: "Seventeen groups, eleven ways of raising money, five ways of moving it.", plate: "09", ground: "ink", instrument: "columns" },
   { id: "places", page: "places", no: "02", short: "Places", title: "Where the money changes hands", sub: "Places the sources name, and the movements they record between them.", plate: "01", ground: "deep", instrument: "globe" },
   { id: "mechanisms", page: "mechanisms", no: "03", short: "Mechanisms", title: "Six mechanisms", sub: "Raise, use, move, store, manage, obscure. Where the record is full and where it is thin.", plate: "13", ground: "ink" },
   { id: "signals", page: "signals", no: "04", short: "Signals", title: "Gold and what moved", sub: "A price signal for mining sites, and the dated events behind this edition.", plate: "02", ground: "paper" },
@@ -14,7 +14,7 @@ export const chapters = [
 // One entry per page, in reading order. chapter names the chapter a section page is made of.
 export const pages = [
   { id: "overview", chapter: "top", description: "How armed groups in Africa and Asia raise and move money, where a programme can reach it, and how good the evidence is." },
-  { id: "sources", chapter: "sources", description: "Sixteen armed groups, eleven ways of raising money and five ways of moving it. Each dot opens the evidence for one group and one method." },
+  { id: "sources", chapter: "sources", description: "Seventeen armed groups, eleven ways of raising money and five ways of moving it. Each dot opens the evidence for one group and one method." },
   { id: "places", chapter: "places", description: "The places the sources name, and the movements of money and goods they record between them, on a globe and a map." },
   { id: "mechanisms", chapter: "mechanisms", description: "The evidence filed under six mechanisms: raise, use, move, store, manage and obscure. Where the record is full and where it is thin." },
   { id: "signals", chapter: "signals", description: "A gold price signal for mining sites, and the dated events behind this edition of the tracker." },

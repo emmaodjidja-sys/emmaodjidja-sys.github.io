@@ -89,7 +89,7 @@ test('every square of the grid holds the ledger rows for its group and mechanism
   const cols = ['raise', 'use', 'move', 'store', 'manage', 'obscure', 'response'];
   for (const model of [X, Y]) {
     const grid = model.mechGrid();
-    assert.equal(Object.keys(grid).length, 16);
+    assert.equal(Object.keys(grid).length, 17);
     let filled = 0;
     for (const g of D.groups) {
       assert.deepEqual(Object.keys(grid[g.id]).sort(), cols.slice().sort(), g.id);

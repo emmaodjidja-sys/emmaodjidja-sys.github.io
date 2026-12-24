@@ -11,6 +11,7 @@ export const GROUP_ALIASES = {
   issom: ['Islamic State Somalia'],
   adf: ['Allied Democratic Forces', 'ISIL Central Africa', 'IS Central Africa'],
   ism: ['ASWJ', 'Ansar al-Sunna', "Ahlu Sunna wal Jama'a", 'Ahlu Sunna wa Jamaah', 'ISIL in Mozambique', 'ISIS-Mozambique'],
+  islibya: ['Islamic State in Libya', 'Islamic State Libya', 'ISIS in Libya', 'ISIS-Libya', 'ISIL-Libya', 'Daesh in Libya'],
   aqap: ['Al-Qaeda in the Arabian Peninsula'],
   isil: ['ISIL', 'ISIS', 'Islamic State', 'Daesh', 'IS core'],
   iskp: ['ISKP', 'ISIS-K', 'IS-K', 'Islamic State Khorasan', 'Islamic State Khorasan Province'],

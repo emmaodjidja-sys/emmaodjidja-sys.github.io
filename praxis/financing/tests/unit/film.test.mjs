@@ -43,8 +43,10 @@ test('the figures of the film are read from the data', () => {
   assert.equal(F.ledger.held.records, D.records.length);
   assert.equal(F.ledger.held.sources, new Set(D.records.map(r => r.s)).size);
   assert.ok(F.ledger.held.records >= F.ledger.records && F.ledger.held.sources >= F.ledger.sources);
-  assert.equal(F.matrix.groups, D.groups.length);
-  // the film counts the table as it stood on the day it was recorded, and its picture leaves out the methods added since
+  // the film counts the table as it stood on the day it was recorded, and its picture leaves out the groups and methods added since
+  assert.equal(F.matrix.groups, TABLE_SAID.groups);
+  assert.equal(F.matrix.groups + TABLE_SAID.sinceGroups.length, D.groups.length);
+  assert.deepEqual(F.model.groups.map(g => g.id), D.groups.map(g => g.id).filter(id => !TABLE_SAID.sinceGroups.includes(id)));
   assert.equal(F.matrix.raise + TABLE_SAID.since.length + F.matrix.move, D.methods.length);
   assert.equal(F.model.src.length, F.matrix.raise);
   assert.deepEqual([F.reach.links, F.tax.taxers], [TABLE_SAID.links, TABLE_SAID.taxers]);
@@ -89,6 +91,9 @@ test('data that no longer says what the film says stops the check', () => {
   // a way to raise money the film does not count and TABLE_SAID does not name
   const more = structuredClone(D); more.methods.push({ ...more.methods[0], id: 'extra' });
   assert.throws(() => filmFacts(more, GOLD), /ways to raise money besides loot/);
+  // a group the film does not count and TABLE_SAID does not name
+  const wide = structuredClone(D); wide.groups.push({ ...wide.groups[0], id: 'extra' });
+  assert.throws(() => filmFacts(wide, GOLD), /groups besides islibya/);
   // fewer links than the film shows
   const thin = structuredClone(D); for (const k of Object.keys(thin.cells).filter(k => k.startsWith('isil:')).concat(Object.keys(thin.cells).filter(k => /^(shabaab|jas|aqap|iskp|ttp):/.test(k)))) thin.cells[k].w = 0;
   assert.throws(() => filmFacts(thin, GOLD), /links, fewer than the 132/);

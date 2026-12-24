@@ -18,7 +18,7 @@ export const neighbours = [
     links: [{ t: "wea.globalinitiative.net", u: "https://wea.globalinitiative.net/illicit-hub-mapping/" }] },
   { id: "insight", org: "Insight Threat Intelligence", name: "Trends in Terrorist Financing 2020 to 2025",
     covers: "About 1,150 cases of terrorist financing worldwide, coded by the six mechanisms.",
-    differs: "Counts cases across all ideologies. This tracker profiles 16 groups in depth.",
+    differs: "Counts cases across all ideologies. This tracker profiles 17 groups in depth.",
     data: "Subscribers only.", open: false,
     links: [{ t: "Public introduction", u: "https://newsletter.insightthreatintel.com/p/trends-in-terrorist-financing-2020" }] },
   { id: "winep", org: "The Washington Institute", name: "Interactive maps",

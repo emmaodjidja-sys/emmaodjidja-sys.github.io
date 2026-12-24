@@ -36,10 +36,11 @@ export function filmFacts(D, gold) {
   need(yemen.cc === 'Yemen' && bamako.cc === 'Mali', 'the two ends of the passed share are no longer in Mali and Yemen');
 
   /* scene 3: the matrix */
-  const groups = D.groups.length, continents = new Set(D.groups.map(g => g.reg)).size, move = X.CH.length;
+  const rows = D.groups.filter(g => !TABLE_SAID.sinceGroups.includes(g.id)), groups = rows.length, continents = new Set(rows.map(g => g.reg)).size, move = X.CH.length;
   // the film keeps the counts of the table it was recorded with (TABLE_SAID in script.js), as it keeps the ledger's
   const { raise, links, indirect, taxers, since } = TABLE_SAID, drawn = X.SRC.filter(m => !since.includes(m.id));
   const atLeast = (now, then, what) => need(now >= then, `the data holds ${now} ${what}, fewer than the ${then} the film gives`);
+  need(groups === TABLE_SAID.groups, `the data holds ${groups} groups besides ${TABLE_SAID.sinceGroups.join(', ')}, and the film says ${TABLE_SAID.groups}. Name a group added since the recording in TABLE_SAID, or record the voice again`);
   need(drawn.length === raise, `the data holds ${drawn.length} ways to raise money besides ${since.join(', ')}, and the film says ${raise}. Name a method added since the recording in TABLE_SAID, or record the voice again`);
 
   /* scene 4: tax, the stolen herd and the three markets */
@@ -123,7 +124,7 @@ export function filmFacts(D, gold) {
     cink: { place: cink, brokersBefore: +brokers[2], brokersAfter: +brokers[1], brokers: `Brokers: ${brokers[2]}+ to ${brokers[1]}`, soldBefore, sold, before: `${before[1]} animals in ${before[2]}`, after: `${r24.fig} in ${numberWords(months)} months of ${span[3]}`, source: cite(r23) },
     gap: { line: 'Nobody has yet measured what that cost the men with guns.', note: gap.t },
     ledger: { records: said.records, sources: said.sources, held: { records, sources: used.length }, title: 'Terrorism Financing Tracker', brand: 'PRAXIS.', address: ADDRESS },
-    model: { groups: D.groups, src: drawn, ch: X.CH, cells: Object.fromEntries(Object.keys(D.cells).map(k => { const c = X.cellInfo(...k.split(':')); return [k, c ? { w: c.w, mode: c.mode, reach: c.reach, out: c.out } : null]; }).filter(([, c]) => c)) }
+    model: { groups: rows, src: drawn, ch: X.CH, cells: Object.fromEntries(Object.keys(D.cells).map(k => { const c = X.cellInfo(...k.split(':')); return [k, c ? { w: c.w, mode: c.mode, reach: c.reach, out: c.out } : null]; }).filter(([, c]) => c)) }
   };
 
   // What the voice says, as the data would say it today. Each phrase must stand in the narration.

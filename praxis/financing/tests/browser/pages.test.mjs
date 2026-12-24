@@ -398,7 +398,7 @@ test('the overview: navy ground, the edition figures, and the seven sections', a
     const p = A.page;
     assert.equal(await p.evaluate(() => getComputedStyle(document.body).backgroundColor), 'rgb(11, 17, 32)');
     assert.equal(await p.evaluate(() => getComputedStyle(document.documentElement).backgroundColor), 'rgb(11, 17, 32)');
-    assert.deepEqual(await p.$$eval('#openFigs dd', ds => ds.map(d => d.textContent.trim())), [String(RECORDS), String(CITED), '16']);
+    assert.deepEqual(await p.$$eval('#openFigs dd', ds => ds.map(d => d.textContent.trim())), [String(RECORDS), String(CITED), '17']);
     assert.deepEqual(await p.$$eval('#openFigs dt', ds => ds.map(d => d.textContent.trim())), ['Records', 'Sources', 'Groups']);
     assert.equal(tidy(await p.$eval('#openEdition', e => e.textContent)), 'Edition of 1 Dec 2026');
     assert.equal(await p.getAttribute('.opening a.btn', 'href'), '#edition');
@@ -674,7 +674,7 @@ test('mechanisms: the grid opens a square, writes it into the address, and leads
     const p = A.page, grid = X.mechGrid();
     assert.deepEqual(await p.$$eval('#mechGrid .rowhead', rs => rs.map(r => r.textContent.trim())), D.groups.map(g => g.n));
     const cells = await p.$$eval('#mechGrid .cell', cs => cs.map(c => [c.dataset.mg, c.dataset.mm, c.tagName === 'BUTTON']));
-    assert.equal(cells.length, 16 * 7);
+    assert.equal(cells.length, 17 * 7);
     for (const g of D.groups) assert.deepEqual(cells.filter(c => c[0] === g.id).map(c => c[1]), ['raise', 'use', 'move', 'store', 'manage', 'obscure', 'response'], g.id);
     for (const [g, m, isButton] of cells) assert.equal(isButton, grid[g][m].length > 0, `${g}:${m}`);
     assert.equal(await p.getAttribute('#mechGrid .cell[data-mg="shabaab"][data-mm="obscure"]', 'aria-label'), `Al-Shabaab, obscure. ${grid.shabaab.obscure.length} records.`);
