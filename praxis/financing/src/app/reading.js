@@ -4,9 +4,10 @@ import { R_LABEL, VERB } from './strings.js';
 import { X, D, M, SRC, cellInfo, cellName, srcOf, reachRanked } from './state.js';
 import { goldCalc } from './gold.js';
 import { hrefFor, pageHref } from './links.js';
+import { citesOf } from './model.js';
 
 // sources that stand behind at least one record: the opening and the lede give the same number
-const sourcesBehindRecords = () => new Set(D.records.map(r => r.s)).size;
+const sourcesBehindRecords = () => new Set(D.records.flatMap(citesOf)).size;
 
 export function renderOpening() {
   const figs = [['Records', D.records.length], ['Sources', sourcesBehindRecords()], ['Groups', D.groups.length]];

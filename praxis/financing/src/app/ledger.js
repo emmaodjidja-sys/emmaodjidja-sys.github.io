@@ -1,9 +1,9 @@
 /* ---------- the ledger: its records, the register of sources, records added in this browser, downloads ---------- */
 import { $, esc, fmtDate, safeUrl, toast, copyText, download, safeLocalStorage, jump, thenTo, glide, panelOpener } from './util.js';
-import { MECH_LABEL, STEP_LABEL, GRADE_LABEL, FLAG } from './strings.js';
-import { S, X, D, G, EDITION_TEXT, srcOf, allRecs, methodName } from './state.js';
+import { MECH_LABEL, STEP_LABEL, GRADE_LABEL, FLAG, NEXT } from './strings.js';
+import { S, X, D, G, EDITION_TEXT, srcOf, outcomeOf, allRecs, methodName } from './state.js';
 import { createStore, cleanRec } from './store.js';
-import { isMech, OTHER_METHODS, KINDS } from './model.js';
+import { isMech, OTHER_METHODS, KINDS, citesOf } from './model.js';
 import { toCSV } from './csv.js';
 import { formatHash } from './router.js';
 import { hrefFor } from './links.js';
@@ -20,12 +20,13 @@ const PAGE = 100;
 let win = { sig: null, from: 0, to: PAGE };
 // the rows the filters leave, with the ones added in this browser ahead of the edition's
 function shownRows() { const rows = X.ledgerRows(S.lf); return rows.filter(r => r.yours).concat(rows.filter(r => !r.yours)); }
+const nextHTML = r => { const l = outcomeOf(r); return l.length ? `<small class="nextsrc">${NEXT}: ${l.map(s => `<a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">${esc(s.org)}</a>, ${esc(fmtDate(s.date))}`).join('; ')}</small>` : ''; };
 const rowHTML = r => {
   const s = srcOf(r), u = safeUrl(s.url), g = s.grade || 'C', go = esc(rowHref(r));
   const mech = esc(isMech(r.st) ? MECH_LABEL[r.st] : '') + (isMech(r.also) ? `<small style="display:block">also ${esc(MECH_LABEL[r.also].toLowerCase())}</small>` : '');
   return `<tr data-row="${esc(r.id)}"${S.markRow === r.id ? ' aria-current="true"' : ''}><td class="id">${esc(r.id)}${yoursTag(r)}${r.case === true ? '<small class="casetag">Single case</small>' : ''}</td><td><a class="go" href="${go}">${esc(r.g.map(x => X.hasGroup(x) ? G[x].n : x).join(', '))}</a></td><td><a class="go" href="${go}" tabindex="-1">${esc(methodName(r.m))}</a></td><td>${mech}</td>` +
     `<td class="st">${r.fig ? `<span class="fig">${esc(r.fig)}</span>` : ''}${esc(r.t)}${FLAG[r.flag] ? ` <b>${FLAG[r.flag]}</b>` : ''}${r.yours ? (S.askDel === r.id ? ` <span class="msg">Remove this record?</span> <button type="button" class="linkish" data-delyes="${esc(r.id)}">Yes, remove</button> <button type="button" class="linkish" data-delno="1">Keep</button>` : ` <button type="button" class="linkish" data-del="${esc(r.id)}">Remove</button>`) : ''}</td>` +
-    `<td>${esc(r.per || String(r.y || ''))}</td><td class="so">${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(s.org)}</a>` : esc(s.org)}${s.title ? ', ' + esc(s.title) : ''}${s.date ? ', ' + esc(fmtDate(s.date)) : ''}</td><td><span class="gr ${esc(g)}" title="${esc(GRADE_LABEL[g] || '')}">${esc(g)}</span></td></tr>`;
+    `<td>${esc(r.per || String(r.y || ''))}</td><td class="so">${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(s.org)}</a>` : esc(s.org)}${s.title ? ', ' + esc(s.title) : ''}${s.date ? ', ' + esc(fmtDate(s.date)) : ''}${nextHTML(r)}</td><td><span class="gr ${esc(g)}" title="${esc(GRADE_LABEL[g] || '')}">${esc(g)}</span></td></tr>`;
 };
 const num = n => n.toLocaleString('en-US');
 function moreButtons(n) {
@@ -68,12 +69,12 @@ export function showLedger(f = {}) {
 
 /* ---------- the register of sources ---------- */
 // The register opens with its first run too, and whole once asked, or once a source further down is named.
-let regAll = false, reg = [];
+let regAll = false, reg = [], gone = new Set(); // gone: the sources of withdrawn records
 const regHTML = s => {
   const u = safeUrl(s.url), g = s.grade || 'C';
   return `<tr data-src="${esc(s.id)}"${s.records ? ' tabindex="0"' : ''}><td><span class="gr ${esc(g)}" title="${esc(GRADE_LABEL[g] || '')}">${esc(g)}</span></td>` +
     `<td class="pub">${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(s.org)}</a>` : esc(s.org)}</td><td>${esc(s.title)}</td><td>${esc(fmtDate(s.date))}</td>` +
-    (s.records ? `<td class="rc" data-n="${s.records}">${s.records}</td>` : `<td class="rc"><small>${s.movements ? 'Movements only' : 'None'}</small></td>`) + `</tr>`;
+    (s.records ? `<td class="rc" data-n="${s.records}">${s.records}</td>` : `<td class="rc"><small>${s.movements ? 'Movements only' : gone.has(s.id) ? 'Withdrawn' : 'None'}</small></td>`) + `</tr>`;
 };
 function drawRegister() {
   const part = regAll || reg.length <= PAGE ? reg : reg.slice(0, PAGE), more = $('#srcAfter');
@@ -83,8 +84,10 @@ function drawRegister() {
 }
 export function renderRegister() {
   reg = X.sourcesRegister();
-  const a = reg.filter(s => s.records > 0).length, b = reg.filter(s => !s.records && s.movements > 0).length, rest = reg.length - a - b;
-  $('#srcCount').textContent = `${reg.length} sources: ${a} behind records, ${b} behind dated movements only${rest ? `, ${rest} behind neither` : ''}.`;
+  gone = new Set((D.withdrawn || []).flatMap(citesOf));
+  const idle = reg.filter(s => !s.records && !s.movements), w = idle.filter(s => gone.has(s.id)).length, rest = idle.length - w;
+  const a = reg.filter(s => s.records > 0).length, b = reg.length - a - idle.length;
+  $('#srcCount').textContent = `${reg.length} sources: ${a} behind records, ${b} behind dated movements only${w ? `, ${w} behind withdrawn records only` : ''}${rest ? `, ${rest} behind neither` : ''}.`;
   drawRegister();
   markRegister();
 }
@@ -201,7 +204,7 @@ export const ledgerPart = {
       if (t.matches('tr[data-row]')) return follow(t);
       // a register row with records filters the ledger to its source; picked again, it lets the filter go
       if (t.matches('tr[data-src]')) {
-        if (!D.records.some(x => x.s === d.src)) return;
+        if (!D.records.some(x => citesOf(x).includes(d.src))) return;
         if (S.lf.src === d.src) showLedger(); else { showLedger({ src: d.src }); glide($('#records')); }
         writeFilter();
       }
@@ -222,7 +225,7 @@ export const ledgerPart = {
       return;
     }
     if (r.type === 'source') {
-      if (D.records.some(x => x.s === r.s)) { showLedger({ src: r.s }); return jump($('#records')); }
+      if (D.records.some(x => citesOf(x).includes(r.s))) { showLedger({ src: r.s }); return jump($('#records')); }
       showLedger(); S.markSrc = r.s; markRegister();
       const row = $(`#srcBody tr[data-src="${CSS.escape(r.s)}"]`); thenTo(row, 'center');
     }

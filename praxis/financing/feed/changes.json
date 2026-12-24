@@ -1,5 +1,202 @@
 [
   {
+    "version": "2026-12-24",
+    "previous": "2026-12-23.4",
+    "date": "2026-12-24",
+    "note": "Two records are withdrawn and four are corrected, after a check of what became of court cases the tracker already held. R923 and R1129 are withdrawn because courts quashed the convictions they reported, in Pakistan in January 2018 and in Spain in November 2026. R805, R1222, R1289 and R1058 now say what happened next: a man cleared by a Rotterdam court in 2021; two men judged there in 2025, neither of them for financing terrorism; a Russian case dropped against four of the seven people accused; and a US appeals ruling of November 2026 that ordered a man's acquittal on the charge of conspiring to support ISIL. A record can now name the sources for what happened next, in the field `outcome_sources` and the last column of records.csv. Eight sources are new. The later outcomes were found and checked by AI readers against saved copies of the rulings and reports. The check is not finished: more than a hundred records of arrests, charges and convictions have not yet been searched for a later outcome.",
+    "summary": {
+      "records": {
+        "total": 1366,
+        "added": 0,
+        "changed": 4,
+        "withdrawn": 2
+      },
+      "sources": {
+        "total": 734,
+        "added": 8,
+        "changed": 0,
+        "removed": 0
+      },
+      "group_methods": {
+        "total": 172,
+        "added": 0,
+        "changed": 0,
+        "removed": 0
+      },
+      "places": {
+        "total": 33,
+        "added": 0,
+        "changed": 0,
+        "removed": 0
+      },
+      "movements": {
+        "total": 27,
+        "added": 0,
+        "changed": 0,
+        "removed": 0
+      },
+      "gaps": {
+        "total": 13,
+        "added": 0,
+        "changed": 0,
+        "removed": 0
+      }
+    },
+    "records": {
+      "added": [],
+      "changed": [
+        {
+          "id": "R805",
+          "source": "omshabaab21",
+          "fields": {
+            "statement": {
+              "old": "In May 2021 Dutch prosecutors asked a Rotterdam court to jail two men accused of financing Al-Shabaab. They said one had paid the group over $6,000, in several payments, for the registration and tax of tractors he bought in the Netherlands and shipped to Somalia. The other was accused of sending it $150, with the first acting as hawala dealer. The notice gives no verdict.",
+              "new": "In May 2021 Dutch prosecutors asked a Rotterdam court to jail two men accused of financing Al-Shabaab. They said one had paid the group over $6,000, in several payments, for the registration and tax of tractors he bought in the Netherlands and shipped to Somalia. The other was accused of sending it $150, with the first acting as hawala dealer. On 1 June 2021 the court acquitted the man accused of sending $150, finding it was not proved that the payments had been made at all. No verdict on the first man was found."
+            },
+            "figure": {
+              "old": "over $6,000 and $150",
+              "new": "over $6,000 and $150 alleged"
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "rbrot4789"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R1058",
+          "source": "doj_garland17",
+          "fields": {
+            "statement": {
+              "old": "The US Justice Department says trial evidence showed that a man in Phoenix gave two others money for some of the weapons and ammunition they used in the attack in Garland, Texas, in May 2015. A jury found him guilty in March 2016 of conspiring to support ISIL and of firearms offences, and he was sentenced to 30 years in February 2017. The release gives no sum and does not say that ISIL paid for the attack.",
+              "new": "A US appeals court ruled in November 2026 that there was not enough evidence that a man in Phoenix had joined a conspiracy to support ISIL, and ordered his acquittal on that charge. A jury had found him guilty of it in March 2016. His convictions for conspiring to move firearms for a violent crime, for false statements to the FBI and for holding a gun as a felon stand, and he is to be sentenced again. The ruling repeats trial evidence that he gave two men money for an AK-47 pistol and an AK-74 rifle, which they brought to the attack in Garland, Texas, in May 2015. No sum is given, and the US Justice Department's 2017 release does not say that ISIL paid for the attack."
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "ca9_2610155"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R1222",
+          "source": "om19nov",
+          "fields": {
+            "statement": {
+              "old": "Dutch prosecutors announced in November 2019 the arrest of six men in the Netherlands and Belgium, suspected of handing money to ISIL fighters or people linked to them in Türkiye and Syria in 2013 and 2014. They suspect that a foundation set up to help war victims raised at least €200,000 in donations at meetings and benefit events, and that more than €130,000 of it was withdrawn in cash and taken to Syria. The release describes suspicions only and predates any trial.",
+              "new": "Dutch prosecutors announced in November 2019 the arrest of six men in the Netherlands and Belgium, suspected of handing money to ISIL fighters or people linked to them in Türkiye and Syria in 2013 and 2014. They suspected at the time that a foundation set up to help war victims raised at least €200,000 in donations at meetings and benefit events, and that more than €130,000 of it was withdrawn in cash and taken to Syria. In July 2025 a Rotterdam court judged two men from the inquiry. Neither was tried for financing terrorism: one was cleared of all charges, and the other was convicted only of embezzling donations and using false papers. No outcome was found for the others."
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "rbrot8698",
+                "rbrot8699"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R1289",
+          "source": "interfax18",
+          "fields": {
+            "statement": {
+              "old": "Russia's Federal Security Service said in December 2018 that it had held seven people whom it accused of sending over 38 million roubles to ISIL and Jabhat al-Nusra from 2016. It said two so-called charity funds posted bank card details on social media and asked for money for mosques and poor Muslims. The transfers went to two Russian women who, it said, were with ISIL units in Syria. The service does not split the sum between the two groups, and the report has no trial outcome.",
+              "new": "Russia's Federal Security Service said in December 2018 that it had held seven people whom it accused of sending over 38 million roubles to ISIL and Jabhat al-Nusra from 2016. It said two so-called charity funds posted bank card details on social media and asked for money for mosques and poor Muslims. It said the transfers went to two Russian women who were with ISIL units in Syria. The service does not split the sum between the two groups. In late 2019 investigators dropped the case against four of the seven for lack of evidence and recognised their right to compensation. A Moscow military court gave a fifth person five years in May 2020 for financing terrorism. The defendant denied the charge and said the money was help for a brother in Türkiye. The defence said it would appeal and that the main prosecution witness had withdrawn his testimony. No outcome was found for the other two."
+            },
+            "figure": {
+              "old": "over 38M roubles",
+              "new": "over 38M roubles alleged"
+            },
+            "named": {
+              "old": [
+                {
+                  "place": "Russia",
+                  "word": "Russia"
+                },
+                {
+                  "place": "Syria",
+                  "word": "Syria"
+                }
+              ],
+              "new": [
+                {
+                  "place": "Russia",
+                  "word": "Russia"
+                },
+                {
+                  "place": "Syria",
+                  "word": "Syria"
+                },
+                {
+                  "place": "Türkiye",
+                  "word": "Türkiye"
+                }
+              ]
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "ku344023",
+                "ku350180"
+              ]
+            }
+          }
+        }
+      ],
+      "withdrawn": [
+        {
+          "id": "R923",
+          "reason": "The conviction this record reported was set aside by the Sindh High Court on 30 January 2018, which ordered the man's release in this case."
+        },
+        {
+          "id": "R1129",
+          "reason": "The terrorism convictions this record reported were quashed. Spain's Supreme Court cleared both men of terrorism on 26 November 2026. It noted that no charge had been brought over the card fraud and that nothing showed the money was meant for terrorist groups. One man's conviction for a false passport stands."
+        }
+      ]
+    },
+    "sources": {
+      "added": [
+        "ca9_2610155",
+        "ecojur26dec",
+        "ku344023",
+        "ku350180",
+        "rbrot4789",
+        "rbrot8698",
+        "rbrot8699",
+        "trib1622476"
+      ],
+      "changed": [],
+      "removed": []
+    },
+    "group_methods": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    },
+    "places": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    },
+    "movements": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    },
+    "gaps": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    },
+    "other": [
+      "withdrawn",
+      "limits"
+    ]
+  },
+  {
     "version": "2026-12-23.4",
     "previous": "2026-12-23.3",
     "date": "2026-12-23",

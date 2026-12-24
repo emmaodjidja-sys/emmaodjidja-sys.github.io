@@ -1065,6 +1065,12 @@
           "source": {
             "type": "string"
           },
+          "outcome_sources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
           "grade": {
             "$ref": "#/$defs/grade"
           },
@@ -1128,6 +1134,12 @@
           },
           "source": {
             "type": "string"
+          },
+          "outcome_sources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         },
         "required": [

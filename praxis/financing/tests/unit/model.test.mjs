@@ -120,11 +120,12 @@ test('square sizes step at 1, 2, 4 and 8', () => {
 test('counts add up', () => {
   const c = X.mechCounts(); assert.equal(c.total, RECORDS); assert.ok(c.raise > c.move && c.move > c.thin && c.thin > 0);
 });
-test('sources register lists every source and splits off the 4 behind movements only, with no source behind neither', () => {
+test('sources register lists every source and splits off the 4 behind movements only; what is left stands behind the withdrawn records', () => {
   const s = X.sourcesRegister(); assert.equal(s.length, SOURCES);
   assert.equal(s.filter(x => x.records > 0).length, CITED);
   assert.equal(s.filter(x => x.records === 0 && x.movements > 0).length, 4);
-  assert.equal(s.filter(x => x.records === 0 && x.movements === 0).length, 0);
+  const gone = new Set(X.D.withdrawn.flatMap(r => [r.s, ...(r.s2 || [])]));
+  assert.deepEqual(s.filter(x => x.records === 0 && x.movements === 0).map(x => x.id).sort(), [...gone].filter(id => !s.find(x => x.id === id).records).sort());
   assert.equal(s.some(x => x.id === 'av'), false);
 });
 test('ledger filters', () => {

@@ -1,5 +1,5 @@
 /* Deep links. Pure: reads a hash against the model and writes one back. */
-import { isOtherMethod, isKind } from './model.js';
+import { isOtherMethod, isKind, citesOf } from './model.js';
 const NONE = { type: 'none' };
 const ID = /^[A-Za-z0-9_-]+$/;
 
@@ -12,7 +12,7 @@ const FILTER_CHECK = {
   kind: v => isKind(v) ? v : null,
   gr: v => ['A', 'B', 'C'].includes(v) ? v : null,
   // a source no record cites has no option in the ledger's Source box
-  src: (v, model) => model.hasSource(v) && model.D.records.some(r => r.s === v) ? v : null,
+  src: (v, model) => model.hasSource(v) && model.D.records.some(r => citesOf(r).includes(v)) ? v : null,
   q: v => v.trim().slice(0, 80) || null
 };
 // Pairs are split before anything is decoded, so an encoded '&' or '=' stays inside its value.

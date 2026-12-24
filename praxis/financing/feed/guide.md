@@ -11,7 +11,7 @@ The tracker shows how armed groups raise and move money, where prevention can re
 
 These rules hold for every answer you build from the feed. Keep them when you quote it.
 
-- **One statement, one source.** Every record is one statement tied to one graded source. Never merge two records into one claim, and never attach a record to a source other than its own.
+- **One statement, one source.** Every record is one statement tied to one graded source. Never merge two records into one claim, and never attach a record to a source other than its own. A record of a court case can also name `outcome_sources`: they report what happened next in that case, and the statement says so in its own words.
 - **Only records and movements are sourced facts.** A record or a movement is a fact with its own source and grade. The wallet files (section 10) are neither: a wallet's listing is OFAC's, so cite its `entry_url` and `action_url`, and a wallet figure is the tracker's own measure of public chain data. Neither has the source and grade of a record. These texts are the tracker's own summaries, with no source or grade of their own: a place `description`; a group-method `basis`, `lever`, `precedent`, `indicator` and `note`; a method's `take`, `convert`, `lever` and `indicator`; a flow `statement`; a gap `title` and `detail`; a record's `headline.label`; a group's `affiliation` and `theatre`; the texts of `limits.how_to_read`; and `mechanism_source.text`. To repeat a fact from one of them, find the record or movement that holds it and cite that record's or movement's source and grade. If no record or movement holds it, the fact is the tracker's own summary: attribute it to the tracker with `about.cite`, never to a source, and give it no grade.
 - **A group filing is the tracker's.** `groups` lists the groups the tracker files a record under. Where the statement says no group is named, or the amount is not split between groups, the filing is the tracker's reading. Never state the filing as the source's claim, and when the statement names no group, say so.
 - **A weight is a reading.** A weight is this edition's reading of the sources. It is never a dollar amount, and it is never a share of a total.
@@ -139,6 +139,7 @@ Ids are the ones the page uses (`jnim`, `kfr`, `mt37`, `bamako`), so feed and pa
 | `place` | object or null | The place the tracker files the record under: `id`, `name`, `countries` (array), `region` (string or null) and `border` (boolean). Most often where it happened or the area the source covers, and not always named in the statement. |
 | `named` | array | Every country or region the statement names by a word in `place_names`, as `{ place, word }`: the entry in `place_names` and the word that matched. |
 | `source` | string | The id of the one source. |
+| `outcome_sources` | array | The ids of the sources that report what happened next in the case: a verdict, an appeal, an acquittal. Empty for most records. `grade` stays the grade of `source`. A version published before the field existed has none: read that as empty. |
 | `grade` | string | `A`, `B` or `C`. The grade of the source. |
 | `added` | string | The version that first published the record. |
 | `updated` | string | The last version that changed the record. |
@@ -202,7 +203,7 @@ One assessment of one method for one group. On the page it is a dot in the Sourc
 | `grade` | string | `A`, `B` or `C`. |
 | `grade_label` | string | The grade in words. |
 | `url` | string | Where the source is. |
-| `records` | number | Records that cite it. |
+| `records` | number | Records that cite it, as their source or as an outcome source. |
 | `movements` | number | Movements that cite it. |
 | `cite` | string | The line to cite the source with. |
 | `tracker_url` | string | The source on the page. |
@@ -357,6 +358,7 @@ A withdrawn record keeps its id and its address. The page leaves it out, and the
 | `groups` | array | Group ids. |
 | `method` | string | Method id. |
 | `source` | string | Source id. |
+| `outcome_sources` | array | The ids of the sources for the reason, where it rests on a later ruling or report. |
 
 Do not quote a withdrawn statement as current evidence.
 
@@ -400,7 +402,7 @@ An array, newest version first. One entry for each version. Order versions by th
 
 In `fields`, each changed field is an object with `old` (the value before) and `new` (the value now). The compared fields of each kind:
 
-- Records: `statement`, `groups`, `method`, `mechanism`, `second_mechanism`, `mechanism_for_group`, `step`, `figure`, `period`, `evidence_year`, `headline`, `caution`, `case`, `place` (its id), `named` and `source`.
+- Records: `statement`, `groups`, `method`, `mechanism`, `second_mechanism`, `mechanism_for_group`, `step`, `figure`, `period`, `evidence_year`, `headline`, `caution`, `case`, `place` (its id), `named`, `source` and `outcome_sources`.
 - Sources: `org`, `title`, `date`, `grade` and `url`.
 - Group-methods: `weight`, `weight_label`, `evidence`, `newest_evidence_year`, `reach`, `reach_label`, `reach_from`, `basis`, `lever`, `precedent`, `indicator`, `note` and `pays_out`.
 - Places: `name`, `countries`, `region`, `border`, `kind`, `lat`, `lon`, `description` and `group_methods`.
@@ -436,6 +438,7 @@ One row for each record, in the order of `records` in `tracker.json`, with a hea
 | `Flag` | `caution`, or empty. |
 | `Origin` | `edition` on every row of the feed. The page's own ledger export writes `yours` for a record added in that browser. |
 | `Case` | `yes` where `case` is true, or empty. |
+| `Outcome sources` | The publisher, date and address of each source in `outcome_sources`, joined by `; `, or empty. |
 
 The CSV gives groups, methods and mechanisms by their display names, never by id; `No` holds the record id and `Flag` the caution id. It has no place, `named`, `mechanism_for_group`, `added` or `updated`. A value that would start with `=`, `+`, `-`, `@`, a tab or a carriage return starts with an apostrophe, so a spreadsheet never reads it as a formula: `'+1/3` in the CSV is `+1/3` in `tracker.json`. For ids, places, dates and citations, use `tracker.json`.
 

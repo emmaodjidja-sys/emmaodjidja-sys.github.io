@@ -16,6 +16,8 @@ export const OTHER_METHODS = [['_scale', 'Scale of income'], ['_spend', 'Spendin
 // What the ledger's Kind filter offers: a record of one case or incident, or one of a pattern, a rate or a total.
 export const KINDS = [['case', 'Single cases'], ['pattern', 'Patterns and totals']];
 export const isKind = v => KINDS.some(([id]) => id === v);
+// every source a record names: the one its statement came from, then those that report what happened next
+export const citesOf = r => [r.s, ...(r.s2 || [])];
 export const kindOf = r => r.case === true ? 'case' : 'pattern';
 export const isOtherMethod = v => OTHER_METHODS.some(([id]) => id === v);
 // one predicate for "this record belongs to mechanism mech": its main mechanism, its second, or its mechanism for any group
@@ -34,6 +36,8 @@ export function createModel(D) {
   /* ---------- records and cells ---------- */
   const allRecs = () => D.records.concat(yours);
   const srcOf = r => r.src || (hasSource(r.s) ? D.sources[r.s] : null) || { org: 'Unknown', title: '', date: '', grade: 'C', url: '' };
+  // the sources a court case's later outcome rests on, beside the one source of the statement
+  const outcomeOf = r => (r.s2 || []).filter(hasSource).map(id => D.sources[id]);
   const gradeOf = r => (srcOf(r).grade || 'C');
   const mechOf = (r, g) => (own(r.stg, g) && r.stg[g]) || r.st;
   const recordsOf = (g, m) => allRecs().filter(r => r.g.includes(g) && r.m === m);
@@ -96,7 +100,7 @@ export function createModel(D) {
   }
   function sourcesRegister() {
     // one pass over the records and one over the movements, whatever the number of sources
-    const count = list => { const n = new Map(); for (const x of list) n.set(x.s, (n.get(x.s) || 0) + 1); return id => n.get(id) || 0; };
+    const count = list => { const n = new Map(); for (const x of list) for (const s of citesOf(x)) n.set(s, (n.get(s) || 0) + 1); return id => n.get(id) || 0; };
     const records = count(D.records), movements = count(D.movements);
     return Object.keys(D.sources).map(id => ({ id, ...D.sources[id], records: records(id), movements: movements(id) }))
       .sort((a, b) => (a.grade || 'C').localeCompare(b.grade || 'C') || String(a.org).localeCompare(String(b.org)) || a.id.localeCompare(b.id));
@@ -110,7 +114,7 @@ export function createModel(D) {
     // with no group, under its mechanism for any group
     const underMech = !f.mech ? null : f.g ? (r => mechOf(r, f.g) === f.mech || r.also === f.mech) : (r => inMech(r, f.mech));
     return allRecs().filter(r => (!f.g || r.g.includes(f.g)) && (!f.m || r.m === f.m) && (!f.gr || gradeOf(r) === f.gr) &&
-      (!underMech || underMech(r)) && (!f.kind || kindOf(r) === f.kind) && (!f.src || r.s === f.src) &&
+      (!underMech || underMech(r)) && (!f.kind || kindOf(r) === f.kind) && (!f.src || citesOf(r).includes(f.src)) &&
       (!q || (r.t + ' ' + (r.fig || '') + ' ' + srcOf(r).org + ' ' + r.g.map(x => hasGroup(x) ? G[x].n : '').join(' ')).toLowerCase().includes(q)));
   }
 
@@ -119,7 +123,7 @@ export function createModel(D) {
     hasGroup, hasMethod, hasSource, isMech, isStep,
     setYours(recs) { yours = Array.isArray(recs) ? recs.slice() : []; CI = {}; },
     yours: () => yours,
-    allRecs, srcOf, gradeOf, mechOf, recordsOf, cellInfo, cellName, reachRanked, methodName,
+    allRecs, srcOf, outcomeOf, gradeOf, mechOf, recordsOf, cellInfo, cellName, reachRanked, methodName,
     mechGrid, mechSquare, mechCounts, sourcesRegister, ledgerRows
   };
 }

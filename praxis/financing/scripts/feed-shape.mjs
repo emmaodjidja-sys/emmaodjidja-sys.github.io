@@ -1,7 +1,7 @@
 // The shape of tracker.json: the evidence as outside readers take it. Everything is read from the page data
 // handed in, plus the labels and rules the page itself uses, so an older data.json shapes to its own content.
 import { createHash } from 'node:crypto';
-import { createModel } from '../src/app/model.js';
+import { createModel, citesOf } from '../src/app/model.js';
 import { W_LABEL, W_LABEL_CH, R_LABEL, GRADE_LABEL, MODE_LABEL, MECH_LABEL, STEP_LABEL, READING } from '../src/app/strings.js';
 import { MONTHS } from '../src/app/util.js';
 import { HOME, citeText } from '../src/app/cite.js';
@@ -61,7 +61,7 @@ const sourcesOf = (data, X) => Object.keys(data.sources).sort().map(id => {
   const s = data.sources[id];
   return {
     id, org: s.org, title: s.title, date: s.date, date_precision: precision(s.date), grade: s.grade, grade_label: GRADE_LABEL[s.grade], url: s.url,
-    records: data.records.filter(r => r.s === id).length, movements: data.movements.filter(m => m.s === id).length,
+    records: data.records.filter(r => citesOf(r).includes(id)).length, movements: data.movements.filter(m => m.s === id).length,
     cite: sourceCite(s), tracker_url: HOME + 'ledger/#source/' + id
   };
 });
@@ -89,7 +89,7 @@ const recordsOf = (data, X, names, meta) => data.records.map(r => {
     second_mechanism: orNull(r.also), mechanism_for_group: r.stg || null, step: orNull(r.step), figure: orNull(r.fig), period: orNull(r.per),
     evidence_year: r.y, headline: r.big ? { value: r.big.v, figure: r.big.fig, label: r.big.lab } : null, caution: orNull(r.flag), case: r.case === true,
     place: hub ? { id: hub.id, name: hub.n, countries: p.countries, region: p.region, border: p.border } : null,
-    named: namedIn(r.t, names), source: r.s, grade: X.gradeOf(r),
+    named: namedIn(r.t, names), source: r.s, outcome_sources: r.s2 || [], grade: X.gradeOf(r),
     added: meta.added?.[r.id] || meta.version, updated: meta.updated?.[r.id] || meta.version
   };
 });
@@ -125,7 +125,7 @@ export function toTracker(data, meta) {
     group_methods: groupMethods,
     records,
     withdrawn: withdrawn.map(r => ({
-      id: r.id, reason: r.withdrawn, withdrawn_in: meta.withdrawnIn?.[r.id] || meta.version, statement: r.t, groups: r.g, method: feedMethodId(r.m), source: r.s
+      id: r.id, reason: r.withdrawn, withdrawn_in: meta.withdrawnIn?.[r.id] || meta.version, statement: r.t, groups: r.g, method: feedMethodId(r.m), source: r.s, outcome_sources: r.s2 || []
     })),
     movements: data.movements.map(m => ({ date: m.d, statement: m.t, source: m.s, grade: X.gradeOf({ s: m.s }), group_methods: m.cells })),
     flows: data.flows.map(f => ({ from: endOf(f.a, f.start), to: endOf(f.b, f.end), group_method: f.cell, statement: f.t })),

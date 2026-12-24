@@ -3,7 +3,7 @@
 import { contentOf } from './feed-shape.mjs';
 
 export const RECORD_FIELDS = ['statement', 'groups', 'method', 'mechanism', 'second_mechanism', 'mechanism_for_group', 'step', 'figure', 'period',
-  'evidence_year', 'headline', 'caution', 'case', 'place', 'named', 'source'];
+  'evidence_year', 'headline', 'caution', 'case', 'place', 'named', 'source', 'outcome_sources'];
 const SOURCE_FIELDS = ['org', 'title', 'date', 'grade', 'url'];
 const GROUP_METHOD_FIELDS = ['weight', 'weight_label', 'evidence', 'newest_evidence_year', 'reach', 'reach_label', 'reach_from', 'basis', 'lever',
   'precedent', 'indicator', 'note', 'pays_out'];
@@ -12,8 +12,8 @@ const MOVEMENT_FIELDS = ['statement', 'grade', 'group_methods'];
 const GAP_FIELDS = ['detail', 'group_methods'];
 
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-// a version published before records had `case` says nothing on it, which reads as false
-const view = (row, name) => name === 'place' ? (row.place ? row.place.id : null) : name === 'case' ? row.case === true : row[name];
+// a version published before records had `case` or `outcome_sources` says nothing on them, which reads as false and as none
+const view = (row, name) => name === 'place' ? (row.place ? row.place.id : null) : name === 'case' ? row.case === true : name === 'outcome_sources' ? row.outcome_sources || [] : row[name];
 
 function fieldsChanged(a, b, names) {
   const out = {};

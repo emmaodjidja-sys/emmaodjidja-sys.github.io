@@ -1,7 +1,7 @@
 /* ---------- files: the panel beside the matrix on Sources, and the drawer of the instrument overlay ---------- */
 import { $, $$, esc, fmtDate, safeUrl, copyText, narrow, bringUp } from './util.js';
-import { R_LABEL, MECH_LABEL, STEP_LABEL, GRADE_LABEL, FLAG } from './strings.js';
-import { S, D, G, M, stage, live, cellInfo, cellName, srcOf, mechOf, recordsOf, reachRanked } from './state.js';
+import { R_LABEL, MECH_LABEL, STEP_LABEL, GRADE_LABEL, FLAG, NEXT } from './strings.js';
+import { S, D, G, M, stage, live, cellInfo, cellName, srcOf, outcomeOf, mechOf, recordsOf, reachRanked } from './state.js';
 import { dot, coinSVG } from './marks.js';
 import { hubOf, selLabel } from './map2d.js';
 import { formatHash } from './router.js';
@@ -10,13 +10,14 @@ import { PAGE, hrefFor } from './links.js';
 const yoursTag = r => r.yours ? `<span class="teamtag">yours</span>` : '';
 const CH_ORDER = ['move', 'store', 'manage', 'obscure', 'use', 'raise'];
 
+const nextLine = r => outcomeOf(r).map(s => `<p class="src num"><span class="gr ${esc(s.grade)}" title="${esc(GRADE_LABEL[s.grade] || '')}">${esc(s.grade)}</span> ${NEXT}: <a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">${esc(s.org)}, ${esc(s.title)}</a>, ${esc(fmtDate(s.date))}.</p>`).join('');
 // one record as it is printed in a file; also marks a record shown under its second mechanism
 export function recHTML(r, also) {
   const s = srcOf(r), u = safeUrl(s.url), g = s.grade || 'C';
   const flag = FLAG[r.flag] ? ` <span class="flag">${FLAG[r.flag]}</span>` : '';
   const srcTxt = `${esc(s.org)}${s.title ? ', ' + esc(s.title) : ''}`;
   return `<div class="rec">${r.fig ? `<span class="fig num">${esc(r.fig)}</span>` : ''}<p>${esc(r.t)}${flag}</p>` +
-    `<p class="src num"><span class="gr ${esc(g)}" title="${esc(GRADE_LABEL[g] || '')}">${esc(g)}</span> ${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${srcTxt}</a>` : srcTxt}${s.date ? ', ' + esc(fmtDate(s.date)) : ''}. Covers ${esc(r.per || String(r.y || ''))}. ${esc(r.id)}${also ? `<span class="teamtag">also</span>` : ''}${yoursTag(r)}</p></div>`;
+    `<p class="src num"><span class="gr ${esc(g)}" title="${esc(GRADE_LABEL[g] || '')}">${esc(g)}</span> ${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${srcTxt}</a>` : srcTxt}${s.date ? ', ' + esc(fmtDate(s.date)) : ''}. Covers ${esc(r.per || String(r.y || ''))}. ${esc(r.id)}${also ? `<span class="teamtag">also</span>` : ''}${yoursTag(r)}</p>${nextLine(r)}</div>`;
 }
 // A list of records in a file. A long one opens with its first dozen; the rest wait under a line that says how many.
 const LONG = 20, FIRST = 12;
@@ -125,7 +126,7 @@ export function renderDrawer(keep) {
 function brief(key) {
   const [g, m] = key.split(':'), c = cellInfo(g, m);
   const lines = [`${cellName(g, m)} (${G[g].full})`, `${c.wLabel}. ${c.basis}`, ''];
-  c.recs.forEach(r => { const s = srcOf(r); lines.push(`${r.fig ? r.fig + '. ' : ''}${r.t} [${s.org}, ${s.title}, ${fmtDate(s.date)}${s.url ? ', ' + s.url : ''}]`); });
+  c.recs.forEach(r => { const s = srcOf(r); lines.push(`${r.fig ? r.fig + '. ' : ''}${r.t} [${s.org}, ${s.title}, ${fmtDate(s.date)}${s.url ? ', ' + s.url : ''}${outcomeOf(r).map(o => `; ${NEXT.toLowerCase()}: ${o.org}, ${o.title}, ${fmtDate(o.date)}, ${o.url}`).join('')}]`); });
   lines.push('', `Community reach: ${R_LABEL[c.reach]}.`);
   if (c.lever) lines.push(c.lever);
   if (c.reach >= 1 && c.precedent) lines.push(`Precedent: ${c.precedent}`);

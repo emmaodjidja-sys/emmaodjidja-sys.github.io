@@ -90,13 +90,13 @@ test('a withdrawn record keeps its address and is logged', () => {
   const d = structuredClone(build()), r = d.records.find(x => x.id === 'R006');
   d.records = d.records.filter(x => x.id !== 'R006'); d.withdrawn = [...(d.withdrawn || []), { ...r, withdrawn: 'Superseded by a later report.' }];
   const a = planFeed({ data: d, base, today: '2026-12-05' });
-  assert.equal(a.tracker.withdrawn[0].id, 'R006'); assert.equal(a.tracker.withdrawn[0].reason, 'Superseded by a later report.');
-  assert.equal(a.tracker.withdrawn[0].withdrawn_in, '2026-12-05');
+  assert.equal(a.tracker.withdrawn.at(-1).id, 'R006'); assert.equal(a.tracker.withdrawn.at(-1).reason, 'Superseded by a later report.');
+  assert.equal(a.tracker.withdrawn.at(-1).withdrawn_in, '2026-12-05');
   assert.deepEqual(a.changes[0].records.withdrawn, [{ id: 'R006', reason: 'Superseded by a later report.' }]);
   const later = planFeed({ data: d, base: a, today: '2026-12-06' });
   assert.equal(later.status, 'unchanged');
   const again = planFeed({ data: other_of(d), base: a, today: '2026-12-06' });
-  assert.equal(again.tracker.withdrawn[0].withdrawn_in, '2026-12-05');
+  assert.equal(again.tracker.withdrawn.at(-1).withdrawn_in, '2026-12-05');
 });
 function other_of(d) { const c = structuredClone(d); c.records.find(r => r.id === 'R002').t += ' More.'; return c; }
 test('the manifest names the other six files with their sha256 and size', () => {

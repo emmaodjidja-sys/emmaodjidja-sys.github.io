@@ -6,7 +6,7 @@ import * as DM from '../../src/data/data.mjs';
 import * as NM from '../../src/data/neighbours.mjs';
 import { chapters, pages } from '../../src/data/chapters.mjs';
 
-import { RECORDS, SOURCES, CITED, CELLS } from '../counts.mjs';
+import { RECORDS, SOURCES, CITED, CELLS, WITHDRAWN } from '../counts.mjs';
 
 const fx = JSON.parse(fs.readFileSync(new URL('../fixtures/statements.json', import.meta.url), 'utf8'));
 const D = build();
@@ -84,7 +84,8 @@ test('counts', () => {
   assert.equal(D.flows.length, 30);
   assert.equal(D.movements.length, 27);
   assert.equal(D.gaps.length, 13);
-  assert.equal(new Set(D.records.map(r => r.s)).size, CITED);
+  assert.equal(new Set(D.records.flatMap(r => [r.s, ...(r.s2 || [])])).size, CITED);
+  assert.equal(D.withdrawn.length, WITHDRAWN);
 });
 
 test('every imported statement, group, method, source and year is unchanged, bar the listed corrections', () => {
@@ -274,7 +275,7 @@ test('a withdrawn record keeps its source checked, counted and allowed to cite G
   const m = mods();
   for (const id of ['R016', 'R020']) m.D.records.find(r => r.id === id).withdrawn = 'Superseded by a later reading.';
   const out = assemble(m);
-  assert.deepEqual(out.withdrawn.map(r => [r.id, r.s]), [['R016', 'gcerf'], ['R020', 'cling']]);
+  assert.deepEqual(out.withdrawn.slice(0, 2).map(r => [r.id, r.s]), [['R016', 'gcerf'], ['R020', 'cling']]);
   assert.equal(out.records.some(r => r.s === 'cling') || out.movements.some(x => x.s === 'cling'), false);
   const { warn, used } = validate(out);
   assert.ok(used.has('cling')); assert.equal(warn.some(w => w.includes('cling')), false);
@@ -289,7 +290,7 @@ test('a withdrawn record leaves the page data and keeps its reason', () => {
   const m = mods(); m.D.records[5].withdrawn = 'Repeats R005.';
   const out = assemble(m);
   assert.equal(out.records.some(r => r.id === 'R006'), false);
-  assert.deepEqual(out.withdrawn.map(r => [r.id, r.withdrawn]), [['R006', 'Repeats R005.']]);
+  assert.deepEqual(out.withdrawn.slice(0, 1).map(r => [r.id, r.withdrawn]), [['R006', 'Repeats R005.']]);
 });
 test('a withdrawn record needs its reason in words', () => {
   const m = mods(); m.D.records[5].withdrawn = '';
@@ -299,4 +300,29 @@ test('a record is marked as a single case with true or not at all', async () => 
   const { validate } = await import('../../scripts/build-data.mjs');
   for (const v of [false, 'yes', 1, null]) { const bad = structuredClone(D); bad.records[4].case = v; assert.throws(() => validate(bad), /R005 bad case/, String(v)); }
   const good = structuredClone(D); good.records[4].case = true; validate(good);
+});
+// The outcome check of 24 December 2026: courts had quashed or dropped cases that the tracker still told as they first stood.
+test('the two records whose convictions were quashed are withdrawn, each with its reason and the ruling behind it', () => {
+  assert.deepEqual(D.withdrawn.map(r => [r.id, r.s2]), [['R923', ['trib1622476']], ['R1129', ['ecojur26dec']]]);
+  assert.match(D.withdrawn[0].withdrawn, /set aside by the Sindh High Court on 30 January 2018/);
+  assert.match(D.withdrawn[1].withdrawn, /cleared both men of terrorism on 26 November 2026/);
+});
+test('the four corrected cases say what the courts did next and name the source for it', () => {
+  const r = id => D.records.find(x => x.id === id);
+  assert.match(r('R805').t, /acquitted the man accused of sending \$150/); assert.deepEqual(r('R805').s2, ['rbrot4789']); assert.match(r('R805').fig, /alleged$/);
+  assert.match(r('R1222').t, /Neither was tried for financing terrorism/); assert.deepEqual(r('R1222').s2, ['rbrot8698', 'rbrot8699']); assert.match(r('R1222').fig, /suspected$/);
+  assert.match(r('R1289').t, /dropped the case against four of the seven/); assert.deepEqual(r('R1289').s2, ['ku344023', 'ku350180']); assert.match(r('R1289').fig, /alleged$/);
+  assert.match(r('R1058').t, /ordered his acquittal on that charge/); assert.deepEqual(r('R1058').s2, ['ca9_2610155']);
+});
+test('an outcome source exists, appears once and is another source than the record\'s own', async () => {
+  const { validate } = await import('../../scripts/build-data.mjs');
+  const wrong = (v, msg) => { const bad = structuredClone(D); bad.records[4].s2 = v; assert.throws(() => validate(bad), msg); };
+  wrong(['nope'], /R005 bad outcome source nope/); wrong(['toString'], /R005 bad outcome source toString/); wrong([], /R005 bad s2/); wrong('gcerf', /R005 bad s2/);
+  wrong([D.records[4].s], /R005 s2 repeats a source/); wrong(['gcerf', 'gcerf'], /R005 s2 repeats a source/);
+});
+test('only a source for what happened next can be newer than the edition, and never later than today', async () => {
+  const { validate } = await import('../../scripts/build-data.mjs');
+  assert.ok(D.sources.ecojur26dec.date > D.edition); validate(structuredClone(D));
+  const stated = structuredClone(D); stated.records[0].s = 'ecojur26dec'; assert.throws(() => validate(stated), /date ecojur26dec 2026-12-07 is after the edition 2026-12-01/);
+  const late = structuredClone(D); late.sources.ecojur26dec.date = '2999-01-01'; assert.throws(() => validate(late), /date ecojur26dec 2999-01-01 is after today/);
 });

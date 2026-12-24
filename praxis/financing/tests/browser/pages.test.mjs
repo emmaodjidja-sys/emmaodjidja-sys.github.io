@@ -723,19 +723,40 @@ test('mechanisms: arrow keys move between squares that hold records', async () =
   } finally { await A.close(); }
 });
 
+test('a corrected case names the sources for what happened next in the ledger and in its file, and a withdrawn record is in neither', async () => {
+  const want = ['https://www.kavkaz-uzel.eu/articles/344023', 'https://www.kavkaz-uzel.eu/articles/350180'];
+  const A = await open({ page: 'ledger', hash: '#source/ku350180' });
+  try {
+    const p = A.page;
+    assert.deepEqual(await p.$$eval('#ledgerBody tr[data-row]', rs => rs.map(r => r.dataset.row)), ['R1289']);
+    assert.match(tidy(await text(p, '#ledgerBody .nextsrc')), /^What happened next: Caucasian Knot \(Kavkazsky Uzel\), 27 Dec 2019; Caucasian Knot \(Kavkazsky Uzel\), 28 May 2020$/);
+    assert.deepEqual(await p.$$eval('#ledgerBody .nextsrc a', as => as.map(a => a.getAttribute('href'))), want);
+    await p.fill('#lq', ''); await p.selectOption('#lsrc', ''); await allRows(p);
+    const ids = await p.$$eval('#ledgerBody tr[data-row]', rs => rs.map(r => r.dataset.row));
+    assert.equal(ids.length, RECORDS); assert.equal(ids.includes('R923') || ids.includes('R1129'), false);
+    assert.deepEqual(A.errors, []);
+  } finally { await A.close(); }
+  const B = await open({ page: 'sources', hash: '#file/isil:gift' });
+  try {
+    const rec = B.page.locator('.rec', { hasText: 'R1289' }).first();
+    assert.deepEqual(await rec.locator('.src', { hasText: 'What happened next' }).locator('a').evaluateAll(as => as.map(a => a.getAttribute('href'))), want);
+    assert.deepEqual(B.errors, []);
+  } finally { await B.close(); }
+});
+
 test('ledger: the sources register lists every source and a row filters the ledger', async () => {
   const A = await open({ page: 'ledger' });
   try {
     const p = A.page, reg = X.sourcesRegister();
     await allSources(p);
-    assert.equal(tidy(await text(p, '#srcCount')), `${SOURCES} sources: ${CITED} behind records, 4 behind dated movements only.`);
+    assert.equal(tidy(await text(p, '#srcCount')), `${SOURCES} sources: ${CITED} behind records, 4 behind dated movements only, 4 behind withdrawn records only.`);
     assert.deepEqual(await p.$$eval('#srcBody tr', rs => rs.map(r => r.dataset.src)), reg.map(s => s.id));
     assert.deepEqual(await p.$$eval('#sources-register thead th', ts => ts.map(t => t.textContent.trim())), ['Grade', 'Publisher', 'Title', 'Published', 'Records']);
     assert.equal(tidy(await text(p, '#sources-register h2')), 'Sources');
     const hrefs = await p.$$eval('#srcBody tr', rs => rs.map(r => { const a = r.cells[1].querySelector('a'); return a ? a.getAttribute('href') : ''; }));
     assert.deepEqual(hrefs, reg.map(s => s.url));
     assert.ok(hrefs.every(u => u.startsWith('https://')));
-    assert.deepEqual(await p.$$eval('#srcBody tr', rs => rs.map(r => r.cells[4].textContent.trim())), reg.map(s => s.records ? String(s.records) : s.movements ? 'Movements only' : 'None'));
+    assert.deepEqual(await p.$$eval('#srcBody tr', rs => rs.map(r => r.cells[4].textContent.trim())), reg.map(s => s.records ? String(s.records) : s.movements ? 'Movements only' : 'Withdrawn'));
 
     const row = p.locator('#srcBody tr', { hasText: '38th report' });
     assert.equal(await row.count(), 1);

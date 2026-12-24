@@ -146,7 +146,7 @@ test('Download CSV saves a file', async () => {
     const [dl] = await Promise.all([A.page.waitForEvent('download'), A.page.click('#csvBtn')]);
     assert.match(dl.suggestedFilename(), /^terrorism-financing-ledger-.*\.csv$/);
     const body = fs.readFileSync(await dl.path(), 'utf8').split('\r\n');
-    assert.equal(body[0], '"No","Groups","Method","Mechanism","Step","Also","Statement","Figure","Covers","Source","Title","Published","Grade","URL","Flag","Origin","Case"');
+    assert.equal(body[0], '"No","Groups","Method","Mechanism","Step","Also","Statement","Figure","Covers","Source","Title","Published","Grade","URL","Flag","Origin","Case","Outcome sources"');
     assert.equal(body.length, RECORDS + 1);
     clean(A);
   } finally { await A.close(); }

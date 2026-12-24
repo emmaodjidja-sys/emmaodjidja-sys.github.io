@@ -16,6 +16,7 @@ export const live = () => document.documentElement.dataset.scene === 'live';
 // the model's functions under the names the page code has always used
 export const allRecs = () => X.allRecs();
 export const srcOf = r => X.srcOf(r);
+export const outcomeOf = r => X.outcomeOf(r);
 export const gradeOf = r => X.gradeOf(r);
 export const mechOf = (r, g) => X.mechOf(r, g);
 export const recordsOf = (g, m) => X.recordsOf(g, m);

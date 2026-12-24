@@ -29,7 +29,15 @@ export function validate(out) {
 
   if (!/^\d{4}-\d{2}-\d{2}$/.test(edition)) errs.push('bad edition ' + edition);
 
+  // s2: the sources for what happened next in a case. Each exists, appears once, and is another source than the record's own
+  const outcomes = r => {
+    if (r.s2 === undefined) return;
+    if (!Array.isArray(r.s2) || !r.s2.length) return errs.push(r.id + ' bad s2: write a list of source ids, or leave it out');
+    if (new Set([r.s, ...r.s2]).size !== r.s2.length + 1) errs.push(r.id + ' s2 repeats a source');
+    for (const s of r.s2) { if (!Object.hasOwn(out.sources, s)) errs.push(r.id + ' bad outcome source ' + s); used.add(s); }
+  };
   for (const r of out.records) {
+    outcomes(r);
     for (const g of r.g) if (!gids.has(g)) errs.push(r.id + ' bad group ' + g);
     if (!mids.has(r.m) && !isOtherMethod(r.m)) errs.push(r.id + ' bad method ' + r.m);
     if (!out.sources[r.s]) errs.push(r.id + ' bad source ' + r.s);
@@ -69,13 +77,19 @@ export function validate(out) {
   // a withdrawn record stays in the feed with its source, so the source must exist and counts as used
   for (const r of out.withdrawn) {
     if (!out.sources[r.s]) errs.push(r.id + ' bad source ' + r.s);
+    outcomes(r);
     used.add(r.s);
   }
 
+  // No statement or movement rests on a source newer than the edition. A source named only for what happened next can be: a
+  // ruling does not wait for the next edition, and the note of the version that adds it says so. It is never later than today.
+  const stated = new Set([...out.records, ...out.withdrawn, ...out.movements].map(x => x.s));
+  const today = new Date().toISOString().slice(0, 10);
   for (const [k, s] of Object.entries(out.sources)) {
+    const next = used.has(k) && !stated.has(k), limit = next ? today : String(edition);
     if (!/^https:\/\//.test(s.url)) errs.push('url ' + k);
     if (!/^\d{4}(-\d{2}(-\d{2})?)?$/.test(s.date)) errs.push('bad date ' + k + ' ' + s.date);
-    else if (s.date > String(edition).slice(0, s.date.length)) errs.push('date ' + k + ' ' + s.date + ' is after the edition ' + edition);
+    else if (s.date > limit.slice(0, s.date.length)) errs.push('date ' + k + ' ' + s.date + (next ? ' is after today ' : ' is after the edition ') + limit);
     if (!used.has(k)) warn.push('unused source ' + k);
   }
   // the gold price vendor is a credit on the gold chart, kept out of the graded sources

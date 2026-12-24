@@ -81,7 +81,7 @@ test('diffTrackers leaves both inputs untouched and lists the compared record fi
   const before = JSON.stringify([a, b]);
   diffTrackers(a, b);
   assert.equal(JSON.stringify([a, b]), before);
-  assert.ok(RECORD_FIELDS.includes('place') && RECORD_FIELDS.includes('source') && RECORD_FIELDS.includes('named') && RECORD_FIELDS.includes('case') && RECORD_FIELDS.length === 16);
+  assert.ok(RECORD_FIELDS.includes('place') && RECORD_FIELDS.includes('source') && RECORD_FIELDS.includes('named') && RECORD_FIELDS.includes('case') && RECORD_FIELDS.includes('outcome_sources') && RECORD_FIELDS.length === 17);
 });
 test('a record whose place matches change is listed as changed', () => {
   const a = current(), b = structuredClone(a), r = b.records.find(x => x.named.length);
@@ -109,7 +109,7 @@ test('other ignores the version that withdrew a record and names a withdrawn ent
 });
 test('adding one record leaves other empty, since counts and the assessment lists follow the rows', () => {
   const data = structuredClone(build()), r = data.records.find(x => x.id === 'R001');
-  data.records.push({ ...r, id: 'R' + String(data.records.length + 1).padStart(3, '0'), t: 'A further statement for the test.' });
+  data.records.push({ ...r, id: 'R' + String(data.records.length + data.withdrawn.length + 1).padStart(3, '0'), t: 'A further statement for the test.' });
   const a = current(), b = toTracker(data, { version: '2026-12-04', previous: null });
   const d = diffTrackers(a, b);
   assert.equal(d.summary.records.added, 1);
@@ -133,4 +133,8 @@ test('a version from before the single-case field reads as no single case', () =
   const b = current(), a = structuredClone(b); a.records.forEach(r => { delete r.case; });
   assert.deepEqual(diffTrackers(a, b).records.changed.map(c => c.id), b.records.filter(r => r.case).map(r => r.id));
   for (const c of diffTrackers(a, b).records.changed) assert.deepEqual(c.fields, { case: { old: false, new: true } });
+});
+test('a version from before outcome sources reads as none', () => {
+  const b = current(), a = structuredClone(b); a.records.forEach(r => { delete r.outcome_sources; });
+  assert.deepEqual(diffTrackers(a, b).records.changed.map(c => c.id), b.records.filter(r => r.outcome_sources.length).map(r => r.id));
 });

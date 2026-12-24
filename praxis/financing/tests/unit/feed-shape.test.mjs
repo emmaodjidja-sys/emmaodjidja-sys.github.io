@@ -7,7 +7,7 @@ import { createModel } from '../../src/app/model.js';
 import { HOME } from '../../src/app/cite.js';
 import { BANNED } from '../../scripts/copy-rules.mjs';
 import { FORMAT, toTracker, contentOf, contentHash, feedMethodId, sourceCite } from '../../scripts/feed-shape.mjs';
-import { RECORDS, SOURCES, CITED, CELLS, TIED } from '../counts.mjs';
+import { RECORDS, SOURCES, CITED, CELLS, TIED, WITHDRAWN } from '../counts.mjs';
 
 const schema = JSON.parse(fs.readFileSync(new URL('../../src/feed/schema.json', import.meta.url), 'utf8'));
 const ajv = new Ajv2020({ allErrors: true, strict: true });
@@ -46,7 +46,7 @@ test('R001 reads as the spec shows it', () => {
     groups: ['jnim'], method: 'kfr', mechanism: 'raise', second_mechanism: null, mechanism_for_group: null, step: 'take', figure: '22 cases',
     period: 'May to Oct 2025', evidence_year: 2025, headline: null, caution: null, case: false,
     place: { id: 'bamako', name: 'Bamako', countries: ['Mali'], region: null, border: false }, named: undefined,
-    source: 'mt37', grade: 'A', added: '2026-12-04', updated: '2026-12-04' });
+    source: 'mt37', outcome_sources: [], grade: 'A', added: '2026-12-04', updated: '2026-12-04' });
   assert.equal(r.statement, data.records[0].t);
 });
 test('every group-method agrees with the page model', () => {
@@ -73,7 +73,7 @@ test('precedent and indicator show only from reach 1, as the page does', () => {
   for (const x of shown) { const c = X.cellInfo(x.group, x.method); assert.equal(x.precedent, c.precedent || null, x.id); assert.equal(x.indicator, c.indicator || null, x.id); }
   assert.ok(T.group_methods.filter(x => x.reach < 1).every(x => x.precedent === null && x.indicator === null));
 });
-test('counts', () => assert.deepEqual(T.about.counts, { records: RECORDS, withdrawn: 0, sources: SOURCES, sources_cited: CITED, groups: 16, methods: 18,
+test('counts', () => assert.deepEqual(T.about.counts, { records: RECORDS, withdrawn: WITHDRAWN, sources: SOURCES, sources_cited: CITED, groups: 16, methods: 18,
   group_methods: CELLS, places: 33, tied_to_place: TIED, movements: 27, flows: 30, gaps: 13 }));
 test('the group-level kinds are scale and spending', () => {
   assert.deepEqual(T.methods.slice(-2).map(m => [m.id, m.kind]), [['scale', 'group_level'], ['spending', 'group_level']]);
@@ -122,7 +122,8 @@ test('a data.json from before withdrawn and version still shapes', () => {
   const old = fresh(); delete old.withdrawn; old.version = '2026-01-01';
   const O = toTracker(old, { version: '2026-12-04', previous: null });
   assert.equal(O.about.counts.withdrawn, 0); assert.deepEqual(O.withdrawn, []);
-  assert.equal(contentHash(O), contentHash(T));
+  const none = fresh(); none.withdrawn = [];
+  assert.equal(contentHash(O), contentHash(toTracker(none, { version: '2026-12-04', previous: null })));
 });
 test('a withdrawn record keeps its reason and the version that withdrew it', () => {
   const d = fresh(); const r = { ...d.records[5], withdrawn: 'Repeats R005.' }; d.records = d.records.filter(x => x.id !== r.id); d.withdrawn = [r];
@@ -185,4 +186,11 @@ test('flows and places keep their ends', () => {
 test('every string the feed adds obeys the copy rules', () => {
   const src = fs.readFileSync(new URL('../../scripts/feed-shape.mjs', import.meta.url), 'utf8') + fs.readFileSync(new URL('../../src/feed/schema.json', import.meta.url), 'utf8');
   for (const re of BANNED) assert.ok(!re.test(src), String(re));
+});
+test('a record and a withdrawal name the sources for what happened next, and every other record gives an empty list', () => {
+  assert.deepEqual(rec('R1289').outcome_sources, ['ku344023', 'ku350180']); assert.deepEqual(rec('R001').outcome_sources, []);
+  assert.deepEqual(T.withdrawn.map(w => [w.id, w.outcome_sources]), [['R923', ['trib1622476']], ['R1129', ['ecojur26dec']]]);
+  assert.equal(T.sources.find(s => s.id === 'ku350180').records, 1); assert.equal(rec('R1289').grade, 'C'); assert.equal(rec('R805').grade, 'A');
+  const old = structuredClone(T); old.records.forEach(r => { delete r.outcome_sources; }); old.withdrawn.forEach(r => { delete r.outcome_sources; });
+  assert.ok(ajv.validate(schema, old), 'a version from before the field still fits the schema');
 });
