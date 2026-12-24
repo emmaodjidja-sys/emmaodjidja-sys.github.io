@@ -733,7 +733,7 @@ test('a corrected case names the sources for what happened next in the ledger an
     assert.deepEqual(await p.$$eval('#ledgerBody .nextsrc a', as => as.map(a => a.getAttribute('href'))), want);
     await p.fill('#lq', ''); await p.selectOption('#lsrc', ''); await allRows(p);
     const ids = await p.$$eval('#ledgerBody tr[data-row]', rs => rs.map(r => r.dataset.row));
-    assert.equal(ids.length, RECORDS); assert.equal(ids.includes('R923') || ids.includes('R1129'), false);
+    assert.equal(ids.length, RECORDS); assert.equal(['R923', 'R1129', 'R1251'].some(id => ids.includes(id)), false);
     assert.deepEqual(A.errors, []);
   } finally { await A.close(); }
   const B = await open({ page: 'sources', hash: '#file/isil:gift' });
@@ -749,7 +749,7 @@ test('ledger: the sources register lists every source and a row filters the ledg
   try {
     const p = A.page, reg = X.sourcesRegister();
     await allSources(p);
-    assert.equal(tidy(await text(p, '#srcCount')), `${SOURCES} sources: ${CITED} behind records, 4 behind dated movements only, 4 behind withdrawn records only.`);
+    assert.equal(tidy(await text(p, '#srcCount')), `${SOURCES} sources: ${CITED} behind records, 4 behind dated movements only, 7 behind withdrawn records only.`);
     assert.deepEqual(await p.$$eval('#srcBody tr', rs => rs.map(r => r.dataset.src)), reg.map(s => s.id));
     assert.deepEqual(await p.$$eval('#sources-register thead th', ts => ts.map(t => t.textContent.trim())), ['Grade', 'Publisher', 'Title', 'Published', 'Records']);
     assert.equal(tidy(await text(p, '#sources-register h2')), 'Sources');

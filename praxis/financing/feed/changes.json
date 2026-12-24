@@ -1,5 +1,90 @@
 [
   {
+    "version": "2026-12-24.3",
+    "previous": "2026-12-24.2",
+    "date": "2026-12-24",
+    "note": "One record is withdrawn. R1251 reported six people held in Kuwait in December 2017, accused of collecting 11 million dinars and sending it to ISIL, and said the outcome was not known. A Kuwaiti court had acquitted all six by the end of January 2018, as the same newspaper reported. Two sources are new, both behind the withdrawal. The check of what became of the court cases in the tracker goes on: 349 records of arrests, charges and convictions are being searched for a later outcome, 225 of them for the first time.",
+    "summary": {
+      "records": {
+        "total": 1365,
+        "added": 0,
+        "changed": 0,
+        "withdrawn": 1
+      },
+      "sources": {
+        "total": 770,
+        "added": 2,
+        "changed": 0,
+        "removed": 0
+      },
+      "group_methods": {
+        "total": 172,
+        "added": 0,
+        "changed": 0,
+        "removed": 0
+      },
+      "places": {
+        "total": 33,
+        "added": 0,
+        "changed": 0,
+        "removed": 0
+      },
+      "movements": {
+        "total": 27,
+        "added": 0,
+        "changed": 0,
+        "removed": 0
+      },
+      "gaps": {
+        "total": 13,
+        "added": 0,
+        "changed": 0,
+        "removed": 0
+      }
+    },
+    "records": {
+      "added": [],
+      "changed": [],
+      "withdrawn": [
+        {
+          "id": "R1251",
+          "reason": "The six people this record reported as accused were acquitted. Kuwait's Criminal Court cleared five Syrians and an Iraqi of funding ISIL and of laundering 11 million dinars, Arab Times reported on 30 January 2018. The paper reported in April 2018 that the Court of Appeals had acquitted 'some expatriates' in what appears to be the same case. That report does not say how many, or whether anyone was convicted."
+        }
+      ]
+    },
+    "sources": {
+      "added": [
+        "arabtimes180130",
+        "arabtimes180412"
+      ],
+      "changed": [],
+      "removed": []
+    },
+    "group_methods": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    },
+    "places": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    },
+    "movements": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    },
+    "gaps": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    },
+    "other": [
+      "withdrawn"
+    ]
+  },
+  {
     "version": "2026-12-24.2",
     "previous": "2026-12-24",
     "date": "2026-12-24",
