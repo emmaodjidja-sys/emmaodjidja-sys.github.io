@@ -7,7 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { filmFacts, screenStrings } from '../../src/film/facts.js';
-import { NARRATION, LEDGER_SAID, TABLE_SAID, plainText, spokenText, scriptWords, numberWords } from '../../src/film/script.js';
+import { NARRATION, LEDGER_SAID, TABLE_SAID, EDITION_SAID, plainText, spokenText, scriptWords, numberWords } from '../../src/film/script.js';
 import { buildTimeline, estimateTimes, takeTimes, spokenWords, toVTT, runningTime, FPS } from '../../src/film/timeline.js';
 import { filmCues } from '../../src/film/cues.js';
 import { spawnSync } from 'node:child_process';
@@ -285,9 +285,17 @@ test('the build check stops on a film rendered from other figures, another take 
 });
 
 test('a new edition that changes no figure of the film needs no new film', () => {
-  const next = structuredClone(D); next.version = '2099-01-01';
+  const next = structuredClone(D); next.version = '2099-01-01'; next.edition = '2099-01-01';
   const dir = tempApp({ data: next, manifest: MANIFEST });
   try { assert.equal(checkFilm({ app: dir, out: dir }).rendered, true); } finally { gone(dir); }
+});
+
+test('the film names the edition its figures come from, and no data can be older', () => {
+  assert.equal(F.figures.edition, '1 Dec 2026');
+  assert.ok(F.tax.source.endsWith(F.figures.edition) && F.reach.source.endsWith(F.figures.edition));
+  const old = structuredClone(D); old.edition = '2026-11-30';
+  const dir = tempApp({ data: old, manifest: MANIFEST });
+  try { assert.throws(() => checkFilm({ app: dir, out: dir }), new RegExp(`older than the film's, ${EDITION_SAID}`)); } finally { gone(dir); }
 });
 
 test('the page builder writes the film on the cover only once one is rendered', () => {

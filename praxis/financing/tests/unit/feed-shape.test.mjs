@@ -74,7 +74,7 @@ test('precedent and indicator show only from reach 1, as the page does', () => {
   assert.ok(T.group_methods.filter(x => x.reach < 1).every(x => x.precedent === null && x.indicator === null));
 });
 test('counts', () => assert.deepEqual(T.about.counts, { records: RECORDS, withdrawn: WITHDRAWN, sources: SOURCES, sources_cited: CITED, groups: 17, methods: 18,
-  group_methods: CELLS, places: 34, tied_to_place: TIED, movements: 27, flows: 30, gaps: 13 }));
+  group_methods: CELLS, places: 34, tied_to_place: TIED, movements: 28, flows: 30, gaps: 13 }));
 test('the group-level kinds are scale and spending', () => {
   assert.deepEqual(T.methods.slice(-2).map(m => [m.id, m.kind]), [['scale', 'group_level'], ['spending', 'group_level']]);
   assert.equal(T.methods.length, 18);

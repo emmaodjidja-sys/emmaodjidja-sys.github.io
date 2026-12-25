@@ -492,7 +492,7 @@ Example, built from R001:
 >
 > Source: UN Monitoring Team. 37th report (S/2026/44). 4 February 2026. https://www.ecoi.net/en/file/local/2136535/n2600041.pdf
 >
-> Tracker: PRAXIS. Terrorism Financing Tracker, edition of 1 December 2026, version <version>. https://www.emmanuelneneodjidja.org/praxis/financing/
+> Tracker: PRAXIS. Terrorism Financing Tracker, edition of 25 December 2026, version <version>. https://www.emmanuelneneodjidja.org/praxis/financing/
 
 Replace `<version>` with `about.version` of the file you read. For a record with a caution, the record line ends with the caution and its label, for example `Caution: contested, Estimates differ.`
 

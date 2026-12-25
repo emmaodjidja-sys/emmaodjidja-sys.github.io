@@ -1,5 +1,183 @@
 [
   {
+    "version": "2026-12-25",
+    "previous": "2026-12-24.9",
+    "date": "2026-12-25",
+    "note": "The edition moves from 1 to 25 December 2026, so sources published up to that day now count. Eighteen records are added (R2369 to R2386). Three concern the listing by Nigeria's Sanctions Committee of 22 December 2026, of seven people and four companies: the companies said to be linked to ISWAP, and the committee's account of illegal mining and kidnapping by Ansaru, which the tracker files under JNIM. Five come from South Africa's terrorist financing risk assessment of 4 December 2026. The others report cases and claims from Mali, Mozambique, Somalia, DR Congo, Lebanon, Spain, Switzerland and the Netherlands. Fourteen of the 18 are single cases. R730 and R2090 now say what happened next. The source of R558 is linked through the page that presents the UN report, because the report file prints identity numbers. The listing is also a new dated movement. No record is withdrawn. The records were drafted and checked by AI readers.",
+    "summary": {
+      "records": {
+        "total": 2378,
+        "added": 18,
+        "changed": 2,
+        "withdrawn": 0
+      },
+      "sources": {
+        "total": 1655,
+        "added": 16,
+        "changed": 1,
+        "removed": 0
+      },
+      "group_methods": {
+        "total": 212,
+        "added": 0,
+        "changed": 1,
+        "removed": 0
+      },
+      "places": {
+        "total": 34,
+        "added": 0,
+        "changed": 0,
+        "removed": 0
+      },
+      "movements": {
+        "total": 28,
+        "added": 1,
+        "changed": 0,
+        "removed": 0
+      },
+      "gaps": {
+        "total": 13,
+        "added": 0,
+        "changed": 0,
+        "removed": 0
+      }
+    },
+    "records": {
+      "added": [
+        "R2369",
+        "R2370",
+        "R2371",
+        "R2372",
+        "R2373",
+        "R2374",
+        "R2375",
+        "R2376",
+        "R2377",
+        "R2378",
+        "R2379",
+        "R2380",
+        "R2381",
+        "R2382",
+        "R2383",
+        "R2384",
+        "R2385",
+        "R2386"
+      ],
+      "changed": [
+        {
+          "id": "R730",
+          "source": "nsc_ind1040",
+          "fields": {
+            "statement": {
+              "old": "Nigeria's Sanctions Committee listed a man in June 2026 whom it calls part of ISWAP's financial network. It says terrorist funds he handled were spent on Starlink internet kits, among other things, so that members could communicate and coordinate. At the time of the listing he was in custody, charged with terrorism financing and awaiting trial.",
+              "new": "Nigeria's Sanctions Committee listed a man in June 2026 whom it calls part of ISWAP's financial network. It says terrorist funds he handled were spent on Starlink internet kits, among other things, so that members could communicate and coordinate. At the time of the listing he was in custody, charged with terrorism financing and awaiting trial. In December 2026 the committee also listed Hamsar Harmonies Contractors Limited, a company of which he is a director, without saying what part the company played."
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "nsc_ent2015"
+              ]
+            }
+          }
+        },
+        {
+          "id": "R2090",
+          "source": "lwj261120_i13",
+          "fields": {
+            "statement": {
+              "old": "The FBI arrested a man in the US state of Georgia in November 2026 on charges of international money laundering and destroying evidence, FDD's Long War Journal reported. Court documents allege that he sent about $9,200 in cryptocurrency between December 2021 and April 2022 to a campaign for the wives and families of ISIL fighters. They also allege $16,807 sent to people linked to the group in 11 transactions at Bitcoin cash machines between December 2025 and June 2026.",
+              "new": "The FBI arrested a man in the US state of Georgia in November 2026 on charges of international money laundering and destroying evidence, FDD's Long War Journal reported. Court documents allege that he sent about $9,200 in cryptocurrency between December 2021 and April 2022 to a campaign for the wives and families of ISIL fighters. They also allege $16,807 sent to people linked to the group in 11 transactions at Bitcoin cash machines between December 2025 and June 2026. In December 2026 a federal grand jury charged him on 15 counts, 11 of them for international money laundering. The Justice Department's release counts 11 transactions in the earlier period."
+            },
+            "outcome_sources": {
+              "old": [],
+              "new": [
+                "dojga261210"
+              ]
+            }
+          }
+        }
+      ],
+      "withdrawn": []
+    },
+    "sources": {
+      "added": [
+        "aa261215",
+        "dojga261210",
+        "eglobal261209",
+        "icir261222",
+        "infobae261211",
+        "kaab261221",
+        "kmp261216",
+        "nau261201",
+        "nsc_ent2015",
+        "nsc_ind1045",
+        "okapi261204",
+        "pt261222",
+        "rbdha26_35649",
+        "rfi261202",
+        "somdig261215",
+        "zatfnra26"
+      ],
+      "changed": [
+        {
+          "id": "libya26",
+          "fields": {
+            "url": {
+              "old": "https://undocs.org/en/S/2026/224",
+              "new": "https://www.securitycouncilreport.org/un-documents/document/s-2026-224.php"
+            }
+          }
+        }
+      ],
+      "removed": []
+    },
+    "group_methods": {
+      "added": [],
+      "changed": [
+        {
+          "id": "ism:ch_cash",
+          "fields": {
+            "evidence": {
+              "old": "ring",
+              "new": "solid"
+            },
+            "newest_evidence_year": {
+              "old": 2023,
+              "new": 2026
+            }
+          }
+        }
+      ],
+      "removed": []
+    },
+    "places": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    },
+    "movements": {
+      "added": [
+        {
+          "date": "2026-12-22",
+          "statement": "Nigeria lists seven people and four companies over terrorism financing. Three of the companies, a currency bureau among them, are said to be linked to ISWAP.",
+          "source": "pt261222",
+          "grade": "C",
+          "group_methods": [
+            "iswap:ch_hawala"
+          ]
+        }
+      ],
+      "changed": [],
+      "removed": []
+    },
+    "gaps": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    },
+    "other": []
+  },
+  {
     "version": "2026-12-24.9",
     "previous": "2026-12-24.8",
     "date": "2026-12-24",

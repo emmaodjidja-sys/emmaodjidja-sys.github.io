@@ -4,7 +4,7 @@
 import { createModel } from '../app/model.js';
 import { FLAG, GRADE_LABEL } from '../app/strings.js';
 import { MON, MONTHS, fmtDate, money } from '../app/util.js';
-import { NARRATION, LEDGER_SAID, TABLE_SAID, plainText, numberWords } from './script.js';
+import { NARRATION, LEDGER_SAID, TABLE_SAID, EDITION_SAID, plainText, numberWords } from './script.js';
 
 const ADDRESS = 'emmanuelneneodjidja.org/praxis/financing';
 const HEARD = { herd: 'A cattle market', gold: 'A gold buyer', ch_momo: 'A phone', gift: 'A charity box' };
@@ -106,7 +106,9 @@ export function filmFacts(D, gold) {
   const said = LEDGER_SAID;
   need(records >= said.records && used.length >= said.sources, `the ledger holds ${records} records and ${used.length} sources behind them, fewer than the ${said.records} and ${said.sources} the film says`);
 
-  const edition = fmtDate(D.edition);
+  // the frames that cite the tracker name the edition their figures come from (EDITION_SAID in script.js)
+  need(D.edition >= EDITION_SAID, `the data is the edition of ${D.edition}, older than the film's, ${EDITION_SAID}`);
+  const edition = fmtDate(EDITION_SAID);
   const F = {
     version: D.version, edition,
     ransom: { when: `${MONTHS[paidMonth]} ${paidYear}`, fig: r2.big.fig, millions: r2.big.v / 1e6, source: cite(r2) },

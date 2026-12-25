@@ -294,7 +294,7 @@ test('What moved shows all twenty-seven', async () => {
   const A = await open({ page: 'signals' });
   try {
     await A.page.click('#movesMore');
-    assert.equal(await A.page.$$eval('#moves li:not(.more)', ls => ls.length), 27);
+    assert.equal(await A.page.$$eval('#moves li:not(.more)', ls => ls.length), 28);
     clean(A);
   } finally { await A.close(); }
 });

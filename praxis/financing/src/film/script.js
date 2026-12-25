@@ -20,6 +20,10 @@ export const NARRATION = [
 // date, change the last line and these two numbers together, read the line again and render the film.
 export const LEDGER_SAID = { records: 476, sources: 184 };
 
+// The edition the film's figures come from, which two of its frames name as their source. It moves only when the film is
+// rendered from a later edition with the two counts above brought up to date.
+export const EDITION_SAID = '2026-12-01';
+
 // The counts of the table as the film was recorded: the ways to raise money the voice says, and the links, the links
 // within indirect reach and the groups that tax, which the picture shows. since names the methods the tracker has gained
 // after that day, and sinceGroups the groups, which the film's picture of the table leaves out so that it still shows ten

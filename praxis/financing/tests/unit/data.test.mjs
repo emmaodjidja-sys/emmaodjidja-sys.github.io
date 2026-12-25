@@ -1,4 +1,4 @@
-import test from 'node:test';
+import test, { mock } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { build, assemble } from '../../scripts/build-data.mjs';
@@ -83,7 +83,7 @@ test('counts', () => {
   assert.equal(Object.keys(D.cells).length, CELLS);
   assert.equal(D.hubs.length, 34);
   assert.equal(D.flows.length, 30);
-  assert.equal(D.movements.length, 27);
+  assert.equal(D.movements.length, 28);
   assert.equal(D.gaps.length, 13);
   assert.equal(new Set(D.records.flatMap(r => [r.s, ...(r.s2 || [])])).size, CITED);
   assert.equal(D.withdrawn.length, WITHDRAWN);
@@ -327,8 +327,13 @@ test('an outcome source exists, appears once and is another source than the reco
 });
 test('only a source for what happened next can be newer than the edition, and never later than today', async () => {
   const { validate } = await import('../../scripts/build-data.mjs');
-  assert.ok(D.sources.ecojur26dec.date > D.edition); validate(structuredClone(D));
-  const stated = structuredClone(D); stated.records[0].s = 'ecojur26dec'; assert.throws(() => validate(stated), /date ecojur26dec 2026-12-07 is after the edition 2026-12-01/);
+  // the source is moved two days past the edition, and the clock with it, so the rule is tested whatever the edition is
+  const day = n => new Date(Date.parse(D.edition) + n * 864e5).toISOString().slice(0, 10), newer = () => { const d = structuredClone(D); d.sources.ecojur26dec.date = day(2); return d; };
+  mock.timers.enable({ apis: ['Date'], now: Date.parse(day(3)) });
+  try {
+    validate(newer());
+    const stated = newer(); stated.records[0].s = 'ecojur26dec'; assert.throws(() => validate(stated), new RegExp(`date ecojur26dec ${day(2)} is after the edition ${D.edition}`));
+  } finally { mock.timers.reset(); }
   const late = structuredClone(D); late.sources.ecojur26dec.date = '2999-01-01'; assert.throws(() => validate(late), /date ecojur26dec 2999-01-01 is after today/);
 });
 test('the thirty records of the second release each name a source for what happened next', () => {
