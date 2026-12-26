@@ -6,6 +6,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { build } from './build-data.mjs';
 import { planFeed, feedFiles, lf, WALLET_DATA, WALLET_FILES } from './feed-version.mjs';
+import { assertHeld, heldEventIds, holdEvents, holdLog, holdMetrics } from './feed-hold.mjs';
 import { notes as NOTES } from '../src/data/notes.mjs';
 
 const APP = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -40,7 +41,7 @@ export async function readWallets(app) {
   return texts;
 }
 
-export async function buildDataAndFeed({ app, out = app, today = utcToday(), release = false, data = build(), git = runGit, notes = NOTES }) {
+export async function buildDataAndFeed({ app, out = app, today = utcToday(), release = false, data = build(), git = runGit, notes = NOTES, hold = true }) {
   if (release) {
     try { git(['fetch', 'origin', 'main'], app); } catch { throw new Error('Could not fetch origin. Check the connection and run the release again.'); }
   }
@@ -58,6 +59,7 @@ export async function buildDataAndFeed({ app, out = app, today = utcToday(), rel
   // the wallet data files a manifest hashed, read from the same place as the manifest, or null when it hashed none
   const walletsOf = (manifest, read) => manifest.files?.['wallets.json'] ? Object.fromEntries(WALLET_DATA.map(f => [f, read(`feed/${f}`)])) : null;
   const wallets = await readWallets(app);
+  if (hold && wallets) assertHeld(wallets);
 
   let base, pending = null, history, copies;
   if (published) {
@@ -80,6 +82,12 @@ export async function buildDataAndFeed({ app, out = app, today = utcToday(), rel
     copies = () => fs.existsSync(path.join(app, 'feed/versions')) ? fs.readdirSync(path.join(app, 'feed/versions')).map(f => `versions/${f}`) : [];
   }
 
+  // what the tracker leaves out of the wallet files leaves the log of the base too, so its events are not asked for again
+  if (hold && base.wallets) {
+    const events = base.wallets['wallet_changes.json'];
+    base = { ...base, changes: holdLog(base.changes, heldEventIds(events)), wallets: { ...base.wallets, 'wallet_changes.json': holdEvents(events) } };
+  }
+
   const plan = planFeed({ data, base, pending, today, release, notes, wallets });
   if (!published && plan.status !== 'unchanged') {
     throw new Error(`${REF} has no feed yet, and the evidence differs from the last version in feed/. Fetch origin and run node scripts/feed-bootstrap.mjs again.`);
@@ -96,9 +104,12 @@ export async function buildDataAndFeed({ app, out = app, today = utcToday(), rel
     const rel = `versions/${c.version}.json`;
     if (!(rel in files)) files[rel] = history(c.version);
   }
-  // every older copy of the wallet files stays as the base published it, as the tracker's own version files do
+  // every older copy of the wallet files stays as the base published it, as the tracker's own version files do, save for
+  // the figures the tracker leaves out (scripts/feed-hold.mjs)
   for (const rel of copies().filter(f => WALLET_COPY.test(f))) {
-    if (!(rel in files)) files[rel] = published ? show(`feed/${rel}`) : disk(`feed/${rel}`);
+    if (rel in files) continue;
+    const copy = published ? show(`feed/${rel}`) : disk(`feed/${rel}`);
+    files[rel] = hold && rel.endsWith('.wallet_metrics.json') ? holdMetrics(copy) : copy;
   }
   const llms = lf(disk('src/feed/llms.txt'));
   const dataText = JSON.stringify({ ...data, version: plan.version });

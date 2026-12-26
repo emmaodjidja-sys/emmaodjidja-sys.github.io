@@ -38,14 +38,14 @@
     },
     "withheld": {
       "type": "array",
-      "description": "Assets whose figures the tracker withholds, at most one item per asset; empty when nothing is withheld. inflow_not_listed: the data source does not list some transfers into the address (TRX sent inside other parties' contract calls), so its TRX history does not reconcile with the chain and the tracker withholds the TRX figures. A withheld asset has no item in flows. An entry withholds an asset when any of its wallets does.",
+      "description": "Assets whose figures the tracker withholds, at most one item per asset; empty when nothing is withheld. not_published: the tracker publishes no figure for the asset. inflow_not_listed: the data source does not list some transfers into the address (TRX sent inside other parties' contract calls), so its TRX history does not reconcile with the chain and the tracker withholds the TRX figures. A withheld asset has no item in flows. An entry withholds an asset when any of its wallets does.",
       "items": {
         "type": "object",
         "additionalProperties": false,
         "required": ["asset", "reason"],
         "properties": {
           "asset": { "$ref": "#/$defs/asset" },
-          "reason": { "type": "string", "enum": ["inflow_not_listed"] }
+          "reason": { "type": "string", "enum": ["inflow_not_listed", "not_published"] }
         }
       },
       "allOf": [

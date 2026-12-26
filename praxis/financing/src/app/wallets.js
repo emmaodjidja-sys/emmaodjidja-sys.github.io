@@ -206,11 +206,11 @@ function method() {
     ['L, the listing time', 'The start of the day OFAC listed the address, at midnight UTC. OFAC publishes during the US working day, so a transfer earlier on the listing day counts as after L.'],
     ['F, the freeze time', 'The first time Tether froze the address in the USDT contract on Tron.'],
     ['Days from L to F', 'Whole days. A count is negative when Tether froze the address before the listing day, which starts at L, and day 0 can fall hours before OFAC published. The tables say before or after the listing.'],
-    ['Left out', "Zero-value transfers, transfers from lookalike addresses made to catch a payment, and tokens from any contract but USDT's. Only USDT and TRX on Tron are counted. The totals of an OFAC entry leave out transfers between its own wallets, so the tables never add up the totals of two entries."],
+    ['Left out', "Zero-value transfers, transfers from lookalike addresses made to catch a payment, and tokens from any contract but USDT's. Only USDT and TRX on Tron are counted, and only USDT is published. The totals of an OFAC entry leave out transfers between its own wallets, so the tables never add up the totals of two entries."],
     ['Frozen', 'The USDT balance at the moment Tether froze the address, counted even when Tether later released it.'],
     ['A share', 'In the files, the counted outflow before L, or before F, over all the value of that asset that entered the address. It never exceeds 1.'],
     ['Dollars', 'One USDT is taken as one US dollar. No other asset is given in dollars.'],
-    ['Withheld', "The data source does not list some transfers into an address, such as TRX sent to the address inside other parties' contract calls, so the TRX history does not reconcile with the chain and the tracker withholds the TRX figures. USDT is listed in full and stays published."]
+    ['Withheld', "The tracker publishes no TRX figures. A wallet that moved TRX says so with the word withheld. USDT stays published in full."]
   ];
   return [h('h3', null, 'How to read the figures'),
     h('div', { class: 'wal-method two' },

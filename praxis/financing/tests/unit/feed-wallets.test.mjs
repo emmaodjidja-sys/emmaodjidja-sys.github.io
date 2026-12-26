@@ -8,10 +8,14 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { build } from '../../scripts/build-data.mjs';
-import { buildDataAndFeed } from '../../scripts/build-feed.mjs';
+import { buildDataAndFeed as buildHeld } from '../../scripts/build-feed.mjs';
+import { holdMetrics, holdEvents, holdSchema } from '../../scripts/feed-hold.mjs';
 import { feedFiles } from '../../scripts/feed-version.mjs';
 import { contentHash } from '../../scripts/feed-shape.mjs';
 import { HOME } from '../../src/app/cite.js';
+
+// the fixtures use the engine's whole format, TRX and reactivated events included, so these builds leave nothing out
+const buildDataAndFeed = o => buildHeld({ hold: false, ...o });
 
 const APP = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const FIX = path.join(APP, 'tests/fixtures/wallets');
@@ -354,4 +358,52 @@ test('the address guard sees a string shaped like an address, and passes a hash'
   const sample = { tron: 'T' + 'Q'.repeat(33), evm: '0x' + 'a'.repeat(40), monero: '4' + 'A'.repeat(94), bitcoin: '1' + 'A'.repeat(30) };
   for (const [shape, a] of Object.entries(sample)) assert.equal([...`{"x": "${a}"}`.matchAll(SHAPES[shape])].length, 1, shape);
   for (const re of Object.values(SHAPES)) assert.equal([...`{"tx": "${'a1'.repeat(32)}"}`.matchAll(re)].length, 0);
+});
+
+// ---------- what the tracker leaves out: TRX figures and reactivated events ----------
+const heldWallets = () => ({ metrics: JSON.parse(holdMetrics(fixture(DATA_FIXTURE['wallet_metrics.json']))), changes: JSON.parse(holdEvents(fixture(DATA_FIXTURE['wallet_changes.json']))) });
+const putHeld = dir => {
+  putWallets(dir, heldWallets());
+  const p = path.join(dir, 'src/wallets/schemas/wallet_metrics.schema.json');
+  fs.writeFileSync(p, holdSchema(read(p)));
+};
+const trxIn = m => [...m.wallets, ...m.entries].flatMap(x => x.flows).filter(f => f.asset === 'TRX').length;
+
+test('the build stops while src/wallets holds TRX figures or reactivated events', async () => {
+  assert.ok(trxIn(measures()) > 0 && events().some(e => e.type === 'reactivated'), 'the fixtures must hold both for this to prove anything');
+  const dir = workingCopy(), git = remote(path.join(BASE, 'feed'));
+  putWallets(dir);
+  await assert.rejects(buildHeld({ app: dir, data: DATA, today: D1, git }), /TRX figures and reactivated events.*feed-hold/);
+});
+test('the first build that leaves them out clears the saved copies and the log, and keeps the rest', async () => {
+  const origin = await publishedWithWallets(), gone = events().filter(e => e.type === 'reactivated').map(e => e.id);
+  assert.ok(json(origin, 'feed/changes.json')[0].wallets.events.some(id => gone.includes(id)));
+  const dir = workingCopy(origin);
+  putHeld(dir);
+  assert.deepEqual(await buildHeld({ app: dir, data: DATA, today: D2, git: remote(path.join(origin, 'feed')) }), { status: 'new', version: D2 });
+  for (const f of ['wallet_metrics.json', `versions/${D1}.wallet_metrics.json`, `versions/${D2}.wallet_metrics.json`]) {
+    const m = json(dir, 'feed', f);
+    assert.equal(trxIn(m), 0, f);
+    assert.deepEqual(m.wallets.map(w => w.flows), measures().wallets.map(w => w.flows.filter(x => x.asset !== 'TRX')), f);
+  }
+  assert.deepEqual(json(dir, 'feed/wallet_changes.json'), events().filter(e => e.type !== 'reactivated'));
+  const [entry, before] = json(dir, 'feed/changes.json'), was = json(origin, 'feed/changes.json')[0];
+  assert.deepEqual([entry.wallets.added, entry.wallets.events], [[], []]);
+  assert.deepEqual(before, { ...was, wallets: { ...was.wallets, events: was.wallets.events.filter(id => !gone.includes(id)) } });
+  assert.equal(read(dir, `feed/versions/${D1}.wallets.json`), read(origin, `feed/versions/${D1}.wallets.json`));
+  // once that is published, a later build changes nothing
+  const next = workingCopy(dir);
+  putHeld(next);
+  assert.deepEqual(await buildHeld({ app: next, data: DATA, today: D3, git: remote(path.join(dir, 'feed')) }), { status: 'unchanged', version: D2 });
+  assert.deepEqual(snap(next), snap(dir));
+});
+test('no wallet file of the committed feed or its sources holds a TRX figure or a reactivated event', () => {
+  const metrics = [path.join(APP, 'src/wallets/wallet_metrics.json'), path.join(APP, 'feed/wallet_metrics.json'),
+    ...fs.readdirSync(path.join(APP, 'feed/versions')).filter(f => f.endsWith('.wallet_metrics.json')).map(f => path.join(APP, 'feed/versions', f))];
+  assert.ok(metrics.length > 20);
+  for (const f of metrics) assert.equal(trxIn(json(f)), 0, f);
+  const log = [path.join(APP, 'src/wallets/wallet_changes.json'), path.join(APP, 'feed/wallet_changes.json')];
+  for (const f of log) assert.equal(json(f).some(e => e.type === 'reactivated'), false, f);
+  const known = new Set(json(log[1]).map(e => e.id));
+  for (const c of json(APP, 'feed/changes.json')) for (const id of c.wallets?.events || []) assert.ok(known.has(id), id);
 });

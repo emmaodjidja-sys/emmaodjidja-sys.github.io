@@ -50,7 +50,7 @@ The version an agent last saw is the exact way to ask what changed. Find that ve
 - A version is named by the day it was published: `YYYY-MM-DD`. A second version on the same day is `YYYY-MM-DD.2`, a third is `YYYY-MM-DD.3`. The history starts at version `2026-12-03`, the first publication.
 - Order versions by their position in `changes.json`. Never sort the ids as strings: `.10` would sort before `.2`.
 - Every change to the published content makes a new version. A rebuild with no change makes none. The wallet files of section 10 are published content too: a change to one of them makes a new version even when the evidence is the same.
-- Content in a version file never changes once the feed has served it.
+- Content in a version file never changes once the feed has served it. The one exception so far is in the wallet files (section 10.5).
 - `added` is the version that first published a record. `updated` is the last version that changed one of its compared fields (section 5.14). `withdrawn_in` is the version that withdrew it.
 - `edition` is the named edition of the data, set by hand. `version` says when the feed last changed. Both are reported.
 - Source dates can be partial. `date` is `YYYY-MM-DD`, `YYYY-MM` or `YYYY`, and `date_precision` says which: `day`, `month` or `year`. Never read a month or a year as its first day. A movement `date` can be partial in the same way, so `2025-03` is March 2025 and never 1 March.
@@ -506,7 +506,7 @@ The feed also publishes the crypto addresses that an authority has listed for th
 | `wallet_metrics.json` | The measures: what moved in and out of each traceable address, and totals for each OFAC entry (section 10.3). | When the chain data or the method changes |
 | `wallet_changes.json` | The change log of the wallets: one event for each listing, correction, freeze and large movement, newest first (section 10.4). | When an event is found |
 | `wallets.schema.json`, `wallet_metrics.schema.json`, `wallet_changes.schema.json` | A JSON Schema (draft 2020-12) for each of the three. | When the format changes |
-| `versions/<version>.wallets.json`, `versions/<version>.wallet_metrics.json` | `wallets.json` and `wallet_metrics.json` as each version published them. They never change once the feed has served them. `wallet_changes.json` keeps every event, so it has no copy. | Added once per version |
+| `versions/<version>.wallets.json`, `versions/<version>.wallet_metrics.json` | `wallets.json` and `wallet_metrics.json` as each version published them. They never change once the feed has served them, with one exception, on 26 December 2026 (section 10.5). `wallet_changes.json` keeps every event, so it has no copy. | Added once per version |
 
 A manifest with no `wallets` field means the feed holds no wallet files yet.
 
@@ -690,8 +690,8 @@ An object with `about`, `wallets` (one item for each traceable wallet, in id ord
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `asset` | string | The asset whose figures are withheld, at most once in an array. Any counted asset can be named; the data so far withholds `TRX`. |
-| `reason` | string | Why. The one reason is `inflow_not_listed`: the data source does not list some transfers into the address, such as TRX sent to the address inside other parties' contract calls, so the TRX history does not reconcile with the chain and the tracker withholds the TRX figures. USDT is listed in full and stays published. |
+| `asset` | string | The asset whose figures are withheld, at most once in an array. Any counted asset can be named; every version withholds `TRX`. |
+| `reason` | string | Why. `not_published`: the tracker publishes no figure for the asset. `inflow_not_listed`: the data source does not list some transfers into the address, such as TRX sent to the address inside other parties' contract calls, so the TRX history does not reconcile with the chain and the tracker withholds the TRX figures. USDT is listed in full and stays published. |
 
 A withheld asset has no item in `flows` for that wallet or its entry. Read the absence as "withheld", never as zero.
 
@@ -726,7 +726,7 @@ The types:
 - `delisted`: OFAC took the address off its list.
 - `frozen`, `released` and `destroyed`: Tether froze the address, released it, or destroyed the USDT it held.
 - `outflow`: a counted transfer out at or above a set size, with its `asset` and `amount`.
-- `reactivated`: a counted transfer out of the wallet itself, made at least 90 days after its previous counted transfer out (or after its first counted transfer, if it had never sent). Transfers in never make one and never reset the count. `dormant_days` is that gap in whole days.
+- `reactivated`: a counted transfer out of the wallet itself, made at least 90 days after its previous counted transfer out (or after its first counted transfer, if it had never sent). Transfers in never make one and never reset the count. `dormant_days` is that gap in whole days. The tracker publishes no `reactivated` events.
 
 `outflow` and `reactivated` events hold no transaction hash, so they lead no reader to a counterparty.
 
@@ -735,7 +735,8 @@ The types:
 - The wallet files share the tracker's version line. A change to one of the three data files makes a new version, even when the evidence is the same. A run that moves only `as_of` and the check times makes a new version too.
 - The three schemas change with the format, as `schema.json` does, and make no version on their own.
 - The change entry of a version whose wallet files differ from the version before has a `wallets` field (section 5.14). `added` lists the wallets new in `wallets.json`, `changed` the wallets that changed, and `events` the events new in `wallet_changes.json`, each in file order. A wallet has changed when a field of its entry in `wallets.json` other than `last_checked` changed, or a field of its entry in `wallet_metrics.json` other than `window.to`, `window.to_block` and `provenance`. What follows from the wallets, `about` and `entries`, is not listed: compare the version copies.
-- A wallet id and an event id, once published, stay in every later version.
+- A wallet id and an event id, once published, stay in every later version. The exception is the two `reactivated` events taken out on 26 December 2026.
+- **The exception of 26 December 2026.** From feed version 2026-12-26 the tracker publishes no TRX figures and no `reactivated` events. Both were taken out of the copies of every earlier version as well, and the two events out of `changes.json`, so a `versions/<version>.wallet_metrics.json` you saved before that day differs from the one served now. No USDT figure changed.
 - To check a wallet file, compare its sha256 with its entry in the manifest's `files`. The manifest also gives the wallet files' `as_of`, `method_version` and `counts` under `wallets`.
 
 ### 10.6 The ISIL-K figures checked against Chainalysis

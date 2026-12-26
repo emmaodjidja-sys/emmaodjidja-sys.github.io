@@ -125,9 +125,9 @@ test('the Signals page shows the listed wallets of ISIL-K', async () => {
       ['https://ofac.treasury.gov/faqs/562', '_blank'], ['../feed/guide.md', ''], ['../feed/wallets.json', ''], ['../feed/wallet_metrics.json', ''], ['../feed/wallet_changes.json', ''], ['../limits/#proofs', '']]);
     // the line that leads to the proofs of the measures on Limits
     assert.ok(method.includes('The definitions behind these figures are proved in Lean'), method);
-    assert.ok(method.includes("The data source does not list some transfers into an address, such as TRX sent to the address inside other parties' contract calls"), method);
+    assert.ok(method.includes('The tracker publishes no TRX figures.'), method);
     assert.ok(method.includes('negative when Tether froze the address before the listing day, which starts at L, and day 0 can fall hours before OFAC published'), method);
-    assert.ok(method.includes('and the tracker withholds the TRX figures. USDT is listed in full and stays published.'), method);
+    assert.ok(method.includes('USDT stays published in full.'), method);
     assert.deepEqual(bannedIn(await ownText(p)), []);
     clean(A);
   } finally { await A.close(); }

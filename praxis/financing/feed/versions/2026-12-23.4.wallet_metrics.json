@@ -50,33 +50,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "0",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "0",
           "intra_cluster_out": "0",
           "transfers_in": 10,
           "transfers_out": 16
-        },
-        {
-          "asset": "TRX",
-          "total_in": "260675044",
-          "total_out": "179228163",
-          "balance_now": "1",
-          "balance_at_listing": "1",
-          "out_before_listing": "179228163",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.6876,
-          "share_out_before_freeze": 0.6876,
-          "intra_cluster_in": "0",
-          "intra_cluster_out": "0",
-          "transfers_in": 5,
-          "transfers_out": 5
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 14,
         "zero_value_transfers": 0,
@@ -120,27 +107,14 @@
           "intra_cluster_out": "600000000",
           "transfers_in": 4,
           "transfers_out": 15
-        },
-        {
-          "asset": "TRX",
-          "total_in": "1216024691",
-          "total_out": "900000000",
-          "balance_now": "57336441",
-          "balance_at_listing": "57336441",
-          "out_before_listing": "900000000",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.7401,
-          "share_out_before_freeze": 0.7401,
-          "intra_cluster_in": "0",
-          "intra_cluster_out": "900000000",
-          "transfers_in": 14,
-          "transfers_out": 1
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 7,
         "zero_value_transfers": 0,
@@ -178,33 +152,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "0",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "600000000",
           "intra_cluster_out": "0",
           "transfers_in": 1,
           "transfers_out": 1
-        },
-        {
-          "asset": "TRX",
-          "total_in": "900000018",
-          "total_out": "882000018",
-          "balance_now": "4500150",
-          "balance_at_listing": "4500150",
-          "out_before_listing": "882000018",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.98,
-          "share_out_before_freeze": 0.98,
-          "intra_cluster_in": "900000000",
-          "intra_cluster_out": "0",
-          "transfers_in": 4,
-          "transfers_out": 1
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 5,
         "zero_value_transfers": 0,
@@ -242,8 +203,8 @@
           "in_after_listing": "0",
           "balance_at_freeze": "9994742308",
           "destroyed": "0",
-          "share_out_before_listing": 0.0,
-          "share_out_before_freeze": 0.0,
+          "share_out_before_listing": 0,
+          "share_out_before_freeze": 0,
           "intra_cluster_in": "9994742308",
           "intra_cluster_out": "0",
           "transfers_in": 1,
@@ -288,8 +249,8 @@
           "in_after_listing": "0",
           "balance_at_freeze": "0",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "23000000000",
           "intra_cluster_out": "7012800000",
           "transfers_in": 4,
@@ -299,7 +260,7 @@
       "withheld": [
         {
           "asset": "TRX",
-          "reason": "inflow_not_listed"
+          "reason": "not_published"
         }
       ],
       "excluded": {
@@ -339,33 +300,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "0",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "0",
           "intra_cluster_out": "32000000000",
           "transfers_in": 1,
           "transfers_out": 2
-        },
-        {
-          "asset": "TRX",
-          "total_in": "39000003",
-          "total_out": "17000000",
-          "balance_now": "830003",
-          "balance_at_listing": "830003",
-          "out_before_listing": "17000000",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.4359,
-          "share_out_before_freeze": 0.4359,
-          "intra_cluster_in": "39000000",
-          "intra_cluster_out": "17000000",
-          "transfers_in": 5,
-          "transfers_out": 2
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 8,
         "zero_value_transfers": 0,
@@ -403,8 +351,8 @@
           "in_after_listing": "0",
           "balance_at_freeze": "4994745509",
           "destroyed": "0",
-          "share_out_before_listing": 0.0,
-          "share_out_before_freeze": 0.0,
+          "share_out_before_listing": 0,
+          "share_out_before_freeze": 0,
           "intra_cluster_in": "4994745509",
           "intra_cluster_out": "0",
           "transfers_in": 1,
@@ -449,33 +397,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "0",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "15000000000",
           "intra_cluster_out": "15000000000",
           "transfers_in": 1,
           "transfers_out": 1
-        },
-        {
-          "asset": "TRX",
-          "total_in": "29000002",
-          "total_out": "0",
-          "balance_now": "1640152",
-          "balance_at_listing": "1640152",
-          "out_before_listing": "0",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.0,
-          "share_out_before_freeze": 0.0,
-          "intra_cluster_in": "29000000",
-          "intra_cluster_out": "0",
-          "transfers_in": 2,
-          "transfers_out": 0
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 4,
         "zero_value_transfers": 0,
@@ -513,33 +448,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "0",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "0",
           "intra_cluster_out": "15010000000",
           "transfers_in": 2,
           "transfers_out": 1
-        },
-        {
-          "asset": "TRX",
-          "total_in": "30000012",
-          "total_out": "15471503",
-          "balance_now": "400009",
-          "balance_at_listing": "400009",
-          "out_before_listing": "15471503",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.5157,
-          "share_out_before_freeze": 0.5157,
-          "intra_cluster_in": "30000000",
-          "intra_cluster_out": "15471503",
-          "transfers_in": 4,
-          "transfers_out": 1
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 6,
         "zero_value_transfers": 0,
@@ -577,8 +499,8 @@
           "in_after_listing": "0",
           "balance_at_freeze": "10984566251",
           "destroyed": "0",
-          "share_out_before_listing": 0.0,
-          "share_out_before_freeze": 0.0,
+          "share_out_before_listing": 0,
+          "share_out_before_freeze": 0,
           "intra_cluster_in": "10984566251",
           "intra_cluster_out": "0",
           "transfers_in": 1,
@@ -623,33 +545,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "20010",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "0",
           "intra_cluster_out": "20000000000",
           "transfers_in": 2,
           "transfers_out": 2
-        },
-        {
-          "asset": "TRX",
-          "total_in": "200000048",
-          "total_out": "142000000",
-          "balance_now": "1080348",
-          "balance_at_listing": "1080348",
-          "out_before_listing": "142000000",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.71,
-          "share_out_before_freeze": 0.71,
-          "intra_cluster_in": "0",
-          "intra_cluster_out": "142000000",
-          "transfers_in": 14,
-          "transfers_out": 2
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 7,
         "zero_value_transfers": 0,
@@ -687,8 +596,8 @@
           "in_after_listing": "0",
           "balance_at_freeze": "14000000000",
           "destroyed": "0",
-          "share_out_before_listing": 0.0,
-          "share_out_before_freeze": 0.0,
+          "share_out_before_listing": 0,
+          "share_out_before_freeze": 0,
           "intra_cluster_in": "14000000000",
           "intra_cluster_out": "0",
           "transfers_in": 1,
@@ -733,33 +642,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "12105",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "0",
           "intra_cluster_out": "12500000000",
           "transfers_in": 5,
           "transfers_out": 5
-        },
-        {
-          "asset": "TRX",
-          "total_in": "28000015",
-          "total_out": "0",
-          "balance_now": "1769515",
-          "balance_at_listing": "1769515",
-          "out_before_listing": "0",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.0,
-          "share_out_before_freeze": 0.0,
-          "intra_cluster_in": "20000000",
-          "intra_cluster_out": "0",
-          "transfers_in": 8,
-          "transfers_out": 0
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 7,
         "zero_value_transfers": 0,
@@ -808,7 +704,7 @@
       "withheld": [
         {
           "asset": "TRX",
-          "reason": "inflow_not_listed"
+          "reason": "not_published"
         }
       ],
       "excluded": {
@@ -848,8 +744,8 @@
           "in_after_listing": "0",
           "balance_at_freeze": "20000000000",
           "destroyed": "0",
-          "share_out_before_listing": 0.0,
-          "share_out_before_freeze": 0.0,
+          "share_out_before_listing": 0,
+          "share_out_before_freeze": 0,
           "intra_cluster_in": "20000000000",
           "intra_cluster_out": "0",
           "transfers_in": 1,
@@ -900,27 +796,14 @@
           "intra_cluster_out": "650192122",
           "transfers_in": 5,
           "transfers_out": 2
-        },
-        {
-          "asset": "TRX",
-          "total_in": "100000030",
-          "total_out": "0",
-          "balance_now": "73471680",
-          "balance_at_listing": "73471680",
-          "out_before_listing": "0",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.0,
-          "share_out_before_freeze": 0.0,
-          "intra_cluster_in": "100000000",
-          "intra_cluster_out": "0",
-          "transfers_in": 12,
-          "transfers_out": 0
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 13,
         "zero_value_transfers": 0,
@@ -958,33 +841,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "0",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "0",
           "intra_cluster_out": "23000000000",
           "transfers_in": 1,
           "transfers_out": 2
-        },
-        {
-          "asset": "TRX",
-          "total_in": "20000016",
-          "total_out": "17229800",
-          "balance_now": "980216",
-          "balance_at_listing": "980216",
-          "out_before_listing": "17229800",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.8615,
-          "share_out_before_freeze": 0.8615,
-          "intra_cluster_in": "20000000",
-          "intra_cluster_out": "4000000",
-          "transfers_in": 7,
-          "transfers_out": 3
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 7,
         "zero_value_transfers": 0,
@@ -1022,33 +892,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "0",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "15789000000",
           "intra_cluster_out": "0",
           "transfers_in": 12,
           "transfers_out": 16
-        },
-        {
-          "asset": "TRX",
-          "total_in": "212400126",
-          "total_out": "149082726",
-          "balance_now": "32000",
-          "balance_at_listing": "32000",
-          "out_before_listing": "149082726",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.7019,
-          "share_out_before_freeze": 0.7019,
-          "intra_cluster_in": "0",
-          "intra_cluster_out": "0",
-          "transfers_in": 49,
-          "transfers_out": 8
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 10,
         "zero_value_transfers": 0,
@@ -1092,27 +949,14 @@
           "intra_cluster_out": "12500000000",
           "transfers_in": 6,
           "transfers_out": 3
-        },
-        {
-          "asset": "TRX",
-          "total_in": "20000030",
-          "total_out": "0",
-          "balance_now": "714630",
-          "balance_at_listing": "714628",
-          "out_before_listing": "0",
-          "out_after_listing": "0",
-          "in_after_listing": "2",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.0,
-          "share_out_before_freeze": 0.0,
-          "intra_cluster_in": "20000000",
-          "intra_cluster_out": "0",
-          "transfers_in": 10,
-          "transfers_out": 0
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 8,
         "zero_value_transfers": 0,
@@ -1150,33 +994,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "20000000000",
           "destroyed": "0",
-          "share_out_before_listing": 0.0,
-          "share_out_before_freeze": 0.0,
+          "share_out_before_listing": 0,
+          "share_out_before_freeze": 0,
           "intra_cluster_in": "20000000000",
           "intra_cluster_out": "0",
           "transfers_in": 1,
           "transfers_out": 0
-        },
-        {
-          "asset": "TRX",
-          "total_in": "43526529",
-          "total_out": "0",
-          "balance_now": "43526529",
-          "balance_at_listing": "43526529",
-          "out_before_listing": "0",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.0,
-          "share_out_before_freeze": 0.0,
-          "intra_cluster_in": "43526516",
-          "intra_cluster_out": "0",
-          "transfers_in": 4,
-          "transfers_out": 0
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 6,
         "zero_value_transfers": 0,
@@ -1220,27 +1051,14 @@
           "intra_cluster_out": "15000000000",
           "transfers_in": 2,
           "transfers_out": 1
-        },
-        {
-          "asset": "TRX",
-          "total_in": "28000004",
-          "total_out": "0",
-          "balance_now": "640154",
-          "balance_at_listing": "640154",
-          "out_before_listing": "0",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.0,
-          "share_out_before_freeze": 0.0,
-          "intra_cluster_in": "28000000",
-          "intra_cluster_out": "0",
-          "transfers_in": 3,
-          "transfers_out": 0
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 8,
         "zero_value_transfers": 0,
@@ -1284,27 +1102,14 @@
           "intra_cluster_out": "26000000",
           "transfers_in": 9,
           "transfers_out": 39
-        },
-        {
-          "asset": "TRX",
-          "total_in": "4514989660",
-          "total_out": "3950795956",
-          "balance_now": "31004",
-          "balance_at_listing": "31003",
-          "out_before_listing": "3950795956",
-          "out_after_listing": "0",
-          "in_after_listing": "1",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.875,
-          "share_out_before_freeze": 0.875,
-          "intra_cluster_in": "1291487448",
-          "intra_cluster_out": "688000000",
-          "transfers_in": 160,
-          "transfers_out": 14
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 10,
         "zero_value_transfers": 0,
@@ -1348,27 +1153,14 @@
           "intra_cluster_out": "2000000000",
           "transfers_in": 1,
           "transfers_out": 1
-        },
-        {
-          "asset": "TRX",
-          "total_in": "59564982",
-          "total_out": "0",
-          "balance_now": "46536482",
-          "balance_at_listing": "46536482",
-          "out_before_listing": "0",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.0,
-          "share_out_before_freeze": 0.0,
-          "intra_cluster_in": "59564968",
-          "intra_cluster_out": "0",
-          "transfers_in": 5,
-          "transfers_out": 0
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 10,
         "zero_value_transfers": 0,
@@ -1406,33 +1198,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "29991",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "20000000000",
           "intra_cluster_out": "25000000000",
           "transfers_in": 6,
           "transfers_out": 3
-        },
-        {
-          "asset": "TRX",
-          "total_in": "125000232",
-          "total_out": "68000000",
-          "balance_now": "1272682",
-          "balance_at_listing": "1272682",
-          "out_before_listing": "68000000",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.544,
-          "share_out_before_freeze": 0.544,
-          "intra_cluster_in": "25000000",
-          "intra_cluster_out": "68000000",
-          "transfers_in": 13,
-          "transfers_out": 2
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 8,
         "zero_value_transfers": 1,
@@ -1470,8 +1249,8 @@
           "in_after_listing": "0",
           "balance_at_freeze": "20000000000",
           "destroyed": "0",
-          "share_out_before_listing": 0.0,
-          "share_out_before_freeze": 0.0,
+          "share_out_before_listing": 0,
+          "share_out_before_freeze": 0,
           "intra_cluster_in": "20000000000",
           "intra_cluster_out": "0",
           "transfers_in": 1,
@@ -1516,8 +1295,8 @@
           "in_after_listing": "0",
           "balance_at_freeze": "189316",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "31408566710",
           "intra_cluster_out": "49632100000",
           "transfers_in": 17,
@@ -1527,7 +1306,7 @@
       "withheld": [
         {
           "asset": "TRX",
-          "reason": "inflow_not_listed"
+          "reason": "not_published"
         }
       ],
       "excluded": {
@@ -1567,33 +1346,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "0",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "0",
           "intra_cluster_out": "0",
           "transfers_in": 2,
           "transfers_out": 2
-        },
-        {
-          "asset": "TRX",
-          "total_in": "150000011",
-          "total_out": "141726510",
-          "balance_now": "400001",
-          "balance_at_listing": "400001",
-          "out_before_listing": "141726510",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.9448,
-          "share_out_before_freeze": 0.9448,
-          "intra_cluster_in": "150000000",
-          "intra_cluster_out": "0",
-          "transfers_in": 7,
-          "transfers_out": 2
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 8,
         "zero_value_transfers": 0,
@@ -1631,33 +1397,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "0",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "17000000000",
           "intra_cluster_out": "52000000000",
           "transfers_in": 3,
           "transfers_out": 3
-        },
-        {
-          "asset": "TRX",
-          "total_in": "32000004",
-          "total_out": "17204400",
-          "balance_now": "273104",
-          "balance_at_listing": "273104",
-          "out_before_listing": "17204400",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.5376,
-          "share_out_before_freeze": 0.5376,
-          "intra_cluster_in": "32000000",
-          "intra_cluster_out": "3000000",
-          "transfers_in": 7,
-          "transfers_out": 3
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 6,
         "zero_value_transfers": 0,
@@ -1695,33 +1448,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "0",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "5748000000",
           "intra_cluster_out": "1291982696",
           "transfers_in": 16,
           "transfers_out": 15
-        },
-        {
-          "asset": "TRX",
-          "total_in": "343400369",
-          "total_out": "111330318",
-          "balance_now": "1",
-          "balance_at_listing": "1",
-          "out_before_listing": "111330318",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.3242,
-          "share_out_before_freeze": 0.3242,
-          "intra_cluster_in": "158000000",
-          "intra_cluster_out": "75287278",
-          "transfers_in": 66,
-          "transfers_out": 3
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 9,
         "zero_value_transfers": 0,
@@ -1765,27 +1505,14 @@
           "intra_cluster_out": "105000000",
           "transfers_in": 4,
           "transfers_out": 13
-        },
-        {
-          "asset": "TRX",
-          "total_in": "75000076",
-          "total_out": "39689400",
-          "balance_now": "25432176",
-          "balance_at_listing": "25432176",
-          "out_before_listing": "39689400",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.5292,
-          "share_out_before_freeze": 0.5292,
-          "intra_cluster_in": "50000000",
-          "intra_cluster_out": "0",
-          "transfers_in": 23,
-          "transfers_out": 6
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 8,
         "zero_value_transfers": 0,
@@ -1823,33 +1550,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "2500",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "1000000",
           "intra_cluster_out": "10000000000",
           "transfers_in": 5,
           "transfers_out": 3
-        },
-        {
-          "asset": "TRX",
-          "total_in": "500000042",
-          "total_out": "455000000",
-          "balance_now": "3394342",
-          "balance_at_listing": "3394342",
-          "out_before_listing": "455000000",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.91,
-          "share_out_before_freeze": 0.91,
-          "intra_cluster_in": "500000000",
-          "intra_cluster_out": "100000000",
-          "transfers_in": 10,
-          "transfers_out": 4
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 5,
         "zero_value_transfers": 0,
@@ -1893,27 +1607,14 @@
           "intra_cluster_out": "0",
           "transfers_in": 3,
           "transfers_out": 3
-        },
-        {
-          "asset": "TRX",
-          "total_in": "140000051",
-          "total_out": "0",
-          "balance_now": "113769551",
-          "balance_at_listing": "113769551",
-          "out_before_listing": "0",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.0,
-          "share_out_before_freeze": 0.0,
-          "intra_cluster_in": "140000000",
-          "intra_cluster_out": "0",
-          "transfers_in": 17,
-          "transfers_out": 0
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 15,
         "zero_value_transfers": 0,
@@ -1957,27 +1658,14 @@
           "intra_cluster_out": "11113000033",
           "transfers_in": 16,
           "transfers_out": 21
-        },
-        {
-          "asset": "TRX",
-          "total_in": "1456886731",
-          "total_out": "1443929731",
-          "balance_now": "0",
-          "balance_at_listing": "427664605",
-          "out_before_listing": "1002809800",
-          "out_after_listing": "441119931",
-          "in_after_listing": "14555326",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.6883,
-          "share_out_before_freeze": 0.6883,
-          "intra_cluster_in": "562497822",
-          "intra_cluster_out": "631119931",
-          "transfers_in": 167,
-          "transfers_out": 54
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 22,
         "zero_value_transfers": 0,
@@ -2015,33 +1703,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "23848",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "0",
           "intra_cluster_out": "10994566251",
           "transfers_in": 2,
           "transfers_out": 2
-        },
-        {
-          "asset": "TRX",
-          "total_in": "800002",
-          "total_out": "0",
-          "balance_now": "455002",
-          "balance_at_listing": "455002",
-          "out_before_listing": "0",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.0,
-          "share_out_before_freeze": 0.0,
-          "intra_cluster_in": "0",
-          "intra_cluster_out": "0",
-          "transfers_in": 3,
-          "transfers_out": 0
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 7,
         "zero_value_transfers": 0,
@@ -2079,8 +1754,8 @@
           "in_after_listing": "0",
           "balance_at_freeze": "10994563050",
           "destroyed": "0",
-          "share_out_before_listing": 0.0,
-          "share_out_before_freeze": 0.0,
+          "share_out_before_listing": 0,
+          "share_out_before_freeze": 0,
           "intra_cluster_in": "10994563050",
           "intra_cluster_out": "0",
           "transfers_in": 1,
@@ -2131,27 +1806,14 @@
           "intra_cluster_out": "9998000000",
           "transfers_in": 3,
           "transfers_out": 2
-        },
-        {
-          "asset": "TRX",
-          "total_in": "230000036",
-          "total_out": "172000000",
-          "balance_now": "1835336",
-          "balance_at_listing": "1835336",
-          "out_before_listing": "172000000",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.7478,
-          "share_out_before_freeze": 0.7478,
-          "intra_cluster_in": "230000000",
-          "intra_cluster_out": "172000000",
-          "transfers_in": 15,
-          "transfers_out": 3
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 6,
         "zero_value_transfers": 0,
@@ -2189,33 +1851,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "0",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "5000000000",
           "intra_cluster_out": "20000000000",
           "transfers_in": 2,
           "transfers_out": 1
-        },
-        {
-          "asset": "TRX",
-          "total_in": "58000018",
-          "total_out": "43526516",
-          "balance_now": "345002",
-          "balance_at_listing": "345002",
-          "out_before_listing": "43526516",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.7505,
-          "share_out_before_freeze": 0.7505,
-          "intra_cluster_in": "58000000",
-          "intra_cluster_out": "43526516",
-          "transfers_in": 8,
-          "transfers_out": 1
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 5,
         "zero_value_transfers": 0,
@@ -2259,27 +1908,14 @@
           "intra_cluster_out": "0",
           "transfers_in": 84,
           "transfers_out": 75
-        },
-        {
-          "asset": "TRX",
-          "total_in": "32342618886",
-          "total_out": "30350841900",
-          "balance_now": "594485488",
-          "balance_at_listing": "539668747",
-          "out_before_listing": "30350841900",
-          "out_after_listing": "0",
-          "in_after_listing": "54816741",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.9384,
-          "share_out_before_freeze": 0.9384,
-          "intra_cluster_in": "0",
-          "intra_cluster_out": "0",
-          "transfers_in": 411,
-          "transfers_out": 42
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 28,
         "zero_value_transfers": 0,
@@ -2317,33 +1953,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "15919",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "0",
           "intra_cluster_out": "11001385521",
           "transfers_in": 2,
           "transfers_out": 4
-        },
-        {
-          "asset": "TRX",
-          "total_in": "800010",
-          "total_out": "0",
-          "balance_now": "110010",
-          "balance_at_listing": "110010",
-          "out_before_listing": "0",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.0,
-          "share_out_before_freeze": 0.0,
-          "intra_cluster_in": "0",
-          "intra_cluster_out": "0",
-          "transfers_in": 7,
-          "transfers_out": 0
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 7,
         "zero_value_transfers": 0,
@@ -2381,33 +2004,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "0",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "18000000000",
           "intra_cluster_out": "23186000000",
           "transfers_in": 7,
           "transfers_out": 9
-        },
-        {
-          "asset": "TRX",
-          "total_in": "240000047",
-          "total_out": "67256557",
-          "balance_now": "300000",
-          "balance_at_listing": "300000",
-          "out_before_listing": "67256557",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.2802,
-          "share_out_before_freeze": 0.2802,
-          "intra_cluster_in": "220000000",
-          "intra_cluster_out": "35887153",
-          "transfers_in": 20,
-          "transfers_out": 2
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 8,
         "zero_value_transfers": 1,
@@ -2456,7 +2066,7 @@
       "withheld": [
         {
           "asset": "TRX",
-          "reason": "inflow_not_listed"
+          "reason": "not_published"
         }
       ],
       "excluded": {
@@ -2496,33 +2106,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "90006",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "20200000000",
           "intra_cluster_out": "55000000000",
           "transfers_in": 11,
           "transfers_out": 8
-        },
-        {
-          "asset": "TRX",
-          "total_in": "277000032",
-          "total_out": "54000000",
-          "balance_now": "683232",
-          "balance_at_listing": "683232",
-          "out_before_listing": "54000000",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.1949,
-          "share_out_before_freeze": 0.1949,
-          "intra_cluster_in": "127000000",
-          "intra_cluster_out": "0",
-          "transfers_in": 11,
-          "transfers_out": 2
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 9,
         "zero_value_transfers": 0,
@@ -2560,8 +2157,8 @@
           "in_after_listing": "0",
           "balance_at_freeze": "20000000000",
           "destroyed": "0",
-          "share_out_before_listing": 0.0,
-          "share_out_before_freeze": 0.0,
+          "share_out_before_listing": 0,
+          "share_out_before_freeze": 0,
           "intra_cluster_in": "20000000000",
           "intra_cluster_out": "0",
           "transfers_in": 1,
@@ -2606,8 +2203,8 @@
           "in_after_listing": "0",
           "balance_at_freeze": "0",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "12368190000",
           "intra_cluster_out": "18492190000",
           "transfers_in": 16,
@@ -2617,7 +2214,7 @@
       "withheld": [
         {
           "asset": "TRX",
-          "reason": "inflow_not_listed"
+          "reason": "not_published"
         }
       ],
       "excluded": {
@@ -2657,8 +2254,8 @@
           "in_after_listing": "0",
           "balance_at_freeze": "8000000000",
           "destroyed": "0",
-          "share_out_before_listing": 0.0,
-          "share_out_before_freeze": 0.0,
+          "share_out_before_listing": 0,
+          "share_out_before_freeze": 0,
           "intra_cluster_in": "8000000000",
           "intra_cluster_out": "0",
           "transfers_in": 1,
@@ -2703,8 +2300,8 @@
           "in_after_listing": "0",
           "balance_at_freeze": "20000000000",
           "destroyed": "0",
-          "share_out_before_listing": 0.0,
-          "share_out_before_freeze": 0.0,
+          "share_out_before_listing": 0,
+          "share_out_before_freeze": 0,
           "intra_cluster_in": "20000000000",
           "intra_cluster_out": "0",
           "transfers_in": 1,
@@ -2749,33 +2346,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "0",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "7631787477",
           "intra_cluster_out": "1057307477",
           "transfers_in": 4,
           "transfers_out": 10
-        },
-        {
-          "asset": "TRX",
-          "total_in": "150000126",
-          "total_out": "119418622",
-          "balance_now": "32004",
-          "balance_at_listing": "32004",
-          "out_before_listing": "119418622",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.7961,
-          "share_out_before_freeze": 0.7961,
-          "intra_cluster_in": "150000000",
-          "intra_cluster_out": "60497822",
-          "transfers_in": 48,
-          "transfers_out": 10
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 11,
         "zero_value_transfers": 0,
@@ -2819,27 +2403,14 @@
           "intra_cluster_out": "1887150000",
           "transfers_in": 34,
           "transfers_out": 50
-        },
-        {
-          "asset": "TRX",
-          "total_in": "289440616",
-          "total_out": "211000000",
-          "balance_now": "58880416",
-          "balance_at_listing": "2152153",
-          "out_before_listing": "207000000",
-          "out_after_listing": "4000000",
-          "in_after_listing": "61966463",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.7152,
-          "share_out_before_freeze": 0.7152,
-          "intra_cluster_in": "0",
-          "intra_cluster_out": "0",
-          "transfers_in": 199,
-          "transfers_out": 52
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 30,
         "zero_value_transfers": 0,
@@ -2877,8 +2448,8 @@
           "in_after_listing": "0",
           "balance_at_freeze": "20000000000",
           "destroyed": "0",
-          "share_out_before_listing": 0.0,
-          "share_out_before_freeze": 0.0,
+          "share_out_before_listing": 0,
+          "share_out_before_freeze": 0,
           "intra_cluster_in": "20000000000",
           "intra_cluster_out": "0",
           "transfers_in": 1,
@@ -2923,33 +2494,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "0",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "22387000000",
           "intra_cluster_out": "8082267477",
           "transfers_in": 31,
           "transfers_out": 34
-        },
-        {
-          "asset": "TRX",
-          "total_in": "373692678",
-          "total_out": "321754773",
-          "balance_now": "500005",
-          "balance_at_listing": "500005",
-          "out_before_listing": "321754773",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.861,
-          "share_out_before_freeze": 0.861,
-          "intra_cluster_in": "0",
-          "intra_cluster_out": "170414313",
-          "transfers_in": 118,
-          "transfers_out": 28
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 18,
         "zero_value_transfers": 0,
@@ -2987,8 +2545,8 @@
           "in_after_listing": "0",
           "balance_at_freeze": "9994747110",
           "destroyed": "0",
-          "share_out_before_listing": 0.0,
-          "share_out_before_freeze": 0.0,
+          "share_out_before_listing": 0,
+          "share_out_before_freeze": 0,
           "intra_cluster_in": "9994747110",
           "intra_cluster_out": "0",
           "transfers_in": 1,
@@ -3039,27 +2597,14 @@
           "intra_cluster_out": "0",
           "transfers_in": 3,
           "transfers_out": 2
-        },
-        {
-          "asset": "TRX",
-          "total_in": "197769489",
-          "total_out": "170000000",
-          "balance_now": "6112489",
-          "balance_at_listing": "6112489",
-          "out_before_listing": "170000000",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.8596,
-          "share_out_before_freeze": 0.8596,
-          "intra_cluster_in": "0",
-          "intra_cluster_out": "70000000",
-          "transfers_in": 19,
-          "transfers_out": 3
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 12,
         "zero_value_transfers": 0,
@@ -3097,33 +2642,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "0",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "25000000000",
           "intra_cluster_out": "25000000000",
           "transfers_in": 1,
           "transfers_out": 1
-        },
-        {
-          "asset": "TRX",
-          "total_in": "40000007",
-          "total_out": "25000000",
-          "balance_now": "871507",
-          "balance_at_listing": "871507",
-          "out_before_listing": "25000000",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.625,
-          "share_out_before_freeze": 0.625,
-          "intra_cluster_in": "40000000",
-          "intra_cluster_out": "25000000",
-          "transfers_in": 5,
-          "transfers_out": 1
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 4,
         "zero_value_transfers": 0,
@@ -3167,27 +2699,14 @@
           "intra_cluster_out": "0",
           "transfers_in": 12,
           "transfers_out": 17
-        },
-        {
-          "asset": "TRX",
-          "total_in": "811000144",
-          "total_out": "155000000",
-          "balance_now": "233331944",
-          "balance_at_listing": "233331944",
-          "out_before_listing": "155000000",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.1911,
-          "share_out_before_freeze": 0.1911,
-          "intra_cluster_in": "0",
-          "intra_cluster_out": "0",
-          "transfers_in": 38,
-          "transfers_out": 3
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 9,
         "zero_value_transfers": 0,
@@ -3225,8 +2744,8 @@
           "in_after_listing": "0",
           "balance_at_freeze": "30000000000",
           "destroyed": "0",
-          "share_out_before_listing": 0.0,
-          "share_out_before_freeze": 0.0,
+          "share_out_before_listing": 0,
+          "share_out_before_freeze": 0,
           "intra_cluster_in": "30000000000",
           "intra_cluster_out": "0",
           "transfers_in": 1,
@@ -3271,8 +2790,8 @@
           "in_after_listing": "0",
           "balance_at_freeze": "15000000000",
           "destroyed": "0",
-          "share_out_before_listing": 0.0,
-          "share_out_before_freeze": 0.0,
+          "share_out_before_listing": 0,
+          "share_out_before_freeze": 0,
           "intra_cluster_in": "15000000000",
           "intra_cluster_out": "0",
           "transfers_in": 1,
@@ -3317,8 +2836,8 @@
           "in_after_listing": "0",
           "balance_at_freeze": "20000000000",
           "destroyed": "0",
-          "share_out_before_listing": 0.0,
-          "share_out_before_freeze": 0.0,
+          "share_out_before_listing": 0,
+          "share_out_before_freeze": 0,
           "intra_cluster_in": "20000000000",
           "intra_cluster_out": "0",
           "transfers_in": 1,
@@ -3363,8 +2882,8 @@
           "in_after_listing": "0",
           "balance_at_freeze": "350000",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "9679350000",
           "intra_cluster_out": "0",
           "transfers_in": 22,
@@ -3374,7 +2893,7 @@
       "withheld": [
         {
           "asset": "TRX",
-          "reason": "inflow_not_listed"
+          "reason": "not_published"
         }
       ],
       "excluded": {
@@ -3414,33 +2933,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "27734",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "0",
           "intra_cluster_out": "4994745509",
           "transfers_in": 2,
           "transfers_out": 2
-        },
-        {
-          "asset": "TRX",
-          "total_in": "800003",
-          "total_out": "0",
-          "balance_now": "455003",
-          "balance_at_listing": "455003",
-          "out_before_listing": "0",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.0,
-          "share_out_before_freeze": 0.0,
-          "intra_cluster_in": "0",
-          "intra_cluster_out": "0",
-          "transfers_in": 3,
-          "transfers_out": 0
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 7,
         "zero_value_transfers": 0,
@@ -3478,8 +2984,8 @@
           "in_after_listing": "0",
           "balance_at_freeze": "35460",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "15150000000",
           "intra_cluster_out": "2000000000",
           "transfers_in": 3,
@@ -3489,7 +2995,7 @@
       "withheld": [
         {
           "asset": "TRX",
-          "reason": "inflow_not_listed"
+          "reason": "not_published"
         }
       ],
       "excluded": {
@@ -3529,8 +3035,8 @@
           "in_after_listing": "0",
           "balance_at_freeze": "1010010",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "15000000000",
           "intra_cluster_out": "1372000000",
           "transfers_in": 19,
@@ -3540,7 +3046,7 @@
       "withheld": [
         {
           "asset": "TRX",
-          "reason": "inflow_not_listed"
+          "reason": "not_published"
         }
       ],
       "excluded": {
@@ -3580,33 +3086,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "0",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "3982000000",
           "intra_cluster_out": "0",
           "transfers_in": 15,
           "transfers_out": 15
-        },
-        {
-          "asset": "TRX",
-          "total_in": "154619179",
-          "total_out": "12848117",
-          "balance_now": "3933562",
-          "balance_at_listing": "3933560",
-          "out_before_listing": "12848117",
-          "out_after_listing": "0",
-          "in_after_listing": "2",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.0831,
-          "share_out_before_freeze": 0.0831,
-          "intra_cluster_in": "137504547",
-          "intra_cluster_out": "0",
-          "transfers_in": 75,
-          "transfers_out": 3
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 19,
         "zero_value_transfers": 0,
@@ -3644,8 +3137,8 @@
           "in_after_listing": "0",
           "balance_at_freeze": "9994742308",
           "destroyed": "0",
-          "share_out_before_listing": 0.0,
-          "share_out_before_freeze": 0.0,
+          "share_out_before_listing": 0,
+          "share_out_before_freeze": 0,
           "intra_cluster_in": "9994742308",
           "intra_cluster_out": "0",
           "transfers_in": 1,
@@ -3690,8 +3183,8 @@
           "in_after_listing": "0",
           "balance_at_freeze": "15000000000",
           "destroyed": "0",
-          "share_out_before_listing": 0.0,
-          "share_out_before_freeze": 0.0,
+          "share_out_before_listing": 0,
+          "share_out_before_freeze": 0,
           "intra_cluster_in": "15000000000",
           "intra_cluster_out": "0",
           "transfers_in": 1,
@@ -3736,33 +3229,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "6000000000",
           "destroyed": "0",
-          "share_out_before_listing": 0.0,
-          "share_out_before_freeze": 0.0,
+          "share_out_before_listing": 0,
+          "share_out_before_freeze": 0,
           "intra_cluster_in": "6000000000",
-          "intra_cluster_out": "0",
-          "transfers_in": 1,
-          "transfers_out": 0
-        },
-        {
-          "asset": "TRX",
-          "total_in": "17948000",
-          "total_out": "0",
-          "balance_now": "17948000",
-          "balance_at_listing": "0",
-          "out_before_listing": "0",
-          "out_after_listing": "0",
-          "in_after_listing": "17948000",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.0,
-          "share_out_before_freeze": 0.0,
-          "intra_cluster_in": "0",
           "intra_cluster_out": "0",
           "transfers_in": 1,
           "transfers_out": 0
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 7,
         "zero_value_transfers": 0,
@@ -3800,8 +3280,8 @@
           "in_after_listing": "0",
           "balance_at_freeze": "20000000000",
           "destroyed": "0",
-          "share_out_before_listing": 0.0,
-          "share_out_before_freeze": 0.0,
+          "share_out_before_listing": 0,
+          "share_out_before_freeze": 0,
           "intra_cluster_in": "20000000000",
           "intra_cluster_out": "0",
           "transfers_in": 1,
@@ -3846,33 +3326,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "0",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "0",
           "intra_cluster_out": "15000000",
           "transfers_in": 3,
           "transfers_out": 6
-        },
-        {
-          "asset": "TRX",
-          "total_in": "112100008",
-          "total_out": "0",
-          "balance_now": "4004608",
-          "balance_at_listing": "4004608",
-          "out_before_listing": "0",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.0,
-          "share_out_before_freeze": 0.0,
-          "intra_cluster_in": "112100000",
-          "intra_cluster_out": "0",
-          "transfers_in": 5,
-          "transfers_out": 0
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 5,
         "zero_value_transfers": 0,
@@ -3910,8 +3377,8 @@
           "in_after_listing": "0",
           "balance_at_freeze": "10000000000",
           "destroyed": "0",
-          "share_out_before_listing": 0.0,
-          "share_out_before_freeze": 0.0,
+          "share_out_before_listing": 0,
+          "share_out_before_freeze": 0,
           "intra_cluster_in": "0",
           "intra_cluster_out": "0",
           "transfers_in": 1,
@@ -3956,33 +3423,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "24564",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "0",
           "intra_cluster_out": "9994742308",
           "transfers_in": 2,
           "transfers_out": 2
-        },
-        {
-          "asset": "TRX",
-          "total_in": "800004",
-          "total_out": "0",
-          "balance_now": "455004",
-          "balance_at_listing": "455004",
-          "out_before_listing": "0",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.0,
-          "share_out_before_freeze": 0.0,
-          "intra_cluster_in": "0",
-          "intra_cluster_out": "0",
-          "transfers_in": 4,
-          "transfers_out": 0
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 7,
         "zero_value_transfers": 0,
@@ -4020,33 +3474,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "12110",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "10000000000",
           "intra_cluster_out": "1986000000",
           "transfers_in": 4,
           "transfers_out": 11
-        },
-        {
-          "asset": "TRX",
-          "total_in": "50000066",
-          "total_out": "34556566",
-          "balance_now": "0",
-          "balance_at_listing": "0",
-          "out_before_listing": "34556566",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.6911,
-          "share_out_before_freeze": 0.6911,
-          "intra_cluster_in": "50000000",
-          "intra_cluster_out": "0",
-          "transfers_in": 23,
-          "transfers_out": 5
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 9,
         "zero_value_transfers": 0,
@@ -4084,33 +3525,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "0",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "10015000000",
           "intra_cluster_out": "3500000000",
           "transfers_in": 9,
           "transfers_out": 11
-        },
-        {
-          "asset": "TRX",
-          "total_in": "1000000133",
-          "total_out": "751329582",
-          "balance_now": "1",
-          "balance_at_listing": "1",
-          "out_before_listing": "751329582",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.7513,
-          "share_out_before_freeze": 0.7513,
-          "intra_cluster_in": "0",
-          "intra_cluster_out": "112100000",
-          "transfers_in": 40,
-          "transfers_out": 7
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 8,
         "zero_value_transfers": 0,
@@ -4148,8 +3576,8 @@
           "in_after_listing": "0",
           "balance_at_freeze": "9994748711",
           "destroyed": "0",
-          "share_out_before_listing": 0.0,
-          "share_out_before_freeze": 0.0,
+          "share_out_before_listing": 0,
+          "share_out_before_freeze": 0,
           "intra_cluster_in": "9994748711",
           "intra_cluster_out": "0",
           "transfers_in": 1,
@@ -4200,27 +3628,14 @@
           "intra_cluster_out": "5000000000",
           "transfers_in": 2,
           "transfers_out": 3
-        },
-        {
-          "asset": "TRX",
-          "total_in": "40000061",
-          "total_out": "7169560",
-          "balance_now": "1",
-          "balance_at_listing": "1",
-          "out_before_listing": "7169560",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.1792,
-          "share_out_before_freeze": 0.1792,
-          "intra_cluster_in": "0",
-          "intra_cluster_out": "7169560",
-          "transfers_in": 18,
-          "transfers_out": 1
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 6,
         "zero_value_transfers": 0,
@@ -4258,8 +3673,8 @@
           "in_after_listing": "0",
           "balance_at_freeze": "850883",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "15012800000",
           "intra_cluster_out": "21160000000",
           "transfers_in": 5,
@@ -4269,7 +3684,7 @@
       "withheld": [
         {
           "asset": "TRX",
-          "reason": "inflow_not_listed"
+          "reason": "not_published"
         }
       ],
       "excluded": {
@@ -4309,8 +3724,8 @@
           "in_after_listing": "0",
           "balance_at_freeze": "0",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "6102384759",
           "intra_cluster_out": "4522000000",
           "transfers_in": 4,
@@ -4320,7 +3735,7 @@
       "withheld": [
         {
           "asset": "TRX",
-          "reason": "inflow_not_listed"
+          "reason": "not_published"
         }
       ],
       "excluded": {
@@ -4366,27 +3781,14 @@
           "intra_cluster_out": "4000000000",
           "transfers_in": 1,
           "transfers_out": 2
-        },
-        {
-          "asset": "TRX",
-          "total_in": "95439038",
-          "total_out": "10144400",
-          "balance_now": "56706638",
-          "balance_at_listing": "4165624",
-          "out_before_listing": "10144400",
-          "out_after_listing": "0",
-          "in_after_listing": "80439014",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.1063,
-          "share_out_before_freeze": 0.1063,
-          "intra_cluster_in": "0",
-          "intra_cluster_out": "0",
-          "transfers_in": 18,
-          "transfers_out": 2
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 9,
         "zero_value_transfers": 0,
@@ -4424,33 +3826,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "4977472684",
           "destroyed": "0",
-          "share_out_before_listing": 0.0,
-          "share_out_before_freeze": 0.0,
+          "share_out_before_listing": 0,
+          "share_out_before_freeze": 0,
           "intra_cluster_in": "0",
           "intra_cluster_out": "0",
           "transfers_in": 1,
           "transfers_out": 0
-        },
-        {
-          "asset": "TRX",
-          "total_in": "98222743",
-          "total_out": "0",
-          "balance_now": "91795443",
-          "balance_at_listing": "48222711",
-          "out_before_listing": "0",
-          "out_after_listing": "0",
-          "in_after_listing": "50000032",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.0,
-          "share_out_before_freeze": 0.0,
-          "intra_cluster_in": "0",
-          "intra_cluster_out": "0",
-          "transfers_in": 10,
-          "transfers_out": 0
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 9,
         "zero_value_transfers": 0,
@@ -4488,8 +3877,8 @@
           "in_after_listing": "0",
           "balance_at_freeze": "0",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "9372190000",
           "intra_cluster_out": "2334924759",
           "transfers_in": 6,
@@ -4499,7 +3888,7 @@
       "withheld": [
         {
           "asset": "TRX",
-          "reason": "inflow_not_listed"
+          "reason": "not_published"
         }
       ],
       "excluded": {
@@ -4539,33 +3928,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "0",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "16686000000",
           "intra_cluster_out": "250000000",
           "transfers_in": 10,
           "transfers_out": 42
-        },
-        {
-          "asset": "TRX",
-          "total_in": "3642991094",
-          "total_out": "2914940394",
-          "balance_now": "32000",
-          "balance_at_listing": "32000",
-          "out_before_listing": "2914940394",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.8002,
-          "share_out_before_freeze": 0.8002,
-          "intra_cluster_in": "35887153",
-          "intra_cluster_out": "220000000",
-          "transfers_in": 193,
-          "transfers_out": 36
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 12,
         "zero_value_transfers": 0,
@@ -4603,33 +3979,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "0",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "0",
           "intra_cluster_out": "802000000",
           "transfers_in": 29,
           "transfers_out": 61
-        },
-        {
-          "asset": "TRX",
-          "total_in": "28501507682",
-          "total_out": "27362548777",
-          "balance_now": "345005",
-          "balance_at_listing": "345005",
-          "out_before_listing": "27362548777",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.96,
-          "share_out_before_freeze": 0.96,
-          "intra_cluster_in": "86604106",
-          "intra_cluster_out": "575000000",
-          "transfers_in": 108,
-          "transfers_out": 27
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 31,
         "zero_value_transfers": 5,
@@ -4667,8 +4030,8 @@
           "in_after_listing": "0",
           "balance_at_freeze": "0",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "0",
           "intra_cluster_out": "9798000000",
           "transfers_in": 2,
@@ -4678,7 +4041,7 @@
       "withheld": [
         {
           "asset": "TRX",
-          "reason": "inflow_not_listed"
+          "reason": "not_published"
         }
       ],
       "excluded": {
@@ -4718,33 +4081,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "0",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "2000000000",
           "intra_cluster_out": "1500000000",
           "transfers_in": 1,
           "transfers_out": 3
-        },
-        {
-          "asset": "TRX",
-          "total_in": "103000020",
-          "total_out": "100365020",
-          "balance_now": "500000",
-          "balance_at_listing": "500000",
-          "out_before_listing": "100365020",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.9744,
-          "share_out_before_freeze": 0.9744,
-          "intra_cluster_in": "0",
-          "intra_cluster_out": "81088420",
-          "transfers_in": 10,
-          "transfers_out": 4
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 7,
         "zero_value_transfers": 0,
@@ -4782,8 +4132,8 @@
           "in_after_listing": "0",
           "balance_at_freeze": "351354",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "350000000",
           "intra_cluster_out": "15751000000",
           "transfers_in": 10,
@@ -4793,7 +4143,7 @@
       "withheld": [
         {
           "asset": "TRX",
-          "reason": "inflow_not_listed"
+          "reason": "not_published"
         }
       ],
       "excluded": {
@@ -4839,27 +4189,14 @@
           "intra_cluster_out": "0",
           "transfers_in": 3,
           "transfers_out": 2
-        },
-        {
-          "asset": "TRX",
-          "total_in": "22000027",
-          "total_out": "19204400",
-          "balance_now": "2105627",
-          "balance_at_listing": "2105627",
-          "out_before_listing": "19204400",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.8729,
-          "share_out_before_freeze": 0.8729,
-          "intra_cluster_in": "22000000",
-          "intra_cluster_out": "0",
-          "transfers_in": 11,
-          "transfers_out": 3
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 13,
         "zero_value_transfers": 0,
@@ -4897,33 +4234,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "0",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "1750000000",
           "intra_cluster_out": "200000000",
           "transfers_in": 40,
           "transfers_out": 37
-        },
-        {
-          "asset": "TRX",
-          "total_in": "2855018590",
-          "total_out": "2324820754",
-          "balance_now": "5715086",
-          "balance_at_listing": "5715086",
-          "out_before_listing": "2324820754",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.8143,
-          "share_out_before_freeze": 0.8143,
-          "intra_cluster_in": "675000000",
-          "intra_cluster_out": "86604106",
-          "transfers_in": 84,
-          "transfers_out": 5
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 29,
         "zero_value_transfers": 0,
@@ -4961,33 +4285,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "27049",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "0",
           "intra_cluster_out": "10994563050",
           "transfers_in": 2,
           "transfers_out": 2
-        },
-        {
-          "asset": "TRX",
-          "total_in": "800006",
-          "total_out": "0",
-          "balance_now": "455006",
-          "balance_at_listing": "455006",
-          "out_before_listing": "0",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.0,
-          "share_out_before_freeze": 0.0,
-          "intra_cluster_in": "0",
-          "intra_cluster_out": "0",
-          "transfers_in": 5,
-          "transfers_out": 0
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 6,
         "zero_value_transfers": 0,
@@ -5025,33 +4336,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "1054903",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "0",
           "intra_cluster_out": "5000000000",
           "transfers_in": 5,
           "transfers_out": 5
-        },
-        {
-          "asset": "TRX",
-          "total_in": "169000016",
-          "total_out": "58000000",
-          "balance_now": "475766",
-          "balance_at_listing": "475766",
-          "out_before_listing": "58000000",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.3432,
-          "share_out_before_freeze": 0.3432,
-          "intra_cluster_in": "26000000",
-          "intra_cluster_out": "58000000",
-          "transfers_in": 12,
-          "transfers_out": 1
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 7,
         "zero_value_transfers": 1,
@@ -5095,27 +4393,14 @@
           "intra_cluster_out": "315460000",
           "transfers_in": 2,
           "transfers_out": 2
-        },
-        {
-          "asset": "TRX",
-          "total_in": "56975155",
-          "total_out": "53499800",
-          "balance_now": "585355",
-          "balance_at_listing": "585355",
-          "out_before_listing": "53499800",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.939,
-          "share_out_before_freeze": 0.939,
-          "intra_cluster_in": "8000000",
-          "intra_cluster_out": "22000000",
-          "transfers_in": 14,
-          "transfers_out": 7
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 15,
         "zero_value_transfers": 0,
@@ -5153,33 +4438,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "0",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "7160000000",
           "intra_cluster_out": "7160000000",
           "transfers_in": 3,
           "transfers_out": 4
-        },
-        {
-          "asset": "TRX",
-          "total_in": "100000061",
-          "total_out": "96348800",
-          "balance_now": "1171261",
-          "balance_at_listing": "1171261",
-          "out_before_listing": "96348800",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.9635,
-          "share_out_before_freeze": 0.9635,
-          "intra_cluster_in": "100000000",
-          "intra_cluster_out": "0",
-          "transfers_in": 22,
-          "transfers_out": 5
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 14,
         "zero_value_transfers": 0,
@@ -5217,33 +4489,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "0",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "0",
           "intra_cluster_out": "12500000000",
           "transfers_in": 4,
           "transfers_out": 3
-        },
-        {
-          "asset": "TRX",
-          "total_in": "34000026",
-          "total_out": "8114523",
-          "balance_now": "3",
-          "balance_at_listing": "3",
-          "out_before_listing": "8114523",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.2387,
-          "share_out_before_freeze": 0.2387,
-          "intra_cluster_in": "34000000",
-          "intra_cluster_out": "0",
-          "transfers_in": 10,
-          "transfers_out": 1
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 5,
         "zero_value_transfers": 0,
@@ -5281,33 +4540,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "10696191418",
           "destroyed": "0",
-          "share_out_before_listing": 0.0,
-          "share_out_before_freeze": 0.0,
+          "share_out_before_listing": 0,
+          "share_out_before_freeze": 0,
           "intra_cluster_in": "0",
           "intra_cluster_out": "0",
           "transfers_in": 1,
           "transfers_out": 0
-        },
-        {
-          "asset": "TRX",
-          "total_in": "23248386",
-          "total_out": "0",
-          "balance_now": "99986",
-          "balance_at_listing": "23248383",
-          "out_before_listing": "0",
-          "out_after_listing": "0",
-          "in_after_listing": "3",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.0,
-          "share_out_before_freeze": 0.0,
-          "intra_cluster_in": "0",
-          "intra_cluster_out": "0",
-          "transfers_in": 2,
-          "transfers_out": 0
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 9,
         "zero_value_transfers": 0,
@@ -5345,33 +4591,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "0",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "14000000000",
           "intra_cluster_out": "14000000000",
           "transfers_in": 1,
           "transfers_out": 1
-        },
-        {
-          "asset": "TRX",
-          "total_in": "30000007",
-          "total_out": "0",
-          "balance_now": "2640157",
-          "balance_at_listing": "2640157",
-          "out_before_listing": "0",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.0,
-          "share_out_before_freeze": 0.0,
-          "intra_cluster_in": "30000000",
-          "intra_cluster_out": "0",
-          "transfers_in": 4,
-          "transfers_out": 0
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 3,
         "zero_value_transfers": 0,
@@ -5409,33 +4642,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "0",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "6000000000",
           "intra_cluster_out": "1000000000",
           "transfers_in": 2,
           "transfers_out": 4
-        },
-        {
-          "asset": "TRX",
-          "total_in": "520328594",
-          "total_out": "328000000",
-          "balance_now": "150524694",
-          "balance_at_listing": "150524694",
-          "out_before_listing": "328000000",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.6304,
-          "share_out_before_freeze": 0.6304,
-          "intra_cluster_in": "98000000",
-          "intra_cluster_out": "140000000",
-          "transfers_in": 26,
-          "transfers_out": 2
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 10,
         "zero_value_transfers": 0,
@@ -5479,27 +4699,14 @@
           "intra_cluster_out": "15486000000",
           "transfers_in": 2,
           "transfers_out": 4
-        },
-        {
-          "asset": "TRX",
-          "total_in": "2597971624",
-          "total_out": "2558367623",
-          "balance_now": "1",
-          "balance_at_listing": "1",
-          "out_before_listing": "2558367623",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.9848,
-          "share_out_before_freeze": 0.9848,
-          "intra_cluster_in": "2597971562",
-          "intra_cluster_out": "2558367623",
-          "transfers_in": 21,
-          "transfers_out": 1
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 9,
         "zero_value_transfers": 0,
@@ -5537,8 +4744,8 @@
           "in_after_listing": "0",
           "balance_at_freeze": "10994558249",
           "destroyed": "0",
-          "share_out_before_listing": 0.0,
-          "share_out_before_freeze": 0.0,
+          "share_out_before_listing": 0,
+          "share_out_before_freeze": 0,
           "intra_cluster_in": "10994558249",
           "intra_cluster_out": "0",
           "transfers_in": 1,
@@ -5583,33 +4790,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "24540",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "0",
           "intra_cluster_out": "9994747110",
           "transfers_in": 2,
           "transfers_out": 2
-        },
-        {
-          "asset": "TRX",
-          "total_in": "800001",
-          "total_out": "0",
-          "balance_now": "455001",
-          "balance_at_listing": "455001",
-          "out_before_listing": "0",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.0,
-          "share_out_before_freeze": 0.0,
-          "intra_cluster_in": "0",
-          "intra_cluster_out": "0",
-          "transfers_in": 2,
-          "transfers_out": 0
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 7,
         "zero_value_transfers": 0,
@@ -5647,8 +4841,8 @@
           "in_after_listing": "0",
           "balance_at_freeze": "0",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "15743350000",
           "intra_cluster_out": "566350000",
           "transfers_in": 37,
@@ -5658,7 +4852,7 @@
       "withheld": [
         {
           "asset": "TRX",
-          "reason": "inflow_not_listed"
+          "reason": "not_published"
         }
       ],
       "excluded": {
@@ -5698,33 +4892,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "501000",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "3372000000",
           "intra_cluster_out": "11688000000",
           "transfers_in": 11,
           "transfers_out": 3
-        },
-        {
-          "asset": "TRX",
-          "total_in": "126000097",
-          "total_out": "70000000",
-          "balance_now": "1372547",
-          "balance_at_listing": "1372547",
-          "out_before_listing": "70000000",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.5556,
-          "share_out_before_freeze": 0.5556,
-          "intra_cluster_in": "0",
-          "intra_cluster_out": "70000000",
-          "transfers_in": 30,
-          "transfers_out": 1
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 8,
         "zero_value_transfers": 0,
@@ -5762,33 +4943,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "0",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "0",
           "intra_cluster_out": "35000000000",
           "transfers_in": 1,
           "transfers_out": 2
-        },
-        {
-          "asset": "TRX",
-          "total_in": "20000001",
-          "total_out": "5072200",
-          "balance_now": "1286301",
-          "balance_at_listing": "1286301",
-          "out_before_listing": "5072200",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.2536,
-          "share_out_before_freeze": 0.2536,
-          "intra_cluster_in": "20000000",
-          "intra_cluster_out": "0",
-          "transfers_in": 2,
-          "transfers_out": 1
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 8,
         "zero_value_transfers": 0,
@@ -5832,27 +5000,14 @@
           "intra_cluster_out": "0",
           "transfers_in": 8,
           "transfers_out": 48
-        },
-        {
-          "asset": "TRX",
-          "total_in": "463688622",
-          "total_out": "439628112",
-          "balance_now": "10",
-          "balance_at_listing": "3722288",
-          "out_before_listing": "331250800",
-          "out_after_listing": "108377312",
-          "in_after_listing": "105000034",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.7144,
-          "share_out_before_freeze": 0.7144,
-          "intra_cluster_in": "355000000",
-          "intra_cluster_out": "32000000",
-          "transfers_in": 218,
-          "transfers_out": 56
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 28,
         "zero_value_transfers": 0,
@@ -5890,33 +5045,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "12105",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "0",
           "intra_cluster_out": "20997566710",
           "transfers_in": 1,
           "transfers_out": 3
-        },
-        {
-          "asset": "TRX",
-          "total_in": "19000007",
-          "total_out": "16479900",
-          "balance_now": "385107",
-          "balance_at_listing": "385107",
-          "out_before_listing": "16479900",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.8674,
-          "share_out_before_freeze": 0.8674,
-          "intra_cluster_in": "19000000",
-          "intra_cluster_out": "8000000",
-          "transfers_in": 6,
-          "transfers_out": 2
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 8,
         "zero_value_transfers": 0,
@@ -5960,27 +5102,14 @@
           "intra_cluster_out": "40728650000",
           "transfers_in": 54,
           "transfers_out": 99
-        },
-        {
-          "asset": "TRX",
-          "total_in": "480076603",
-          "total_out": "414653500",
-          "balance_now": "122503",
-          "balance_at_listing": "1349598",
-          "out_before_listing": "414653500",
-          "out_after_listing": "0",
-          "in_after_listing": "14776005",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.8637,
-          "share_out_before_freeze": 0.8637,
-          "intra_cluster_in": "460000000",
-          "intra_cluster_out": "145000000",
-          "transfers_in": 305,
-          "transfers_out": 66
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 32,
         "zero_value_transfers": 0,
@@ -6018,33 +5147,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "24532",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "0",
           "intra_cluster_out": "9994748711",
           "transfers_in": 2,
           "transfers_out": 2
-        },
-        {
-          "asset": "TRX",
-          "total_in": "800002",
-          "total_out": "0",
-          "balance_now": "455002",
-          "balance_at_listing": "455002",
-          "out_before_listing": "0",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.0,
-          "share_out_before_freeze": 0.0,
-          "intra_cluster_in": "0",
-          "intra_cluster_out": "0",
-          "transfers_in": 3,
-          "transfers_out": 0
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 7,
         "zero_value_transfers": 0,
@@ -6082,33 +5198,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "28002",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "0",
           "intra_cluster_out": "38000000000",
           "transfers_in": 8,
           "transfers_out": 3
-        },
-        {
-          "asset": "TRX",
-          "total_in": "388000017",
-          "total_out": "342000000",
-          "balance_now": "706467",
-          "balance_at_listing": "706467",
-          "out_before_listing": "342000000",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.8814,
-          "share_out_before_freeze": 0.8814,
-          "intra_cluster_in": "0",
-          "intra_cluster_out": "0",
-          "transfers_in": 13,
-          "transfers_out": 8
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 10,
         "zero_value_transfers": 0,
@@ -6146,33 +5249,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "0",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "0",
           "intra_cluster_out": "12500000000",
           "transfers_in": 4,
           "transfers_out": 3
-        },
-        {
-          "asset": "TRX",
-          "total_in": "34000015",
-          "total_out": "0",
-          "balance_now": "1514515",
-          "balance_at_listing": "1514515",
-          "out_before_listing": "0",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.0,
-          "share_out_before_freeze": 0.0,
-          "intra_cluster_in": "34000000",
-          "intra_cluster_out": "0",
-          "transfers_in": 8,
-          "transfers_out": 0
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 6,
         "zero_value_transfers": 0,
@@ -6210,33 +5300,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "0",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "15000000000",
           "intra_cluster_out": "11300000000",
           "transfers_in": 3,
           "transfers_out": 3
-        },
-        {
-          "asset": "TRX",
-          "total_in": "71981025",
-          "total_out": "69846022",
-          "balance_now": "3",
-          "balance_at_listing": "3",
-          "out_before_listing": "69846022",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.9703,
-          "share_out_before_freeze": 0.9703,
-          "intra_cluster_in": "13000000",
-          "intra_cluster_out": "0",
-          "transfers_in": 12,
-          "transfers_out": 4
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 11,
         "zero_value_transfers": 0,
@@ -6280,27 +5357,14 @@
           "intra_cluster_out": "11412993799",
           "transfers_in": 44,
           "transfers_out": 59
-        },
-        {
-          "asset": "TRX",
-          "total_in": "386843031",
-          "total_out": "298269380",
-          "balance_now": "59935251",
-          "balance_at_listing": "33815257",
-          "out_before_listing": "253269380",
-          "out_after_listing": "45000000",
-          "in_after_listing": "71119994",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.6547,
-          "share_out_before_freeze": 0.6547,
-          "intra_cluster_in": "331534244",
-          "intra_cluster_out": "5000000",
-          "transfers_in": 252,
-          "transfers_out": 50
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 27,
         "zero_value_transfers": 0,
@@ -6338,8 +5402,8 @@
           "in_after_listing": "0",
           "balance_at_freeze": "0",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "8002000000",
           "intra_cluster_out": "2448000000",
           "transfers_in": 11,
@@ -6349,7 +5413,7 @@
       "withheld": [
         {
           "asset": "TRX",
-          "reason": "inflow_not_listed"
+          "reason": "not_published"
         }
       ],
       "excluded": {
@@ -6389,33 +5453,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "0",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "0",
           "intra_cluster_out": "20000000000",
           "transfers_in": 1,
           "transfers_out": 1
-        },
-        {
-          "asset": "TRX",
-          "total_in": "18000009",
-          "total_out": "17479900",
-          "balance_now": "175109",
-          "balance_at_listing": "175109",
-          "out_before_listing": "17479900",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.9711,
-          "share_out_before_freeze": 0.9711,
-          "intra_cluster_in": "18000000",
-          "intra_cluster_out": "9000000",
-          "transfers_in": 6,
-          "transfers_out": 2
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 8,
         "zero_value_transfers": 0,
@@ -6459,27 +5510,14 @@
           "intra_cluster_out": "0",
           "transfers_in": 1,
           "transfers_out": 1
-        },
-        {
-          "asset": "TRX",
-          "total_in": "282136369",
-          "total_out": "0",
-          "balance_now": "254776519",
-          "balance_at_listing": "254776519",
-          "out_before_listing": "0",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.0,
-          "share_out_before_freeze": 0.0,
-          "intra_cluster_in": "282136364",
-          "intra_cluster_out": "0",
-          "transfers_in": 4,
-          "transfers_out": 0
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 6,
         "zero_value_transfers": 0,
@@ -6517,33 +5555,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "27033",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "0",
           "intra_cluster_out": "10984566251",
           "transfers_in": 2,
           "transfers_out": 2
-        },
-        {
-          "asset": "TRX",
-          "total_in": "800004",
-          "total_out": "0",
-          "balance_now": "455004",
-          "balance_at_listing": "455004",
-          "out_before_listing": "0",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.0,
-          "share_out_before_freeze": 0.0,
-          "intra_cluster_in": "0",
-          "intra_cluster_out": "0",
-          "transfers_in": 4,
-          "transfers_out": 0
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 6,
         "zero_value_transfers": 0,
@@ -6581,33 +5606,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "0",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "0",
           "intra_cluster_out": "866350000",
           "transfers_in": 3,
           "transfers_out": 2
-        },
-        {
-          "asset": "TRX",
-          "total_in": "20000009",
-          "total_out": "0",
-          "balance_now": "543009",
-          "balance_at_listing": "543009",
-          "out_before_listing": "0",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.0,
-          "share_out_before_freeze": 0.0,
-          "intra_cluster_in": "20000000",
-          "intra_cluster_out": "0",
-          "transfers_in": 4,
-          "transfers_out": 0
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 5,
         "zero_value_transfers": 0,
@@ -6645,33 +5657,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "217577",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "0",
           "intra_cluster_out": "15200000000",
           "transfers_in": 7,
           "transfers_out": 5
-        },
-        {
-          "asset": "TRX",
-          "total_in": "241003051",
-          "total_out": "142500000",
-          "balance_now": "815801",
-          "balance_at_listing": "815801",
-          "out_before_listing": "142500000",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.5913,
-          "share_out_before_freeze": 0.5913,
-          "intra_cluster_in": "0",
-          "intra_cluster_out": "127000000",
-          "transfers_in": 25,
-          "transfers_out": 3
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 9,
         "zero_value_transfers": 0,
@@ -6709,8 +5708,8 @@
           "in_after_listing": "0",
           "balance_at_freeze": "10000000000",
           "destroyed": "0",
-          "share_out_before_listing": 0.0,
-          "share_out_before_freeze": 0.0,
+          "share_out_before_listing": 0,
+          "share_out_before_freeze": 0,
           "intra_cluster_in": "10000000000",
           "intra_cluster_out": "0",
           "transfers_in": 2,
@@ -6755,33 +5754,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "0",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "0",
           "intra_cluster_out": "1400000000",
           "transfers_in": 6,
           "transfers_out": 11
-        },
-        {
-          "asset": "TRX",
-          "total_in": "3720265596",
-          "total_out": "2200330000",
-          "balance_now": "1310983456",
-          "balance_at_listing": "1715713410",
-          "out_before_listing": "1800000000",
-          "out_after_listing": "400330000",
-          "in_after_listing": "46",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.4838,
-          "share_out_before_freeze": 0.4838,
-          "intra_cluster_in": "0",
-          "intra_cluster_out": "1800000000",
-          "transfers_in": 73,
-          "transfers_out": 7
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 12,
         "zero_value_transfers": 0,
@@ -6819,33 +5805,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "0",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "0",
           "intra_cluster_out": "9998000000",
           "transfers_in": 2,
           "transfers_out": 1
-        },
-        {
-          "asset": "TRX",
-          "total_in": "150000023",
-          "total_out": "121000000",
-          "balance_now": "1372173",
-          "balance_at_listing": "1372173",
-          "out_before_listing": "121000000",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.8067,
-          "share_out_before_freeze": 0.8067,
-          "intra_cluster_in": "150000000",
-          "intra_cluster_out": "121000000",
-          "transfers_in": 6,
-          "transfers_out": 1
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 6,
         "zero_value_transfers": 0,
@@ -6883,33 +5856,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "0",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "10001000000",
           "intra_cluster_out": "30000003000",
           "transfers_in": 11,
           "transfers_out": 20
-        },
-        {
-          "asset": "TRX",
-          "total_in": "510000080",
-          "total_out": "59564968",
-          "balance_now": "345002",
-          "balance_at_listing": "345002",
-          "out_before_listing": "59564968",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.1168,
-          "share_out_before_freeze": 0.1168,
-          "intra_cluster_in": "100000000",
-          "intra_cluster_out": "59564968",
-          "transfers_in": 26,
-          "transfers_out": 1
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 11,
         "zero_value_transfers": 0,
@@ -6947,33 +5907,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "41831",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "29232385521",
           "intra_cluster_out": "48356000000",
           "transfers_in": 20,
           "transfers_out": 29
-        },
-        {
-          "asset": "TRX",
-          "total_in": "659800308",
-          "total_out": "637889400",
-          "balance_now": "1210408",
-          "balance_at_listing": "1210408",
-          "out_before_listing": "637889400",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.9668,
-          "share_out_before_freeze": 0.9668,
-          "intra_cluster_in": "659000000",
-          "intra_cluster_out": "509000000",
-          "transfers_in": 158,
-          "transfers_out": 57
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 22,
         "zero_value_transfers": 0,
@@ -7011,33 +5958,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "0",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "1688000000",
           "intra_cluster_out": "15486000000",
           "transfers_in": 3,
           "transfers_out": 1
-        },
-        {
-          "asset": "TRX",
-          "total_in": "2613000070",
-          "total_out": "2597971562",
-          "balance_now": "900008",
-          "balance_at_listing": "900008",
-          "out_before_listing": "2597971562",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.9942,
-          "share_out_before_freeze": 0.9942,
-          "intra_cluster_in": "70000000",
-          "intra_cluster_out": "2597971562",
-          "transfers_in": 20,
-          "transfers_out": 1
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 8,
         "zero_value_transfers": 0,
@@ -7075,8 +6009,8 @@
           "in_after_listing": "0",
           "balance_at_freeze": "10994566251",
           "destroyed": "0",
-          "share_out_before_listing": 0.0,
-          "share_out_before_freeze": 0.0,
+          "share_out_before_listing": 0,
+          "share_out_before_freeze": 0,
           "intra_cluster_in": "10994566251",
           "intra_cluster_out": "0",
           "transfers_in": 1,
@@ -7121,33 +6055,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "27073",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "0",
           "intra_cluster_out": "10994558249",
           "transfers_in": 2,
           "transfers_out": 2
-        },
-        {
-          "asset": "TRX",
-          "total_in": "800004",
-          "total_out": "0",
-          "balance_now": "455004",
-          "balance_at_listing": "455004",
-          "out_before_listing": "0",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.0,
-          "share_out_before_freeze": 0.0,
-          "intra_cluster_in": "0",
-          "intra_cluster_out": "0",
-          "transfers_in": 3,
-          "transfers_out": 0
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 7,
         "zero_value_transfers": 0,
@@ -7185,8 +6106,8 @@
           "in_after_listing": "0",
           "balance_at_freeze": "0",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "0",
           "intra_cluster_out": "15150000000",
           "transfers_in": 3,
@@ -7196,7 +6117,7 @@
       "withheld": [
         {
           "asset": "TRX",
-          "reason": "inflow_not_listed"
+          "reason": "not_published"
         }
       ],
       "excluded": {
@@ -7242,27 +6163,14 @@
           "intra_cluster_out": "0",
           "transfers_in": 11,
           "transfers_out": 28
-        },
-        {
-          "asset": "TRX",
-          "total_in": "1507805443",
-          "total_out": "1015608720",
-          "balance_now": "82030723",
-          "balance_at_listing": "95694833",
-          "out_before_listing": "1006092000",
-          "out_after_listing": "9516720",
-          "in_after_listing": "10",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.6673,
-          "share_out_before_freeze": 0.6673,
-          "intra_cluster_in": "0",
-          "intra_cluster_out": "500000000",
-          "transfers_in": 60,
-          "transfers_out": 15
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 21,
         "zero_value_transfers": 0,
@@ -7300,33 +6208,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "0",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "6333000000",
           "intra_cluster_out": "5533000000",
           "transfers_in": 3,
           "transfers_out": 5
-        },
-        {
-          "asset": "TRX",
-          "total_in": "530000076",
-          "total_out": "490218222",
-          "balance_now": "31004",
-          "balance_at_listing": "31004",
-          "out_before_listing": "490218222",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.9249,
-          "share_out_before_freeze": 0.9249,
-          "intra_cluster_in": "530000000",
-          "intra_cluster_out": "16200170",
-          "transfers_in": 23,
-          "transfers_out": 2
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 7,
         "zero_value_transfers": 0,
@@ -7364,33 +6259,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "15010000000",
           "destroyed": "0",
-          "share_out_before_listing": 0.0,
-          "share_out_before_freeze": 0.0,
+          "share_out_before_listing": 0,
+          "share_out_before_freeze": 0,
           "intra_cluster_in": "15010000000",
           "intra_cluster_out": "0",
           "transfers_in": 1,
           "transfers_out": 0
-        },
-        {
-          "asset": "TRX",
-          "total_in": "55471518",
-          "total_out": "0",
-          "balance_now": "54234318",
-          "balance_at_listing": "15471507",
-          "out_before_listing": "0",
-          "out_after_listing": "0",
-          "in_after_listing": "40000011",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.0,
-          "share_out_before_freeze": 0.0,
-          "intra_cluster_in": "15471503",
-          "intra_cluster_out": "0",
-          "transfers_in": 5,
-          "transfers_out": 0
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 9,
         "zero_value_transfers": 0,
@@ -7439,7 +6321,7 @@
       "withheld": [
         {
           "asset": "TRX",
-          "reason": "inflow_not_listed"
+          "reason": "not_published"
         }
       ],
       "excluded": {
@@ -7479,33 +6361,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "26157",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "0",
           "intra_cluster_out": "9994742308",
           "transfers_in": 2,
           "transfers_out": 2
-        },
-        {
-          "asset": "TRX",
-          "total_in": "800003",
-          "total_out": "0",
-          "balance_now": "455003",
-          "balance_at_listing": "455003",
-          "out_before_listing": "0",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.0,
-          "share_out_before_freeze": 0.0,
-          "intra_cluster_in": "0",
-          "intra_cluster_out": "0",
-          "transfers_in": 3,
-          "transfers_out": 0
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 7,
         "zero_value_transfers": 0,
@@ -7549,27 +6418,14 @@
           "intra_cluster_out": "11550000000",
           "transfers_in": 4,
           "transfers_out": 22
-        },
-        {
-          "asset": "TRX",
-          "total_in": "78992144",
-          "total_out": "54288800",
-          "balance_now": "18534344",
-          "balance_at_listing": "542341",
-          "out_before_listing": "54288800",
-          "out_after_listing": "0",
-          "in_after_listing": "17992003",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.6873,
-          "share_out_before_freeze": 0.6873,
-          "intra_cluster_in": "61000000",
-          "intra_cluster_out": "34000000",
-          "transfers_in": 63,
-          "transfers_out": 10
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 15,
         "zero_value_transfers": 0,
@@ -7613,27 +6469,14 @@
           "intra_cluster_out": "0",
           "transfers_in": 2,
           "transfers_out": 1
-        },
-        {
-          "asset": "TRX",
-          "total_in": "81088434",
-          "total_out": "9132200",
-          "balance_now": "71611234",
-          "balance_at_listing": "71611234",
-          "out_before_listing": "9132200",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.1126,
-          "share_out_before_freeze": 0.1126,
-          "intra_cluster_in": "81088420",
-          "intra_cluster_out": "0",
-          "transfers_in": 4,
-          "transfers_out": 1
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 9,
         "zero_value_transfers": 0,
@@ -7671,33 +6514,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "974507",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "4360000000",
           "intra_cluster_out": "40105190000",
           "transfers_in": 69,
           "transfers_out": 65
-        },
-        {
-          "asset": "TRX",
-          "total_in": "1180370557",
-          "total_out": "827917800",
-          "balance_now": "723357",
-          "balance_at_listing": "723357",
-          "out_before_listing": "827917800",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.7014,
-          "share_out_before_freeze": 0.7014,
-          "intra_cluster_in": "819000000",
-          "intra_cluster_out": "548000000",
-          "transfers_in": 264,
-          "transfers_out": 94
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 30,
         "zero_value_transfers": 0,
@@ -7735,33 +6565,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "9998000000",
           "destroyed": "0",
-          "share_out_before_listing": 0.0,
-          "share_out_before_freeze": 0.0,
+          "share_out_before_listing": 0,
+          "share_out_before_freeze": 0,
           "intra_cluster_in": "9998000000",
           "intra_cluster_out": "0",
           "transfers_in": 1,
           "transfers_out": 0
-        },
-        {
-          "asset": "TRX",
-          "total_in": "40000008",
-          "total_out": "0",
-          "balance_now": "37181608",
-          "balance_at_listing": "0",
-          "out_before_listing": "0",
-          "out_after_listing": "0",
-          "in_after_listing": "40000008",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.0,
-          "share_out_before_freeze": 0.0,
-          "intra_cluster_in": "0",
-          "intra_cluster_out": "0",
-          "transfers_in": 2,
-          "transfers_out": 0
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 8,
         "zero_value_transfers": 0,
@@ -7799,33 +6616,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "25000000000",
           "destroyed": "0",
-          "share_out_before_listing": 0.0,
-          "share_out_before_freeze": 0.0,
+          "share_out_before_listing": 0,
+          "share_out_before_freeze": 0,
           "intra_cluster_in": "25000000000",
-          "intra_cluster_out": "0",
-          "transfers_in": 1,
-          "transfers_out": 0
-        },
-        {
-          "asset": "TRX",
-          "total_in": "25000000",
-          "total_out": "0",
-          "balance_now": "25000000",
-          "balance_at_listing": "25000000",
-          "out_before_listing": "0",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.0,
-          "share_out_before_freeze": 0.0,
-          "intra_cluster_in": "25000000",
           "intra_cluster_out": "0",
           "transfers_in": 1,
           "transfers_out": 0
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 5,
         "zero_value_transfers": 0,
@@ -7863,33 +6667,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "0",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "20000000000",
           "intra_cluster_out": "20000000000",
           "transfers_in": 1,
           "transfers_out": 1
-        },
-        {
-          "asset": "TRX",
-          "total_in": "50000025",
-          "total_out": "21000000",
-          "balance_now": "1372175",
-          "balance_at_listing": "1372175",
-          "out_before_listing": "21000000",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.42,
-          "share_out_before_freeze": 0.42,
-          "intra_cluster_in": "50000000",
-          "intra_cluster_out": "21000000",
-          "transfers_in": 7,
-          "transfers_out": 1
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 10,
         "zero_value_transfers": 0,
@@ -7933,27 +6724,14 @@
           "intra_cluster_out": "200000000",
           "transfers_in": 8,
           "transfers_out": 19
-        },
-        {
-          "asset": "TRX",
-          "total_in": "1142063689",
-          "total_out": "893800839",
-          "balance_now": "34600700",
-          "balance_at_listing": "358274548",
-          "out_before_listing": "536626291",
-          "out_after_listing": "357174548",
-          "in_after_listing": "55000100",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.4699,
-          "share_out_before_freeze": 0.4699,
-          "intra_cluster_in": "0",
-          "intra_cluster_out": "536626291",
-          "transfers_in": 61,
-          "transfers_out": 5
         }
       ],
-      "withheld": [],
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ],
       "excluded": {
         "spam_transfers": 27,
         "zero_value_transfers": 0,
@@ -8131,7 +6909,7 @@
       "withheld": [
         {
           "asset": "TRX",
-          "reason": "inflow_not_listed"
+          "reason": "not_published"
         }
       ]
     },
@@ -8157,33 +6935,20 @@
           "in_after_listing": "0",
           "balance_at_freeze": "0",
           "destroyed": "0",
-          "share_out_before_listing": 1.0,
-          "share_out_before_freeze": 1.0,
+          "share_out_before_listing": 1,
+          "share_out_before_freeze": 1,
           "intra_cluster_in": "0",
           "intra_cluster_out": "0",
           "transfers_in": 10,
           "transfers_out": 16
-        },
-        {
-          "asset": "TRX",
-          "total_in": "260675044",
-          "total_out": "179228163",
-          "balance_now": "1",
-          "balance_at_listing": "1",
-          "out_before_listing": "179228163",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.6876,
-          "share_out_before_freeze": 0.6876,
-          "intra_cluster_in": "0",
-          "intra_cluster_out": "0",
-          "transfers_in": 5,
-          "transfers_out": 5
         }
       ],
-      "withheld": []
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ]
     },
     {
       "entry_ref": "57961",
@@ -8214,27 +6979,14 @@
           "intra_cluster_out": "600000000",
           "transfers_in": 4,
           "transfers_out": 15
-        },
-        {
-          "asset": "TRX",
-          "total_in": "1216024709",
-          "total_out": "882000018",
-          "balance_now": "61836591",
-          "balance_at_listing": "61836591",
-          "out_before_listing": "882000018",
-          "out_after_listing": "0",
-          "in_after_listing": "0",
-          "balance_at_freeze": null,
-          "destroyed": null,
-          "share_out_before_listing": 0.7253,
-          "share_out_before_freeze": 0.7253,
-          "intra_cluster_in": "900000000",
-          "intra_cluster_out": "900000000",
-          "transfers_in": 17,
-          "transfers_out": 1
         }
       ],
-      "withheld": []
+      "withheld": [
+        {
+          "asset": "TRX",
+          "reason": "not_published"
+        }
+      ]
     }
   ]
 }
