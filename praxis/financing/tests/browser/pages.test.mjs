@@ -726,12 +726,12 @@ test('mechanisms: arrow keys move between squares that hold records', async () =
 });
 
 test('a corrected case names the sources for what happened next in the ledger and in its file, and a withdrawn record is in neither', async () => {
-  const want = ['https://www.kavkaz-uzel.eu/articles/344023', 'https://www.kavkaz-uzel.eu/articles/350180'];
+  const want = ['https://www.kavkaz-uzel.eu/articles/344023', 'https://www.kavkaz-uzel.eu/articles/350180', 'https://www.kavkaz-uzel.eu/articles/347225'];
   const A = await open({ page: 'ledger', hash: '#source/ku350180' });
   try {
     const p = A.page;
     assert.deepEqual(await p.$$eval('#ledgerBody tr[data-row]', rs => rs.map(r => r.dataset.row)), ['R1289']);
-    assert.match(tidy(await text(p, '#ledgerBody .nextsrc')), /^What happened next: Caucasian Knot \(Kavkazsky Uzel\), 27 Dec 2019; Caucasian Knot \(Kavkazsky Uzel\), 28 May 2020$/);
+    assert.match(tidy(await text(p, '#ledgerBody .nextsrc')), /^What happened next: Caucasian Knot \(Kavkazsky Uzel\), 27 Dec 2019; Caucasian Knot \(Kavkazsky Uzel\), 28 May 2020; Caucasian Knot \(Kavkazsky Uzel\), 18 Mar 2020$/);
     assert.deepEqual(await p.$$eval('#ledgerBody .nextsrc a', as => as.map(a => a.getAttribute('href'))), want);
     await p.fill('#lq', ''); await p.selectOption('#lsrc', ''); await allRows(p);
     const ids = await p.$$eval('#ledgerBody tr[data-row]', rs => rs.map(r => r.dataset.row));

@@ -21,6 +21,8 @@ const IMPORTED = fx.length;
 // Also on 2026-12-22, on the owner's ruling, R090 took the Long War Journal article that the UN Panel's own footnote cites, with its detail.
 // With the fourth evidence batch, R035, R050 and R152 gained a sentence or a clause from a further reading.
 const CORRECTED = {
+  // 25 December 2026: what the courts did next
+  R149: "Police froze the foundation's bank accounts in 2021. Indonesia's financial intelligence unit says that its national chairman was sentenced that year to five years in prison and its national treasurer to three, each with a fine of Rp100 million. In December 2021 a Jakarta court ordered the foundation and its branches, 16 entities in all, onto the national list of suspected terrorists and terrorist organisations. What became of the frozen accounts is not stated.",
   R002: 'A single ransom of about $50 million was reported for the September 2025 abduction of a member of a Gulf royal family. The UN report does not say how the money was handed over, and no public account of the handover was found by December 2026.',
   R035: "Holds the key corridors of the Ménaka region alone since late 2023. Cocaine is reportedly handed to it for transit east, which may give it a growing share of passage fees. A trafficker told GI-TOC in Gao of one shipment, bound for Ubari in Libya, that passed through the village of Indagouba, near Inkadewane, on 29 December 2025. No payment for it is stated.",
   R050: "About 90% of the ransom recorded, ₦7 billion, went to the JAS faction and allied cells, almost all of it from two mass abductions. ₦5 billion, the full demand, was reportedly paid for 416 people taken at Ngoshe in Borno State, and ₦2 billion for 315 children and staff of a school at Papiri in Niger State. Over eight cases they got 76.1% of what they asked for; other kidnappers got 5.3%. In June 2026 Borno State denied that a ransom was paid to free 360 captives taken around Ngoshe.",
@@ -316,7 +318,7 @@ test('the four corrected cases say what the courts did next and name the source 
   const r = id => D.records.find(x => x.id === id);
   assert.match(r('R805').t, /acquitted the man accused of sending \$150/); assert.deepEqual(r('R805').s2, ['rbrot4789']); assert.match(r('R805').fig, /alleged$/);
   assert.match(r('R1222').t, /Neither was tried for financing terrorism/); assert.deepEqual(r('R1222').s2, ['rbrot8698', 'rbrot8699']); assert.match(r('R1222').fig, /suspected$/);
-  assert.match(r('R1289').t, /dropped the case against four of the seven/); assert.deepEqual(r('R1289').s2, ['ku344023', 'ku350180']); assert.match(r('R1289').fig, /alleged$/);
+  assert.match(r('R1289').t, /dropped the case against four of the seven/); assert.deepEqual(r('R1289').s2, ['ku344023', 'ku350180', 'ku347225']); assert.match(r('R1289').fig, /alleged$/);
   assert.match(r('R1058').t, /ordered his acquittal on that charge/); assert.deepEqual(r('R1058').s2, ['ca9_2610155']);
 });
 test('an outcome source exists, appears once and is another source than the record\'s own', async () => {
@@ -352,4 +354,20 @@ test('the changes of the fifth search round hold', () => {
   assert.match(r('R664').t, /convicted 19 people/); assert.equal(r('R862').flag, 'contested');
   assert.deepEqual([r('R610').fig, r('R756').fig, r('R804').y, r('R1298').y], ['$360,000 a month', '$20,000 or nearly $30,000', 2008, 2016]);
   assert.equal(Object.hasOwn(D.sources, 'apa_tilla25'), false);
+});
+// The case endings search of 25 December 2026: 38 live records changed.
+test('the case endings of 25 December hold, people cleared or released first', () => {
+  const r = id => D.records.find(x => x.id === id), says = (id, re, s2) => { assert.match(r(id).t, re, id); assert.deepEqual(r(id).s2, s2, id); };
+  says('R1197', /In June 2019 the Svea Court of Appeal cleared the third, the main accused/, ['euronews190612', 'ap190612']);
+  says('R344', /46 of the 72 were tried/, ['koaci211222', 'ecofaso220404']);
+  says('R893', /the accused in the case had been released/, ['yemeneco59403']);
+  says('R1410', /Whether .* tried at all/, ['koaci211222', 'ecofaso220404']);
+  says('R2097', /released all 22 under judicial control/, ['birgun230819']);
+  says('R2323', /released the two others under precautionary measures/, ['que220204']);
+  says('R1265', /lifted the freeze on one of the 17/, ['birgun25']);
+  says('R2059', /gave him three years in June 2020/, ['ku350361']);
+  says('R1737', /cut two of the sentences/, ['khabar130506']);
+  says('R1267', /convicted five defendants of financing terrorism/, ['sol241223', 'bne250610', 'birgun250626', 'kisadalga260611']);
+  says('R2197', /no evidence that either had left to commit terrorist offences/, ['mti160109']);
+  assert.equal(r('R1860').s2, undefined); assert.match(r('R1860').t, /whom they called TTP members/);
 });

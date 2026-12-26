@@ -150,3 +150,14 @@ test('nationality words, currencies and publishers of the fourth evidence batch'
 test('Hong Kong, Kosovo and Taiwan are places of their own on the region list', () => {
   for (const p of ['Hong Kong', 'Kosovo', 'Taiwan']) { assert.deepEqual(named('a man in ' + p), [p]); assert.equal(N.find(e => e.place === p).kind, 'region'); }
 });
+test('the newspaper Sabah names no place, and the Malaysian state still does', () => {
+  for (const t of ['the newspaper Sabah reported', 'The newspaper Sabah splits the sum', 'the newspaper Sabah reports', "in ISIL's name, Sabah reported", 'as Sabah reported it']) assert.deepEqual(named(t), [], t);
+  assert.deepEqual(named('three men working in oil palm fields in Sabah'), ['Malaysia']);
+  assert.deepEqual(named('seized in Kunak, Sabah, the newspaper Sabah reported'), ['Malaysia']);
+  for (const id of ['R1044', 'R1051', 'R1202', 'R1211', 'R1214', 'R1240', 'R1276', 'R1944', 'R1974', 'R2087', 'R2097', 'R2103', 'R2104', 'R2132', 'R2138', 'R2195', 'R1342']) assert.equal(named(rec(id).t).includes('Malaysia'), false, id);
+  for (const id of ['R1005', 'R1033']) assert.ok(named(rec(id).t).includes('Malaysia'), id);
+});
+test('IBTimes UK names no place, and the United Kingdom still does', () => {
+  assert.deepEqual(named('IBTimes UK reported'), []); assert.deepEqual(named('IBTimes UK reported from the UK'), ['United Kingdom']);
+  assert.deepEqual(named(rec('R1227').t), ['India']);
+});

@@ -77,7 +77,8 @@ export const COUNTRIES = {
   Kazakhstan: C(['Kazakhstan', 'Kazakh']),
   Kenya: C(['Kenya', 'Kenyan', 'Nairobi', 'Mombasa', 'Garissa', 'Lamu']),
   Libya: C(['Libya', 'Libyan', 'Benghazi', 'Misrata', 'Sabha', 'Fezzan', 'Sabratha', 'Bani Walid']),
-  Malaysia: C(['Malaysia', 'Malaysian', 'Kuala Lumpur', 'Sabah', 'Selangor', 'Johor']),
+  // Sabah is also a Turkish newspaper.
+  Malaysia: C(['Malaysia', 'Malaysian', 'Kuala Lumpur', 'Sabah', 'Selangor', 'Johor'], ['newspaper Sabah', 'Sabah reported', 'Sabah reports']),
   Madagascar: C(['Madagascar']),
   Maldives: C(['Maldives', 'Maldivian']),
   Mali: C(['Mali', 'Malian', 'Kidal', 'Timbuktu', 'Mopti', 'Ségou', 'Sikasso', 'inner Niger delta'], ['Timbuktu Institute']),
@@ -108,7 +109,7 @@ export const COUNTRIES = {
   Türkiye: C(['Türkiye', 'Turkey', 'Turkish', 'Istanbul', 'Ankara', 'Adana', 'Gaziantep', 'Mersin']),
   Uganda: C(['Uganda', 'Ugandan', 'Kampala']),
   'United Arab Emirates': C(['United Arab Emirates', 'UAE', 'Emirati', 'Dubai', 'Abu Dhabi']),
-  'United Kingdom': C(['United Kingdom', 'UK', 'Britain', 'British', 'England', 'London', 'Manchester', 'Birmingham']),
+  'United Kingdom': C(['United Kingdom', 'UK', 'Britain', 'British', 'England', 'London', 'Manchester', 'Birmingham'], ['IBTimes UK']),
   'United States': C(['United States', 'American', 'New York', 'Virginia', 'California', 'Texas', 'Minnesota', 'Minneapolis', 'Brooklyn', 'Miami', 'Ohio', 'New Jersey'], ['New York Times']),
   Yemen: C(['Yemen', 'Yemeni', 'Aden', 'Marib', 'Hadramawt', 'Mukalla', 'Shabwa', 'Abyan', "Sana'a"], ['Gulf of Aden', 'IS Yemen', "Sana'a Center"]),
   Zambia: C(['Zambia', 'Zambian']),

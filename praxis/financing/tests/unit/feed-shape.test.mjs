@@ -188,7 +188,7 @@ test('every string the feed adds obeys the copy rules', () => {
   for (const re of BANNED) assert.ok(!re.test(src), String(re));
 });
 test('a record and a withdrawal name the sources for what happened next, and every other record gives an empty list', () => {
-  assert.deepEqual(rec('R1289').outcome_sources, ['ku344023', 'ku350180']); assert.deepEqual(rec('R001').outcome_sources, []);
+  assert.deepEqual(rec('R1289').outcome_sources, ['ku344023', 'ku350180', 'ku347225']); assert.deepEqual(rec('R001').outcome_sources, []);
   assert.deepEqual(T.withdrawn.map(w => [w.id, w.outcome_sources]), [['R797', ['shahidi211127']], ['R923', ['trib1622476']], ['R926', ['nation240723']], ['R1104', ['andrialive241012']],
     ['R1129', ['ecojur26dec']], ['R1251', ['arabtimes180130', 'arabtimes180412']], ['R1252', ['almonitor250902']], ['R1344', []]]);
   assert.equal(T.sources.find(s => s.id === 'ku350180').records, 1); assert.equal(rec('R1289').grade, 'C'); assert.equal(rec('R805').grade, 'A');
